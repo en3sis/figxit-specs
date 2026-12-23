@@ -15,6 +15,50 @@
         "--version",
         "--system"
       ]
+    },
+    {
+      "type": "systemctl restart ",
+      "with": {
+        "units": [
+          {
+            "unit": "sshd.service",
+            "load": "loaded",
+            "active": "active",
+            "sub": "running",
+            "description": "OpenSSH Daemon"
+          },
+          {
+            "unit": "cups.service",
+            "load": "loaded",
+            "active": "inactive",
+            "sub": "dead",
+            "description": "CUPS Scheduler"
+          }
+        ]
+      },
+      "show": [
+        "sshd.service"
+      ]
+    },
+    {
+      "type": "systemctl enable ",
+      "with": {
+        "unit-files": [
+          {
+            "unit_file": "sshd.service",
+            "state": "enabled",
+            "preset": "disabled"
+          },
+          {
+            "unit_file": "cups.service",
+            "state": "disabled",
+            "preset": "disabled"
+          }
+        ]
+      },
+      "show": [
+        "cups.service"
+      ]
     }
   ]
 }

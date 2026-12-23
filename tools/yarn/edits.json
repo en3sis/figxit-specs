@@ -4,7 +4,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "scripts"
           ]
         }
       ],
@@ -212,7 +212,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "settings"
           ]
         }
       ]
@@ -221,7 +221,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "settings"
           ]
         }
       ]
@@ -229,9 +229,7 @@
     "create": {
       "args": [
         {
-          "values": [
-            "fig"
-          ]
+          "values": []
         }
       ],
       "options": {
@@ -393,7 +391,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "global-packages"
           ]
         }
       ],
@@ -876,7 +874,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "dependencies"
           ]
         }
       ],
@@ -950,7 +948,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "scripts"
           ]
         },
         {}
@@ -1025,7 +1023,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "dependencies"
           ]
         }
       ],
@@ -1166,7 +1164,8 @@
       "args": [
         {
           "values": [
-            "fig"
+            "dependencies",
+            "installed"
           ]
         }
       ],
@@ -4962,6 +4961,65 @@
           }
         }
       }
+    }
+  },
+  "values": {
+    "scripts": {
+      "read": "package.json",
+      "from": "scripts",
+      "each": {
+        "name": "key",
+        "about": "value"
+      },
+      "priority": 51
+    },
+    "global-packages": {
+      "read": "~/.config/yarn/global/package.json",
+      "from": [
+        "dependencies",
+        "devDependencies"
+      ],
+      "each": {
+        "name": "key",
+        "about": "value"
+      }
+    },
+    "dependencies": {
+      "read": "package.json",
+      "from": [
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies",
+        "peerDependencies"
+      ],
+      "each": {
+        "name": "key",
+        "about": "value"
+      }
+    },
+    "installed": {
+      "run": [
+        "yarn",
+        "list",
+        "--depth=0"
+      ],
+      "line": [
+        "├─ {name}@{about}",
+        "└─ {name}@{about}"
+      ],
+      "cache": "30s"
+    },
+    "settings": {
+      "run": [
+        "yarn",
+        "config",
+        "list"
+      ],
+      "line": [
+        "'{name}': ",
+        "{name}: "
+      ],
+      "about": "Setting"
     }
   }
 }

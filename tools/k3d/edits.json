@@ -4,7 +4,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ]
@@ -13,7 +13,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ]
@@ -22,7 +22,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ]
@@ -31,7 +31,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ]
@@ -40,7 +40,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ]
@@ -49,7 +49,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "images"
           ]
         }
       ],
@@ -58,7 +58,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "clusters"
               ]
             }
           ]
@@ -69,7 +69,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ]
@@ -78,7 +78,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "clusters"
           ]
         }
       ],
@@ -94,7 +94,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "clusters"
               ]
             }
           ]
@@ -105,7 +105,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "nodes"
           ]
         }
       ]
@@ -114,7 +114,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "nodes"
           ]
         }
       ]
@@ -123,7 +123,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "nodes"
           ]
         }
       ]
@@ -132,7 +132,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "nodes"
           ]
         }
       ]
@@ -141,7 +141,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "registries"
           ]
         }
       ]
@@ -150,10 +150,54 @@
       "args": [
         {
           "values": [
-            "fig"
+            "registries"
           ]
         }
       ]
+    }
+  },
+  "values": {
+    "clusters": {
+      "run": [
+        "k3d",
+        "cluster",
+        "list",
+        "-o",
+        "json"
+      ],
+      "each": {
+        "name": "name",
+        "about": "{serversRunning}/{serversCount} servers, {agentsRunning}/{agentsCount} agents running"
+      }
+    },
+    "images": {
+      "run": [
+        "docker",
+        "image",
+        "ls",
+        "--format",
+        "{{.Repository}}:{{.Tag}} {{.ID}}, {{.Size}}"
+      ],
+      "line": "{name} {about}"
+    },
+    "nodes": {
+      "run": [
+        "k3d",
+        "node",
+        "list",
+        "--no-headers"
+      ],
+      "line": "{name} {about} {}"
+    },
+    "registries": {
+      "run": [
+        "k3d",
+        "registry",
+        "list",
+        "--no-headers"
+      ],
+      "line": "{name} {}",
+      "about": "Registry"
     }
   }
 }

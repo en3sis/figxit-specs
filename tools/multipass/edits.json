@@ -4,7 +4,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "instances"
           ]
         }
       ]
@@ -13,7 +13,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "running"
           ]
         },
         {}
@@ -23,7 +23,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "instances"
           ]
         }
       ]
@@ -32,7 +32,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "images"
           ]
         }
       ]
@@ -51,7 +51,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "deleted"
           ]
         }
       ]
@@ -60,7 +60,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "running"
           ]
         }
       ]
@@ -69,7 +69,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "instances"
           ]
         }
       ]
@@ -78,7 +78,8 @@
       "args": [
         {
           "values": [
-            "fig"
+            "stopped",
+            "suspended"
           ]
         }
       ]
@@ -87,7 +88,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "running"
           ]
         }
       ]
@@ -96,7 +97,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "running"
           ]
         }
       ]
@@ -114,6 +115,93 @@
           ]
         }
       ]
+    }
+  },
+  "values": {
+    "instances": {
+      "run": [
+        "multipass",
+        "list",
+        "--format=csv"
+      ],
+      "skip": 1,
+      "line": [
+        "{},Deleted,{}{name}",
+        "{name},{about},"
+      ]
+    },
+    "running": {
+      "run": [
+        "multipass",
+        "list",
+        "--format=json"
+      ],
+      "from": "list",
+      "where": {
+        "state": "Running"
+      },
+      "each": {
+        "name": "name",
+        "about": "{state}, {release}"
+      }
+    },
+    "stopped": {
+      "run": [
+        "multipass",
+        "list",
+        "--format=json"
+      ],
+      "from": "list",
+      "where": {
+        "state": "Stopped"
+      },
+      "each": {
+        "name": "name",
+        "about": "{state}, {release}"
+      }
+    },
+    "suspended": {
+      "run": [
+        "multipass",
+        "list",
+        "--format=json"
+      ],
+      "from": "list",
+      "where": {
+        "state": "Suspended"
+      },
+      "each": {
+        "name": "name",
+        "about": "{state}, {release}"
+      }
+    },
+    "deleted": {
+      "run": [
+        "multipass",
+        "list",
+        "--format=json"
+      ],
+      "from": "list",
+      "where": {
+        "state": "Deleted"
+      },
+      "each": {
+        "name": "name",
+        "about": "{release}"
+      }
+    },
+    "images": {
+      "run": [
+        "multipass",
+        "find",
+        "--format=json"
+      ],
+      "from": "images",
+      "each": {
+        "name": "key",
+        "about": "{value.os} {value.release}"
+      },
+      "cache": "10m"
     }
   }
 }

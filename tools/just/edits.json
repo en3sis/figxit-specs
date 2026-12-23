@@ -4,7 +4,8 @@
       "args": [
         {
           "values": [
-            "fig"
+            "recipes",
+            "aliases"
           ]
         }
       ],
@@ -22,7 +23,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "variables"
               ]
             },
             {}
@@ -32,7 +33,8 @@
           "args": [
             {
               "values": [
-                "fig"
+                "recipes",
+                "aliases"
               ]
             }
           ]
@@ -47,6 +49,56 @@
           ]
         }
       }
+    }
+  },
+  "values": {
+    "recipes": {
+      "run": [
+        "just",
+        "--list",
+        "{given:-f=,--justfile=,-d=,--working-directory=}"
+      ],
+      "skip": 1,
+      "line": [
+        "{name} {} # {about}",
+        "{name} # {about}",
+        "{name} {}",
+        "{name}"
+      ],
+      "about": "Recipe",
+      "omit": [
+        "["
+      ]
+    },
+    "aliases": {
+      "run": [
+        "just",
+        "--unstable",
+        "--dump",
+        "--dump-format",
+        "json",
+        "{given:-f=,--justfile=,-d=,--working-directory=}"
+      ],
+      "from": "aliases",
+      "each": {
+        "name": "key",
+        "about": "Alias for {value.target}"
+      }
+    },
+    "variables": {
+      "run": [
+        "just",
+        "--unstable",
+        "--dump",
+        "--dump-format",
+        "json",
+        "{given:-f=,--justfile=,-d=,--working-directory=}"
+      ],
+      "from": "assignments",
+      "each": {
+        "name": "key"
+      },
+      "about": "Variable"
     }
   }
 }

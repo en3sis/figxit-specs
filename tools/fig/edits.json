@@ -54,7 +54,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "teams"
               ]
             }
           ]
@@ -67,7 +67,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "teams"
               ]
             }
           ]
@@ -78,7 +78,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "tokens"
           ]
         }
       ],
@@ -87,7 +87,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "teams"
               ]
             }
           ]
@@ -105,7 +105,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "accounts"
           ]
         }
       ]
@@ -125,8 +125,24 @@
     "debug logs": {
       "args": [
         {
-          "values": [
-            "fig"
+          "values": [],
+          "choices": [
+            {
+              "name": "figterm",
+              "about": "Terminal log"
+            },
+            {
+              "name": "fig_cli",
+              "about": "CLI log"
+            },
+            {
+              "name": "fig_desktop",
+              "about": "Desktop app log"
+            },
+            {
+              "name": "daemon",
+              "about": "Daemon log"
+            }
           ]
         }
       ]
@@ -147,7 +163,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "hosts"
           ]
         }
       ],
@@ -155,9 +171,7 @@
         "-a": {
           "args": [
             {
-              "values": [
-                "fig"
-              ]
+              "values": []
             }
           ]
         }
@@ -173,7 +187,12 @@
       "args": [
         {
           "values": [
-            "fig"
+            "themes"
+          ],
+          "choices": [
+            "system",
+            "light",
+            "dark"
           ]
         }
       ]
@@ -182,7 +201,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "teams"
           ]
         }
       ]
@@ -197,7 +216,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "state-keys"
           ]
         },
         {}
@@ -216,7 +235,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "plugins"
           ]
         }
       ]
@@ -225,7 +244,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "installed-plugins"
           ]
         }
       ]
@@ -251,6 +270,119 @@
     },
     "bg:tmux": {
       "hidden": true
+    }
+  },
+  "values": {
+    "teams": {
+      "run": [
+        "fig",
+        "team",
+        "--list",
+        "--format",
+        "json"
+      ],
+      "each": {
+        "name": "name"
+      },
+      "about": "Team",
+      "cache": "30s"
+    },
+    "tokens": {
+      "run": [
+        "fig",
+        "user",
+        "tokens",
+        "list",
+        "{given:--team=,-t=}",
+        "--format",
+        "json"
+      ],
+      "each": {
+        "name": "name",
+        "about": "{namespace.username} {description}"
+      },
+      "when": "--team, -t",
+      "cache": "30s"
+    },
+    "accounts": {
+      "run": [
+        "fig",
+        "user",
+        "list-accounts"
+      ],
+      "about": "Account"
+    },
+    "hosts": {
+      "run": [
+        "fig",
+        "_",
+        "request",
+        "--method",
+        "GET",
+        "--route",
+        "/access/hosts/all"
+      ],
+      "each": {
+        "name": "@{namespace}/{nickName}",
+        "show": "{nickName} (@{namespace})",
+        "about": "description"
+      },
+      "cache": "1m"
+    },
+    "themes": {
+      "run": [
+        "fig",
+        "theme",
+        "--list"
+      ],
+      "line": [
+        "{name}.json",
+        "{name}"
+      ],
+      "about": "Theme"
+    },
+    "state-keys": {
+      "run": [
+        "fig",
+        "internal",
+        "local-state",
+        "all",
+        "--format",
+        "json"
+      ],
+      "from": ".",
+      "each": {
+        "name": "key"
+      },
+      "about": "State key"
+    },
+    "plugins": {
+      "run": [
+        "fig",
+        "plugins",
+        "list",
+        "--format",
+        "json"
+      ],
+      "each": {
+        "name": "name",
+        "about": "description"
+      },
+      "cache": "1m"
+    },
+    "installed-plugins": {
+      "run": [
+        "fig",
+        "plugins",
+        "list",
+        "--format",
+        "json",
+        "--installed"
+      ],
+      "each": {
+        "name": "name",
+        "about": "description"
+      }
     }
   }
 }
