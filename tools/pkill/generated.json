@@ -1,66 +1,94 @@
 {
   "name": "pkill",
-  "about": "Send  the  specified  signal  (by default SIGTERM) to each specified process",
+  "checked": "27.3",
+  "about": "Find or signal processes by name",
   "args": [
     {
       "name": "pattern",
+      "many": true,
       "about": "Specifies an Extended Regular Expression for matching against the process names or command lines",
       "values": []
     }
   ],
   "options": {
-    "--signal": {
-      "about": "Signal to send (either number or name)",
+    "-F": {
       "args": [
         {
-          "name": "signal",
-          "about": "Signal to send",
-          "choices": [
-            "SIGABRT",
-            "SIGALRM",
-            "SIGBUS",
-            "SIGCHLD",
-            "SIGCLD",
-            "SIGCONT",
-            "SIGEMT",
-            "SIGFPE",
-            "SIGHUP",
-            "SIGILL",
-            "SIGINFO",
-            "SIGINT",
-            "SIGIO",
-            "SIGIOT",
-            "SIGKILL",
-            "SIGLOST",
-            "SIGPIPE",
-            "SIGPOLL",
-            "SIGPROF",
-            "SIGPWR",
-            "SIGQUIT",
-            "SIGSEGV",
-            "SIGSTKFLT",
-            "SIGSTOP",
-            "SIGTSTP",
-            "SIGSYS",
-            "SIGTERM",
-            "SIGTRAP",
-            "SIGTTIN",
-            "SIGTTOU",
-            "SIGUNUSED",
-            "SIGURG",
-            "SIGUSR1",
-            "SIGUSR2",
-            "SIGVTALRM",
-            "SIGXCPU",
-            "SIGXFSZ",
-            "SIGWINCH"
-          ],
+          "name": "pidfile"
+        }
+      ],
+      "about": "Restrict matches to a process whose PID is stored in the pidfile file"
+    },
+    "-G": {
+      "args": [
+        {
+          "name": "gid",
           "values": []
         }
-      ]
+      ],
+      "about": "Restrict matches to processes with a real group ID in the comma-separated list gid"
     },
-    "-q, --queue": {
-      "about": "Integer value to be sent with the signal",
+    "-I": {
+      "about": "Request confirmation before attempting to signal each process"
+    },
+    "-L": {
+      "about": "The pidfile file given for the -F option must be locked with the flock(2) syscall or created with pidfile(3)"
+    },
+    "-P": {
+      "args": [
+        {
+          "name": "ppid",
+          "values": []
+        }
+      ],
+      "about": "Restrict matches to processes with a parent process ID in the comma-separated list ppid"
+    },
+    "-U": {
+      "args": [
+        {
+          "name": "uid",
+          "values": []
+        }
+      ],
+      "about": "Restrict matches to processes with a real user ID in the comma-separated list uid"
+    },
+    "-d": {
+      "args": [
+        {
+          "name": "delim"
+        }
+      ],
+      "about": "Specify a delimiter to be printed between each process ID"
+    },
+    "-a": {
+      "about": "Include process ancestors in the match list"
+    },
+    "-f": {
+      "about": "Match against full argument lists"
+    },
+    "-g": {
+      "args": [
+        {
+          "name": "pgrp",
+          "values": []
+        }
+      ],
+      "about": "Restrict matches to processes with a process group ID in the comma-separated list pgrp"
+    },
+    "-i": {
+      "about": "Ignore case distinctions in both the process table and the supplied pattern"
+    },
+    "-l": {
+      "about": "Long output"
+    },
+    "-n": {
+      "about": "Select only the newest (most recently started) of the matching processes"
+    },
+    "-o": {
+      "about": "Select only the oldest (least recently started) of the matching processes"
+    },
+    "-q": {
+      "about": "For pgrep, Do not write anything to standard output",
       "args": [
         {
           "name": "value",
@@ -68,155 +96,29 @@
         }
       ]
     },
-    "-e, --echo": {
-      "about": "Display what is killed"
-    },
-    "-f, --full": {
-      "about": "Use full process name to match"
-    },
-    "-g, --pgroup": {
-      "about": "Match listed process group IDs",
-      "args": [
-        {
-          "name": "PGID",
-          "many": true,
-          "values": []
-        }
-      ]
-    },
-    "-G, --group": {
-      "about": "Match real group IDs",
-      "args": [
-        {
-          "name": "GID",
-          "many": true,
-          "values": []
-        }
-      ]
-    },
-    "-i, --ignore-case": {
-      "about": "Match case insensitively"
-    },
-    "-n, --newest": {
-      "about": "Select most recently started"
-    },
-    "-o, --oldest": {
-      "about": "Select least recently started"
-    },
-    "-O, --older": {
-      "about": "Select where older than seconds",
-      "args": [
-        {
-          "name": "seconds",
-          "values": []
-        }
-      ]
-    },
-    "-P, --parent": {
-      "about": "Match only child processes of the given parent",
-      "args": [
-        {
-          "name": "PPID",
-          "many": true,
-          "values": []
-        }
-      ]
-    },
-    "-s, --session": {
-      "about": "Match session IDs",
-      "args": [
-        {
-          "name": "SID",
-          "many": true,
-          "values": []
-        }
-      ]
-    },
-    "-t, --terminal": {
-      "about": "Match by controlling terminal",
+    "-t": {
       "args": [
         {
           "name": "tty",
-          "many": true,
           "values": []
         }
-      ]
+      ],
+      "about": "Restrict matches to processes associated with a terminal in the comma-separated list tty"
     },
-    "-u, --euid": {
-      "about": "Match by effective IDs",
+    "-u": {
       "args": [
         {
-          "name": "ID",
-          "many": true,
+          "name": "euid",
           "values": []
         }
-      ]
+      ],
+      "about": "Restrict matches to processes with an effective user ID in the comma-separated list euid"
     },
-    "-U, --uid": {
-      "about": "Match by real IDs",
-      "args": [
-        {
-          "name": "ID",
-          "many": true,
-          "values": []
-        }
-      ]
+    "-v": {
+      "about": "Reverse the sense of the matching; display processes that do not match the given criteria"
     },
-    "-x, --exact": {
-      "about": "Match exactly with the command name"
-    },
-    "-F, --pidfile": {
-      "about": "Read PIDs from file",
-      "args": [
-        {
-          "name": "file"
-        }
-      ]
-    },
-    "-L": {
-      "about": "Fail if PID file is not locked"
-    },
-    "-r, --runstates": {
-      "about": "Match runstates",
-      "args": [
-        {
-          "name": "state",
-          "values": []
-        }
-      ]
-    },
-    "--ns": {
-      "about": "Match the processes that belong to a specified PID",
-      "args": [
-        {
-          "name": "PID",
-          "values": []
-        }
-      ]
-    },
-    "--nslist": {
-      "about": "List which namespaces will be considered for the --ns option",
-      "args": [
-        {
-          "name": "ns",
-          "many": true,
-          "choices": [
-            "ipc",
-            "mnt",
-            "net",
-            "pid",
-            "user",
-            "uts"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-h, --help": {
-      "about": "Output help message and exit"
-    },
-    "-V, --version": {
-      "about": "Output version information and exit"
+    "-x": {
+      "about": "Require an exact match of the process name, or argument list if -f is given"
     }
   }
 }

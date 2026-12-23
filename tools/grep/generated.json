@@ -1,10 +1,11 @@
 {
   "name": "grep",
-  "about": "Matches patterns in input text. Supports simple patterns and regular expressions",
+  "checked": "27.3",
+  "about": "File pattern searcher",
   "args": [
     {
-      "name": "search pattern",
-      "values": [],
+      "name": "pattern",
+      "optional": true,
       "choices": [
         {
           "name": "-RIn",
@@ -16,172 +17,62 @@
           "about": "Print file name with the corresponding line number (n) for each match",
           "insert": "-H"
         }
-      ]
+      ],
+      "values": []
     },
     {
-      "name": "file"
+      "name": "file",
+      "optional": true,
+      "many": true
     }
   ],
   "options": {
-    "--help": {
-      "about": "Print a usage message briefly summarizing these command-line options and the bug-reporting address, then exit"
-    },
-    "-E, --extended-regexp": {
-      "about": "Interpret PATTERN as an extended regular expression (-E is specified by POSIX.)"
-    },
-    "-F, --fixed-string": {
-      "about": "Interpret PATTERN as a list of fixed strings, separated by newlines, any of which is to be matched. (-F is specified by POSIX.)"
-    },
-    "-G, --basic-regexp": {
-      "about": "Interpret PATTERN as a basic regular expression (BRE, see below). This is the default"
-    },
-    "-e, --regexp": {
-      "about": "Use PATTERN as the pattern. This can be used to specify multiple search patterns, or to protect a pattern beginning with a hyphen (-). (-e is specified by POSIX.)",
+    "--after-context, -A": {
       "args": [
         {
-          "name": "pattern",
+          "name": "num",
           "values": []
         }
-      ]
+      ],
+      "about": "Print num lines of trailing context after each match"
     },
-    "-i, --ignore-case, -y": {
-      "about": "Ignore case distinctions in both the PATTERN and the input files. (-i is specified by POSIX.)"
+    "--text, -a": {
+      "about": "Treat all files as ASCII text"
     },
-    "-v, --invert-match": {
-      "about": "Invert the sense of matching, to select non-matching lines. (-v is specified by POSIX.)"
-    },
-    "-w, --word-regexp": {
-      "about": "Select only those lines containing matches that form whole words. The test is that the matching substring must either be at the beginning of the line, or preceded by a non-word constituent character. Similarly, it must be either at the end of the line or followed by a non-word constituent character. Word-constituent characters are letters, digits, and the underscore"
-    },
-    "-x, --line-regexp": {
-      "about": "Select only those matches that exactly match the whole line. (-x is specified by POSIX.)"
-    },
-    "-c, --count": {
-      "about": "Suppress normal output; instead print a count of matching lines for each input file. With the -v, --invert-match option, count non-matching lines. (-c is specified by POSIX.)"
-    },
-    "--color": {
-      "about": "Surround the matched (non-empty) strings, matching lines, context lines, file names, line numbers, byte offsets, and separators (for fields and groups of context lines) with escape sequences to display them in color on the terminal. The colors are defined by the environment variable GREP_COLORS. The deprecated environment variable GREP_COLOR is still supported, but its setting does not have priority",
+    "--before-context, -B": {
       "args": [
         {
-          "name": "WHEN",
-          "choices": [
-            "never",
-            "always",
-            "auto"
-          ],
+          "name": "num",
           "values": []
         }
-      ]
+      ],
+      "about": "Print num lines of leading context before each match"
     },
-    "-L, --files-without-match": {
-      "about": "Suppress normal output; instead print the name of each input file from which no output would normally have been printed. The scanning will stop on the first match"
+    "--byte-offset, -b": {
+      "about": "The offset in bytes of a matched pattern is displayed in front of the respective matched line"
     },
-    "-l, --files-with-matches": {
-      "about": "Suppress normal output; instead print the name of each input file from which output would normally have been printed. The scanning will stop on the first match. (-l is specified by POSIX.)"
-    },
-    "-m, --max-count": {
-      "about": "Stop reading a file after NUM matching lines. If the input is standard input from a regular file, and NUM matching lines are output, grep ensures that the standard input is positioned to just after the last matching line before exiting, regardless of the presence of trailing context lines. This enables a calling process to resume a search. When grep stops after NUM matching lines, it outputs any trailing context lines. When the -c or --count option is also used, grep does not output a count greater than NUM. When the -v or --invert-match option is also used, grep stops after outputting NUM non-matching lines",
+    "--context, -C": {
       "args": [
         {
-          "name": "NUM",
+          "name": "num",
           "values": []
         }
-      ]
+      ],
+      "about": "Print num lines of leading and trailing context surrounding each match"
     },
-    "-o, --only-matching": {
-      "about": "Print only the matched (non-empty) parts of a matching line, with each such part on a separate output line"
+    "--count, -c": {
+      "about": "Only a count of selected lines is written to standard output"
     },
-    "-q, --quiet, --silent": {
-      "about": "Quiet; do not write anything to standard output. Exit immediately with zero status if any match is found, even if an error was detected. Also see the -s or --no-messages option. (-q is specified by POSIX.)"
-    },
-    "-s, --no-messages": {
-      "about": "Suppress error messages about nonexistent or unreadable files. Portability note: unlike GNU grep, 7th Edition Unix grep did not conform to POSIX, because it lacked -q and its -s option behaved like GNU grep's -q option. USG -style grep also lacked -q but its -s option behaved like GNU grep. Portable shell scripts should avoid both -q and -s and should redirect standard and error output to /dev/null instead. (-s is specified by POSIX.)"
-    },
-    "-b, --byte-offset": {
-      "about": "Print the 0-based byte offset within the input file before each line of output. If -o (--only-matching) is specified, print the offset of the matching part itself"
-    },
-    "-H, --with-filename": {
-      "about": "Print the file name for each match. This is the default when there is more than one file to search"
-    },
-    "-h, --no-filename": {
-      "about": "Suppress the prefixing of file names on output. This is the default when there is only one file (or only standard input) to search"
-    },
-    "--label": {
-      "about": "Display input actually coming from standard input as input coming from file LABEL. This is especially useful when implementing tools like zgrep, e.g., gzip -cd foo.gz | grep --label=foo -H something",
+    "--colour": {
       "args": [
         {
-          "name": "LABEL",
-          "values": []
+          "name": "when",
+          "optional": true
         }
-      ]
+      ],
+      "about": "Mark up the matching text with the expression stored in the GREP_COLOR environment variable"
     },
-    "-n, --line-number": {
-      "about": "Prefix each line of output with the 1-based line number within its input file. (-n is specified by POSIX.)"
-    },
-    "-T, --initial-tab": {
-      "about": "Make sure that the first character of actual line content lies on a tab stop, so that the alignment of tabs looks normal. This is useful with options that prefix their output to the actual content: -H,-n, and -b. In order to improve the probability that lines from a single file will all start at the same column, this also causes the line number and byte offset (if present) to be printed in a minimum size field width"
-    },
-    "-u, --unix-byte-offsets": {
-      "about": "Report Unix-style byte offsets. This switch causes grep to report byte offsets as if the file were a Unix-style text file, i.e., with CR characters stripped off. This will produce results identical to running grep on a Unix machine. This option has no effect unless -b option is also used; it has no effect on platforms other than MS-DOS and MS -Windows"
-    },
-    "--null": {
-      "about": "Output a zero byte (the ASCII NUL character) instead of the character that normally follows a file name. For example, grep -lZ outputs a zero byte after each file name instead of the usual newline. This option makes the output unambiguous, even in the presence of file names containing unusual characters like newlines. This option can be used with commands like find -print0, perl -0, sort -z, and xargs -0 to process arbitrary file names, even those that contain newline characters"
-    },
-    "-A, --after-context": {
-      "about": "Print num lines of trailing context after each match",
-      "args": [
-        {
-          "name": "NUM",
-          "values": []
-        }
-      ]
-    },
-    "-B, --before-context": {
-      "about": "Print num lines of leading context before each match. See also the -A and -C options",
-      "args": [
-        {
-          "name": "NUM",
-          "values": []
-        }
-      ]
-    },
-    "-C, --context": {
-      "about": "Print NUM lines of output context. Places a line containing a group separator (--) between contiguous groups of matches. With the -o or --only-matching option, this has no effect and a warning is given",
-      "args": [
-        {
-          "name": "NUM",
-          "values": []
-        }
-      ]
-    },
-    "-a, --text": {
-      "about": "Treat all files as ASCII text. Normally grep will simply print ``Binary file ... matches'' if files contain binary characters. Use of this option forces grep to output lines matching the specified pattern"
-    },
-    "--binary-files": {
-      "about": "Controls searching and printing of binary files",
-      "args": [
-        {
-          "name": "value",
-          "choices": [
-            {
-              "name": "binary",
-              "about": "Search binary files but do not print them"
-            },
-            {
-              "name": "without-match",
-              "about": "Do not search binary files"
-            },
-            {
-              "name": "text",
-              "about": "Treat all files as text"
-            }
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-D, --devices": {
-      "about": "Specify the demanded action for devices, FIFOs and sockets",
+    "--devices, -D": {
       "args": [
         {
           "name": "action",
@@ -197,10 +88,10 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Specify the demanded action for devices, FIFOs and sockets"
     },
-    "-d, --directories": {
-      "about": "Specify the demanded action for directories",
+    "--directories, -d": {
       "args": [
         {
           "name": "action",
@@ -220,75 +111,215 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Specify the demanded action for directories"
     },
-    "--exclude": {
-      "about": "Note that --exclude patterns take priority over --include patterns, and if no --include pattern is specified, all files are searched that are not excluded. Patterns are matched to the full path specified, not only to the filename component",
+    "--extended-regexp, -E": {
+      "about": "Interpret pattern as an extended regular expression (i.e., force grep to behave as egrep)"
+    },
+    "--regexp, -e": {
       "args": [
         {
-          "name": "GLOB",
-          "optional": true,
+          "name": "pattern",
           "values": []
-        }
-      ]
-    },
-    "--exclude-dir": {
-      "about": "If -R is specified, only directories matching the given filename pattern are searched.  Note that --exclude-dir patterns take priority over --include-dir patterns",
-      "args": [
-        {
-          "name": "dir",
-          "optional": true
         }
       ],
-      "repeat": true
+      "about": "Specify a pattern used during the search of the input: an input line is selected if it matches any of the specified patterns"
     },
-    "-I": {
-      "about": "Ignore binary files. This option is equivalent to --binary-file=without-match option"
-    },
-    "--include": {
-      "about": "If specified, only files matching the given filename pattern are searched. Note that --exclude patterns take priority over --include patterns. Patterns are matched to the full path specified, not only to the filename component",
+    "--exclude": {
       "args": [
         {
-          "name": "GLOB",
-          "optional": true,
+          "name": "pattern",
+          "values": []
+        }
+      ],
+      "about": "If specified, it excludes files matching the given filename pattern from the search"
+    },
+    "--exclude-dir": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "If -R is specified, it excludes directories matching the given filename pattern from the search"
+    },
+    "--fixed-strings, -F": {
+      "about": "Interpret pattern as a set of fixed strings (i.e., force grep to behave as fgrep)"
+    },
+    "--file, -f": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Read one or more newline separated patterns from file"
+    },
+    "--basic-regexp, -G": {
+      "about": "Interpret pattern as a basic regular expression (i.e., force grep to behave as traditional grep)"
+    },
+    "-H": {
+      "about": "Always print filename headers with output lines"
+    },
+    "--no-filename, -h": {
+      "about": "Never print filename headers (i.e., filenames) with output lines"
+    },
+    "--help": {
+      "about": "Print a brief help message"
+    },
+    "-I": {
+      "about": "Ignore binary files"
+    },
+    "--ignore-case, -i": {
+      "about": "Perform case insensitive matching"
+    },
+    "--include": {
+      "args": [
+        {
+          "name": "pattern",
+          "values": []
+        }
+      ],
+      "about": "If specified, only files matching the given filename pattern are searched"
+    },
+    "--include-dir": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "If -R is specified, only directories matching the given filename pattern are searched"
+    },
+    "--bz2decompress, -J": {
+      "about": "Decompress the bzip2(1) compressed file before looking for the text"
+    },
+    "--files-without-match, -L": {
+      "about": "Only the names of files not containing selected lines are written to standard output"
+    },
+    "--files-with-matches, -l": {
+      "about": "Only the names of files containing selected lines are written to standard output"
+    },
+    "--label": {
+      "about": "Label to use in place of \"(standard input)\" for a file name where a file name would normally be printed",
+      "args": [
+        {
+          "name": "LABEL",
           "values": []
         }
       ]
     },
-    "--include-dir": {
-      "about": "If -R is specified, only directories matching the given filename pattern are searched. Note that --exclude-dir patterns take priority over --include-dir patterns",
+    "--mmap": {
+      "about": "Use mmap(2) instead of read(2) to read input, which can result in better performance under some circumstances but can cause undefined…"
+    },
+    "--lzma, -M": {
+      "about": "Decompress the LZMA compressed file before looking for the text"
+    },
+    "--max-count, -m": {
       "args": [
         {
-          "name": "dir",
-          "optional": true
+          "name": "num",
+          "values": []
         }
-      ]
+      ],
+      "about": "Stop reading the file after num matches"
     },
-    "-R, -r, --recursive": {
+    "--line-number, -n": {
+      "about": "Each output line is preceded by its relative line number in the file, starting at line 1. The line number counter is reset for each file…"
+    },
+    "--null": {
+      "about": "Prints a zero-byte after the file name"
+    },
+    "-O": {
+      "about": "If -R is specified, follow symbolic links only if they were explicitly listed on the command line"
+    },
+    "--only-matching, -o": {
+      "about": "Prints only the matching part of the lines"
+    },
+    "-p": {
+      "about": "If -R is specified, no symbolic links are followed"
+    },
+    "--quiet, --silent, -q": {
+      "about": "Quiet mode: suppress normal output"
+    },
+    "--recursive, -R, -r": {
       "about": "Recursively search subdirectories listed"
     },
-    "--line-buffered": {
-      "about": "Force output to be line buffered. By default, output is line buffered when standard output is a terminal and block buffered otherwise"
+    "-S": {
+      "about": "If -R is specified, all symbolic links are followed"
     },
-    "-U, --binary": {
+    "--no-messages, -s": {
+      "about": "Silent mode"
+    },
+    "--binary, -U": {
       "about": "Search binary files, but do not attempt to print them"
     },
-    "-J, -bz2decompress": {
-      "about": "Decompress the bzip2(1) compressed file before looking for the text"
+    "-u": {
+      "about": "This option has no effect and is provided only for compatibility with GNU grep"
     },
-    "-V, --version": {
-      "about": "Print version number of grep to the standard output stream"
+    "--version, -V": {
+      "about": "Display version information and exit"
     },
-    "-P, --perl-regexp": {
-      "about": "Interpret pattern as a Perl regular expression"
+    "--invert-match, -v": {
+      "about": "Selected lines are those not matching any of the specified patterns"
     },
-    "-f, --file": {
-      "about": "Obtain patterns from FILE, one per line. The empty file contains zero patterns, and therefore matches nothing. (-f is specified by POSIX.)",
+    "--word-regexp, -w": {
+      "about": "The expression is searched for as a word (as if surrounded by [[::]] and [[::]]; see re_format(7))"
+    },
+    "--line-regexp, -x": {
+      "about": "Only input lines selected against an entire fixed string or regular expression are considered to be matching lines"
+    },
+    "-y": {
+      "about": "Equivalent to -i"
+    },
+    "--null-data, -z": {
+      "about": "Treat input and output data as sequences of lines terminated by a zero-byte instead of a newline"
+    },
+    "--xz, -X": {
+      "about": "Decompress the xz(1) compressed file before looking for the text"
+    },
+    "--decompress, -Z": {
+      "about": "Force grep to behave as zgrep"
+    },
+    "--binary-files": {
       "args": [
         {
-          "name": "FILE"
+          "name": "value",
+          "choices": [
+            {
+              "name": "binary",
+              "about": "Search binary files but do not print them"
+            },
+            {
+              "name": "without-match",
+              "about": "Do not search binary files"
+            },
+            {
+              "name": "text",
+              "about": "Treat all files as text"
+            }
+          ],
+          "values": []
         }
-      ]
+      ],
+      "about": "Controls searching and printing of binary files"
+    },
+    "--line-buffered": {
+      "about": "Force output to be line buffered"
+    },
+    "--color": {
+      "equals": true,
+      "args": [
+        {
+          "name": "when",
+          "optional": true,
+          "choices": [
+            "never",
+            "always",
+            "auto"
+          ],
+          "values": []
+        }
+      ],
+      "about": "Surround the matched (non-empty) strings, matching lines, context lines, file names, line numbers, byte offsets, and separators (for fields and groups of context lines) with escape sequences to display them in color on the terminal. The colors are defined by the environment variable GREP_COLORS. The deprecated environment variable GREP_COLOR is still supported, but its setting does not have priority"
     }
   }
 }

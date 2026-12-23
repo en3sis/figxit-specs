@@ -1,37 +1,40 @@
 {
   "name": "mknod",
-  "about": "Create device special file",
+  "checked": "27.3",
+  "about": "Make device special file",
   "args": [
     {
-      "name": "FILE",
+      "name": "name",
       "about": "File to create",
       "values": []
     },
     {
-      "name": "major",
+      "name": "c | b",
+      "optional": true,
       "about": "The major device number is an integer number which tells the kernel which device driver entry point to use",
       "values": []
     },
     {
-      "name": "minor | unit subunit",
+      "name": "driver | major",
+      "optional": true,
       "about": "The minor device number tells the kernel which one of several similar devices the node corresponds to; the unit and subunit numbers select a subset of a device; for example, the unit may specify a particular SCSI disk, and the subunit a partition on that disk",
       "values": []
+    },
+    {
+      "name": "minor"
     }
   ],
-  "commands": {
-    "c": {
-      "about": "Create (c)haracter device"
-    },
-    "b": {
-      "about": "Create (b)lock device"
-    }
-  },
   "options": {
+    "-r": {
+      "about": "Replace an existing file if its type is incorrect"
+    },
+    "-R": {
+      "about": "Replace an existing file if its type is incorrect"
+    },
     "-F": {
-      "about": "Format",
       "args": [
         {
-          "name": "FORMAT",
+          "name": "fmt",
           "choices": [
             "native",
             "386bsd",
@@ -56,7 +59,27 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Create device nodes that may be used by an operating system which uses device numbers packed in a different format than NetBSD uses"
+    },
+    "-g": {
+      "args": [
+        {
+          "name": "gid"
+        }
+      ],
+      "about": "Specify the group for the device node"
+    },
+    "-m": {
+      "args": [
+        {
+          "name": "mode"
+        }
+      ],
+      "about": "Specify the mode for the device node"
+    },
+    "-l": {
+      "about": "List the device drivers configured into the current kernel together with their block and character major numbers"
     }
   }
 }

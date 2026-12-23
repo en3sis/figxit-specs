@@ -30,7 +30,7 @@ export async function changed(): Promise<{ tool: string; checked: string | null;
   const found = await Promise.all(
     tools().map(async (tool) => {
       const from = source(tool);
-      if (from.read === "manual") return [];
+      if (from.read === "manual" || from.read === "man") return [];
       const checked = generated(tool)?.checked ?? null;
       try {
         const version = await latest(from.version);

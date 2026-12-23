@@ -1,85 +1,88 @@
 {
   "name": "xcodebuild",
-  "about": "Build Xcode projects",
+  "checked": "27.3",
+  "about": "Build Xcode projects and workspaces",
+  "args": [
+    {
+      "name": "action",
+      "optional": true,
+      "many": true
+    },
+    {
+      "name": "buildsetting=value",
+      "optional": true,
+      "many": true
+    }
+  ],
   "options": {
-    "-usage": {
-      "about": "Print brief usage"
-    },
-    "-help": {
-      "about": "Print complete usage"
-    },
-    "-verbose": {
-      "about": "Provide additional status output"
-    },
-    "-license": {
-      "about": "Show the Xcode and SDK license agreements"
-    },
-    "-checkFirstLaunchStatus": {
-      "about": "Check if any First Launch tasks need to be performed"
-    },
-    "-runFirstLaunch": {
-      "about": "Install packages and agree to the license"
-    },
     "-project": {
-      "about": "Build the project NAME",
       "args": [
         {
-          "name": "NAME",
+          "name": "name.xcodeproj",
           "values": []
         }
-      ]
+      ],
+      "about": "Build the project name.xcodeproj"
     },
     "-target": {
-      "about": "Build the target NAME",
       "args": [
         {
-          "name": "NAME",
+          "name": "targetname",
           "values": []
         }
-      ]
+      ],
+      "about": "Build the target specified by targetname"
     },
     "-alltargets": {
-      "about": "Build all targets"
+      "about": "Build all the targets in the specified project"
     },
     "-workspace": {
-      "about": "Build the workspace NAME",
       "args": [
         {
-          "name": "NAME"
+          "name": "name.xcworkspace"
         }
-      ]
+      ],
+      "about": "Build the workspace name.xcworkspace"
     },
     "-scheme": {
-      "about": "Build the scheme NAME",
       "args": [
         {
-          "name": "NAME",
+          "name": "schemename",
           "values": []
         }
-      ]
+      ],
+      "about": "Build the scheme specified by schemename"
+    },
+    "-destination": {
+      "args": [
+        {
+          "name": "destinationspecifier"
+        }
+      ],
+      "about": "Use the destination device described by destinationspecifier"
+    },
+    "-destination-timeout": {
+      "args": [
+        {
+          "name": "timeout",
+          "values": []
+        }
+      ],
+      "about": "Use the specified timeout when searching for a destination device"
     },
     "-configuration": {
-      "about": "Use the build configuration NAME for building each target",
       "args": [
         {
-          "name": "NAME",
+          "name": "configurationname",
           "values": []
         }
-      ]
-    },
-    "-xcconfig": {
-      "about": "Apply the build settings defined in the file at PATH as overrides",
-      "args": [
-        {
-          "name": "NAME"
-        }
-      ]
+      ],
+      "about": "Use the build configuration specified by configurationname when building each target"
     },
     "-arch": {
-      "about": "Build each target for the architecture ARCH; this will override architectures defined in the project",
       "args": [
         {
-          "name": "ARCH",
+          "name": "architecture",
           "choices": [
             "x86_64",
             "arm64",
@@ -87,285 +90,172 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Use the architecture specified by architecture when building each target"
     },
     "-sdk": {
-      "about": "Use SDK as the name or path of the base SDK when building the project",
       "args": [
         {
-          "name": "SDK"
+          "name": "sdkfullpath"
         }
-      ]
-    },
-    "-toolchain": {
-      "about": "Use the toolchain with identifier or name NAME",
-      "args": [
-        {
-          "name": "NAME",
-          "values": []
-        }
-      ]
-    },
-    "-destination": {
-      "about": "Use the destination described by DESTINATIONSPECIFIER (a comma-separated set of key=value pairs describing the destination to use)",
-      "args": [
-        {
-          "name": "DESTINATION SPECIFIER"
-        }
-      ]
-    },
-    "-destination-timeout": {
-      "about": "Wait for TIMEOUT seconds while searching for the destination device",
-      "args": [
-        {
-          "name": "TIMEOUT",
-          "values": []
-        }
-      ]
-    },
-    "-parallelizeTargets": {
-      "about": "Build independent targets in parallel"
-    },
-    "-jobs": {
-      "about": "Specify the maximum number of concurrent build operations",
-      "args": [
-        {
-          "name": "NUMBER",
-          "values": []
-        }
-      ]
-    },
-    "-maximum-concurrent-test-device-destinations": {
-      "about": "The maximum number of device destinations to test on concurrently",
-      "args": [
-        {
-          "name": "NUMBER",
-          "values": []
-        }
-      ]
-    },
-    "-maximum-concurrent-test-simulator-destinations": {
-      "about": "The maximum number of simulator destinations to test on concurrently",
-      "args": [
-        {
-          "name": "NUMBER",
-          "values": []
-        }
-      ]
-    },
-    "-parallel-testing-enabled": {
-      "about": "Overrides the per-target setting in the scheme",
-      "args": [
-        {
-          "name": "mode",
-          "choices": [
-            "YES",
-            "NO"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-parallel-testing-worker-count": {
-      "about": "The exact number of test runners that will be spawned during parallel testing",
-      "args": [
-        {
-          "name": "NUMBER",
-          "values": []
-        }
-      ]
-    },
-    "-maximum-parallel-testing-workers": {
-      "about": "The maximum number of test runners that will be spawned during parallel testing",
-      "args": [
-        {
-          "name": "NUMBER",
-          "values": []
-        }
-      ]
-    },
-    "-dry-run": {
-      "about": "Do everything except actually running the commands"
-    },
-    "-quiet": {
-      "about": "Do not print any output except for warnings and errors"
-    },
-    "-hideShellScriptEnvironment": {
-      "about": "Don't show shell script environment variables in build log"
+      ],
+      "about": "Build an Xcode project or workspace against the specified SDK, using build tools appropriate for that SDK"
     },
     "-showsdks": {
-      "about": "Display a compact list of the installed SDKs"
-    },
-    "-showdestinations": {
-      "about": "Display a list of destinations"
-    },
-    "-showTestPlans": {
-      "about": "Display a list of test plans"
+      "about": "Lists all available SDKs that Xcode knows about, including their canonical names suitable for use with -sdk"
     },
     "-showBuildSettings": {
-      "about": "Display a list of build settings and values"
+      "about": "Lists the build settings for targets in a project or workspace"
     },
-    "-showBuildSettingsForIndex": {
-      "about": "Display build settings for the index service"
+    "-showdestinations": {
+      "about": "Lists the valid destinations for a project or workspace and scheme"
+    },
+    "-showBuildTimingSummary": {
+      "about": "Display a report of the timings of all the commands invoked during the build"
+    },
+    "-showTestPlans": {
+      "about": "Lists the test plans (if any) associated with the specified scheme"
     },
     "-list": {
       "about": "Lists the targets and configurations in a project, or the schemes in a workspace"
     },
-    "-find-executable": {
-      "about": "Display the full path to executable NAME in the provided SDK and toolchain",
-      "args": [
-        {
-          "name": "NAME",
-          "values": []
-        }
-      ]
-    },
-    "-find-library": {
-      "about": "Display the full path to library NAME in the provided SDK and toolchain",
-      "args": [
-        {
-          "name": "NAME",
-          "values": []
-        }
-      ]
-    },
-    "-version": {
-      "about": "Display the version of Xcode; with -sdk will display info about one or all installed SDKs"
-    },
     "-enableAddressSanitizer": {
-      "about": "Turn the address sanitizer on or off",
       "args": [
         {
-          "name": "mode",
           "choices": [
             "YES",
             "NO"
           ],
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Turns the address sanitizer on or off"
     },
     "-enableThreadSanitizer": {
-      "about": "Turn the thread sanitizer on or off",
       "args": [
         {
-          "name": "mode",
           "choices": [
             "YES",
             "NO"
           ],
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Turns the thread sanitizer on or off"
     },
     "-enableUndefinedBehaviorSanitizer": {
-      "about": "Turn the undefined behavior sanitizer on or off",
       "args": [
         {
-          "name": "mode",
           "choices": [
             "YES",
             "NO"
           ],
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Turns the undefined behavior sanitizer on or off"
     },
-    "-resultBundlePath": {
-      "about": "Specifies the directory where a result bundle describing what occurred will be placed",
+    "-enableCodeCoverage": {
       "args": [
         {
-          "name": "PATH"
-        }
-      ]
-    },
-    "-resultStreamPath": {
-      "about": "Specifies the file where a result stream will be written to (the file must already exist)",
-      "args": [
-        {
-          "name": "PATH"
-        }
-      ]
-    },
-    "-resultBundleVersion": {
-      "about": "Specifies which result bundle version should be used",
-      "args": [
-        {
-          "name": "version",
+          "choices": [
+            "YES",
+            "NO"
+          ],
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Turns code coverage on or off during testing"
     },
-    "-clonedSourcePackagesDirPath": {
-      "about": "Specifies the directory to which remote source packages are fetch or expected to be found",
+    "-testLanguage": {
       "args": [
         {
-          "name": "PATH"
+          "name": "language"
         }
-      ]
+      ],
+      "about": "Specifies ISO 639-1 language during testing"
+    },
+    "-testRegion": {
+      "args": [
+        {
+          "name": "region"
+        }
+      ],
+      "about": "Specifies ISO 3166-1 region during testing"
     },
     "-derivedDataPath": {
-      "about": "Specifies the directory where build products and other derived data will go",
       "args": [
         {
-          "name": "PATH"
+          "name": "path"
         }
-      ]
+      ],
+      "about": "Overrides the folder that should be used for derived data when performing an action on a scheme in a workspace"
     },
-    "-archivePath": {
-      "about": "Specifies the directory where any created archives will be placed, or the archive that should be exported",
+    "-resultBundlePath": {
       "args": [
         {
-          "name": "PATH"
+          "name": "path"
         }
-      ]
+      ],
+      "about": "Writes a bundle to the specified path with results from performing an action on a scheme in a workspace"
+    },
+    "-allowProvisioningUpdates": {
+      "about": "Allow xcodebuild to communicate with the Apple Developer website"
+    },
+    "-allowProvisioningDeviceRegistration": {
+      "about": "Allow xcodebuild to register your destination device on the Apple Developer website if necessary"
+    },
+    "-authenticationKeyPath": {
+      "about": "Specifies the path to an authentication key issued by App Store Connect"
+    },
+    "-authenticationKeyID": {
+      "about": "Specifies the key identifier associated with the App Store Connect authentication key at -authenticationKeyPath"
+    },
+    "-authenticationKeyIssuerID": {
+      "about": "Specifies the App Store Connect issuer identifier associated with the authentication key at -authenticationKeyPath"
     },
     "-exportArchive": {
-      "about": "Specifies that an archive should be exported"
+      "about": "Specifies that an archive should be distributed"
     },
     "-exportNotarizedApp": {
       "about": "Export an archive that has been notarized by Apple"
     },
-    "-exportOptionsPlist": {
-      "about": "Specifies a path to a plist file that configures archive exporting",
+    "-archivePath": {
       "args": [
         {
-          "name": "PATH"
+          "name": "xcarchivepath"
         }
-      ]
-    },
-    "-enableCodeCoverage": {
-      "about": "Turn code coverage on or off when testing",
-      "args": [
-        {
-          "name": "mode",
-          "choices": [
-            "YES",
-            "NO"
-          ],
-          "values": []
-        }
-      ]
+      ],
+      "about": "Specifies the path for the archive produced by the archive action, or specifies the archive that should be exported when -exportArchive or…"
     },
     "-exportPath": {
-      "about": "Specifies the destination for the product exported from an archive",
       "args": [
         {
-          "name": "PATH"
+          "name": "destinationpath"
         }
-      ]
+      ],
+      "about": "Specifies the destination for the exported product, including the name of the exported file"
     },
-    "-skipUnavailableActions": {
-      "about": "Specifies that scheme actions that cannot be performed should be skipped instead of causing a failure"
+    "-exportOptionsPlist": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "Specifies options for -exportArchive"
     },
     "-exportLocalizations": {
-      "about": "Exports completed and outstanding project localizations"
+      "about": "Exports localizations to XLIFF files"
     },
     "-importLocalizations": {
-      "about": "Imports localizations for a project, assuming any necessary localized resources have been created in Xcode"
+      "about": "Imports localizations from an XLIFF file"
     },
     "-localizationPath": {
-      "about": "Specifies a path to XLIFF localization file",
+      "about": "Specifies a path to a directory or a single XLIFF localization file",
       "args": [
         {
           "name": "PATH"
@@ -373,140 +263,244 @@
       ]
     },
     "-exportLanguage": {
-      "about": "Specifies multiple optional ISO 639-1 languages included in a localization export",
       "args": [
         {
-          "name": "languages",
-          "many": true,
+          "name": "language",
           "values": []
         }
-      ]
+      ],
+      "about": "Specifies optional ISO 639-1 languages included in a localization export"
     },
-    "-xcroot": {
-      "about": "Specifies a path to a .xcroot to use for building and/or testing",
+    "-xcconfig": {
       "args": [
         {
-          "name": "path"
+          "name": "filename"
         }
-      ]
+      ],
+      "about": "Load the build settings defined in filename when building all targets"
+    },
+    "-testProductsPath": {
+      "args": [
+        {
+          "name": "path-to-xctestproducts"
+        }
+      ],
+      "about": "Specifies xctestproducts path"
     },
     "-xctestrun": {
-      "about": "Specifies a path to a test run specification",
       "args": [
         {
-          "name": "path"
+          "name": "xctestrunpath"
         }
-      ]
+      ],
+      "about": "Specifies test run parameters"
     },
     "-testPlan": {
-      "about": "Specifies the name of the test plan associated with the scheme to use for testing",
       "args": [
         {
-          "name": "test plan",
+          "name": "test-plan-name",
           "values": []
         }
-      ]
+      ],
+      "about": "Specifies which test plan associated with the scheme should be used for testing"
     },
-    "-only-testing": {
-      "about": "Constrains testing by specifying tests to include, and excluding other tests"
-    },
-    "-only-testing:": {
-      "about": "Constrains testing by specifying tests to include, and excluding other tests",
+    "-skip-testing, -only-testing": {
       "args": [
         {
-          "name": "Test Identifier",
+          "name": "test-identifier"
+        }
+      ],
+      "about": "Constrain test targets, classes, or methods in test actions"
+    },
+    "-skip-test-configuration, -only-test-configuration": {
+      "args": [
+        {
+          "name": "test-configuration-name"
+        }
+      ],
+      "about": "Constrain test configurations in test actions"
+    },
+    "-disable-concurrent-destination-testing": {
+      "about": "Do not run tests on the specified destinations concurrently"
+    },
+    "-maximum-concurrent-test-device-destinations": {
+      "args": [
+        {
+          "name": "number",
           "values": []
         }
-      ]
+      ],
+      "about": "If multiple device destinations are specified (and -disable-concurrent-destination-testing is not passed), only test on number devices at a…"
     },
-    "-skip-testing": {
-      "about": "Constrains testing by specifying tests to exclude, but including other tests"
-    },
-    "-skip-testing:": {
-      "about": "Constrains testing by specifying tests to exclude, but including other tests",
+    "-maximum-concurrent-test-simulator-destinations": {
       "args": [
         {
-          "name": "Test Identifier",
+          "name": "number",
           "values": []
         }
-      ]
+      ],
+      "about": "If multiple simulator destinations are specified (and -disable-concurrent-destination-testing is not passed), only test on number simulators…"
     },
-    "-test-timeouts-enabled": {
-      "about": "Enable or disable test timeout behavior",
+    "-parallel-testing-enabled": {
       "args": [
         {
-          "name": "mode",
           "choices": [
             "YES",
             "NO"
           ],
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Overrides the per-target setting in the scheme for running tests in parallel"
+    },
+    "-parallel-testing-worker-count": {
+      "args": [
+        {
+          "name": "number",
+          "values": []
+        }
+      ],
+      "about": "Spawn exactly number test runners when executing tests in parallel"
+    },
+    "-maximum-parallel-testing-workers": {
+      "args": [
+        {
+          "name": "number",
+          "values": []
+        }
+      ],
+      "about": "Limit the number of test runners that will be spawned when running tests in parallel to number"
+    },
+    "-parallelize-tests-among-destinations": {
+      "about": "If parallel testing is enabled (either via the -parallel-testing-enabled option, or on an individual test-target basis) and multiple…"
+    },
+    "-test-timeouts-enabled": {
+      "args": [
+        {
+          "choices": [
+            "YES",
+            "NO"
+          ],
+          "name": "mode",
+          "values": []
+        }
+      ],
+      "about": "Enable or disable test timeout behavior"
     },
     "-default-test-execution-time-allowance": {
-      "about": "The default execution time an individual test is given to execute, if test timeouts are enabled",
       "args": [
         {
-          "name": "SECONDS",
+          "name": "seconds",
           "values": []
         }
-      ]
+      ],
+      "about": "The default execution time an individual test is given to execute, if test timeouts are enabled"
     },
     "-maximum-test-execution-time-allowance": {
-      "about": "The maximum execution time an individual test is given to execute, regardless of the test's preferred allowance",
       "args": [
         {
-          "name": "SECONDS",
+          "name": "seconds",
           "values": []
         }
-      ]
+      ],
+      "about": "The maximum execution time an individual test is given to execute, regardless of the test's preferred allowance"
     },
-    "-only-test-configuration": {
-      "about": "Constrains testing by specifying test configurations to include, and excluding other test configurations"
-    },
-    "-skip-test-configuration": {
-      "about": "Constrains testing by specifying test configurations to exclude, but including other test configurations"
-    },
-    "-testLanguage": {
-      "about": "Constrains testing by specifying ISO 639-1 language in which to run the tests"
-    },
-    "-testRegion": {
-      "about": "Constrains testing by specifying ISO 3166-1 region in which to run the tests"
-    },
-    "-resolvePackageDependencies": {
-      "about": "Resolves any Swift package dependencies referenced by the project or workspace"
-    },
-    "-disableAutomaticPackageResolution": {
-      "about": "Prevents packages from automatically being resolved to versions other than those recorded in the `Package.resolved` file"
-    },
-    "-json": {
-      "about": "Output as JSON"
-    },
-    "-allowProvisioningUpdates": {
-      "about": "Allow xcodebuild to communicate with the Apple Developer website. For automatically signed targets, xcodebuild will create and update profiles, app IDs, and certificates. For manually signed targets, xcodebuild will download missing or updated provisioning profiles. Requires a developer account to have been added in Xcode's Accounts preference pane"
-    },
-    "-allowProvisioningDeviceRegistration": {
-      "about": "Allow xcodebuild to register your destination device on the developer portal if necessary. This flag only takes effect if -allowProvisioningUpdates is also passed"
-    },
-    "-scmProvider": {
-      "about": "Which implementation to use for Git operations (system/xcode)",
+    "-test-iterations": {
       "args": [
         {
-          "name": "Implementation",
+          "name": "number"
+        }
+      ],
+      "about": "If specified, tests will run number times"
+    },
+    "-retry-tests-on-failure": {
+      "about": "If specified, tests will retry on failure"
+    },
+    "-run-tests-until-failure": {
+      "about": "If specified, tests will run until they fail"
+    },
+    "-test-repetition-relaunch-enabled": {
+      "args": [
+        {
           "choices": [
-            "system",
-            "xcode"
-          ],
+            "YES",
+            "NO"
+          ]
+        }
+      ],
+      "about": "Whether or not each repetition of test should use a new process for its execution"
+    },
+    "-collect-test-diagnostics": {
+      "args": [
+        {
+          "name": "on-failure"
+        }
+      ],
+      "about": "Whether or not verbose and long-running diagnostics, like sysdiagnoses or log archives, are collected when testing"
+    },
+    "-enumerate-tests": {
+      "about": "If specified alongside either the test or test-without-building actions, the set of tests that would normally execute will instead be…"
+    },
+    "-test-enumeration-style": {
+      "args": [
+        {
+          "name": "hierarchical"
+        }
+      ],
+      "about": "Whether tests should be enumerated in a hierarchical organization (the default), meaning grouped by test plan, target, and class, or as a…"
+    },
+    "-test-enumeration-format": {
+      "args": [
+        {
+          "name": "text"
+        }
+      ],
+      "about": "Whether tests should be enumerated as human-readable text (the default), or as machine-parseable JSON"
+    },
+    "-test-enumeration-output-path": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "Specifies a file path where the list of tests computed by the -enumerate-tests option will be written to disk"
+    },
+    "-skipUnavailableActions": {
+      "about": "Skip actions that cannot be performed instead of failing"
+    },
+    "-toolchain": {
+      "args": [
+        {
+          "name": "identifier",
           "values": []
         }
-      ]
+      ],
+      "about": "Use a given toolchain, specified with either an identifier or name"
     },
-    "-showBuildTimingSummary": {
-      "about": "Display a report of the timings of all the commands invoked during the build"
+    "-quiet": {
+      "about": "Do not print any output except for warnings and errors"
     },
-    "-create-xcframework": {
-      "about": "Create an xcframework from prebuilt libraries; -help for more information"
+    "-verbose": {
+      "about": "Provide additional status output"
+    },
+    "-version": {
+      "about": "Display version information for this install of Xcode"
+    },
+    "-license": {
+      "about": "Show the Xcode and SDK license agreements"
+    },
+    "-checkFirstLaunchStatus": {
+      "about": "Check if any additional system components or configuration tasks need to be performed"
+    },
+    "-runFirstLaunch": {
+      "about": "Install additional system components and agree to the license"
+    },
+    "-downloadAllPlatforms": {
+      "about": "Download and install all available platforms"
+    },
+    "-usage": {
+      "about": "Displays usage information for xcodebuild"
     }
   }
 }

@@ -31,6 +31,14 @@ figxit specs new <tool>
 
 It takes the tool's package from Homebrew and writes the four files. Name the package if it differs: `--brew ripgrep` or `--npm typescript`.
 
+## A command that differs between macOS and Linux
+
+It has two folders, such as `ls` and `ls-linux`, with the same `name` in `generated.json`. `os` in `source.json` says which system each is for. macOS commands are read from their manual page (`"read": "man"`), which only works on a Mac:
+
+```sh
+figxit specs update ls
+```
+
 ## Remove a tool
 
 Delete its folder.

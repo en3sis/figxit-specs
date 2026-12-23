@@ -1,116 +1,122 @@
 {
   "name": "xargs",
-  "about": "Execute a command with whitespace-delimited strings (from stdin) as arguments",
+  "checked": "27.3",
+  "about": "Construct argument list(s) and execute utility",
   "args": [
     {
       "name": "utility",
-      "about": "Run this program for each line of stdin (default: echo)",
       "optional": true,
+      "about": "Run this program for each line of stdin (default: echo)",
       "values": []
+    },
+    {
+      "name": "argument",
+      "optional": true,
+      "many": true
     }
   ],
   "options": {
-    "-0": {
-      "about": "Use NUL (0x00) as a separator, instead of whitespace"
+    "--null, -0": {
+      "about": "Change xargs to expect NUL (`\\0') characters as separators, instead of spaces and newlines"
     },
     "-E": {
-      "about": "Use this string as a logical EOF marker",
       "args": [
         {
-          "name": "eof-str",
+          "name": "eofstr",
           "about": "The string to use that marks EOF",
           "values": []
         }
-      ]
+      ],
+      "about": "Use eofstr as a logical EOF marker"
     },
     "-I": {
-      "about": "Replace occurrences of this string with the input",
       "args": [
         {
-          "name": "replacement-str",
+          "name": "replstr",
           "about": "The string to replace",
           "values": []
         }
-      ]
+      ],
+      "about": "Execute utility for each input line, replacing one or more occurrences of replstr in up to replacements (or 5 if no -R flag is specified)…"
     },
     "-J": {
-      "about": "Replace an argument exactly equal to this string with the input",
       "args": [
         {
-          "name": "replacement-str",
+          "name": "replstr",
           "about": "The string to replace",
           "values": []
         }
-      ]
+      ],
+      "about": "If this option is specified, xargs will use the data read from standard input to replace the first occurrence of replstr instead of…"
     },
     "-L": {
-      "about": "Run the program each time this many lines of input are read",
       "args": [
         {
           "name": "number",
           "values": []
         }
-      ]
+      ],
+      "about": "Call utility for every number lines read"
     },
-    "-n": {
-      "about": "The maximum number of arguments that can be taken from stdin on each run",
+    "--max-args, -n": {
       "args": [
         {
           "name": "number",
           "values": []
         }
-      ]
+      ],
+      "about": "Set the maximum number of arguments taken from standard input for each invocation of utility"
     },
     "-o": {
-      "about": "Reopen stdin as /dev/tty (useful for running interactive applications)"
+      "about": "Reopen stdin as /dev/tty in the child process before executing the command"
     },
-    "-P": {
-      "about": "Run up to this many commands in parallel (as many as possible if 0)",
+    "--max-procs, -P": {
       "args": [
         {
-          "name": "max-procs",
+          "name": "maxprocs",
           "values": []
         }
-      ]
+      ],
+      "about": "Parallel mode: run at most maxprocs invocations of utility at once"
     },
-    "-p": {
-      "about": "Prompt to run each command"
+    "--interactive, -p": {
+      "about": "Echo each command to be executed and ask the user whether it should be executed"
     },
-    "-r": {
-      "about": "Run the command once if there's no input (compatible with GNU xargs)"
+    "--no-run-if-empty, -r": {
+      "about": "Compatibility with GNU xargs"
     },
     "-R": {
-      "about": "Specify the maximum number of occurrences that -I will replace",
       "args": [
         {
-          "name": "number",
+          "name": "replacements",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify the maximum number of arguments that -I will do replacement in"
     },
     "-S": {
-      "about": "Specify the maximum size in bytes that -I can use for replacements (default: 255)",
       "args": [
         {
-          "name": "replacement-size",
+          "name": "replsize",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify the amount of space (in bytes) that -I can use for replacements"
     },
-    "-s": {
-      "about": "Maximum number of bytes that can be provided to the program (default: 4096)",
+    "--max-chars, -s": {
       "args": [
         {
-          "name": "max-args-size",
+          "name": "size",
           "values": []
         }
-      ]
+      ],
+      "about": "Set the maximum number of bytes for the command line length provided to utility"
     },
-    "-t": {
-      "about": "Echo the command to stderr before it's executed"
+    "--verbose, -t": {
+      "about": "Echo the command to be executed to standard error immediately before it is executed"
     },
-    "-x": {
-      "about": "Terminal if the arguments will not fit in the maximum line length"
+    "--exit, -x": {
+      "about": "Force xargs to terminate immediately if a command line containing number arguments will not fit in the specified (or default) command line…"
     }
   }
 }

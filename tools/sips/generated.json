@@ -1,14 +1,20 @@
 {
   "name": "sips",
+  "checked": "27.3",
   "about": "Scriptable image processing system",
   "args": [
     {
-      "name": "file"
+      "name": "image-functions",
+      "optional": true,
+      "many": true
+    },
+    {
+      "name": "imagefile",
+      "many": true
     }
   ],
   "options": {
-    "-g, --getProperty": {
-      "about": "Output the property value for key to stdout",
+    "--getProperty, -g": {
       "args": [
         {
           "name": "key",
@@ -51,10 +57,38 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Output the property value for key to stdout"
     },
-    "-s, --setProperty": {
-      "about": "Set a property value for key to value",
+    "--extractTag, -X": {
+      "args": [
+        {
+          "name": "tag",
+          "values": []
+        },
+        {
+          "name": "tagFile",
+          "values": []
+        }
+      ],
+      "about": "Write a profile tag element to tagFile"
+    },
+    "--verify": {
+      "about": "Verify any profile problems and log output to stdout"
+    },
+    "--oneLine": {
+      "about": "Output for each file on a single line with pipe \"|\" delimiter between values"
+    },
+    "--extractProfile, -x": {
+      "args": [
+        {
+          "name": "profile",
+          "values": []
+        }
+      ],
+      "about": "Get the embedded profile from image and write it to profile"
+    },
+    "--setProperty, -s": {
       "args": [
         {
           "name": "key",
@@ -101,10 +135,10 @@
           "name": "value",
           "values": []
         }
-      ]
+      ],
+      "about": "Set a property value for key to value"
     },
-    "-d, --deleteProperty": {
-      "about": "Remove a property value for key",
+    "--deleteProperty, -d": {
       "args": [
         {
           "name": "key",
@@ -147,44 +181,19 @@
           ],
           "values": []
         }
-      ]
-    },
-    "-X, --extractTag": {
-      "about": "Extract a profile tag element to tagFile",
-      "args": [
-        {
-          "name": "tag",
-          "values": []
-        },
-        {
-          "name": "tagFile",
-          "values": []
-        }
-      ]
-    },
-    "--verify": {
-      "about": "Verify any profile problems and log output to stdout"
-    },
-    "-x, --extractProfile": {
-      "about": "Get the embedded profile from image and write it to profile",
-      "args": [
-        {
-          "name": "profile",
-          "values": []
-        }
-      ]
+      ],
+      "about": "Remove a property value for key"
     },
     "--deleteTag": {
-      "about": "Remove the tag element from a profile",
       "args": [
         {
           "name": "tag",
           "values": []
         }
-      ]
+      ],
+      "about": "Remove the tag element from a profile"
     },
     "--copyTag": {
-      "about": "Copy the srcTag element of a profile to dstTag",
       "args": [
         {
           "name": "srcTag",
@@ -194,10 +203,10 @@
           "name": "dstTag",
           "values": []
         }
-      ]
+      ],
+      "about": "Copy the srcTag element of a profile to dstTag"
     },
     "--loadTag": {
-      "about": "Set the tag element of a profile to the contents of tagFile",
       "args": [
         {
           "name": "tag",
@@ -206,40 +215,48 @@
         {
           "name": "tagFile"
         }
-      ]
+      ],
+      "about": "Set the tag element of a profile to the contents of tagFile"
     },
     "--repair": {
       "about": "Repair any profile problems and log output to stdout"
     },
-    "-e, --embedProfile": {
-      "about": "Embed profile in image",
+    "--out, -o": {
+      "args": [
+        {
+          "name": "file-or-directory"
+        }
+      ],
+      "about": "Set a property value for key to value"
+    },
+    "--embedProfile, -e": {
       "args": [
         {
           "name": "profile",
           "values": []
         }
-      ]
+      ],
+      "about": "Embed profile in image"
     },
-    "-E, --embedProfileIfNone": {
-      "about": "Embed profile in image only if image doesn't have a profile",
+    "--embedProfileIfNone, -E": {
       "args": [
         {
           "name": "profile",
           "values": []
         }
-      ]
+      ],
+      "about": "Embed profile in image only if image doen't have a profile"
     },
-    "-m, --matchTo": {
-      "about": "Color match image to profile",
+    "--matchTo, -m": {
       "args": [
         {
           "name": "profile",
           "values": []
         }
-      ]
+      ],
+      "about": "Color match image to profile"
     },
-    "-M, --matchToWithIntent": {
-      "about": "Color match image to profile with rendering intent perceptual | relative | saturation | absolute",
+    "--matchToWithIntent, -M": {
       "args": [
         {
           "name": "profile",
@@ -255,33 +272,35 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Color match image to profile with rendering intent perceptual | relative | saturation | absolute"
     },
     "--deleteColorManagementProperties": {
       "about": "Delete color management properties in TIFF, PNG, and EXIF dictionaries"
     },
-    "-r, --rotate": {
+    "--rotate, -r": {
       "args": [
         {
           "name": "degreesCW",
           "values": []
         }
-      ]
+      ],
+      "about": "Crop image to fit specified size"
     },
-    "-f, --flip": {
+    "--flip, -f": {
       "args": [
         {
-          "name": "axis",
           "choices": [
             "horizontal",
             "vertical"
           ],
+          "name": "axis",
           "values": []
         }
-      ]
+      ],
+      "about": "Crop image to fit specified size"
     },
-    "-c, --cropToHeightWidth": {
-      "about": "Crop image to fit specified size",
+    "--cropToHeightWidth, -c": {
       "args": [
         {
           "name": "pixelsH",
@@ -291,10 +310,21 @@
           "name": "pixelsW",
           "values": []
         }
-      ]
+      ],
+      "about": "Crop image to fit specified size"
     },
-    "-p, --padToHeightWidth": {
-      "about": "Pad image with pixels to fit specified size",
+    "--cropOffset": {
+      "args": [
+        {
+          "name": "offsetY"
+        },
+        {
+          "name": "offsetH"
+        }
+      ],
+      "about": "Crop offset from top left corner"
+    },
+    "--padToHeightWidth, -p": {
       "args": [
         {
           "name": "pixelsH",
@@ -304,19 +334,18 @@
           "name": "pixelsW",
           "values": []
         }
-      ]
+      ],
+      "about": "Pad image with pixels to fit specified size"
     },
-    "-padColor": {
-      "about": "Use this color when padding.  White=FFFFFF, Red=FF0000, Default=Black=000000",
+    "--padColor": {
       "args": [
         {
-          "name": "hexcolor",
-          "values": []
+          "name": "hexcolor"
         }
-      ]
+      ],
+      "about": "Use this color when padding"
     },
-    "-z, --resampleHeightWidth": {
-      "about": "Resample image at specified size. Image apsect ratio may be altered",
+    "--resampleHeightWidth, -z": {
       "args": [
         {
           "name": "pixelsH",
@@ -326,36 +355,37 @@
           "name": "pixelsW",
           "values": []
         }
-      ]
+      ],
+      "about": "Resample image at specified size"
     },
     "--resampleWidth": {
-      "about": "Resample image to specified width",
       "args": [
         {
           "name": "pixelsW",
           "values": []
         }
-      ]
+      ],
+      "about": "Resample image to specified width"
     },
     "--resampleHeight": {
-      "about": "Resample image to specified height",
       "args": [
         {
           "name": "pixelsH",
           "values": []
         }
-      ]
+      ],
+      "about": "Resample image to specified height"
     },
-    "-Z, --resampleHeightWidthMax": {
-      "about": "Resample image so height and width aren't greater than specified size",
+    "--resampleHeightWidthMax, -Z": {
       "args": [
         {
           "name": "pixelsWH",
           "values": []
         }
-      ]
+      ],
+      "about": "Resample image so height and width aren't greater than specified size"
     },
-    "-i, --addIcon": {
+    "--addIcon, -i": {
       "about": "Add a Finder icon to image file",
       "args": [
         {
@@ -363,19 +393,30 @@
         }
       ]
     },
+    "--optimizeColorForSharing": {
+      "about": "Optimize color for sharing"
+    },
+    "--js, -j": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Execute JavaScript file"
+    },
     "--debug": {
       "about": "Enable debugging output"
     },
-    "-h, --help": {
+    "--help, -h": {
       "about": "Show help"
     },
-    "-H, --helpProperties": {
+    "--helpProperties, -H": {
       "about": "Show help for properties"
     },
     "--man": {
       "about": "Generate man pages"
     },
-    "-v, --version": {
+    "--version, -v": {
       "about": "Show the version"
     },
     "--formats": {

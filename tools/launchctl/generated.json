@@ -1,96 +1,102 @@
 {
   "name": "launchctl",
+  "checked": "27.3",
   "about": "Interfaces with launchd",
   "args": [
     {
+      "name": "arguments",
+      "optional": true,
+      "many": true,
       "values": []
     }
   ],
   "commands": {
     "bootstrap": {
-      "about": "Bootstraps a domain or a service into a domain",
+      "about": "Bootstraps or removes domains and services",
       "args": [
         {
-          "name": "service",
+          "name": "domain-target",
           "about": "Service or domain target"
         },
         {
-          "name": "service-path",
-          "about": "Service path(s)",
-          "many": true
+          "name": "service-target",
+          "optional": true,
+          "many": true,
+          "about": "Service path(s)"
         }
       ]
     },
     "bootout": {
-      "about": "Tears down a domain or removes a service from a domain",
+      "about": "Bootstraps or removes domains and services",
       "args": [
         {
-          "name": "service",
+          "name": "domain-target",
           "about": "Service or domain target"
         },
         {
-          "name": "service-path",
-          "about": "Service path(s)",
-          "many": true
+          "name": "service-target",
+          "optional": true,
+          "many": true,
+          "about": "Service path(s)"
         }
       ]
     },
     "enable": {
-      "about": "Enables an existing service",
+      "about": "Enables or disables the service in the requested domain",
       "args": [
         {
-          "name": "service",
+          "name": "service-target",
           "about": "Service or domain target",
           "values": []
         }
       ]
     },
     "disable": {
-      "about": "Disables an existing service",
+      "about": "Enables or disables the service in the requested domain",
       "args": [
         {
-          "name": "service",
+          "name": "service-target",
           "about": "Service or domain target",
           "values": []
         }
       ]
     },
     "kickstart": {
-      "about": "Forces an existing service to start",
+      "about": "Instructs launchd to run the specified service immediately, regardless of its configured launch conditions",
       "args": [
         {
-          "name": "service",
+          "name": "service-target",
           "about": "Service or domain target",
           "values": []
         }
       ],
       "options": {
         "-k": {
-          "about": "Kill instance before restarting"
+          "about": "If the service is already running, kill the running instance before restarting the service"
         },
         "-p": {
-          "about": "Print PID"
+          "about": "Upon success, print the PID of the new process or the already-running process to stdout"
         }
       }
     },
     "attach": {
-      "about": "Attach the system's debugger to a service",
+      "about": "Attaches the system's debugger to the process currently backing the specified service",
       "args": [
         {
-          "name": "service",
+          "name": "service-target",
           "about": "Service or domain target",
           "values": []
         }
       ],
       "options": {
         "-k": {
-          "about": "Kill instance"
+          "about": "If the service is already running, kill the running instance"
         },
         "-s": {
           "about": "Force the service to start"
         },
         "-x": {
-          "about": "Attach xpcproxy"
+          "about": "Attach to xpcproxy(3) before it execs and becomes the service process"
         }
       }
     },
@@ -98,118 +104,124 @@
       "about": "Configures the next invocation of a service for debugging",
       "args": [
         {
-          "name": "argv",
+          "name": "service-target",
           "about": "Variable args: argv0 argv1",
-          "many": true,
           "values": []
+        },
+        {
+          "name": "argv0 argv1 argv2",
+          "optional": true,
+          "many": true
         }
       ],
       "options": {
         "--program": {
-          "about": "Use program path as executable",
           "args": [
             {
               "name": "program-path",
               "values": []
             }
-          ]
+          ],
+          "about": "Instructs launchd(8) to use program-path as the service's executable"
         },
         "--guard-malloc": {
-          "about": "Turn on libgmalloc"
+          "about": "Turns on libgmalloc(3) for the service"
         },
         "--malloc-stack-logging": {
-          "about": "Turn on malloc(3) stack logging"
+          "about": "Turns on malloc(3) stack logging for the service"
         },
         "--malloc-nano-allocator": {
-          "about": "Turn on malloc(3) nano allocator"
+          "about": "Turns on the malloc(3) nano allocator for the service"
         },
         "--debug-libraries": {
-          "about": "Set the DYLD_IMAGE_SUFFIX"
+          "about": "Sets the DYLD_IMAGE_SUFFIX for the service to \"_debug\", which prefers the debug variants of libraries if they exist"
         },
         "--introspection-libraries": {
-          "about": "Add introspection libraries to the DYLD_IMAGE_PATH"
+          "about": "Adds /usr/lib/system/introspection to the DYLD_LIBRARY_PATH environment variable for the service"
         },
         "--NSZombie": {
           "about": "Enables NSZombie"
         },
         "--32": {
-          "about": "Runs service on appropriate 32-bit architecture"
+          "about": "Runs the service in the appropriate 32-bit architecture"
         },
         "--stdin": {
-          "about": "Sets the stdin path",
           "args": [
             {
               "name": "stdin-path"
             }
-          ]
+          ],
+          "about": "Sets the service's standard input to be stdin-path"
         },
         "--stdout": {
-          "about": "Sets the stdout path",
           "args": [
             {
               "name": "stdout-path"
             }
-          ]
+          ],
+          "about": "Sets the service's standard output to be stdout-path"
         },
         "--stderr": {
-          "about": "Sets the stderr path",
           "args": [
             {
               "name": "stderr-path"
             }
-          ]
+          ],
+          "about": "Sets the service's standard error to be stderr-path"
         },
         "--environment": {
-          "about": "Sets environment variables",
           "args": [
             {
-              "name": "environment-variables",
-              "many": true,
+              "name": "VARIABLE0=value",
               "values": []
+            },
+            {
+              "name": "VARIABLE1=value"
             }
-          ]
+          ],
+          "about": "Sets the given environment variables on the service"
         }
       }
     },
     "kill": {
-      "about": "Sends a signal to the service instance",
+      "about": "Sends the specified signal to the specified service if it is running",
       "args": [
         {
-          "name": "signal",
+          "name": "signal-name | signal-number",
           "about": "Specify signal-name or signal-number",
           "values": []
         },
         {
-          "name": "service",
+          "name": "service-target",
           "about": "Service or domain target",
           "values": []
         }
       ]
     },
     "blame": {
-      "about": "Prints the reason a service is running",
+      "about": "If the service is running, prints a human-readable string describing why launchd launched the service",
       "args": [
         {
-          "name": "service",
+          "name": "service-target",
           "about": "Service or domain target",
           "values": []
         }
       ]
     },
     "print": {
-      "about": "Prints a description of a domain or service",
+      "about": "Prints information about the specified service or domain",
       "args": [
         {
-          "name": "service",
+          "name": "domain-target | service-target",
           "about": "Service or domain target"
         }
       ]
     },
     "print-cache": {
-      "about": "Prints information about the service cache"
+      "about": "Prints the contents of the launchd service cache"
     },
     "print-disabled": {
-      "about": "Prints which services are disabled",
+      "about": "Prints the list of disabled services in the specified domain",
       "args": [
         {
           "name": "domain-target",
@@ -218,21 +230,21 @@
       ]
     },
     "plist": {
-      "about": "Prints a property list embedded in a binary (targets the Info.plist by default)",
+      "about": "Prints the the property list embedded in the __TEXT,__info_plist segment/section of the target Mach-O or the specified segment/section",
       "args": [
         {
-          "name": "segment",
+          "name": "segment,section",
+          "optional": true,
           "about": "Segment or section",
           "values": []
         },
         {
-          "name": "Mach-O",
-          "optional": true
+          "name": "Mach-O"
         }
       ]
     },
     "procinfo": {
-      "about": "Prints port information about a process",
+      "about": "Prints information about the execution context of the specified PID",
       "args": [
         {
           "name": "pid",
@@ -241,10 +253,10 @@
       ]
     },
     "hostinfo": {
-      "about": "Prints port information about the host"
+      "about": "Prints information about the system's host-special ports, including the host-exception port"
     },
     "resolveport": {
-      "about": "Resolves a port name from a process to an endpoint in launchd",
+      "about": "Given a PID and the name of a Mach port right in that process' port namespace, resolves that port to an endpoint name known to launchd",
       "args": [
         {
           "name": "owner-pid",
@@ -256,45 +268,29 @@
         }
       ]
     },
-    "limit": {
-      "about": "Reads or modifies launchd's resource limits"
-    },
-    "runstats": {
-      "about": "Prints performance statistics for a service",
-      "args": [
-        {
-          "name": "service",
-          "about": "Service or domain target",
-          "values": []
-        }
-      ]
-    },
     "examine": {
-      "about": "Runs the specified analysis tool against launchd in a non-re-entrant manner",
+      "about": "Causes launchd to fork(2) itself for examination by a profiling tool and prints the PID of this new instance to stdout",
       "args": [
         {
-          "name": "tool",
-          "values": []
-        },
-        {
-          "name": "[args | @PID]",
+          "name": "tool arg0 arg1 @PID",
+          "optional": true,
           "many": true,
           "values": []
         }
       ]
     },
     "config": {
-      "about": "Modifies persistent configuration parameters for launchd domains",
+      "about": "Sets persistent configuration information for launchd(8) domains",
       "args": [
         {
-          "name": "[system | user]",
+          "name": "system | user",
           "choices": [
             "system"
           ],
           "values": []
         },
         {
-          "name": "param",
+          "name": "parameter",
           "about": "A key for a key/value pair",
           "values": []
         },
@@ -305,104 +301,112 @@
         }
       ]
     },
-    "dumpstate": {
-      "about": "Dumps launchd state to stdout"
-    },
-    "dumpjpcategory": {
-      "about": "Dumps the jetsam properties category for all services"
-    },
     "reboot": {
-      "about": "Initiates a system reboot of the specified type"
-    },
-    "load": {
-      "about": "Recommended alternatives: bootstrap | enable. Bootstraps a service or directory of services",
+      "about": "Instructs launchd to begin tearing down userspace",
       "args": [
         {
-          "name": "path",
-          "many": true
+          "choices": [
+            "system",
+            "userspace",
+            "halt",
+            "logout",
+            "apps"
+          ]
+        }
+      ]
+    },
+    "error": {
+      "about": "Prints a human-readable string of the given error code",
+      "args": [
+        {
+          "choices": [
+            "posix",
+            "mach",
+            "bootstrap"
+          ],
+          "name": "type",
+          "about": "Error domain type",
+          "values": []
+        },
+        {
+          "name": "code",
+          "about": "Numeric code",
+          "values": []
+        }
+      ]
+    },
+    "variant": {
+      "about": "Prints the launchd variant currently active on the system"
+    },
+    "version": {
+      "about": "Prints the launchd version string"
+    },
+    "submit": {
+      "about": "A simple way of submitting a program to run without a configuration file",
+      "args": [
+        {
+          "name": "label",
+          "about": "Label flag",
+          "values": []
+        },
+        {
+          "name": "arg0",
+          "optional": true,
+          "about": "Unique label to assign to launchd"
+        },
+        {
+          "name": "arg1",
+          "optional": true,
+          "about": "Command to run",
+          "values": []
         }
       ],
       "options": {
-        "-w": {
-          "about": "Enable if disabled"
-        },
-        "-F": {
-          "about": "Force load"
-        },
-        "-S": {
-          "about": "Session",
+        "-l": {
           "args": [
             {
-              "name": "session",
-              "values": []
+              "name": "label"
             }
-          ]
+          ],
+          "about": "What unique label to assign this job to launchd"
         },
-        "-D": {
-          "about": "Load files from specified domain",
+        "-p": {
           "args": [
             {
-              "name": "domain",
+              "name": "program",
               "values": []
             }
-          ]
-        }
-      }
-    },
-    "unload": {
-      "about": "Recommended alternatives: bootout | disable. Unloads a service or directory of services",
-      "args": [
-        {
-          "name": "path",
-          "many": true
-        }
-      ],
-      "options": {
-        "-w": {
-          "about": "Enable if disabled"
+          ],
+          "about": "What program to really execute, regardless of what follows the -- in the submit sub-command"
         },
-        "-F": {
-          "about": "Force load"
-        },
-        "-S": {
-          "about": "Session",
+        "-o": {
           "args": [
             {
-              "name": "session",
-              "values": []
+              "name": "stdout-path"
             }
-          ]
+          ],
+          "about": "Where to send the stdout of the program"
         },
-        "-D": {
-          "about": "Load files from specified domain",
+        "-e": {
           "args": [
             {
-              "name": "domain",
-              "values": []
+              "name": "stderr-path"
             }
-          ]
+          ],
+          "about": "Where to send the stderr of the program"
         }
       }
     },
     "remove": {
-      "about": "Unloads the specified service name",
+      "about": "Remove the job from launchd by label",
       "args": [
         {
           "name": "label"
         }
       ]
     },
-    "list": {
-      "about": "Lists information about services",
-      "args": [
-        {
-          "name": "label",
-          "optional": true
-        }
-      ]
-    },
     "start": {
-      "about": "Starts the specified service",
+      "about": "Start the specified job by label",
       "args": [
         {
           "name": "label"
@@ -410,15 +414,29 @@
       ]
     },
     "stop": {
-      "about": "Stops the specified service if it is running",
+      "about": "Stop the specified job by label",
       "args": [
         {
           "name": "label"
         }
       ]
     },
+    "list": {
+      "about": "Recommended alternative subcommand: print",
+      "args": [
+        {
+          "name": "label",
+          "optional": true
+        }
+      ],
+      "options": {
+        "-x": {
+          "about": "This flag is no longer supported"
+        }
+      }
+    },
     "setenv": {
-      "about": "Sets the specified environment variables for all services within the domain",
+      "about": "Specify an environment variable to be set on all future processes launched by launchd in the caller's context",
       "args": [
         {
           "name": "key",
@@ -431,7 +449,7 @@
       ]
     },
     "unsetenv": {
-      "about": "Unsets the specified environment variables for all services within the domain",
+      "about": "Specify that an environment variable no longer be set on any future processes launched by launchd in the caller's context",
       "args": [
         {
           "name": "key",
@@ -440,7 +458,7 @@
       ]
     },
     "getenv": {
-      "about": "Gets the value of an environment variable from within launchd",
+      "about": "Print the value of an environment variable that launchd would set for all processes launched into the caller's context",
       "args": [
         {
           "name": "key",
@@ -448,130 +466,97 @@
         }
       ]
     },
+    "export": {
+      "about": "Export all of the environment variables of launchd for use in a shell eval statement"
+    },
+    "getrusage": {
+      "about": "Get the resource utilization statistics for launchd or the children of launchd",
+      "args": [
+        {
+          "name": "self | children"
+        }
+      ]
+    },
+    "limit": {
+      "about": "With no arguments, this command prints all the resource limits of launchd as found via getrlimit(2)",
+      "args": [
+        {
+          "name": "cpu | filesize | data | stack | core | rss | memlock | maxproc | maxfiles",
+          "optional": true
+        },
+        {
+          "name": "both",
+          "optional": true
+        },
+        {
+          "name": "soft | hard",
+          "optional": true
+        }
+      ]
+    },
+    "shutdown": {
+      "about": "Tell launchd to prepare for shutdown by removing all jobs"
+    },
+    "umask": {
+      "about": "Get or optionally set the umask(2) of launchd",
+      "args": [
+        {
+          "name": "newmask",
+          "optional": true
+        }
+      ]
+    },
+    "bslist": {
+      "about": "This subcommand is not implemented and has been superseded by the print subcommand, which provides much richer information",
+      "args": [
+        {
+          "name": "PID | ..",
+          "optional": true
+        }
+      ],
+      "options": {
+        "-j": {}
+      }
+    },
     "bsexec": {
-      "about": "Execute a program in another process' bootstrap context",
+      "about": "This executes the given command in as similar an execution context as possible to the target PID",
       "args": [
         {
           "name": "PID",
           "values": []
         },
         {
-          "name": "command",
-          "values": []
-        },
-        {
           "name": "args",
           "optional": true,
-          "many": true,
           "values": []
         }
       ]
     },
     "asuser": {
-      "about": "Execute a program in the bootstrap context of a given user",
+      "about": "This executes the given command in as similar an execution context as possible to that of the target user's bootstrap",
       "args": [
         {
           "name": "UID",
           "values": []
         },
         {
-          "name": "command",
-          "values": []
-        },
-        {
           "name": "args",
           "optional": true,
-          "many": true,
           "values": []
         }
       ]
     },
-    "submit": {
-      "about": "Submit a basic job from the command line",
-      "args": [
-        {
-          "name": "-l",
-          "about": "Label flag",
-          "values": []
-        },
-        {
-          "name": "label",
-          "about": "Unique label to assign to launchd"
-        },
-        {
-          "name": "command",
-          "about": "Command to run",
-          "values": []
-        },
-        {
-          "name": "arg",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-p": {
-          "about": "Program to execute",
-          "args": [
-            {
-              "name": "executable",
-              "values": []
-            }
-          ]
-        },
-        "-o": {
-          "about": "Std out path",
-          "args": [
-            {
-              "name": "stdout-path"
-            }
-          ]
-        },
-        "-e": {
-          "about": "Std err path",
-          "args": [
-            {
-              "name": "stderr-path"
-            }
-          ]
-        }
-      }
+    "bstree": {
+      "about": "This subcommand is not implemented and has been superseded by the print subcommand, which provides much richer information"
     },
     "managerpid": {
-      "about": "Prints the PID of the launchd controlling the session"
+      "about": "This prints the PID of the launchd which manages the current bootstrap"
     },
     "manageruid": {
-      "about": "Prints the UID of the current launchd session"
+      "about": "This prints the UID associated with the caller's launchd context"
     },
     "managername": {
-      "about": "Prints the name of the current launchd session"
-    },
-    "error": {
-      "about": "Prints a description of an error",
-      "args": [
-        {
-          "name": "type",
-          "about": "Error domain type",
-          "choices": [
-            "posix",
-            "mach",
-            "bootstrap"
-          ],
-          "values": []
-        },
-        {
-          "name": "code",
-          "about": "Numeric code",
-          "values": []
-        }
-      ]
-    },
-    "variant": {
-      "about": "Prints the launchd variant"
-    },
-    "version": {
-      "about": "Prints the launchd version"
+      "about": "This prints the name of the launchd job manager which manages the current launchd context"
     },
     "help": {
       "about": "Prints the usage for a given subcommand"
