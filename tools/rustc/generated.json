@@ -1,4 +1,5 @@
 {
+  "about": "CLI for rustc",
   "name": "rustc",
   "checked": "1.100.1",
   "args": [
@@ -11,26 +12,77 @@
       "about": "Display this message"
     },
     "--cfg": {
+      "about": "Configure the compilation environment",
       "args": [
         {
           "name": "SPEC",
           "about": "Ex: verbose' or 'feature=\"serde\"'",
           "values": []
         }
-      ],
-      "about": "Configure the compilation environment"
+      ]
     },
     "--check-cfg": {
+      "about": "Provide list of expected cfgs for checking",
       "args": [
         {
           "name": "SPEC"
         }
-      ],
-      "about": "Provide list of expected cfgs for checking"
+      ]
     },
-    "--crate-type": {
+    "-L": {
+      "about": "Add a directory to the library search path",
       "args": [
         {
+          "name": "[KIND=]PATH",
+          "optional": true,
+          "about": "The kind of search path",
+          "values": [],
+          "choices": [
+            {
+              "name": "dependency",
+              "about": "Only search for transitive dependencies in this directory",
+              "insert": "KIND=dependency"
+            },
+            {
+              "name": "crate",
+              "about": "Only search for this crate's direct dependencies in this directory",
+              "insert": "KIND=crate"
+            },
+            {
+              "name": "native",
+              "about": "Only search for native libraries in this directory",
+              "insert": "KIND=native"
+            },
+            {
+              "name": "framework",
+              "about": "Only search for macOS frameworks in this directory",
+              "insert": "KIND=framework"
+            },
+            {
+              "name": "all",
+              "about": "Search for all library kinds in this directory",
+              "insert": "KIND=all"
+            }
+          ]
+        }
+      ]
+    },
+    "-l": {
+      "about": "Link the generated crate(s) to the specified native library NAME",
+      "args": [
+        {
+          "name": "[KIND[:MODIFIERS]=]NAME[:RENAME]",
+          "optional": true
+        }
+      ]
+    },
+    "--crate-type": {
+      "about": "Comma separated list of types of crates for the compiler to emit",
+      "args": [
+        {
+          "name": "type",
+          "about": "Type of crates",
+          "values": [],
           "choices": [
             "bin",
             "lib",
@@ -39,38 +91,137 @@
             "cdylib",
             "staticlib",
             "proc-macro"
-          ],
-          "name": "type",
-          "about": "Type of crates",
-          "values": []
+          ]
         }
-      ],
-      "about": "Comma separated list of types of crates for the compiler to emit"
+      ]
     },
     "--crate-name": {
+      "about": "Specify the name of the crate being built",
       "args": [
         {
           "name": "NAME",
           "values": []
         }
-      ],
-      "about": "Specify the name of the crate being built"
+      ]
     },
     "--edition": {
+      "about": "Specify which edition of the compiler to use when compiling code",
       "args": [
         {
+          "name": "edition",
+          "values": [],
           "choices": [
             "2015",
             "2018",
             "2021",
             "2024",
             "future"
-          ],
-          "name": "edition",
-          "values": []
+          ]
         }
-      ],
-      "about": "Specify which edition of the compiler to use when compiling code"
+      ]
+    },
+    "--emit": {
+      "about": "Comma separated list of types of output for the compiler to emit",
+      "args": [
+        {
+          "name": "TYPE[=FILE]",
+          "values": [],
+          "choices": [
+            {
+              "name": "asm",
+              "about": "Generates a file with the crate's assembly code"
+            },
+            {
+              "name": "llvm-bc",
+              "about": "Generates a binary file containing the LLVM bitcode"
+            },
+            {
+              "name": "llvm-ir",
+              "about": "Generates a file containing LLVM IR"
+            },
+            {
+              "name": "obj",
+              "about": "Generates a native object file"
+            },
+            {
+              "name": "metadata",
+              "about": "Generates a file containing metadata about the crate"
+            },
+            {
+              "name": "link",
+              "about": "Generates the crates specified by --crate-type"
+            },
+            {
+              "name": "dep-info",
+              "about": "Generates a file with Makefile syntax that indicates all the source files that were loaded to generate the crate"
+            },
+            {
+              "name": "mir",
+              "about": "Generates a file containing rustc's mid-level intermediate representation"
+            }
+          ]
+        }
+      ]
+    },
+    "--print": {
+      "about": "Compiler information to print on stdout (or to a file) INFO may be one of…",
+      "args": [
+        {
+          "name": "INFO[=FILE]",
+          "values": [],
+          "choices": [
+            {
+              "name": "crate-name",
+              "about": "The name of the crate"
+            },
+            {
+              "name": "file-names",
+              "about": "The names of the files created by the link emit kind"
+            },
+            {
+              "name": "sysroot",
+              "about": "Path to the sysroot"
+            },
+            {
+              "name": "target-libdir",
+              "about": "Path to the target libdir"
+            },
+            {
+              "name": "cfg",
+              "about": "List of cfg values"
+            },
+            {
+              "name": "target-list",
+              "about": "List of known targets. The target may be selected with the --target flag"
+            },
+            {
+              "name": "target-cpus",
+              "about": "List of available CPU values for the current target"
+            },
+            {
+              "name": "target-features",
+              "about": "List of available target features for the current target"
+            },
+            {
+              "name": "relocation-models",
+              "about": "List of relocation models. Relocation models may be selected with the -C relocation-model=val flag"
+            },
+            {
+              "name": "code-models",
+              "about": "List of code models"
+            },
+            {
+              "name": "tls-models",
+              "about": "List of Thread Local Storage models supported"
+            },
+            "target-spec-json",
+            {
+              "name": "native-static-libs",
+              "about": "This may be used when creating a staticlib crate type"
+            }
+          ]
+        }
+      ]
     },
     "-g": {
       "about": "Equivalent to -C debuginfo=2"
@@ -79,112 +230,111 @@
       "about": "Equivalent to -C opt-level=3"
     },
     "-o": {
+      "about": "Write output to FILENAME",
       "args": [
         {
           "name": "FILENAME",
           "values": []
         }
-      ],
-      "about": "Write output to FILENAME"
+      ]
     },
     "--out-dir": {
+      "about": "Write output to compiler-chosen filename in DIR",
       "args": [
         {
           "name": "DIR",
           "values": []
         }
-      ],
-      "about": "Write output to compiler-chosen filename in DIR"
+      ]
     },
     "--explain": {
+      "about": "Provide a detailed explanation of an error message",
       "args": [
         {
           "name": "OPT",
           "values": []
         }
-      ],
-      "about": "Provide a detailed explanation of an error message"
+      ]
     },
     "--test": {
       "about": "Build a test harness"
     },
     "--target": {
+      "about": "Target tuple for which the code is compiled",
       "args": [
         {
           "name": "TARGET",
           "values": []
         }
-      ],
-      "about": "Target tuple for which the code is compiled"
+      ]
     },
     "--allow, -A": {
+      "about": "Set lint allowed",
       "args": [
         {
           "name": "LINT",
           "values": []
         }
-      ],
-      "about": "Set lint allowed"
+      ]
     },
     "--warn, -W": {
+      "about": "Set lint warnings",
       "args": [
         {
           "name": "LINT",
           "values": []
         }
-      ],
-      "about": "Set lint warnings"
+      ]
     },
     "--force-warn": {
+      "about": "Set lint force-warn",
       "args": [
         {
           "name": "LINT"
         }
-      ],
-      "about": "Set lint force-warn"
+      ]
     },
     "--deny, -D": {
+      "about": "Set lint denied",
       "args": [
         {
           "name": "LINT",
           "values": []
         }
-      ],
-      "about": "Set lint denied"
+      ]
     },
     "--forbid, -F": {
+      "about": "Set lint forbidden",
       "args": [
         {
           "name": "LINT",
           "values": []
         }
-      ],
-      "about": "Set lint forbidden"
+      ]
     },
     "--cap-lints": {
+      "about": "Set the most restrictive lint level",
       "args": [
         {
           "name": "LEVEL",
           "values": []
         }
-      ],
-      "about": "Set the most restrictive lint level"
+      ]
+    },
+    "--codegen, -C": {
+      "about": "Set a codegen option",
+      "args": [
+        {
+          "name": "OPT[=VALUE]",
+          "values": []
+        }
+      ]
     },
     "--version, -V": {
       "about": "Print version info and exit"
     },
     "--verbose, -v": {
       "about": "Use verbose output"
-    },
-    "-C, --codegen": {
-      "args": [
-        {
-          "name": "help",
-          "values": []
-        }
-      ],
-      "about": "Print codegen options"
     }
-  },
-  "about": "CLI for rustc"
+  }
 }

@@ -1,7 +1,7 @@
 {
+  "about": "Truffle v5.11.5 - a development framework for Ethereum",
   "name": "truffle",
   "checked": "5.11.5",
-  "about": "Truffle v5.11.5 - a development framework for Ethereum",
   "options": {
     "--help": {
       "about": "Show help"
@@ -15,16 +15,180 @@
       "about": "Execute build pipeline (if configuration present)"
     },
     "call": {
-      "about": "Call read-only contract function with arguments"
+      "about": "Call read-only contract function with arguments",
+      "args": [
+        {
+          "name": "contract-address|contract-name"
+        },
+        {
+          "name": "function-name|function-signature",
+          "many": true
+        },
+        {
+          "name": "arg1",
+          "many": true
+        },
+        {
+          "name": "argN"
+        }
+      ],
+      "options": {
+        "--fetch-external, -x": {
+          "about": "Allows Truffle to fetch verified source for the contract being called; note this is useful only when the contract is supplied by address"
+        },
+        "--url": {
+          "about": "Connects to a specified provider given via URL, ignoring networks in config"
+        },
+        "--network": {
+          "about": "The network to connect to, as specified in the Truffle config"
+        },
+        "--block-number, -b": {
+          "about": "Specifies the block for the function to be called in"
+        },
+        "--from": {
+          "about": "Specify the default account from which to make calls or send transactions",
+          "args": [
+            {
+              "name": "account"
+            }
+          ]
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
     },
     "compile": {
-      "about": "Compile contract source files"
+      "about": "Compile contract source files",
+      "args": [
+        {
+          "name": "source1",
+          "optional": true
+        },
+        {
+          "name": "source2",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Compile all contracts instead of only the contracts changed since last compile"
+        },
+        "--list": {
+          "about": "List all recent stable releases from solc-bin",
+          "args": [
+            {
+              "name": "filter",
+              "about": "The filter parameter must be one of the following: prereleases, releases, latestRelease or docker",
+              "values": [],
+              "choices": [
+                "prereleases",
+                "releases",
+                "latestRelease",
+                "docker"
+              ]
+            }
+          ]
+        },
+        "--compiler": {
+          "about": "Specify a single compiler to use (e.g. `--compiler=solc`)",
+          "args": [
+            {
+              "name": "compiler-name"
+            }
+          ]
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--quiet": {
+          "about": "Suppress excess logging output"
+        }
+      }
     },
     "config": {
-      "about": "Set user-level configuration options"
+      "about": "Set user-level configuration options",
+      "args": [
+        {
+          "name": "list",
+          "optional": true
+        },
+        {
+          "optional": true,
+          "choices": [
+            "get",
+            "set"
+          ]
+        },
+        {
+          "name": "key",
+          "optional": true
+        },
+        {
+          "name": "value-for-set",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--enable-analytics": {
+          "about": "Enable Truffle to send usage data to Google Analytics"
+        },
+        "--disable-analytics": {
+          "about": "Disable Truffle's ability to send usage data to Google Analytics"
+        }
+      }
     },
     "console": {
-      "about": "Run a console with contract abstractions and commands available"
+      "about": "Run a console with contract abstractions and commands available",
+      "options": {
+        "--url": {
+          "about": "Creates a provider using the given url and connects to the network"
+        },
+        "--network": {
+          "about": "The network to connect to, as specified in the Truffle config",
+          "args": [
+            {
+              "name": "name",
+              "about": "Network name must exist in the configuration",
+              "values": []
+            }
+          ]
+        },
+        "--verbose-rpc": {
+          "about": "Log communication between Truffle and the Ethereum client"
+        },
+        "--require, -r": {
+          "about": "Preload console environment from required JavaScript file",
+          "args": [
+            {
+              "name": "file",
+              "about": "The default export must be an object with named keys that will be used to populate the console environment. For example, if your JavaScript is module.exports = { desert: \"yes please!\" } then breakfast will be available in the console with the value \"yes please!.\""
+            }
+          ]
+        },
+        "--require-none": {
+          "about": "Do not load any user-defined JavaScript into the console environment"
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
     },
     "create": {
       "about": "Helper to create new contracts, migrations and tests",
@@ -32,13 +196,13 @@
         {
           "name": "artifact_type",
           "about": "Create a new artifact where artifact_type is one of the following: contract, migration, test or all. The new artifact is created along with one(or all) of the followingfiles: `contracts/ArtifactName.sol`, `migrations/####_artifact_name.js` or`tests/artifact_name.js`. (required)",
+          "values": [],
           "choices": [
             "contract",
             "migration",
             "test",
             "all"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "ArtifactName",
@@ -48,27 +212,190 @@
       ]
     },
     "dashboard": {
-      "about": "Start Truffle Dashboard to sign development transactions using browser wallet"
+      "about": "Start Truffle Dashboard to sign development transactions using browser wallet",
+      "options": {
+        "--port": {
+          "about": "Start the dashboard and RPC endpoint on a specific port",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--host": {
+          "about": "Start the dashboard and RPC endpoint on a specific host",
+          "args": [
+            {}
+          ]
+        },
+        "--no-auto-open": {
+          "about": "Disable opening dashboard in default browser on start"
+        },
+        "--verbose": {
+          "about": "Log debug information from the Dashboard server and message bus"
+        }
+      }
     },
     "db": {
-      "about": "Database interface commands"
+      "about": "Database interface commands",
+      "args": [
+        {
+          "name": "sub-command"
+        }
+      ]
     },
     "debug": {
       "about": "Interactively debug any transaction on the blockchain",
       "args": [
         {
           "name": "transaction_hash",
-          "about": "Transaction ID to use for debugging. You can omit this to simply start the debugger and then load a transaction later",
           "optional": true,
+          "about": "Transaction ID to use for debugging. You can omit this to simply start the debugger and then load a transaction later",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--fetch-external, -x": {
+          "about": "Allows debugging of external contracts with verified sources"
+        },
+        "--network": {
+          "about": "The network to connect to, as specified in the Truffle config",
+          "args": [
+            {
+              "name": "network",
+              "values": []
+            }
+          ]
+        },
+        "--url": {
+          "about": "Connects to a specified provider given via URL, ignoring networks in config"
+        },
+        "--no-ens": {
+          "about": "Disables ENS reverse resolution when decoding addresses"
+        },
+        "--registry": {
+          "about": "Allows setting a custom registry for performing reverse ENS resolution, or setting such a registry at all on lesser-known networks"
+        },
+        "--compile-tests": {
+          "about": "Allows debugging of Solidity test contracts from the test directory"
+        },
+        "--compile-all": {
+          "about": "Forces the debugger to recompile all contracts even if it detects that it can use the artifacts"
+        },
+        "--compile-none": {
+          "about": "Forces the debugger to use artifacts even if it detects a problem"
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
     },
     "deploy": {
-      "about": "(alias for migrate)"
+      "about": "(alias for migrate)",
+      "options": {
+        "--reset": {
+          "about": "Run all migrations from the beginning, instead of running from the last completed migration"
+        },
+        "--f": {
+          "about": "Run contracts from a specific migration",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--to": {
+          "about": "Run contracts to a specific migration",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--compile-all": {
+          "about": "Compile all contracts instead of intelligently choosing which contracts need to be compiled"
+        },
+        "--compile-none": {
+          "about": "Do not compile any contracts before migrating"
+        },
+        "--verbose-rpc": {
+          "about": "Log communication between Truffle and the Ethereum client"
+        },
+        "--interactive": {
+          "about": "Prompt to confirm that the user wants to proceed after the dry run"
+        },
+        "--dry-run": {
+          "about": "Only perform a test or 'dry run' migration"
+        },
+        "--skip-dry-run": {
+          "about": "Do not run a test or 'dry run' migration"
+        },
+        "--describe-json": {
+          "about": "Adds extra verbosity to the status of an ongoing migration"
+        },
+        "--network": {
+          "about": "Specify the network to use",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "-f": {
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        }
+      }
     },
     "develop": {
-      "about": "Open a console with a local development blockchain"
+      "about": "Open a console with a local development blockchain",
+      "options": {
+        "--log": {
+          "about": "Start/Connect to a Truffle develop session and log all rpc activity",
+          "args": [
+            {
+              "name": "network",
+              "values": []
+            }
+          ]
+        },
+        "--require, -r": {
+          "about": "Preload console environment from required JavaScript file",
+          "args": [
+            {
+              "name": "file",
+              "about": "The default export must be an object with named keys that will be used to populate the console environment. For example, if your JavaScript is module.exports = { desert: \"yes please!\" } then breakfast will be available in the console with the value \"yes please!.\""
+            }
+          ]
+        },
+        "--require-none": {
+          "about": "Do not load any user-defined JavaScript into the console environment"
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
     },
     "exec": {
       "about": "Execute a JS module within this Truffle environment",
@@ -77,7 +404,30 @@
           "name": "script.js",
           "about": "JavaScript file to be executed. Can include path information if the script does not exist in the current directory. (required)"
         }
-      ]
+      ],
+      "options": {
+        "--compile": {
+          "about": "Compile contracts before executing the script"
+        },
+        "--network": {
+          "about": "Specify the network to use",
+          "args": [
+            {
+              "name": "name",
+              "about": "Network name must exist in the configuration",
+              "values": []
+            }
+          ]
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
     },
     "help": {
       "about": "Display a list of all commands or information about a specific command",
@@ -85,6 +435,7 @@
         {
           "name": "command",
           "about": "Display usage information about the specified command",
+          "values": [],
           "choices": [
             "build",
             "compile",
@@ -109,22 +460,112 @@
             "migrate",
             "unbox",
             "test"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "init": {
-      "about": "Initialize new and empty Ethereum project"
+      "about": "Initialize new and empty Ethereum project",
+      "options": {
+        "--force": {
+          "about": "Initialize project in the current directory regardless of its state"
+        }
+      }
     },
     "migrate": {
-      "about": "Run migrations to deploy contracts"
+      "about": "Run migrations to deploy contracts",
+      "options": {
+        "--reset": {
+          "about": "Run all migrations from the beginning, instead of running from the last completed migration"
+        },
+        "--f": {
+          "about": "Run contracts from a specific migration",
+          "args": [
+            {
+              "name": "number",
+              "about": "The number refers to the prefix of the migration file",
+              "values": []
+            }
+          ]
+        },
+        "--to": {
+          "about": "Run contracts to a specific migration",
+          "args": [
+            {
+              "name": "number",
+              "about": "The number refers to the prefix of the migration file",
+              "values": []
+            }
+          ]
+        },
+        "--compile-all": {
+          "about": "Compile all contracts instead of intelligently choosing which contracts need to be compiled"
+        },
+        "--compile-none": {
+          "about": "Do not compile any contracts before migrating"
+        },
+        "--verbose-rpc": {
+          "about": "Log communication between Truffle and the Ethereum client"
+        },
+        "--interactive": {
+          "about": "Prompt to confirm that the user wants to proceed after the dry run"
+        },
+        "--dry-run": {
+          "about": "Only perform a test or 'dry run' migration"
+        },
+        "--skip-dry-run": {
+          "about": "Do not run a test or 'dry run' migration"
+        },
+        "--describe-json": {
+          "about": "Adds extra verbosity to the status of an ongoing migration"
+        },
+        "--network": {
+          "about": "Specify the network to use",
+          "args": [
+            {
+              "name": "name",
+              "about": "Network name must exist in the configuration",
+              "values": []
+            }
+          ]
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--quiet": {
+          "about": "Suppress excess logging output"
+        }
+      }
     },
     "networks": {
-      "about": "Show addresses for deployed contracts on each network"
+      "about": "Show addresses for deployed contracts on each network",
+      "options": {
+        "--clean": {
+          "about": "Remove all network artifacts that aren't associated with a named network"
+        }
+      }
     },
     "obtain": {
-      "about": "Fetch and cache a specified compiler"
+      "about": "Fetch and cache a specified compiler",
+      "options": {
+        "--solc": {
+          "about": "Download and cache a version of the solc compiler",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ]
+        },
+        "--quiet": {
+          "about": "Suppress excess logging output"
+        }
+      }
     },
     "opcode": {
       "about": "Print the compiled opcodes for a given contract",
@@ -140,9 +581,21 @@
       "about": "Save data to decentralized storage platforms like IPFS and Filecoin",
       "args": [
         {
-          "name": "path"
+          "name": "target-path",
+          "many": true
         }
-      ]
+      ],
+      "options": {
+        "--environment": {
+          "about": "Environment name, as defined in truffle-config `environments` object",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "run": {
       "about": "Run a third-party command",
@@ -159,29 +612,140 @@
       "args": [
         {
           "name": "test_file",
+          "optional": true,
           "about": "Name of the test file to be run. Can include path information if the file does not exist in the current directory"
         }
-      ]
+      ],
+      "options": {
+        "--compile-all": {
+          "about": "Compile all contracts instead of intelligently choosing which contracts need to be compiled"
+        },
+        "--compile-none": {
+          "about": "Do not compile any contracts before running the tests"
+        },
+        "--compile-all-debug": {
+          "about": "Compile all contracts and do so in debug mode for extra revert info"
+        },
+        "--migrate-none": {
+          "about": "Do not migrate any contracts before running the tests"
+        },
+        "--verbose-rpc": {
+          "about": "Log communication between Truffle and the Ethereum client"
+        },
+        "--show-events": {
+          "about": "Log all contract events"
+        },
+        "--debug": {
+          "about": "Provides global debug() function for in-test debugging"
+        },
+        "--debug-global": {
+          "about": "Specify global identifier for debug function",
+          "args": [
+            {
+              "name": "identifier",
+              "values": []
+            }
+          ]
+        },
+        "--runner-output-only": {
+          "about": "Suppress all output except for test runner output"
+        },
+        "--bail, -b": {
+          "about": "Bail after first test failure"
+        },
+        "--stacktrace, -t": {
+          "about": "Allows for mixed JS/Solidity stacktraces when a Truffle Contract transaction or deployment reverts"
+        },
+        "--stacktrace-extra": {
+          "about": "Shortcut for --stacktrace --compile-all-debug"
+        },
+        "--grep, -g": {
+          "about": "Use mocha's \"grep\" option while running tests"
+        },
+        "--reporter, -r": {
+          "about": "Specify the type of mocha reporter to use during testing",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "--network": {
+          "about": "Specify the network to use",
+          "args": [
+            {
+              "name": "name",
+              "about": "Network name must exist in the configuration",
+              "values": []
+            }
+          ]
+        },
+        "--config": {
+          "about": "Specify configuration file to be used",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
     },
     "unbox": {
       "about": "Download a Truffle Box, a pre-built Truffle project",
       "args": [
         {
           "name": "box_name",
+          "optional": true,
           "about": "Name of the Truffle Box. (required)",
           "values": []
         },
         {
-          "name": "path",
+          "name": "destination",
           "optional": true
         }
-      ]
+      ],
+      "options": {
+        "--force": {
+          "about": "Unbox project in the current directory regardless of its state"
+        },
+        "--quiet": {
+          "about": "Suppress excess logging output"
+        }
+      }
     },
     "version": {
       "about": "Show version number and exit"
     },
     "watch": {
       "about": "Watch filesystem for changes and rebuild the project automatically"
+    },
+    "install": {
+      "about": "Install a package from the Ethereum Package Registry",
+      "commands": {
+        "has": {
+          "about": "\"truffle install has --help\" is an invalid command"
+        }
+      },
+      "args": [
+        {
+          "name": "package_name",
+          "about": "Name of the package as listed in the Ethereum Package Registry. (required)",
+          "values": []
+        },
+        {
+          "name": "@version",
+          "about": "When specified, will install a specific version of the package, otherwise will install the latest version",
+          "values": []
+        }
+      ]
+    },
+    "publish": {
+      "about": "Publish a package to the Ethereum Package Registry",
+      "commands": {
+        "has": {
+          "about": "\"truffle publish has --help\" is an invalid command"
+        }
+      }
     }
   }
 }

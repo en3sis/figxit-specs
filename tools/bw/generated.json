@@ -3,24 +3,31 @@
   "checked": "2026.11.2",
   "options": {
     "--pretty": {
-      "about": "Format output"
+      "about": "Format output",
+      "inherited": true
     },
     "--raw": {
-      "about": "Return raw output instead of a descriptive message"
+      "about": "Return raw output instead of a descriptive message",
+      "inherited": true
     },
     "--response": {
-      "about": "Return a JSON formatted version of response output"
+      "about": "Return a JSON formatted version of response output",
+      "inherited": true
     },
     "--cleanexit": {
-      "about": "Exit with a success exit code (0) unless an error is thrown"
+      "about": "Exit with a success exit code (0) unless an error is thrown",
+      "inherited": true
     },
     "--quiet": {
-      "about": "Don't return anything to stdout"
+      "about": "Don't return anything to stdout",
+      "inherited": true
     },
     "--nointeraction": {
-      "about": "Do not prompt for interactive user input"
+      "about": "Do not prompt for interactive user input",
+      "inherited": true
     },
     "--session": {
+      "about": "Pass session key instead of reading from env",
       "args": [
         {
           "name": "session",
@@ -28,13 +35,15 @@
           "values": []
         }
       ],
-      "about": "Pass session key instead of reading from env"
+      "inherited": true
     },
     "--version, -v": {
-      "about": "Output the version number"
+      "about": "Output the version number",
+      "inherited": true
     },
     "--help, -h": {
-      "about": "Display help for command"
+      "about": "Display help for command",
+      "inherited": true
     }
   },
   "commands": {
@@ -45,18 +54,81 @@
       "about": "Log into a user account",
       "args": [
         {
-          "name": "email",
-          "about": "Email Address of Bitwarden Account",
-          "optional": true,
-          "values": []
-        },
-        {
           "name": "password",
-          "about": "Master Password of Bitwarden Vault",
           "optional": true,
+          "about": "Email Address of Bitwarden Account",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--method": {
+          "about": "Two-step login method",
+          "args": [
+            {
+              "name": "method",
+              "about": "Authenticator = 0, Email = 1, YubiKey = 3",
+              "values": [],
+              "choices": [
+                {
+                  "name": "0",
+                  "about": "Authenticator"
+                },
+                {
+                  "name": "1",
+                  "about": "Email"
+                },
+                {
+                  "name": "3",
+                  "about": "YubiKey"
+                }
+              ]
+            }
+          ]
+        },
+        "--code": {
+          "about": "Two-step login code",
+          "args": [
+            {
+              "name": "code",
+              "about": "Valid TOTP Code",
+              "values": []
+            }
+          ]
+        },
+        "--sso": {
+          "about": "Log in with Single-Sign On with optional organization identifier",
+          "args": [
+            {
+              "name": "identifier"
+            }
+          ]
+        },
+        "--apikey": {
+          "about": "Log in with an Api Key"
+        },
+        "--passwordenv": {
+          "about": "Environment variable storing your password",
+          "args": [
+            {
+              "name": "passwordenv",
+              "about": "Environmental Variable Name",
+              "values": []
+            }
+          ]
+        },
+        "--passwordfile": {
+          "about": "Path to a file containing your password as its first line",
+          "args": [
+            {
+              "name": "passwordfile",
+              "about": "Path to a file containing your password"
+            }
+          ]
+        },
+        "--check": {
+          "about": "Check login status"
+        }
+      }
     },
     "logout": {
       "about": "Log out of the current user account"
@@ -66,6 +138,30 @@
     },
     "unlock": {
       "about": "Unlock the vault and return a new session key",
+      "options": {
+        "--check": {
+          "about": "Check lock status"
+        },
+        "--passwordenv": {
+          "about": "Environment variable storing your password",
+          "args": [
+            {
+              "name": "passwordenv",
+              "about": "Environmental variable containing your password",
+              "values": []
+            }
+          ]
+        },
+        "--passwordfile": {
+          "about": "Path to a file containing your password as its first line",
+          "args": [
+            {
+              "name": "passwordfile",
+              "about": "File containing your password"
+            }
+          ]
+        }
+      },
       "args": [
         {
           "name": "password",
@@ -76,10 +172,86 @@
       ]
     },
     "sync": {
-      "about": "Pull the latest vault data from server"
+      "about": "Pull the latest vault data from server",
+      "options": {
+        "--force, -f": {
+          "about": "Force a full sync"
+        },
+        "--last": {
+          "about": "Get the last sync date"
+        }
+      }
     },
     "generate": {
-      "about": "Generate a password/passphrase"
+      "about": "Generate a password/passphrase",
+      "options": {
+        "--uppercase, -u": {
+          "about": "Include uppercase characters"
+        },
+        "--lowercase, -l": {
+          "about": "Include lowercase characters"
+        },
+        "--number, -n": {
+          "about": "Include numeric characters"
+        },
+        "--special, -s": {
+          "about": "Include special characters"
+        },
+        "--passphrase, -p": {
+          "about": "Generate a passphrase"
+        },
+        "--length": {
+          "about": "Length of the password",
+          "args": [
+            {
+              "name": "length",
+              "about": "Output length",
+              "values": []
+            }
+          ]
+        },
+        "--words": {
+          "about": "Number of words",
+          "args": [
+            {
+              "name": "words"
+            }
+          ]
+        },
+        "--minNumber": {
+          "about": "Minimum number of numeric characters",
+          "args": [
+            {
+              "name": "count"
+            }
+          ]
+        },
+        "--minSpecial": {
+          "about": "Minimum number of special characters",
+          "args": [
+            {
+              "name": "count"
+            }
+          ]
+        },
+        "--separator": {
+          "about": "Word separator",
+          "args": [
+            {
+              "name": "separator"
+            }
+          ]
+        },
+        "--capitalize, -c": {
+          "about": "Title case passphrase"
+        },
+        "--includeNumber": {
+          "about": "Passphrase includes number"
+        },
+        "--ambiguous": {
+          "about": "Avoid ambiguous characters"
+        }
+      }
     },
     "encode": {
       "about": "Base 64 encode stdin"
@@ -90,23 +262,111 @@
         {
           "name": "setting",
           "about": "Setting to configure",
+          "values": [],
           "choices": [
             "server"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "value",
+          "optional": true,
           "about": "Value to set",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--web-vault": {
+          "about": "Provides a custom web vault URL that differs from the base URL",
+          "args": [
+            {
+              "name": "url",
+              "about": "URL for a self-hosted Bitwarden Server",
+              "values": []
+            }
+          ]
+        },
+        "--api": {
+          "about": "Provides a custom API URL that differs from the base URL",
+          "args": [
+            {
+              "name": "url",
+              "about": "API URL for a self-hosted Bitwarden Server",
+              "values": []
+            }
+          ]
+        },
+        "--identity": {
+          "about": "Provides a custom identity URL that differs from the base URL",
+          "args": [
+            {
+              "name": "url",
+              "about": "Custom Identity URL that differs from the base URL",
+              "values": []
+            }
+          ]
+        },
+        "--icons": {
+          "about": "Provides a custom icons service URL that differs from the base URL",
+          "args": [
+            {
+              "name": "url",
+              "about": "Custom icon service URL that differs from the base URL",
+              "values": []
+            }
+          ]
+        },
+        "--notifications": {
+          "about": "Provides a custom notifications URL that differs from the base URL",
+          "args": [
+            {
+              "name": "url",
+              "about": "Custom notifications URL that differs from the base URL",
+              "values": []
+            }
+          ]
+        },
+        "--events": {
+          "about": "Provides a custom events URL that differs from the base URL",
+          "args": [
+            {
+              "name": "url",
+              "about": "Custom events URL that differs from the base URL",
+              "values": []
+            }
+          ]
+        },
+        "--key-connector": {
+          "about": "Provides the URL for your Key Connector server",
+          "args": [
+            {
+              "name": "url",
+              "about": "Custom Key Connector URL that differs from the base URL",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "update": {
       "about": "Check for updates"
     },
     "completion": {
-      "about": "Generate shell completions"
+      "about": "Generate shell completions",
+      "options": {
+        "--shell": {
+          "about": "Shell to generate completions for",
+          "args": [
+            {
+              "name": "shell",
+              "about": "Shell to generate completions for",
+              "values": [],
+              "choices": [
+                "zsh"
+              ]
+            }
+          ]
+        }
+      }
     },
     "status": {
       "about": "Show server, last sync, user information, and vault status"
@@ -116,6 +376,7 @@
       "args": [
         {
           "name": "object",
+          "values": [],
           "choices": [
             "items",
             "folders",
@@ -123,10 +384,62 @@
             "org-collections",
             "org-members",
             "organizations"
-          ],
-          "values": []
+          ]
         }
-      ]
+      ],
+      "options": {
+        "--search": {
+          "about": "Perform a search on the listed objects",
+          "args": [
+            {
+              "name": "search",
+              "values": []
+            }
+          ]
+        },
+        "--url": {
+          "about": "Filter items of type login with a url-match search",
+          "args": [
+            {
+              "name": "url",
+              "values": []
+            }
+          ]
+        },
+        "--folderid": {
+          "about": "Filter items by folder id",
+          "args": [
+            {
+              "name": "folderid",
+              "values": []
+            }
+          ]
+        },
+        "--collectionid": {
+          "about": "Filter items by collection id",
+          "args": [
+            {
+              "name": "collectionid",
+              "values": []
+            }
+          ]
+        },
+        "--organizationid": {
+          "about": "Filter items or collections by organization id",
+          "args": [
+            {
+              "name": "organizationid",
+              "values": []
+            }
+          ]
+        },
+        "--trash": {
+          "about": "Filter items that are deleted and in the trash"
+        },
+        "--archived": {
+          "about": "Filter items that are archived"
+        }
+      }
     },
     "get": {
       "about": "Get an object from the vault",
@@ -134,6 +447,7 @@
         {
           "name": "object",
           "about": "Type of object to get from the Vault",
+          "values": [],
           "choices": [
             "item",
             "username",
@@ -143,15 +457,42 @@
             "exposed",
             "folder",
             "collection"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "id",
           "about": "Search term or object's globally unique id",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--itemid": {
+          "about": "Attachment's item id",
+          "args": [
+            {
+              "name": "itemid"
+            }
+          ]
+        },
+        "--output": {
+          "about": "Output directory or filename for attachment",
+          "args": [
+            {
+              "name": "output"
+            }
+          ]
+        },
+        "--organizationid": {
+          "about": "Organization id for an organization object",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization id",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "create": {
       "about": "Create an object in the vault",
@@ -159,20 +500,52 @@
         {
           "name": "object",
           "about": "Object to be created",
+          "values": [],
           "choices": [
             "item",
             "attachment",
             "folder",
             "org-collection"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "encodedJson",
+          "optional": true,
           "about": "Encoded Json instead of uploading to Vault",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--file": {
+          "about": "Path to file for attachment",
+          "args": [
+            {
+              "name": "file",
+              "about": "File to attach"
+            }
+          ]
+        },
+        "--itemid": {
+          "about": "Attachment's item id",
+          "args": [
+            {
+              "name": "itemid",
+              "about": "Item ID",
+              "values": []
+            }
+          ]
+        },
+        "--organizationid": {
+          "about": "Organization id for an organization object",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization ID",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "edit": {
       "about": "Edit an object from the vault",
@@ -180,13 +553,13 @@
         {
           "name": "object",
           "about": "Type of Vault Object to edit",
+          "values": [],
           "choices": [
             "item",
             "item-collections",
             "folder",
             "org-collection"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "id",
@@ -195,11 +568,23 @@
         },
         {
           "name": "encodedJson",
-          "about": "Encoded json of the object to create",
           "optional": true,
+          "about": "Encoded json of the object to create",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--organizationid": {
+          "about": "Organization id for an organization object",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization ID",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "delete": {
       "about": "Delete an object from the vault",
@@ -207,20 +592,45 @@
         {
           "name": "object",
           "about": "Object to delete",
+          "values": [],
           "choices": [
             "item",
             "attachment",
             "folder",
             "org-collection"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "id",
           "about": "Unique Vault ID",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--itemid": {
+          "about": "Attachment's item id",
+          "args": [
+            {
+              "name": "itemid",
+              "about": "Item Id",
+              "values": []
+            }
+          ]
+        },
+        "--organizationid": {
+          "about": "Organization id for an organization object",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization Id",
+              "values": []
+            }
+          ]
+        },
+        "--permanent, -p": {
+          "about": "Permanently deletes the item instead of soft-deleting it (item only)"
+        }
+      }
     },
     "restore": {
       "about": "Restores an object from the trash or archive",
@@ -266,14 +676,28 @@
           "about": "Organization id for an organization object",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--organizationid": {
+          "about": "Organization id for an organization object",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization ID",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "import": {
       "about": "Import vault data from a file",
       "args": [
         {
-          "name": "format",
+          "name": "input",
+          "optional": true,
           "about": "Format of import file",
+          "values": [],
           "choices": [
             "1password1pif",
             "1password1pux",
@@ -333,17 +757,97 @@
             "vivaldicsv",
             "yoticsv",
             "zohovaultcsv"
-          ],
-          "values": []
-        },
-        {
-          "name": "input",
-          "about": "File to be imported"
+          ]
         }
-      ]
+      ],
+      "options": {
+        "--formats": {
+          "about": "List formats"
+        },
+        "--organizationid": {
+          "about": "ID of the organization to import to",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization ID to be imported to",
+              "values": []
+            }
+          ]
+        },
+        "--keyfile": {
+          "about": "Path to a key file used to unlock a KeePass (kdbx) database",
+          "args": [
+            {
+              "name": "keyfile"
+            }
+          ]
+        },
+        "--passwordenv": {
+          "about": "Environment variable storing the import file password",
+          "args": [
+            {
+              "name": "passwordenv"
+            }
+          ]
+        },
+        "--passwordfile": {
+          "about": "Path to a file containing the import file password as its first line",
+          "args": [
+            {
+              "name": "passwordfile"
+            }
+          ]
+        }
+      }
     },
     "export": {
-      "about": "Export vault data to a CSV, JSON or ZIP file"
+      "about": "Export vault data to a CSV, JSON or ZIP file",
+      "options": {
+        "--output": {
+          "about": "Output directory or filename",
+          "args": [
+            {
+              "name": "output",
+              "about": "Path to export to"
+            }
+          ]
+        },
+        "--format": {
+          "about": "Export file format",
+          "args": [
+            {
+              "name": "format",
+              "about": "Export format",
+              "values": [],
+              "choices": [
+                "csv",
+                "json",
+                "encrypted_json"
+              ]
+            }
+          ]
+        },
+        "--password": {
+          "about": "Use password to encrypt instead of your Bitwarden account encryption key",
+          "args": [
+            {
+              "name": "password",
+              "about": "Password that will encrypt this export",
+              "values": []
+            }
+          ]
+        },
+        "--organizationid": {
+          "about": "Organization id for an organization",
+          "args": [
+            {
+              "name": "organizationid",
+              "about": "Organization id",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "share": {
       "about": "--DEPRECATED-- Move an item to an organization",
@@ -360,14 +864,22 @@
         },
         {
           "name": "encodedJson",
-          "about": "Encoded json of an array of collection ids. Can also be piped into stdin",
           "optional": true,
+          "about": "Encoded json of an array of collection ids. Can also be piped into stdin",
           "values": []
         }
       ]
     },
     "archive": {
-      "about": "Archive an object from the vault"
+      "about": "Archive an object from the vault",
+      "args": [
+        {
+          "name": "object"
+        },
+        {
+          "name": "id"
+        }
+      ]
     },
     "send": {
       "about": "Work with Bitwarden sends",
@@ -377,23 +889,338 @@
           "about": "Encoded Json data",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--file, -f": {
+          "about": "Specifies that <data> is a filepath"
+        },
+        "--deleteInDays, -d": {
+          "about": "The number of days in the future to set deletion date, defaults to 7. If a particular deletion date is mandated by enterprise policy that…",
+          "args": [
+            {
+              "name": "days",
+              "values": []
+            }
+          ]
+        },
+        "--password": {
+          "about": "Optional password to access this Send",
+          "args": [
+            {
+              "name": "password"
+            }
+          ]
+        },
+        "--emails": {
+          "about": "Optional emails to access this Send",
+          "args": [
+            {
+              "name": "emails"
+            }
+          ]
+        },
+        "--maxAccessCount, -a": {
+          "about": "The amount of max possible accesses",
+          "args": [
+            {
+              "name": "amount",
+              "about": "Max number of accesses allowed",
+              "values": []
+            }
+          ]
+        },
+        "--hidden": {
+          "about": "Hide <data> in web by default"
+        },
+        "--name, -n": {
+          "about": "The name of the Send",
+          "args": [
+            {
+              "name": "name",
+              "about": "Send name",
+              "values": []
+            }
+          ]
+        },
+        "--notes": {
+          "about": "Notes to add to the Send",
+          "args": [
+            {
+              "name": "notes",
+              "about": "Notes to add to the Send",
+              "values": []
+            }
+          ]
+        },
+        "--fullObject": {
+          "about": "Specifies that the full Send object should be returned rather than just the access url"
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List all the Sends owned by you"
+        },
+        "template": {
+          "about": "Get json templates for send objects",
+          "args": [
+            {
+              "name": "object",
+              "about": "Json template to fetch",
+              "values": [],
+              "choices": [
+                "send.text",
+                "send.file"
+              ]
+            }
+          ]
+        },
+        "get": {
+          "about": "Get Sends owned by you",
+          "args": [
+            {
+              "name": "id",
+              "about": "Send ID",
+              "values": []
+            }
+          ],
+          "options": {
+            "--output": {
+              "about": "Output directory or filename for attachment",
+              "args": [
+                {
+                  "name": "output"
+                }
+              ]
+            },
+            "--text": {
+              "about": "Specifies to return the text content of a Send"
+            }
+          }
+        },
+        "receive": {
+          "about": "Access a Bitwarden Send from a url",
+          "args": [
+            {
+              "name": "url",
+              "about": "URL of Send to download",
+              "values": []
+            }
+          ],
+          "options": {
+            "--password": {
+              "about": "Password needed to access the Send",
+              "args": [
+                {
+                  "name": "password",
+                  "about": "Password for Send",
+                  "values": []
+                }
+              ]
+            },
+            "--passwordenv": {
+              "about": "Environment variable storing the Send's password",
+              "args": [
+                {
+                  "name": "passwordenv",
+                  "about": "Environment variable containing Send's password",
+                  "values": []
+                }
+              ]
+            },
+            "--passwordfile": {
+              "about": "Path to a file containing the Sends password as its first line",
+              "args": [
+                {
+                  "name": "passwordfile",
+                  "about": "File containing Send's password"
+                }
+              ]
+            },
+            "--obj": {
+              "about": "Return the Send's json object rather than the Send's content"
+            },
+            "--output": {
+              "about": "Specify a file path to save a File-type Send to",
+              "args": [
+                {
+                  "name": "location",
+                  "about": "Path to save File-type Send"
+                }
+              ]
+            }
+          }
+        },
+        "create": {
+          "about": "Create a Send",
+          "args": [
+            {
+              "name": "encodedJson",
+              "optional": true,
+              "about": "Encoded Json to be uploaded",
+              "values": []
+            }
+          ],
+          "options": {
+            "--file": {
+              "about": "File to Send",
+              "args": [
+                {
+                  "name": "path",
+                  "about": "Path to file to attach as content"
+                }
+              ]
+            },
+            "--text": {
+              "about": "Text to Send",
+              "args": [
+                {
+                  "name": "text",
+                  "about": "Text to include as content",
+                  "values": []
+                }
+              ]
+            },
+            "--hidden": {
+              "about": "Text hidden flag"
+            }
+          }
+        },
+        "edit": {
+          "about": "Edit a Send",
+          "args": [
+            {
+              "name": "encodedJson",
+              "optional": true,
+              "about": "Encoded Json",
+              "values": []
+            }
+          ],
+          "options": {
+            "--itemid": {
+              "about": "Overrides the itemId provided in [encodedJson]",
+              "args": [
+                {
+                  "name": "itemid",
+                  "about": "ItemID",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "remove-password": {
+          "about": "Removes the saved password from a Send",
+          "args": [
+            {
+              "name": "id",
+              "about": "ID of the Send to remove password from",
+              "values": []
+            }
+          ]
+        },
+        "delete": {
+          "about": "Delete a Send",
+          "args": [
+            {
+              "name": "id",
+              "about": "ID of the Send to delete",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "receive": {
       "about": "Access a Bitwarden Send from a url",
       "args": [
         {
-          "name": "Send URL",
+          "name": "url",
           "about": "URL of Send to download",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--password": {
+          "about": "Password needed to access the Send",
+          "args": [
+            {
+              "name": "password",
+              "about": "Password for Send",
+              "values": []
+            }
+          ]
+        },
+        "--passwordenv": {
+          "about": "Environment variable storing the Send's password",
+          "args": [
+            {
+              "name": "passwordenv",
+              "about": "Environment variable containing Send's password",
+              "values": []
+            }
+          ]
+        },
+        "--passwordfile": {
+          "about": "Path to a file containing the Sends password as its first line",
+          "args": [
+            {
+              "name": "passwordfile",
+              "about": "File containing Send's password"
+            }
+          ]
+        },
+        "--obj": {
+          "about": "Return the Send's json object rather than the Send's content"
+        },
+        "--output": {
+          "about": "Specify a file path to save a File-type Send to",
+          "args": [
+            {
+              "name": "location",
+              "about": "Path to save File-type Send"
+            }
+          ]
+        }
+      }
     },
     "report": {
-      "about": "Generate a vault report"
+      "about": "Generate a vault report",
+      "args": [
+        {
+          "name": "object"
+        }
+      ],
+      "options": {
+        "--no-check-exposed": {
+          "about": "Skip checking passwords against the Have I Been Pwned breach database (avoids network requests)"
+        }
+      }
     },
     "serve": {
-      "about": "Start a RESTful API webserver"
+      "about": "Start a RESTful API webserver",
+      "options": {
+        "--hostname": {
+          "about": "The hostname to bind your API webserver to",
+          "args": [
+            {
+              "name": "hostname",
+              "values": []
+            }
+          ]
+        },
+        "--port": {
+          "about": "The port to run your API webserver on",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        },
+        "--disable-origin-protection": {
+          "about": "If set, allows requests with origin header"
+        }
+      }
     },
     "help": {
       "about": "Display help for the Bitwarden CLI tool",
@@ -402,6 +1229,7 @@
           "name": "command",
           "about": "Subcommand to display help for",
           "optional": true,
+          "values": [],
           "choices": [
             "login",
             "logout",
@@ -429,8 +1257,7 @@
             "send",
             "receive",
             "device-approval"
-          ],
-          "values": []
+          ]
         }
       ]
     },

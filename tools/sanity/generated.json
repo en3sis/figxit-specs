@@ -1,10 +1,99 @@
 {
+  "about": "Sanity CLI tool for managing Sanity projects and organizations",
   "name": "sanity",
   "checked": "8.42.0",
-  "about": "Sanity CLI tool for managing Sanity projects and organizations",
   "commands": {
     "api": {
-      "about": "Make an authenticated HTTP request to a Sanity API"
+      "about": "Make an authenticated HTTP request to a Sanity API",
+      "options": {
+        "--field, -F": {
+          "about": "Add a typed parameter (key=value): true/false/null and numbers are converted, @file reads the value from a file, @- from stdin",
+          "args": [
+            {
+              "name": "key=value"
+            }
+          ]
+        },
+        "--header, -H": {
+          "about": "Add an HTTP request header (key: value)",
+          "args": [
+            {
+              "name": "key:value"
+            }
+          ]
+        },
+        "--method, -X": {
+          "about": "HTTP method to use (default GET, or POST when fields or --input are provided)",
+          "args": [
+            {
+              "name": "method"
+            }
+          ]
+        },
+        "--raw-field, -f": {
+          "about": "Add a string parameter (key=value)",
+          "args": [
+            {
+              "name": "key=value"
+            }
+          ]
+        },
+        "--include, -i": {
+          "about": "Include the HTTP response status and headers in the output"
+        },
+        "--token, -t": {
+          "about": "API token to authenticate with, instead of the logged-in user token",
+          "args": [
+            {
+              "name": "token"
+            }
+          ]
+        },
+        "--anonymous": {
+          "about": "Send the request without an authorization token"
+        },
+        "--api-version": {
+          "about": "API version to use (eg v2025-02-19)",
+          "args": [
+            {
+              "name": "version"
+            }
+          ]
+        },
+        "--global": {
+          "about": "Force the request to the global API host (api.sanity.io)"
+        },
+        "--input": {
+          "about": "Read the raw request body from a file (use \"-\" for stdin)",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--pretty": {
+          "about": "Colorize JSON output"
+        },
+        "--project-hosted": {
+          "about": "Force the request to the project API host (<projectId>.api.sanity.io)"
+        },
+        "--dataset, -d": {
+          "about": "Dataset for {dataset} placeholders (overrides CLI configuration)",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "--project, -p": {
+          "about": "Project ID for {projectId} placeholders and project-hosted APIs (overrides CLI configuration)",
+          "args": [
+            {
+              "name": "id"
+            }
+          ]
+        }
+      }
     },
     "assets": {
       "about": "Upload one image or file to a Sanity dataset, from a local path or a URL, and print the asset document as JSON"
@@ -16,13 +105,107 @@
       "about": "Local Blueprint and remote Stack management commands"
     },
     "codemod": {
-      "about": "Updates Sanity Studio codebase with a code modification script"
+      "about": "Updates Sanity Studio codebase with a code modification script",
+      "args": [
+        {
+          "name": "CODEMODNAME",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--dry": {
+          "about": "Dry run (no changes are made to files)"
+        },
+        "--extensions": {
+          "about": "Transform files with these file extensions (comma separated)",
+          "args": [
+            {
+              "name": "extensions",
+              "values": []
+            }
+          ]
+        },
+        "--no-verify": {
+          "about": "Skip verification steps before running codemod"
+        },
+        "--option": {
+          "about": "An answer for the codemod, as key=value, so it needs no prompt",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "context": {
       "about": "Manage Context knowledge bases and MCP endpoints"
     },
     "cors": {
-      "about": "Manage CORS origins for your project"
+      "about": "Manage CORS origins for your project",
+      "commands": {
+        "add": {
+          "about": "Allow a new origin to use your project API through CORS",
+          "options": {
+            "--yes, -y": {
+              "about": "Confirm risky wildcard origins without prompting"
+            },
+            "--credentials": {
+              "about": "Allow credentials (token/cookie) to be sent from this origin"
+            },
+            "--no-credentials": {
+              "about": "Disallow credentials (token/cookie) to be sent from this origin"
+            },
+            "--project, -p": {
+              "about": "Project ID to add CORS origin to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "args": [
+            {
+              "name": "origin",
+              "about": "The origin to allow",
+              "values": []
+            }
+          ]
+        },
+        "delete": {
+          "about": "Delete an existing CORS-origin from your project",
+          "args": [
+            {
+              "name": "ORIGIN",
+              "optional": true,
+              "about": "The origin to delete",
+              "values": []
+            }
+          ],
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to delete CORS origin from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "list": {
+          "about": "List all origins allowed to access the API for this project",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to list CORS origins for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "datasets": {
       "about": "Manage datasets in your project"
@@ -31,13 +214,279 @@
       "about": "Browse and search Sanity documentation"
     },
     "documents": {
-      "about": "Manage documents in a dataset"
+      "about": "Manage documents in a dataset",
+      "commands": {
+        "create": {
+          "about": "Create one or more documents",
+          "args": [
+            {
+              "name": "FILE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--id": {
+              "about": "Specify a document ID to use",
+              "args": [
+                {
+                  "name": "id",
+                  "values": []
+                }
+              ]
+            },
+            "--json5": {
+              "about": "Use JSON5 file type to allow a \"simplified\" version of JSON"
+            },
+            "--missing": {
+              "about": "On duplicate document IDs, don't modify the target document(s)"
+            },
+            "--replace": {
+              "about": "On duplicate document IDs, replace existing document with specified document(s)"
+            },
+            "--watch": {
+              "about": "Write the documents whenever the target file or buffer changes"
+            },
+            "--dataset, -d": {
+              "about": "Dataset to create document(s) in (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to create document(s) in (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a document by ID",
+          "args": [
+            {
+              "name": "IDS",
+              "optional": true,
+              "many": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--dataset, -d": {
+              "about": "Dataset to delete from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to delete from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get and print a document by ID",
+          "options": {
+            "--pretty": {
+              "about": "Colorize JSON output"
+            },
+            "--dataset, -d": {
+              "about": "Dataset to get document from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to get document from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "args": [
+            {
+              "name": "document_id",
+              "values": []
+            }
+          ]
+        },
+        "query": {
+          "about": "Query for documents",
+          "options": {
+            "--anonymous": {
+              "about": "Send the query without any authorization token"
+            },
+            "--api-version": {
+              "about": "API version to use (defaults to 2025-08-15)",
+              "args": [
+                {
+                  "name": "version",
+                  "values": []
+                }
+              ]
+            },
+            "--pretty": {
+              "about": "Colorize JSON output"
+            },
+            "--dataset, -d": {
+              "about": "Dataset to query (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to query (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "args": [
+            {
+              "name": "query",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "functions": {
       "about": "Sanity Function development and management commands"
     },
     "graphql": {
-      "about": "Manage GraphQL APIs for your project"
+      "about": "Manage GraphQL APIs for your project",
+      "commands": {
+        "deploy": {
+          "about": "Deploy a GraphQL API from the current Sanity schema",
+          "options": {
+            "--dataset, -d": {
+              "about": "Deploy API for the given dataset",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--api": {
+              "about": "Only deploy API with this ID (can be specified multiple times)",
+              "args": [
+                {}
+              ]
+            },
+            "--dry-run": {
+              "about": "Validate defined GraphQL APIs, check for breaking changes, skip deploy"
+            },
+            "--force": {
+              "about": "Deploy API without confirming breaking changes"
+            },
+            "--generation": {
+              "about": "API generation to deploy (defaults to \"gen3\") <options: gen1|gen2|gen3>",
+              "args": [
+                {
+                  "name": "option",
+                  "values": []
+                }
+              ]
+            },
+            "--non-null-document-fields": {
+              "about": "Use non-null document fields (_id, _type etc)"
+            },
+            "--playground": {
+              "about": "Enable GraphQL playground for easier debugging"
+            },
+            "--no-playground": {
+              "about": "Skip playground prompt (do not deploy a playground)"
+            },
+            "--tag": {
+              "about": "Deploy API(s) to given tag (defaults to \"default\")",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--with-union-cache": {
+              "about": "Cache union types (faster for schemas with many self-references)"
+            }
+          }
+        },
+        "list": {
+          "about": "Lists all the GraphQL endpoints deployed for this project",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to list GraphQL endpoints for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "undeploy": {
+          "about": "Remove a deployed GraphQL API",
+          "options": {
+            "--api": {
+              "about": "Undeploy API with this ID",
+              "args": [
+                {}
+              ]
+            },
+            "--force": {
+              "about": "(required) Skip confirmation prompt"
+            },
+            "--tag": {
+              "about": "[default: default] Tag to undeploy GraphQL API from",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to undeploy GraphQL API from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to undeploy GraphQL API from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "hooks": {
       "about": "Manage webhooks for your project"
@@ -61,7 +510,36 @@
       "about": "Manage your organizations"
     },
     "projects": {
-      "about": "Manage Sanity projects"
+      "about": "Manage Sanity projects",
+      "commands": {
+        "list": {
+          "about": "Lists projects connected to your user",
+          "options": {
+            "--order": {
+              "about": "[default: desc] Sort direction <options: asc|desc>",
+              "args": [
+                {
+                  "name": "option",
+                  "values": [],
+                  "choices": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              ]
+            },
+            "--sort": {
+              "about": "[default: created] Sort field <options: id|members|name|url|created>",
+              "args": [
+                {
+                  "name": "option",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "schemas": {
       "about": "Manage and validate schemas"
@@ -82,7 +560,91 @@
       "about": "Generate TypeScript types for schema and GROQ"
     },
     "users": {
-      "about": "Manage project users and invitations"
+      "about": "Manage project users and invitations",
+      "commands": {
+        "invite": {
+          "about": "Invite a new user to the project",
+          "args": [
+            {
+              "name": "EMAIL",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--role": {
+              "about": "(required) Role to invite the user as",
+              "args": [
+                {
+                  "name": "role",
+                  "values": []
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to invite user to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "list": {
+          "about": "List users of the project",
+          "options": {
+            "--invitations": {
+              "about": "Includes or excludes pending invitations"
+            },
+            "--no-invitations": {
+              "about": "Don't include pending invitations"
+            },
+            "--order": {
+              "about": "[default: asc] Sort output ascending/descending <options: asc|desc>",
+              "args": [
+                {
+                  "name": "option",
+                  "values": [],
+                  "choices": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              ]
+            },
+            "--robots": {
+              "about": "Includes or excludes robots (token users)"
+            },
+            "--no-robots": {
+              "about": "Don't include robots (token users)"
+            },
+            "--sort": {
+              "about": "[default: date] Sort users by specified column <options: id|name|role|date>",
+              "args": [
+                {
+                  "name": "option",
+                  "values": [],
+                  "choices": [
+                    "id",
+                    "name",
+                    "role",
+                    "date"
+                  ]
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to list users for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "workflows": {
       "about": "Deploy, inspect, and administer Workflows definitions and instances",
@@ -93,25 +655,152 @@
       }
     },
     "build": {
-      "about": "Build Sanity Studio into a static bundle"
+      "about": "Build Sanity Studio into a static bundle",
+      "args": [
+        {
+          "name": "OUTPUTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--yes, -y": {
+          "about": "Unattended mode, answers \"yes\" to any \"yes/no\" prompt and otherwise uses defaults"
+        },
+        "--auto-updates": {
+          "about": "Enable/disable auto updates of studio versions"
+        },
+        "--no-auto-updates": {},
+        "--minify": {
+          "about": "Enable/disable minifying of built bundles"
+        },
+        "--no-minify": {
+          "about": "Skip minifying built JavaScript (speeds up build, increases size of bundle)"
+        },
+        "--source-maps": {
+          "about": "Enable source maps for built bundles (increases size of bundle)"
+        },
+        "--no-source-maps": {},
+        "--stats": {
+          "about": "Show stats about the built bundles"
+        }
+      }
     },
     "debug": {
-      "about": "Print diagnostic info for troubleshooting"
+      "about": "Print diagnostic info for troubleshooting",
+      "options": {
+        "--secrets": {
+          "about": "Include API keys in output"
+        },
+        "--verbose": {
+          "about": "Show full error details including stack traces"
+        }
+      }
     },
     "deploy": {
       "about": "Builds and deploys Sanity Studio or application to Sanity hosting",
       "args": [
         {
-          "name": "source_dir",
+          "name": "SOURCEDIR",
           "optional": true
         }
-      ]
+      ],
+      "options": {
+        "--json, -j": {
+          "about": "Output the result as JSON"
+        },
+        "--yes, -y": {
+          "about": "Unattended mode, answers \"yes\" to any \"yes/no\" prompt and otherwise uses defaults"
+        },
+        "--auto-updates": {
+          "about": "Automatically update the studio to the latest version"
+        },
+        "--no-auto-updates": {},
+        "--build": {
+          "about": "Build the studio before deploying (use --no-build to deploy existing `dist/` output)"
+        },
+        "--no-build": {
+          "about": "Don't build the studio prior to deploy, instead deploying the version currently in `dist/`"
+        },
+        "--create": {
+          "about": "Create a new App SDK app, even if the organization has other apps"
+        },
+        "--dry-run": {
+          "about": "Report what would be deployed without uploading or creating anything"
+        },
+        "--external": {
+          "about": "Register an externally hosted studio"
+        },
+        "--minify": {
+          "about": "Minify built JavaScript (use --no-minify to skip for faster builds)"
+        },
+        "--no-minify": {
+          "about": "Skip minifying built JavaScript (speeds up build, increases size of bundle)"
+        },
+        "--schema-required": {
+          "about": "Fail if schema deployment fails"
+        },
+        "--source-maps": {
+          "about": "Enable source maps for built bundles (increases size of bundle)"
+        },
+        "--title": {
+          "about": "Title for a newly created application or studio",
+          "args": [
+            {}
+          ]
+        },
+        "--url": {
+          "about": "Studio URL for deployment",
+          "args": [
+            {}
+          ]
+        },
+        "--verbose": {
+          "about": "Enable verbose logging"
+        }
+      }
     },
     "dev": {
-      "about": "Start a local development server with live reloading"
+      "about": "Start a local development server with live reloading",
+      "options": {
+        "--json, -j": {
+          "about": "Output the result as JSON"
+        },
+        "--auto-updates": {
+          "about": "Automatically update Sanity Studio dependencies"
+        },
+        "--no-auto-updates": {},
+        "--host": {
+          "about": "Local network interface to listen on (default: localhost)",
+          "args": [
+            {}
+          ]
+        },
+        "--load-in-dashboard": {
+          "about": "Load the app/studio in the Sanity dashboard"
+        },
+        "--no-load-in-dashboard": {},
+        "--port": {
+          "about": "TCP port to start server on (default: 3333)",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "doctor": {
-      "about": "Run diagnostics on your Sanity project"
+      "about": "Run diagnostics on your Sanity project",
+      "args": [
+        {
+          "name": "CHECKS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--json, -j": {
+          "about": "Output results as JSON"
+        }
+      }
     },
     "exec": {
       "about": "Executes a script within the Sanity Studio context",
@@ -143,13 +832,13 @@
       "about": "Initialize a new Sanity Studio, project and/or app",
       "options": {
         "--project, -p": {
+          "about": "Project ID to use for the studio",
           "args": [
             {
               "name": "id",
               "values": []
             }
-          ],
-          "about": "Project ID to use for the studio"
+          ]
         },
         "--yes, -y": {
           "about": "Unattended mode, answers \"yes\" to any \"yes/no\" prompt and otherwise uses defaults"
@@ -162,44 +851,44 @@
           "about": "Skip the Studio initialization and only print the selected project ID and dataset name to stdout"
         },
         "--coupon": {
+          "about": "Optionally select a coupon for a new project (cannot be used with --project-plan)",
           "args": [
             {
               "name": "code",
               "values": []
             }
-          ],
-          "about": "Optionally select a coupon for a new project (cannot be used with --project-plan)"
+          ]
         },
         "--dashboard": {
           "about": "Set up the project to run in the Sanity Dashboard (beta)"
         },
         "--dataset": {
+          "about": "Dataset name for the studio",
           "args": [
             {
               "name": "name",
               "values": []
             }
-          ],
-          "about": "Dataset name for the studio"
+          ]
         },
         "--dataset-default": {
           "about": "Set up a project with a public dataset named \"production\""
         },
         "--env": {
+          "about": "Write environment variables to file",
           "args": [
             {
               "name": "filename"
             }
-          ],
-          "about": "Write environment variables to file"
+          ]
         },
         "--git": {
+          "about": "Specify a commit message for initial commit, or disable git init",
           "args": [
             {
               "name": "message"
             }
-          ],
-          "about": "Specify a commit message for initial commit, or disable git init"
+          ]
         },
         "--no-git": {},
         "--import-dataset": {
@@ -215,90 +904,90 @@
         },
         "--no-mcp": {},
         "--organization": {
+          "about": "Organization ID to use for the project (required for unattended project creation)",
           "args": [
             {
               "name": "id",
               "values": []
             }
-          ],
-          "about": "Organization ID to use for the project (required for unattended project creation)"
+          ]
         },
         "--output-path": {
+          "about": "Path to write studio project to",
           "args": [
             {
               "name": "path",
               "values": []
             }
-          ],
-          "about": "Path to write studio project to"
+          ]
         },
         "--overwrite-files": {
           "about": "Overwrite existing files"
         },
         "--no-overwrite-files": {},
         "--package-manager": {
+          "about": "Specify which package manager to use [allowed: npm, yarn, pnpm]",
           "args": [
             {
               "name": "manager"
             }
-          ],
-          "about": "Specify which package manager to use [allowed: npm, yarn, pnpm]"
+          ]
         },
         "--project-name": {
+          "about": "Create a new project with the given name",
           "args": [
             {
               "name": "name"
             }
-          ],
-          "about": "Create a new project with the given name"
+          ]
         },
         "--project-plan": {
+          "about": "Optionally select a plan for a new project",
           "args": [
             {
               "name": "name",
               "values": []
             }
-          ],
-          "about": "Optionally select a plan for a new project"
+          ]
         },
         "--provider": {
+          "about": "Login provider to use",
           "args": [
             {
               "name": "provider",
               "values": []
             }
-          ],
-          "about": "Login provider to use"
+          ]
         },
         "--skills": {
           "about": "Install Sanity agent skills globally for detected AI editors"
         },
         "--no-skills": {},
         "--template": {
+          "about": "Project template to use [default: \"clean\"]",
           "args": [
             {
               "name": "template",
               "values": []
             }
-          ],
-          "about": "Project template to use [default: \"clean\"]"
+          ]
         },
         "--typescript": {
           "about": "Enable TypeScript support"
         },
         "--no-typescript": {},
         "--visibility": {
+          "about": "Visibility mode for dataset",
           "args": [
             {
               "name": "mode",
+              "values": [],
               "choices": [
                 "public",
                 "private"
-              ],
-              "values": []
+              ]
             }
-          ],
-          "about": "Visibility mode for dataset"
+          ]
         },
         "--nextjs-add-config-files": {
           "about": "Add config files to Next.js project"
@@ -339,29 +1028,29 @@
         },
         "--no-open": {},
         "--provider": {
+          "about": "Log in using a provider ID (google, github, sanity, vercel)",
           "args": [
             {
               "name": "providerId"
             }
-          ],
-          "about": "Log in using a provider ID (google, github, sanity, vercel)"
+          ]
         },
         "--sso": {
+          "about": "Log in using Single Sign-On, using the given organization slug",
           "args": [
             {
               "name": "slug",
               "values": []
             }
-          ],
-          "about": "Log in using Single Sign-On, using the given organization slug"
+          ]
         },
         "--sso-provider": {
+          "about": "Select a specific SSO provider by name (use with --sso)",
           "args": [
             {
               "name": "name"
             }
-          ],
-          "about": "Select a specific SSO provider by name (use with --sso)"
+          ]
         }
       }
     },
@@ -402,16 +1091,16 @@
       ],
       "options": {
         "--host": {
+          "about": "Local network interface to listen on (default: localhost)",
           "args": [
             {}
-          ],
-          "about": "Local network interface to listen on (default: localhost)"
+          ]
         },
         "--port": {
+          "about": "TCP port to start server on (default: 3333)",
           "args": [
             {}
-          ],
-          "about": "TCP port to start server on (default: 3333)"
+          ]
         }
       }
     },
@@ -440,6 +1129,38 @@
     },
     "whoami": {
       "about": "Show the user or API token the CLI is authenticated as"
+    },
+    "dataset": {
+      "about": "Interact with datasets in your project"
+    },
+    "start": {
+      "about": "Starts a web server for the Content Studio",
+      "args": [
+        {
+          "name": "OUTPUTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--host": {
+          "about": "Local network interface to listen on (default: localhost)",
+          "args": [
+            {
+              "name": "host",
+              "values": []
+            }
+          ]
+        },
+        "--port": {
+          "about": "TCP port to start server on (default: 3333)",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        }
+      }
     }
   }
 }

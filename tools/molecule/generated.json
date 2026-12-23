@@ -1,4 +1,5 @@
 {
+  "about": "Molecule aids in the development and testing of Ansible roles",
   "name": "molecule",
   "checked": "26.12.0",
   "args": [
@@ -16,149 +17,55 @@
       "about": "Increase Ansible verbosity level"
     },
     "--base-config, -c": {
+      "about": "Path to a base config (can be specified multiple times)",
       "args": [
         {
           "name": "TEXT"
         }
-      ],
-      "about": "Path to a base config (can be specified multiple times)"
+      ]
     },
     "--env-file, -e": {
+      "about": "The file to read variables from when rendering molecule.yml",
       "args": [
         {
           "name": "TEXT"
         }
-      ],
-      "about": "The file to read variables from when rendering molecule.yml"
+      ]
     },
     "--version": {
       "about": "Show version information and exit"
     },
     "--help, -h": {
-      "about": "Show this message and exit"
+      "about": "Show this message and exit",
+      "inherited": true
     }
   },
   "commands": {
     "check": {
-      "about": "Use the provisioner to perform a Dry-Run (destroy"
-    },
-    "cleanup": {
-      "about": "Use the provisioner to cleanup any changes made to"
-    },
-    "converge": {
-      "about": "Use the provisioner to configure instances (dependency"
-    },
-    "create": {
-      "about": "Use the provisioner to start the instances"
-    },
-    "dependency": {
-      "about": "Manage the role's dependencies"
-    },
-    "destroy": {
-      "about": "Use the provisioner to destroy the instances"
-    },
-    "drivers": {
-      "about": "List drivers"
-    },
-    "idempotence": {
-      "about": "Use the provisioner to configure the instances"
-    },
-    "init": {
-      "about": "Initialize a new scenario"
-    },
-    "list": {
-      "about": "List status of instances"
-    },
-    "login": {
-      "about": "Log in to one instance"
-    },
-    "matrix": {
-      "about": "List matrix of steps used to test instances"
-    },
-    "prepare": {
-      "about": "Use the provisioner to prepare the instances into a"
-    },
-    "reset": {
-      "about": "Reset molecule temporary folders"
-    },
-    "side-effect": {
-      "about": "Use the provisioner to perform side effects to the role"
-    },
-    "syntax": {
-      "about": "Use the provisioner to syntax check the role"
-    },
-    "test": {
-      "args": [
-        {
-          "name": "ANSIBLE_ARGS",
-          "optional": true,
-          "many": true
-        }
-      ],
+      "about": "Use the provisioner to perform a Dry-Run (destroy",
       "options": {
         "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
           "args": [
             {
               "name": "TEXT",
               "values": []
             }
-          ],
-          "about": "Name of the scenario to target"
+          ]
         },
         "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
           "args": [
             {
               "name": "TEXT"
             }
-          ],
-          "about": "Name of the scenario to exclude from targeting"
+          ]
         },
         "--all, --no-all": {
           "about": "Target all scenarios"
         },
-        "--driver-name, -d": {
-          "args": [
-            {
-              "choices": [
-                "azure",
-                "default",
-                "openstack",
-                "docker",
-                "ec2",
-                "containers",
-                "gce",
-                "podman",
-                "vagrant"
-              ],
-              "name": "TEXT",
-              "values": []
-            }
-          ],
-          "about": "Name of driver to use"
-        },
-        "--platform-name, -p": {
-          "args": [
-            {
-              "name": "TEXT"
-            }
-          ],
-          "about": "Name of the platform to target only"
-        },
         "--command-borders, --no-command-borders": {
           "about": "Enable or disable borders around command output"
-        },
-        "--destroy": {
-          "args": [
-            {
-              "choices": [
-                "always",
-                "never"
-              ],
-              "name": "TEXT",
-              "values": []
-            }
-          ],
-          "about": "The destroy strategy used at the conclusion of a Molecule run"
         },
         "--parallel, --no-parallel": {
           "about": "DEPRECATED: Use --workers instead"
@@ -173,36 +80,34 @@
           "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
         },
         "--workers": {
+          "about": "EXPERIMENTAL: Number of concurrent worker processes",
           "args": [
             {
               "name": "TEXT"
             }
-          ],
-          "about": "EXPERIMENTAL: Number of concurrent worker processes"
-        },
-        "--help, -h": {
-          "about": "Show this message and exit"
+          ]
         }
-      },
-      "about": "Test (dependency, cleanup, destroy, syntax, create"
+      }
     },
-    "verify": {
+    "cleanup": {
+      "about": "Use the provisioner to cleanup any changes made to",
       "options": {
         "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
           "args": [
             {
-              "name": "TEXT"
+              "name": "TEXT",
+              "values": []
             }
-          ],
-          "about": "Name of the scenario to target"
+          ]
         },
         "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
           "args": [
             {
               "name": "TEXT"
             }
-          ],
-          "about": "Name of the scenario to exclude from targeting"
+          ]
         },
         "--all, --no-all": {
           "about": "Target all scenarios"
@@ -215,13 +120,655 @@
         },
         "--shared-state, --no-shared-state": {
           "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "converge": {
+      "about": "Use the provisioner to configure instances (dependency",
+      "args": [
+        {
+          "name": "ANSIBLE_ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
         },
-        "--help, -h": {
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "create": {
+      "about": "Use the provisioner to start the instances",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--driver-name, -d": {
+          "about": "Name of driver to use",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "default",
+                "openstack",
+                "docker",
+                "podman",
+                "vagrant",
+                "gce",
+                "ec2",
+                "azure",
+                "containers"
+              ]
+            }
+          ]
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "dependency": {
+      "about": "Manage the role's dependencies",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "destroy": {
+      "about": "Use the provisioner to destroy the instances",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--driver-name, -d": {
+          "about": "Name of driver to use",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "gce",
+                "ec2",
+                "azure",
+                "docker",
+                "podman",
+                "containers",
+                "vagrant",
+                "default",
+                "openstack"
+              ]
+            }
+          ]
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--parallel, --no-parallel": {
+          "about": "DEPRECATED: Use --workers instead"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--continue-on-failure, --no-continue-on-failure": {
+          "about": "EXPERIMENTAL: When using --workers, continue running remaining scenarios after a failure instead of stopping"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        },
+        "--workers": {
+          "about": "EXPERIMENTAL: Number of concurrent worker processes",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "drivers": {
+      "about": "List drivers",
+      "options": {
+        "--format, -f": {
+          "about": "Change output format",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "simple",
+                "plain"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "idempotence": {
+      "about": "Use the provisioner to configure the instances",
+      "args": [
+        {
+          "name": "ANSIBLE_ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "init": {
+      "about": "Initialize a new scenario",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "scenario": {
+          "about": "Initialize a new scenario for use with Molecule",
+          "args": [
+            {
+              "name": "SCENARIO_NAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit"
+            }
+          }
+        }
+      }
+    },
+    "list": {
+      "about": "List status of instances",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--format, -f": {
+          "about": "Change output format",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "simple",
+                "plain",
+                "yaml"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "login": {
+      "about": "Log in to one instance",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--host, -h": {
+          "about": "Host to access",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--help": {
           "about": "Show this message and exit"
         }
-      },
-      "about": "Run automated tests against instances"
+      }
+    },
+    "matrix": {
+      "about": "List matrix of steps used to test instances",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "prepare": {
+      "about": "Use the provisioner to prepare the instances into a",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--driver-name, -d": {
+          "about": "Name of driver to use",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "gce",
+                "default",
+                "azure",
+                "docker",
+                "podman",
+                "ec2",
+                "vagrant",
+                "openstack",
+                "containers"
+              ]
+            }
+          ]
+        },
+        "--force, --no-force": {
+          "about": "Enable or disable force mode"
+        },
+        "--format, -f": {
+          "about": "Change output format",
+          "args": [
+            {
+              "choices": [
+                "simple",
+                "plain"
+              ]
+            }
+          ]
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "reset": {
+      "about": "Reset molecule temporary folders",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        }
+      }
+    },
+    "side-effect": {
+      "about": "Use the provisioner to perform side effects to the role",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "syntax": {
+      "about": "Use the provisioner to syntax check the role",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
+    },
+    "test": {
+      "about": "Test (dependency, cleanup, destroy, syntax, create",
+      "args": [
+        {
+          "name": "ANSIBLE_ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--driver-name, -d": {
+          "about": "Name of driver to use",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "podman",
+                "containers",
+                "default",
+                "azure",
+                "openstack",
+                "vagrant",
+                "docker",
+                "ec2",
+                "gce"
+              ]
+            }
+          ]
+        },
+        "--platform-name, -p": {
+          "about": "Name of the platform to target only",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--destroy": {
+          "about": "The destroy strategy used at the conclusion of a Molecule run",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--parallel, --no-parallel": {
+          "about": "DEPRECATED: Use --workers instead"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--continue-on-failure, --no-continue-on-failure": {
+          "about": "EXPERIMENTAL: When using --workers, continue running remaining scenarios after a failure instead of stopping"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        },
+        "--workers": {
+          "about": "EXPERIMENTAL: Number of concurrent worker processes",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "verify": {
+      "about": "Run automated tests against instances",
+      "options": {
+        "--scenario-name, -s": {
+          "about": "Name of the scenario to target",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--exclude, -e": {
+          "about": "Name of the scenario to exclude from targeting",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--all, --no-all": {
+          "about": "Target all scenarios"
+        },
+        "--command-borders, --no-command-borders": {
+          "about": "Enable or disable borders around command output"
+        },
+        "--report, --no-report": {
+          "about": "Enable or disable end-of-run summary report"
+        },
+        "--shared-state, --no-shared-state": {
+          "about": "EXPERIMENTAL: Enable or disable sharing (some) state between scenarios"
+        }
+      }
     }
-  },
-  "about": "Molecule aids in the development and testing of Ansible roles"
+  }
 }

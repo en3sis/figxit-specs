@@ -1,9 +1,11 @@
 {
+  "about": "Pre-commit",
   "name": "pre-commit",
   "checked": "4.7.0",
   "options": {
     "--help, -h": {
-      "about": "Show this help message and exit"
+      "about": "Show this help message and exit",
+      "inherited": true
     },
     "--version, -V": {
       "about": "Show program's version number and exit"
@@ -11,31 +13,447 @@
   },
   "commands": {
     "autoupdate": {
-      "about": "Auto-update pre-commit config to the latest repos' versions"
+      "about": "Auto-update pre-commit config to the latest repos' versions",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--bleeding-edge": {
+          "about": "Update to the bleeding edge of `HEAD` instead of the latest tagged version (the default behavior)"
+        },
+        "--freeze": {
+          "about": "Store \"frozen\" hashes in `rev` instead of tag names"
+        },
+        "--repo": {
+          "about": "Only update this repository -- may be specified multiple times",
+          "args": [
+            {
+              "name": "REPO",
+              "values": []
+            }
+          ]
+        },
+        "--jobs, -j": {
+          "about": "Number of threads to use",
+          "args": [
+            {
+              "name": "JOBS"
+            }
+          ]
+        }
+      }
     },
     "clean": {
-      "about": "Clean out pre-commit files"
+      "about": "Clean out pre-commit files",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        }
+      }
     },
     "gc": {
-      "about": "Clean unused cached repos"
+      "about": "Clean unused cached repos",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        }
+      }
     },
     "hazmat": {
-      "about": "Composable tools for rare use in hook `entry`"
+      "about": "Composable tools for rare use in hook `entry`",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output"
+        }
+      },
+      "commands": {
+        "cd": {
+          "about": "Cd to a subdir and run the command",
+          "commands": {
+            "subdir": {
+              "about": "Hazmat entry must end with `--`"
+            }
+          }
+        },
+        "ignore-exit-code": {
+          "about": "Run the command but ignore the exit code"
+        },
+        "n1": {
+          "about": "Run the command once per filename"
+        }
+      }
     },
     "init-templatedir": {
-      "about": "Install hook script in a directory intended for use with `git config init.templateDir`"
+      "about": "Install hook script in a directory intended for use with `git config init.templateDir`",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--no-allow-missing-config": {
+          "about": "Assume cloned repos should have a `pre-commit` config"
+        },
+        "--hook-type, -t": {
+          "about": "{commit-msg,post-checkout,post-commit,post-merge,post-rewrite,pre-commit,pre-merge-commit,pre-push,pre-rebase,prepare-commit-msg}",
+          "args": [
+            {
+              "name": "HOOK_TYPE",
+              "values": [],
+              "choices": [
+                "pre-commit",
+                "pre-merge-commit",
+                "pre-push",
+                "prepare-commit-msg",
+                "commit-msg",
+                "post-commit",
+                "post-checkout",
+                "post-merge",
+                "post-rewrite"
+              ]
+            }
+          ]
+        }
+      }
     },
     "install": {
-      "about": "Install the pre-commit script"
+      "about": "Install the pre-commit script",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--overwrite, -f": {
+          "about": "Overwrite existing hooks / remove migration mode"
+        },
+        "--install-hooks": {
+          "about": "Whether to install hook environments for all environments in the config file"
+        },
+        "--hook-type, -t": {
+          "about": "{commit-msg,post-checkout,post-commit,post-merge,post-rewrite,pre-commit,pre-merge-commit,pre-push,pre-rebase,prepare-commit-msg}",
+          "args": [
+            {
+              "name": "HOOK_TYPE",
+              "values": [],
+              "choices": [
+                "pre-commit",
+                "pre-merge-commit",
+                "pre-push",
+                "prepare-commit-msg",
+                "commit-msg",
+                "post-commit",
+                "post-checkout",
+                "post-merge",
+                "post-rewrite"
+              ]
+            }
+          ]
+        },
+        "--allow-missing-config": {
+          "about": "Whether to allow a missing `pre-commit` configuration file or exit with a failure code"
+        }
+      }
     },
     "install-hooks": {
-      "about": "Install hook environments for all environments in the config file"
+      "about": "Install hook environments for all environments in the config file",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output"
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        }
+      }
     },
     "migrate-config": {
-      "about": "Migrate list configuration to new map configuration"
+      "about": "Migrate list configuration to new map configuration",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        }
+      }
     },
     "run": {
       "about": "Run hooks",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--verbose, -v": {},
+        "--all-files, -a": {
+          "about": "Run on all the files in the repo"
+        },
+        "--files": {
+          "about": "[FILES ...] Specific filenames to run hooks on",
+          "args": [
+            {
+              "name": "FILES",
+              "many": true
+            }
+          ]
+        },
+        "--show-diff-on-failure": {
+          "about": "When hooks fail, run `git diff` directly afterward"
+        },
+        "--fail-fast": {
+          "about": "Stop after the first failing hook"
+        },
+        "--hook-stage": {
+          "about": "{commit-msg,post-checkout,post-commit,post-merge,post-rewrite,pre-commit,pre-merge-commit,pre-push,pre-rebase,prepare-commit-msg,manual} The…",
+          "args": [
+            {
+              "values": [],
+              "choices": [
+                "pre-commit",
+                "pre-merge-commit",
+                "pre-push",
+                "prepare-commit-msg",
+                "commit-msg",
+                "post-commit",
+                "post-checkout",
+                "post-merge",
+                "post-rewrite"
+              ]
+            }
+          ]
+        },
+        "--remote-branch": {
+          "about": "Remote branch ref used by `git push`",
+          "args": [
+            {
+              "name": "REMOTE_BRANCH"
+            }
+          ]
+        },
+        "--local-branch": {
+          "about": "Local branch ref used by `git push`",
+          "args": [
+            {
+              "name": "LOCAL_BRANCH"
+            }
+          ]
+        },
+        "--from-ref, --source, -s": {
+          "about": "(for usage with `--to-ref`) -- this option represents the original ref in a `from_ref...to_ref` diff expression",
+          "args": [
+            {
+              "name": "FROM_REF"
+            }
+          ]
+        },
+        "--to-ref, --origin, -o": {
+          "about": "(for usage with `--from-ref`) -- this option represents the destination ref in a `from_ref...to_ref` diff expression",
+          "args": [
+            {
+              "name": "TO_REF"
+            }
+          ]
+        },
+        "--pre-rebase-upstream": {
+          "about": "The upstream from which the series was forked",
+          "args": [
+            {
+              "name": "PRE_REBASE_UPSTREAM"
+            }
+          ]
+        },
+        "--pre-rebase-branch": {
+          "about": "The branch being rebased, and is not set when rebasing the current branch",
+          "args": [
+            {
+              "name": "PRE_REBASE_BRANCH"
+            }
+          ]
+        },
+        "--commit-msg-filename": {
+          "about": "Filename to check when running during `commit-msg`",
+          "args": [
+            {
+              "name": "COMMIT_MSG_FILENAME",
+              "values": []
+            }
+          ]
+        },
+        "--prepare-commit-message-source": {
+          "about": "Source of the commit message (typically the second argument to .git/hooks/prepare-commit-msg)",
+          "args": [
+            {
+              "name": "PREPARE_COMMIT_MESSAGE_SOURCE"
+            }
+          ]
+        },
+        "--commit-object-name": {
+          "about": "Commit object name (typically the third argument to .git/hooks/prepare-commit-msg)",
+          "args": [
+            {
+              "name": "COMMIT_OBJECT_NAME"
+            }
+          ]
+        },
+        "--remote-name": {
+          "about": "Remote name used by `git push`",
+          "args": [
+            {
+              "name": "REMOTE_NAME"
+            }
+          ]
+        },
+        "--remote-url": {
+          "about": "Remote url used by `git push`",
+          "args": [
+            {
+              "name": "REMOTE_URL",
+              "values": []
+            }
+          ]
+        },
+        "--checkout-type": {
+          "about": "Indicates whether the checkout was a branch checkout (changing branches, flag=1) or a file checkout (retrieving a file from the index,…",
+          "args": [
+            {
+              "name": "CHECKOUT_TYPE",
+              "values": []
+            }
+          ]
+        },
+        "--is-squash-merge": {
+          "about": "During a post-merge hook, indicates whether the merge was a squash merge",
+          "args": [
+            {
+              "name": "IS_SQUASH_MERGE",
+              "values": []
+            }
+          ]
+        },
+        "--rewrite-command": {
+          "about": "During a post-rewrite hook, specifies the command that invoked the rewrite",
+          "args": [
+            {
+              "name": "REWRITE_COMMAND",
+              "values": []
+            }
+          ]
+        }
+      },
       "args": [
         {
           "name": "hook",
@@ -45,10 +463,214 @@
       ]
     },
     "sample-config": {
-      "about": "Produce a sample .pre-commit-config.yaml file"
+      "about": "Produce a sample .pre-commit-config.yaml file",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        }
+      }
     },
     "try-repo": {
       "about": "Try the hooks in a repository, useful for developing new hooks",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--ref, --rev": {
+          "about": "Manually select a rev to run against, otherwise the `HEAD` revision will be used",
+          "args": [
+            {
+              "name": "REF",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {},
+        "--all-files, -a": {
+          "about": "Run on all the files in the repo"
+        },
+        "--files": {
+          "about": "[FILES ...] Specific filenames to run hooks on",
+          "args": [
+            {
+              "name": "FILES",
+              "many": true
+            }
+          ]
+        },
+        "--show-diff-on-failure": {
+          "about": "When hooks fail, run `git diff` directly afterward"
+        },
+        "--fail-fast": {
+          "about": "Stop after the first failing hook"
+        },
+        "--hook-stage": {
+          "about": "{commit-msg,post-checkout,post-commit,post-merge,post-rewrite,pre-commit,pre-merge-commit,pre-push,pre-rebase,prepare-commit-msg,manual} The…",
+          "args": [
+            {
+              "values": [],
+              "choices": [
+                "pre-commit",
+                "pre-merge-commit",
+                "pre-push",
+                "prepare-commit-msg",
+                "commit-msg",
+                "post-commit",
+                "post-checkout",
+                "post-merge",
+                "post-rewrite"
+              ]
+            }
+          ]
+        },
+        "--remote-branch": {
+          "about": "Remote branch ref used by `git push`",
+          "args": [
+            {
+              "name": "REMOTE_BRANCH"
+            }
+          ]
+        },
+        "--local-branch": {
+          "about": "Local branch ref used by `git push`",
+          "args": [
+            {
+              "name": "LOCAL_BRANCH"
+            }
+          ]
+        },
+        "--from-ref, --source, -s": {
+          "about": "(for usage with `--to-ref`) -- this option represents the original ref in a `from_ref...to_ref` diff expression",
+          "args": [
+            {
+              "name": "FROM_REF"
+            }
+          ]
+        },
+        "--to-ref, --origin, -o": {
+          "about": "(for usage with `--from-ref`) -- this option represents the destination ref in a `from_ref...to_ref` diff expression",
+          "args": [
+            {
+              "name": "TO_REF"
+            }
+          ]
+        },
+        "--pre-rebase-upstream": {
+          "about": "The upstream from which the series was forked",
+          "args": [
+            {
+              "name": "PRE_REBASE_UPSTREAM"
+            }
+          ]
+        },
+        "--pre-rebase-branch": {
+          "about": "The branch being rebased, and is not set when rebasing the current branch",
+          "args": [
+            {
+              "name": "PRE_REBASE_BRANCH"
+            }
+          ]
+        },
+        "--commit-msg-filename": {
+          "about": "Filename to check when running during `commit-msg`",
+          "args": [
+            {
+              "name": "COMMIT_MSG_FILENAME",
+              "values": []
+            }
+          ]
+        },
+        "--prepare-commit-message-source": {
+          "about": "Source of the commit message (typically the second argument to .git/hooks/prepare-commit-msg)",
+          "args": [
+            {
+              "name": "PREPARE_COMMIT_MESSAGE_SOURCE"
+            }
+          ]
+        },
+        "--commit-object-name": {
+          "about": "Commit object name (typically the third argument to .git/hooks/prepare-commit-msg)",
+          "args": [
+            {
+              "name": "COMMIT_OBJECT_NAME"
+            }
+          ]
+        },
+        "--remote-name": {
+          "about": "Remote name used by `git push`",
+          "args": [
+            {
+              "name": "REMOTE_NAME"
+            }
+          ]
+        },
+        "--remote-url": {
+          "about": "Remote url used by `git push`",
+          "args": [
+            {
+              "name": "REMOTE_URL",
+              "values": []
+            }
+          ]
+        },
+        "--checkout-type": {
+          "about": "Indicates whether the checkout was a branch checkout (changing branches, flag=1) or a file checkout (retrieving a file from the index,…",
+          "args": [
+            {
+              "name": "CHECKOUT_TYPE",
+              "values": []
+            }
+          ]
+        },
+        "--is-squash-merge": {
+          "about": "During a post-merge hook, indicates whether the merge was a squash merge",
+          "args": [
+            {
+              "name": "IS_SQUASH_MERGE",
+              "values": []
+            }
+          ]
+        },
+        "--rewrite-command": {
+          "about": "During a post-rewrite hook, specifies the command that invoked the rewrite",
+          "args": [
+            {
+              "name": "REWRITE_COMMAND",
+              "values": []
+            }
+          ]
+        }
+      },
       "args": [
         {
           "name": "repo",
@@ -63,13 +685,81 @@
       ]
     },
     "uninstall": {
-      "about": "Uninstall the pre-commit script"
+      "about": "Uninstall the pre-commit script",
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output",
+          "args": [
+            {
+              "name": "color",
+              "values": [],
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--hook-type, -t": {
+          "about": "{commit-msg,post-checkout,post-commit,post-merge,post-rewrite,pre-commit,pre-merge-commit,pre-push,pre-rebase,prepare-commit-msg}",
+          "args": [
+            {
+              "name": "HOOK_TYPE",
+              "values": [],
+              "choices": [
+                "pre-commit",
+                "pre-merge-commit",
+                "pre-push",
+                "prepare-commit-msg",
+                "commit-msg",
+                "post-commit",
+                "post-checkout",
+                "post-merge",
+                "post-rewrite"
+              ]
+            }
+          ]
+        }
+      }
     },
     "validate-config": {
-      "about": "Validate .pre-commit-config.yaml files"
+      "about": "Validate .pre-commit-config.yaml files",
+      "args": [
+        {
+          "name": "filenames",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output"
+        }
+      }
     },
     "validate-manifest": {
-      "about": "Validate .pre-commit-hooks.yaml files"
+      "about": "Validate .pre-commit-hooks.yaml files",
+      "args": [
+        {
+          "name": "filenames",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output"
+        }
+      }
     },
     "help": {
       "about": "Show help for a specific command",
@@ -82,12 +772,12 @@
           "args": [
             {
               "name": "color",
+              "values": [],
               "choices": [
                 "auto",
                 "always",
                 "never"
-              ],
-              "values": []
+              ]
             }
           ]
         },
@@ -101,9 +791,42 @@
         }
       }
     },
-    "hook-impl": {}
+    "hook-impl": {
+      "args": [
+        {
+          "name": "HOOK_TYPE"
+        }
+      ],
+      "options": {
+        "--color": {
+          "about": "{auto,always,never} Whether to use color in output"
+        },
+        "--config, -c": {
+          "about": "Path to alternate config file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        },
+        "--hook-type": {
+          "args": [
+            {
+              "name": "HOOK_TYPE"
+            }
+          ]
+        },
+        "--hook-dir": {
+          "args": [
+            {
+              "name": "HOOK_DIR"
+            }
+          ]
+        },
+        "--skip-on-missing-config": {}
+      }
+    }
   },
-  "about": "Pre-commit",
   "args": [
     {
       "values": []

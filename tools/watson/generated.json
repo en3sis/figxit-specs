@@ -1,4 +1,5 @@
 {
+  "about": "A wonderful CLI to track your time",
   "name": "watson",
   "checked": "3.0.2",
   "args": [
@@ -16,18 +17,101 @@
       "about": "(Don't) color output"
     },
     "--help": {
-      "about": "Show this message and exit"
+      "about": "Show this message and exit",
+      "inherited": true
     }
   },
   "commands": {
     "add": {
       "about": "Add time to a project with tag(s) that was not tracked live",
       "args": [
-        {}
-      ]
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--from, -f": {
+          "about": "Date and time of start of tracked activity",
+          "args": [
+            {
+              "name": "DATETIME",
+              "about": "The start time. Ex: 2022-03-04 12:00:00",
+              "values": []
+            }
+          ]
+        },
+        "--to, -t": {
+          "about": "Date and time of end of tracked activity",
+          "args": [
+            {
+              "name": "DATETIME",
+              "about": "The start time. Ex: 2022-03-04 12:00:00",
+              "values": []
+            }
+          ]
+        },
+        "--confirm-new-project, -c": {
+          "about": "Confirm addition of new project"
+        },
+        "--confirm-new-tag, -b": {
+          "about": "Confirm creation of new tag"
+        }
+      }
     },
     "aggregate": {
-      "about": "Display a report of the time spent on each project"
+      "about": "Display a report of the time spent on each project",
+      "options": {
+        "--current, --no-current, -c, -C": {
+          "about": "(Don't) include currently running frame in report"
+        },
+        "--from, -f": {
+          "about": "The date from when the report should start",
+          "args": [
+            {
+              "name": "DATETIME",
+              "about": "The start time. Ex: 2022-03-04 12:00:00",
+              "values": []
+            }
+          ]
+        },
+        "--to, -t": {
+          "about": "The date at which the report should stop (inclusive)",
+          "args": [
+            {
+              "name": "DATETIME",
+              "about": "The start time. Ex: 2022-03-04 12:00:00",
+              "values": []
+            }
+          ]
+        },
+        "--project, -p": {
+          "about": "Reports activity only for the given project",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--tag, -T": {
+          "about": "Reports activity only for frames containing the given tag",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--json, -j": {
+          "about": "Format output in JSON instead of plain text"
+        },
+        "--csv, -s": {
+          "about": "Format output in CSV instead of plain text"
+        },
+        "--pager, --no-pager, -g, -G": {
+          "about": "(Don't) view output through a pager"
+        }
+      }
     },
     "cancel": {
       "about": "Cancel the last call to the start command"
@@ -37,6 +121,7 @@
       "args": [
         {
           "name": "SECTION.OPTION",
+          "values": [],
           "choices": [
             {
               "name": "backend.url",
@@ -90,23 +175,36 @@
               "name": "options.week_start",
               "about": "Globally configure which day corresponds to the start of a week. Allowable values are monday, tuesday, wednesday, thursday, friday, saturday, and sunday"
             }
-          ],
-          "values": []
+          ]
         },
         {
           "name": "VALUE",
           "optional": true,
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--edit, -e": {
+          "about": "Edit the configuration file with an editor"
+        }
+      }
     },
     "edit": {
       "about": "Edit a frame",
       "args": [
         {
-          "name": "FRAME ID"
+          "name": "ID",
+          "optional": true
         }
-      ]
+      ],
+      "options": {
+        "--confirm-new-project, -c": {
+          "about": "Confirm addition of new project"
+        },
+        "--confirm-new-tag, -b": {
+          "about": "Confirm creation of new tag"
+        }
+      }
     },
     "frames": {
       "about": "Display the list of all frame IDs"
@@ -121,7 +219,92 @@
       ]
     },
     "log": {
-      "about": "Display each recorded session during the given timespan"
+      "about": "Display each recorded session during the given timespan",
+      "options": {
+        "--current, --no-current, -c, -C": {
+          "about": "(Don't) include currently running frame in output"
+        },
+        "--reverse, --no-reverse, -r, -R": {
+          "about": "(Don't) reverse the order of the days in output"
+        },
+        "--from, -f": {
+          "about": "The date from when the log should start",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        },
+        "--to, -t": {
+          "about": "The date at which the log should stop (inclusive)",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        },
+        "--year, -y": {
+          "about": "Reports activity for the current year"
+        },
+        "--month, -m": {
+          "about": "Reports activity for the current month"
+        },
+        "--luna, -l": {
+          "about": "Reports activity for the current moon cycle"
+        },
+        "--week, -w": {
+          "about": "Reports activity for the current week"
+        },
+        "--day, -d": {
+          "about": "Reports activity for the current day"
+        },
+        "--all, -a": {
+          "about": "Reports all activities"
+        },
+        "--project, -p": {
+          "about": "Logs activity only for the given project",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--tag, -T": {
+          "about": "Logs activity only for frames containing the given tag",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--ignore-project": {
+          "about": "Logs activity for all projects but the given ones",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--ignore-tag": {
+          "about": "Logs activity for all tags but the given ones",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--json, -j": {
+          "about": "Format output in JSON instead of plain text"
+        },
+        "--csv, -s": {
+          "about": "Format output in CSV instead of plain text"
+        },
+        "--pager, --no-pager, -g, -G": {
+          "about": "(Don't) view output through a pager"
+        }
+      }
     },
     "merge": {
       "about": "Perform a merge of the existing frames with a conflicting",
@@ -130,7 +313,12 @@
           "name": "FRAMES_WITH_CONFLICT",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "If specified, then the merge will automatically be performed"
+        }
+      }
     },
     "projects": {
       "about": "Display the list of all the existing projects"
@@ -141,19 +329,24 @@
         {
           "name": "ID"
         }
-      ]
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Don't ask for confirmation"
+        }
+      }
     },
     "rename": {
       "about": "Rename a project or tag",
       "args": [
         {
-          "name": "type",
+          "name": "TYPE",
           "about": "Project or tag",
+          "values": [],
           "choices": [
             "project",
             "tag"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "OLD_NAME"
@@ -165,31 +358,173 @@
       ]
     },
     "report": {
-      "about": "Display a report of the time spent on each project"
+      "about": "Display a report of the time spent on each project",
+      "options": {
+        "--current, --no-current, -c, -C": {
+          "about": "(Don't) include currently running frame in report"
+        },
+        "--from, -f": {
+          "about": "The date from when the report should start",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        },
+        "--to, -t": {
+          "about": "The date at which the report should stop (inclusive)",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        },
+        "--year, -y": {
+          "about": "Reports activity for the current year"
+        },
+        "--month, -m": {
+          "about": "Reports activity for the current month"
+        },
+        "--luna, -l": {
+          "about": "Reports activity for the current moon cycle"
+        },
+        "--week, -w": {
+          "about": "Reports activity for the current week"
+        },
+        "--day, -d": {
+          "about": "Reports activity for the current day"
+        },
+        "--all, -a": {
+          "about": "Reports all activities"
+        },
+        "--project, -p": {
+          "about": "Reports activity only for the given project",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--tag, -T": {
+          "about": "Reports activity only for frames containing the given tag",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--ignore-project": {
+          "about": "Reports activity for all projects but the given ones",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--ignore-tag": {
+          "about": "Reports activity for all tags but the given ones",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--json, -j": {
+          "about": "Format output in JSON instead of plain text"
+        },
+        "--csv, -s": {
+          "about": "Format output in CSV instead of plain text"
+        },
+        "--pager, --no-pager, -g, -G": {
+          "about": "(Don't) view output through a pager"
+        }
+      }
     },
     "restart": {
       "about": "Restart monitoring time for a previously stopped project",
       "args": [
         {
-          "name": "FRAME",
+          "name": "ID",
           "optional": true
         }
-      ]
+      ],
+      "options": {
+        "--at": {
+          "about": "Start frame at this time",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        },
+        "--gap, --no-gap, -g, -G": {
+          "about": "(Don't) leave gap between end time of previous project and start time of the current"
+        },
+        "--stop, --no-stop, -s, -S": {
+          "about": "(Don't) stop an already running project"
+        }
+      }
     },
     "start": {
       "about": "Start monitoring time for the given project",
       "args": [
         {
           "name": "ARGS",
+          "optional": true,
           "many": true
         }
-      ]
+      ],
+      "options": {
+        "--at": {
+          "about": "Start frame at this time",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        },
+        "--gap, --no-gap, -g, -G": {
+          "about": "(Don't) leave gap between end time of previous project and start time of the current"
+        },
+        "--confirm-new-project, -c": {
+          "about": "Confirm addition of new project"
+        },
+        "--confirm-new-tag, -b": {
+          "about": "Confirm creation of new tag"
+        }
+      }
     },
     "status": {
-      "about": "Display when the current project was started and the time"
+      "about": "Display when the current project was started and the time",
+      "options": {
+        "--project, -p": {
+          "about": "Only output project"
+        },
+        "--tags, -t": {
+          "about": "Only show tags"
+        },
+        "--elapsed, -e": {
+          "about": "Only show time elapsed"
+        }
+      }
     },
     "stop": {
-      "about": "Stop monitoring time for the current project"
+      "about": "Stop monitoring time for the current project",
+      "options": {
+        "--at": {
+          "about": "Stop frame at this time",
+          "args": [
+            {
+              "name": "DATETIME",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "sync": {
       "about": "Get the frames from the server and push the new ones"
@@ -197,6 +532,5 @@
     "tags": {
       "about": "Display the list of all the tags"
     }
-  },
-  "about": "A wonderful CLI to track your time"
+  }
 }

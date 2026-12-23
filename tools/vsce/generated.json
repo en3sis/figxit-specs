@@ -1,62 +1,525 @@
 {
+  "about": "VS Code Extensions Manager",
   "name": "vsce",
   "checked": "4.1.1",
-  "about": "VS Code Extensions Manager",
   "options": {
     "--version, -V": {
       "about": "Output the version number"
     },
     "--help, -h": {
-      "about": "Display help for command"
+      "about": "Display help for command",
+      "inherited": true
     }
   },
   "commands": {
     "ls": {
-      "about": "Lists all the files that will be published/packaged"
+      "about": "Lists all the files that will be published/packaged",
+      "options": {
+        "--tree": {
+          "about": "Prints the files in a tree format"
+        },
+        "--yarn": {
+          "about": "Use yarn instead of npm (default inferred from presence of yarn.lock or .yarnrc)"
+        },
+        "--no-yarn": {
+          "about": "Use npm instead of yarn (default inferred from absence of yarn.lock or .yarnrc)"
+        },
+        "--packagedDependencies": {
+          "about": "Select packages that should be published only (includes dependencies)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--ignoreFile": {
+          "about": "Indicate alternative .vscodeignore",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--dependencies": {
+          "about": "Enable dependency detection via npm or yarn"
+        },
+        "--no-dependencies": {
+          "about": "Disable dependency detection via npm or yarn"
+        },
+        "--readme-path": {
+          "about": "Path to README file (defaults to README.md)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--follow-symlinks": {
+          "about": "Recurse into symlinked directories instead of treating them as files"
+        }
+      }
     },
     "package, pack": {
-      "about": "Packages an extension"
+      "about": "Packages an extension",
+      "options": {
+        "--out, -o": {
+          "about": "Output .vsix extension file to <path> location (defaults to <name>-<version>.vsix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--target, -t": {
+          "about": "Target architecture",
+          "args": [
+            {
+              "name": "target",
+              "values": [],
+              "choices": [
+                "win32-x64",
+                "win32-arm64",
+                "linux-x64",
+                "linux-arm64",
+                "linux-armhf",
+                "darwin-x64",
+                "darwin-arm64",
+                "alpine-x64",
+                "alpine-arm64",
+                "web"
+              ]
+            }
+          ]
+        },
+        "--ignore-other-target-folders": {
+          "about": "Ignore other target folders"
+        },
+        "--readme-path": {
+          "about": "Path to README file (defaults to README.md)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--changelog-path": {
+          "about": "Path to CHANGELOG file (defaults to CHANGELOG.md)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--message, -m": {
+          "about": "Commit message used when calling `npm version`",
+          "args": [
+            {
+              "name": "commit message",
+              "values": []
+            }
+          ]
+        },
+        "--no-git-tag-version": {
+          "about": "Do not create a version commit and tag when calling `npm version`"
+        },
+        "--no-update-package-json": {
+          "about": "Do not update `package.json`"
+        },
+        "--githubBranch": {
+          "about": "The GitHub branch used to infer relative links in README.md",
+          "args": [
+            {
+              "name": "branch"
+            }
+          ]
+        },
+        "--gitlabBranch": {
+          "about": "The GitLab branch used to infer relative links in README.md",
+          "args": [
+            {
+              "name": "branch"
+            }
+          ]
+        },
+        "--no-rewrite-relative-links": {
+          "about": "Skip rewriting relative links"
+        },
+        "--baseContentUrl": {
+          "about": "Prepend all relative links in README.md with the specified URL",
+          "args": [
+            {
+              "name": "url",
+              "values": []
+            }
+          ]
+        },
+        "--baseImagesUrl": {
+          "about": "Prepend all relative image links in README.md with the specified URL",
+          "args": [
+            {
+              "name": "url",
+              "values": []
+            }
+          ]
+        },
+        "--yarn": {
+          "about": "Use yarn instead of npm (default inferred from presence of yarn.lock or .yarnrc)"
+        },
+        "--no-yarn": {
+          "about": "Use npm instead of yarn (default inferred from absence of yarn.lock or .yarnrc)"
+        },
+        "--ignoreFile": {
+          "about": "Indicate alternative .vscodeignore",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--no-gitHubIssueLinking": {
+          "about": "Disable automatic expansion of GitHub-style issue syntax into links"
+        },
+        "--no-gitLabIssueLinking": {
+          "about": "Disable automatic expansion of GitLab-style issue syntax into links"
+        },
+        "--dependencies": {
+          "about": "Enable dependency detection via npm or yarn"
+        },
+        "--no-dependencies": {
+          "about": "Disable dependency detection via npm or yarn"
+        },
+        "--pre-release": {
+          "about": "Mark this package as a pre-release"
+        },
+        "--allow-star-activation": {
+          "about": "Allow using * in activation events"
+        },
+        "--allow-missing-repository": {
+          "about": "Allow missing a repository URL in package.json"
+        },
+        "--allow-unused-files-pattern": {
+          "about": "Allow include patterns for the files field in package.json that does not match any file"
+        },
+        "--allow-package-secrets": {
+          "about": "Allow packaging specific secrets",
+          "args": [
+            {
+              "name": "secrets..."
+            }
+          ]
+        },
+        "--allow-package-all-secrets": {
+          "about": "Allow to package all kinds of secrets"
+        },
+        "--allow-package-env-file": {
+          "about": "Allow packaging .env files"
+        },
+        "--skip-license": {
+          "about": "Allow packaging without license file"
+        },
+        "--sign-tool": {
+          "about": "Path to the VSIX signing tool",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--follow-symlinks": {
+          "about": "Recurse into symlinked directories instead of treating them as files"
+        }
+      }
     },
     "publish": {
-      "about": "Publishes an extension"
+      "about": "Publishes an extension",
+      "options": {
+        "--pat, -p": {
+          "about": "Personal Access Token (defaults to VSCE_PAT environment variable)",
+          "args": [
+            {
+              "name": "token",
+              "values": []
+            }
+          ]
+        },
+        "--azure-credential": {
+          "about": "Use Microsoft Entra ID for authentication"
+        },
+        "--oidc": {
+          "about": "Use OpenID Connect trusted publishing for authentication"
+        },
+        "--target, -t": {
+          "about": "Target architectures",
+          "args": [
+            {
+              "name": "target",
+              "values": [],
+              "choices": [
+                "win32-x64",
+                "win32-arm64",
+                "linux-x64",
+                "linux-arm64",
+                "linux-armhf",
+                "darwin-x64",
+                "darwin-arm64",
+                "alpine-x64",
+                "alpine-arm64",
+                "web"
+              ]
+            }
+          ]
+        },
+        "--ignore-other-target-folders": {
+          "about": "Ignore other target folders"
+        },
+        "--readme-path": {
+          "about": "Path to README file (defaults to README.md)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--changelog-path": {
+          "about": "Path to CHANGELOG file (defaults to CHANGELOG.md)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--message, -m": {
+          "about": "Commit message used when calling `npm version`",
+          "args": [
+            {
+              "name": "commit message",
+              "values": []
+            }
+          ]
+        },
+        "--no-git-tag-version": {
+          "about": "Do not create a version commit and tag when calling `npm version`"
+        },
+        "--no-update-package-json": {
+          "about": "Do not update `package.json`"
+        },
+        "--packagePath, -i": {
+          "about": "Publish the provided VSIX packages",
+          "args": [
+            {
+              "name": "paths..."
+            }
+          ]
+        },
+        "--manifestPath": {
+          "about": "Manifest files to publish alongside the VSIX packages",
+          "args": [
+            {
+              "name": "paths..."
+            }
+          ]
+        },
+        "--signaturePath": {
+          "about": "Signature files to publish alongside the VSIX packages",
+          "args": [
+            {
+              "name": "paths..."
+            }
+          ]
+        },
+        "--sigzipPath": {
+          "about": "Signature archives to publish alongside the VSIX packages",
+          "args": [
+            {
+              "name": "paths..."
+            }
+          ]
+        },
+        "--sign-tool": {
+          "about": "Path to the VSIX signing tool",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--githubBranch": {
+          "about": "The GitHub branch used to infer relative links in README.md",
+          "args": [
+            {
+              "name": "branch"
+            }
+          ]
+        },
+        "--gitlabBranch": {
+          "about": "The GitLab branch used to infer relative links in README.md",
+          "args": [
+            {
+              "name": "branch"
+            }
+          ]
+        },
+        "--baseContentUrl": {
+          "about": "Prepend all relative links in README.md with the specified URL",
+          "args": [
+            {
+              "name": "url",
+              "values": []
+            }
+          ]
+        },
+        "--baseImagesUrl": {
+          "about": "Prepend all relative image links in README.md with the specified URL",
+          "args": [
+            {
+              "name": "url",
+              "values": []
+            }
+          ]
+        },
+        "--yarn": {
+          "about": "Use yarn instead of npm (default inferred from presence of yarn.lock or .yarnrc)"
+        },
+        "--no-yarn": {
+          "about": "Use npm instead of yarn (default inferred from absence of yarn.lock or .yarnrc)"
+        },
+        "--no-verify": {
+          "about": "Allow all proposed APIs (deprecated: use --allow-all-proposed-apis instead)"
+        },
+        "--allow-proposed-apis": {
+          "about": "Allow specific proposed APIs",
+          "args": [
+            {
+              "name": "apis..."
+            }
+          ]
+        },
+        "--allow-all-proposed-apis": {
+          "about": "Allow all proposed APIs"
+        },
+        "--allow-package-secrets": {
+          "about": "Allow packaging a specific type of secret",
+          "args": [
+            {
+              "name": "secret_type"
+            }
+          ]
+        },
+        "--allow-package-all-secrets": {
+          "about": "Allow to package all kinds of secrets"
+        },
+        "--allow-package-env-file": {
+          "about": "Allow packaging .env files"
+        },
+        "--ignoreFile": {
+          "about": "Indicate alternative .vscodeignore",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--dependencies": {
+          "about": "Enable dependency detection via npm or yarn"
+        },
+        "--no-dependencies": {
+          "about": "Disable dependency detection via npm or yarn"
+        },
+        "--pre-release": {
+          "about": "Mark this package as a pre-release"
+        },
+        "--allow-star-activation": {
+          "about": "Allow using * in activation events"
+        },
+        "--allow-missing-repository": {
+          "about": "Allow missing a repository URL in package.json"
+        },
+        "--allow-unused-files-pattern": {
+          "about": "Allow include patterns for the files field in package.json that does not match any file"
+        },
+        "--skip-duplicate": {
+          "about": "Fail silently if version already exists on the marketplace"
+        },
+        "--skip-license": {
+          "about": "Allow publishing without license file"
+        },
+        "--follow-symlinks": {
+          "about": "Recurse into symlinked directories instead of treating them as files"
+        }
+      }
     },
     "unpublish": {
-      "about": "Removes an extension from the marketplace"
+      "about": "Removes an extension from the marketplace",
+      "options": {
+        "--pat, -p": {
+          "about": "Personal Access Token",
+          "args": [
+            {
+              "name": "token",
+              "values": []
+            }
+          ]
+        },
+        "--azure-credential": {
+          "about": "Use Microsoft Entra ID for authentication"
+        },
+        "--force, -f": {
+          "about": "Skip confirmation prompt when unpublishing an extension"
+        }
+      }
     },
     "generate-manifest": {
       "about": "Generates the extension manifest from the provided VSIX package",
       "options": {
         "--packagePath, -i": {
+          "about": "Path to the VSIX package",
           "args": [
             {
               "name": "path"
             }
-          ],
-          "about": "Path to the VSIX package"
+          ]
         },
         "--out, -o": {
+          "about": "Output the extension manifest to <path> location (defaults to <packagename>.manifest)",
           "args": [
             {
               "name": "path"
             }
-          ],
-          "about": "Output the extension manifest to <path> location (defaults to <packagename>.manifest)"
-        },
-        "--help, -h": {
-          "about": "Display help for command"
+          ]
         }
       }
     },
     "verify-signature": {
-      "about": "Verifies the provided signature file against the provided VSIX package and manifest"
-    },
-    "ls-publishers": {
-      "about": "Lists all known publishers",
+      "about": "Verifies the provided signature file against the provided VSIX package and manifest",
       "options": {
-        "--help, -h": {
-          "about": "Display help for command"
+        "--packagePath, -i": {
+          "about": "Path to the VSIX package",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--manifestPath, -m": {
+          "about": "Path to the Manifest file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--signaturePath, -s": {
+          "about": "Path to the Signature file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
         }
       }
+    },
+    "ls-publishers": {
+      "about": "Lists all known publishers"
     },
     "delete-publisher": {
       "about": "Deletes a publisher from marketplace",
@@ -74,12 +537,7 @@
           "name": "publisher",
           "values": []
         }
-      ],
-      "options": {
-        "--help, -h": {
-          "about": "Display help for command"
-        }
-      }
+      ]
     },
     "logout": {
       "about": "Removes a publisher from the list of known publishers",
@@ -88,30 +546,22 @@
           "name": "publisher",
           "values": []
         }
-      ],
-      "options": {
-        "--help, -h": {
-          "about": "Display help for command"
-        }
-      }
+      ]
     },
     "verify-pat": {
       "about": "Verifies if the Personal Access Token or Azure identity has publish rights for the publisher",
       "options": {
         "--pat, -p": {
+          "about": "Personal Access Token (defaults to VSCE_PAT environment variable)",
           "args": [
             {
               "name": "token",
               "values": []
             }
-          ],
-          "about": "Personal Access Token (defaults to VSCE_PAT environment variable)"
+          ]
         },
         "--azure-credential": {
           "about": "Use Microsoft Entra ID for authentication"
-        },
-        "--help, -h": {
-          "about": "Display help for command"
         }
       },
       "args": [
@@ -132,9 +582,6 @@
       "options": {
         "--json": {
           "about": "Outputs data in json format"
-        },
-        "--help, -h": {
-          "about": "Display help for command"
         }
       }
     },
@@ -154,13 +601,10 @@
           "about": "Shows extensions rating and download count"
         },
         "--pagesize, -p": {
+          "about": "Number of results to return (default: \"100\")",
           "args": [
             {}
-          ],
-          "about": "Number of results to return (default: \"100\")"
-        },
-        "--help, -h": {
-          "about": "Display help for command"
+          ]
         }
       }
     },
@@ -169,6 +613,7 @@
       "args": [
         {
           "name": "command",
+          "values": [],
           "choices": [
             "ls",
             "package",
@@ -181,8 +626,7 @@
             "verify-pat",
             "show",
             "search"
-          ],
-          "values": []
+          ]
         }
       ]
     }

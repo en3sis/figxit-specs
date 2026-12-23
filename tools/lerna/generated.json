@@ -1,40 +1,48 @@
 {
+  "about": "When a command fails, all logs are written to lerna-debug.log in the current working directory",
   "name": "lerna",
   "checked": "10.1.3",
-  "about": "When a command fails, all logs are written to lerna-debug.log in the current working directory",
   "options": {
     "--loglevel": {
+      "about": "What level of logs to report",
       "args": [
         {}
       ],
-      "about": "What level of logs to report"
+      "inherited": true
     },
     "--concurrency": {
+      "about": "How many processes to use when lerna parallelizes tasks",
       "args": [
         {}
       ],
-      "about": "How many processes to use when lerna parallelizes tasks"
+      "inherited": true
     },
     "--reject-cycles": {
-      "about": "Fail if a cycle is detected among dependencies"
+      "about": "Fail if a cycle is detected among dependencies",
+      "inherited": true
     },
     "--no-progress": {
-      "about": "Disable progress bars"
+      "about": "Disable progress bars",
+      "inherited": true
     },
     "--no-sort": {
-      "about": "Do not sort packages topologically (dependencies before dependents)"
+      "about": "Do not sort packages topologically (dependencies before dependents)",
+      "inherited": true
     },
     "--max-buffer": {
+      "about": "Set max-buffer (in bytes) for subcommand execution",
       "args": [
         {}
       ],
-      "about": "Set max-buffer (in bytes) for subcommand execution"
+      "inherited": true
     },
     "--help, -h": {
-      "about": "Show help"
+      "about": "Show help",
+      "inherited": true
     },
     "--version, -v": {
-      "about": "Show version number"
+      "about": "Show version number",
+      "inherited": true
     }
   },
   "commands": {
@@ -43,6 +51,44 @@
     },
     "changed, updated": {
       "about": "List local packages that have changed since the last tagged release",
+      "options": {
+        "--conventional-graduate": {
+          "about": "Detect currently prereleased packages that would change to a non-prerelease version"
+        },
+        "--force-conventional-graduate": {
+          "about": "Always include all packages by specified by --conventional-graduate whether or not they are a prerelease or have changes since the previous…"
+        },
+        "--force-publish": {
+          "about": "Always include targeted packages when detecting changed packages, skipping default logic"
+        },
+        "--ignore-changes": {
+          "about": "Ignore changes in files matched by glob(s) when detecting changed packages"
+        },
+        "--include-merged-tags": {
+          "about": "Include tags from merged branches when detecting changed packages"
+        },
+        "--json": {
+          "about": "Show information as a JSON array"
+        },
+        "--ndjson": {
+          "about": "Show information as newline-delimited JSON"
+        },
+        "--all, -a": {
+          "about": "Show private packages that are normally hidden"
+        },
+        "--long, -l": {
+          "about": "Show extended information"
+        },
+        "--parseable, -p": {
+          "about": "Show parseable output instead of columnified view"
+        },
+        "--toposort": {
+          "about": "Sort packages in topological order instead of lexical by directory"
+        },
+        "--graph": {
+          "about": "Show dependency graph as a JSON-formatted adjacency list"
+        }
+      },
       "args": [
         {
           "name": "package",
@@ -51,10 +97,160 @@
       ]
     },
     "clean": {
-      "about": "Remove the node_modules directory from all packages"
+      "about": "Remove the node_modules directory from all packages",
+      "options": {
+        "--yes, -y": {
+          "about": "Skip all confirmation prompts"
+        },
+        "--scope": {
+          "about": "Include only packages with names matching the given glob",
+          "args": [
+            {
+              "name": "glob"
+            }
+          ]
+        },
+        "--ignore": {
+          "about": "Exclude packages with names matching the given glob",
+          "args": [
+            {
+              "name": "glob"
+            }
+          ]
+        },
+        "--no-private": {
+          "about": "Exclude packages with { \"private\": true } in their package.json"
+        },
+        "--since": {
+          "about": "Only include packages that have been changed since the specified [ref]",
+          "args": [
+            {
+              "name": "ref",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--exclude-dependents": {
+          "about": "Exclude all transitive dependents when running a command with --since, overriding the default \"changed\" algorithm"
+        },
+        "--include-dependents": {
+          "about": "Include all transitive dependents when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-dependencies": {
+          "about": "Include all transitive dependencies when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-merged-tags": {
+          "about": "Include tags from merged branches when running a command with --since"
+        }
+      }
     },
     "create": {
       "about": "Create a new lerna-managed package",
+      "options": {
+        "--access": {
+          "about": "When using a scope, set publishConfig.access value [default: public]",
+          "inherited": true,
+          "args": [
+            {
+              "name": "scope",
+              "values": [],
+              "choices": [
+                "public",
+                "restricted"
+              ]
+            }
+          ]
+        },
+        "--bin": {
+          "about": "Package has an executable",
+          "inherited": true,
+          "args": [
+            {
+              "name": "executableName",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--description": {
+          "about": "Package description",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--dependencies": {
+          "about": "A list of package dependencies",
+          "args": [
+            {
+              "name": "dependencies",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "inherited": true
+        },
+        "--es-module": {
+          "about": "Initialize a transpiled ES Module",
+          "inherited": true
+        },
+        "--homepage": {
+          "about": "The package homepage, defaulting to a subpath of the root pkg.homepage",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--keywords": {
+          "about": "A list of package keywords",
+          "args": [
+            {
+              "name": "keywords",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "inherited": true
+        },
+        "--license": {
+          "about": "The desired package license (SPDX identifier) [default: ISC]",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--private": {
+          "about": "Make the new package private, never published to any external registry",
+          "inherited": true
+        },
+        "--registry": {
+          "about": "Configure the package's publishConfig.registry",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--tag": {
+          "about": "Configure the package's publishConfig.tag",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--yes, -y": {
+          "about": "Skip all prompts, accepting default values",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "name": {
+          "about": "The package name (including scope), which must be locally unique _and_ publicly available"
+        },
+        "loc": {
+          "about": "A custom package location, defaulting to the first configured package location"
+        }
+      },
       "args": [
         {
           "name": "name",
@@ -69,6 +265,15 @@
     },
     "diff": {
       "about": "Diff all packages or a single package since the last release",
+      "options": {
+        "--ignore-changes": {
+          "about": "Ignore changes in files matched by glob(s)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        }
+      },
       "args": [
         {
           "name": "package",
@@ -78,6 +283,94 @@
     },
     "exec": {
       "about": "Execute an arbitrary command in each package",
+      "options": {
+        "--stream": {
+          "about": "Stream output with lines prefixed by originating package name",
+          "inherited": true
+        },
+        "--parallel": {
+          "about": "Execute command with unlimited concurrency, streaming prefixed output",
+          "inherited": true
+        },
+        "--no-bail": {
+          "about": "Continue executing command despite non-zero exit in a given package",
+          "inherited": true
+        },
+        "--no-prefix": {
+          "about": "Do not prefix streaming output",
+          "inherited": true
+        },
+        "--profile": {
+          "about": "Profile command executions and output performance profile to default location",
+          "inherited": true
+        },
+        "--profile-location": {
+          "about": "Output performance profile to custom location instead of default project root",
+          "args": [
+            {
+              "name": "location"
+            }
+          ],
+          "inherited": true
+        },
+        "--scope": {
+          "about": "Include only packages with names matching the given glob",
+          "args": [
+            {
+              "name": "glob"
+            }
+          ],
+          "inherited": true
+        },
+        "--ignore": {
+          "about": "Exclude packages with names matching the given glob",
+          "args": [
+            {
+              "name": "glob"
+            }
+          ],
+          "inherited": true
+        },
+        "--no-private": {
+          "about": "Exclude packages with { \"private\": true } in their package.json",
+          "inherited": true
+        },
+        "--since": {
+          "about": "Only include packages that have been changed since the specified [ref]",
+          "inherited": true,
+          "args": [
+            {
+              "name": "ref",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--exclude-dependents": {
+          "about": "Exclude all transitive dependents when running a command with --since, overriding the default \"changed\" algorithm",
+          "inherited": true
+        },
+        "--include-dependents": {
+          "about": "Include all transitive dependents when running a command regardless of --scope, --ignore, or --since",
+          "inherited": true
+        },
+        "--include-dependencies": {
+          "about": "Include all transitive dependencies when running a command regardless of --scope, --ignore, or --since",
+          "inherited": true
+        },
+        "--include-merged-tags": {
+          "about": "Include tags from merged branches when running a command with --since",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "cmd": {
+          "about": "The command to execute"
+        },
+        "args": {
+          "about": "Positional arguments (not recognized by lerna) to send to command [default: []]"
+        }
+      },
       "args": [
         {
           "name": "command"
@@ -86,6 +379,23 @@
     },
     "import": {
       "about": "Import a package into the monorepo with commit history",
+      "options": {
+        "--flatten": {
+          "about": "Import each merge commit as a single change the merge introduced"
+        },
+        "--dest": {
+          "about": "Import destination directory for the external git repository",
+          "args": [
+            {}
+          ]
+        },
+        "--preserve-commit": {
+          "about": "Preserve original committer in addition to original author"
+        },
+        "--yes, -y": {
+          "about": "Skip all confirmation prompts"
+        }
+      },
       "args": [
         {
           "name": "pathToRepo"
@@ -96,19 +406,279 @@
       "about": "Prints debugging information about the local environment"
     },
     "init": {
-      "about": "Create a new Lerna repo or upgrade an existing repo to the current version of Lerna"
+      "about": "Create a new Lerna repo or upgrade an existing repo to the current version of Lerna",
+      "options": {
+        "--exact": {
+          "about": "Specify lerna dependency version in package.json without a caret (^)"
+        },
+        "--independent, -i": {
+          "about": "Version packages independently"
+        },
+        "--packages": {
+          "about": "A glob pattern matching packages that should be included (instead of defaulting to the package manager's workspaces config)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--dryRun": {
+          "about": "Preview the changes that will be made to the file system without actually modifying anything [default: false]"
+        },
+        "--skipInstall": {
+          "about": "Skip installation of dependencies after initialization"
+        }
+      }
     },
     "list, ls, la, ll": {
-      "about": "List local packages"
+      "about": "List local packages",
+      "options": {
+        "--json": {
+          "about": "Show information as a JSON array"
+        },
+        "--ndjson": {
+          "about": "Show information as newline-delimited JSON"
+        },
+        "--all, -a": {
+          "about": "Show private packages that are normally hidden"
+        },
+        "--long, -l": {
+          "about": "Show extended information"
+        },
+        "--parseable, -p": {
+          "about": "Show parseable output instead of columnified view"
+        },
+        "--toposort": {
+          "about": "Sort packages in topological order instead of lexical by directory"
+        },
+        "--graph": {
+          "about": "Show dependency graph as a JSON-formatted adjacency list"
+        },
+        "--scope": {
+          "about": "Include only packages with names matching the given glob",
+          "args": [
+            {}
+          ]
+        },
+        "--ignore": {
+          "about": "Exclude packages with names matching the given glob",
+          "args": [
+            {}
+          ]
+        },
+        "--no-private": {
+          "about": "Exclude packages with { \"private\": true } in their package.json"
+        },
+        "--since": {
+          "about": "Only include packages that have been changed since the specified [ref]"
+        },
+        "--exclude-dependents": {
+          "about": "Exclude all transitive dependents when running a command with --since, overriding the default \"changed\" algorithm"
+        },
+        "--include-dependents": {
+          "about": "Include all transitive dependents when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-dependencies": {
+          "about": "Include all transitive dependencies when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-merged-tags": {
+          "about": "Include tags from merged branches when running a command with --since"
+        }
+      }
     },
     "publish": {
-      "about": "Publish packages in the current project"
+      "about": "Publish packages in the current project",
+      "options": {
+        "--canary, -c": {
+          "about": "Publish packages after every successful merge, appending the sha as a prerelease identifier (e.g. 1.0.1-alpha.0.sha-81e3b44)"
+        },
+        "--preid": {
+          "about": "Specify the prerelease identifier when publishing a prerelease [default: alpha]",
+          "args": [
+            {}
+          ]
+        },
+        "--contents": {
+          "about": "Subdirectory to publish",
+          "args": [
+            {}
+          ]
+        },
+        "--dist-tag": {
+          "about": "Publish packages with the specified npm dist-tag",
+          "args": [
+            {}
+          ]
+        },
+        "--legacy-auth": {
+          "about": "Legacy Base64 Encoded username and password",
+          "args": [
+            {}
+          ]
+        },
+        "--pre-dist-tag": {
+          "about": "Publish prerelease packages with the specified npm dist-tag",
+          "args": [
+            {}
+          ]
+        },
+        "--git-head": {
+          "about": "Explicit SHA to set as gitHead when packing tarballs, only allowed with 'from-package' positional",
+          "args": [
+            {}
+          ]
+        },
+        "--graph-type": {
+          "about": "Type of dependency to use when determining package hierarchy"
+        },
+        "--ignore-prepublish": {
+          "about": "Disable deprecated 'prepublish' lifecycle script"
+        },
+        "--ignore-scripts": {
+          "about": "Disable all lifecycle scripts"
+        },
+        "--otp": {
+          "about": "Supply a one-time password for publishing with two-factor authentication",
+          "args": [
+            {}
+          ]
+        },
+        "--registry": {
+          "about": "Use the specified registry for all npm client operations",
+          "args": [
+            {}
+          ]
+        },
+        "--require-scripts": {
+          "about": "Execute ./scripts/prepublish.js and ./scripts/postpublish.js, relative to package root"
+        },
+        "--no-git-reset": {
+          "about": "Do not reset changes to working tree after publishing is complete"
+        },
+        "--temp-tag": {
+          "about": "Create a temporary tag while publishing"
+        },
+        "--throttle": {
+          "about": "Throttle module publication"
+        },
+        "--throttle-size": {
+          "about": "Bucket size used to throttle module publication",
+          "args": [
+            {}
+          ]
+        },
+        "--throttle-delay": {
+          "about": "Delay between throttle bucket items publications (in seconds)",
+          "args": [
+            {}
+          ]
+        },
+        "--no-verify-access": {
+          "about": "Do not verify package read-write access for current npm user"
+        },
+        "--verify-access": {
+          "about": "Verify package read-write access for current npm user"
+        },
+        "--summary-file": {
+          "about": "Generate a json summary report after all packages have been successfully published, you can pass an optional path for where to save the file",
+          "args": [
+            {}
+          ]
+        },
+        "--include-private": {
+          "about": "Include specified private packages when publishing by temporarily removing the private property from the package manifest",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--yes, -y": {
+          "about": "Skip all confirmation prompts"
+        }
+      }
     },
     "repair": {
       "about": "Runs automated migrations to repair the state of a lerna repo"
     },
     "run": {
       "about": "Run an npm script in each package that contains that script",
+      "options": {
+        "--npm-client": {
+          "about": "Executable used to run scripts (npm, yarn, pnpm, ...). [default: npm]",
+          "args": [
+            {}
+          ]
+        },
+        "--stream": {
+          "about": "Stream output with lines prefixed by package"
+        },
+        "--parallel": {
+          "about": "Run script with unlimited concurrency, streaming prefixed output"
+        },
+        "--no-bail": {
+          "about": "Continue running script despite non-zero exit in a given package"
+        },
+        "--no-prefix": {
+          "about": "Do not prefix streaming output"
+        },
+        "--profile": {
+          "about": "Profile script executions and output performance profile to default location"
+        },
+        "--profile-location": {
+          "about": "Output performance profile to custom location instead of default project root",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--verbose": {
+          "about": "When useNx is not false, show verbose output from dependent tasks"
+        },
+        "--load-env-files": {
+          "about": "When useNx is not false, automatically load .env files"
+        },
+        "--scope": {
+          "about": "Include only packages with names matching the given glob",
+          "args": [
+            {
+              "name": "glob"
+            }
+          ]
+        },
+        "--ignore": {
+          "about": "Exclude packages with names matching the given glob",
+          "args": [
+            {
+              "name": "glob"
+            }
+          ]
+        },
+        "--no-private": {
+          "about": "Exclude packages with { \"private\": true } in their package.json"
+        },
+        "--since": {
+          "about": "Only include packages that have been changed since the specified [ref]",
+          "args": [
+            {
+              "name": "ref",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--exclude-dependents": {
+          "about": "Exclude all transitive dependents when running a command with --since, overriding the default \"changed\" algorithm"
+        },
+        "--include-dependents": {
+          "about": "Include all transitive dependents when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-dependencies": {
+          "about": "Include all transitive dependencies when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-merged-tags": {
+          "about": "Include tags from merged branches when running a command with --since"
+        }
+      },
       "args": [
         {
           "name": "script",
@@ -117,7 +687,42 @@
       ]
     },
     "watch": {
-      "about": "Runs a command whenever packages or their dependents change"
+      "about": "Runs a command whenever packages or their dependents change",
+      "options": {
+        "--scope": {
+          "about": "Include only packages with names matching the given glob",
+          "args": [
+            {}
+          ]
+        },
+        "--ignore": {
+          "about": "Exclude packages with names matching the given glob",
+          "args": [
+            {}
+          ]
+        },
+        "--no-private": {
+          "about": "Exclude packages with { \"private\": true } in their package.json"
+        },
+        "--since": {
+          "about": "Only include packages that have been changed since the specified [ref]"
+        },
+        "--exclude-dependents": {
+          "about": "Exclude all transitive dependents when running a command with --since, overriding the default \"changed\" algorithm"
+        },
+        "--include-dependents": {
+          "about": "Include all transitive dependents when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-dependencies": {
+          "about": "Include all transitive dependencies when running a command regardless of --scope, --ignore, or --since"
+        },
+        "--include-merged-tags": {
+          "about": "Include tags from merged branches when running a command with --since"
+        },
+        "--verbose": {
+          "about": "Run watch mode in verbose mode, where commands are logged before execution"
+        }
+      }
     },
     "version": {
       "about": "Bump version of packages changed since the last release",
@@ -125,6 +730,7 @@
         {
           "name": "version",
           "optional": true,
+          "values": [],
           "choices": [
             "major",
             "minor",
@@ -133,15 +739,23 @@
             "preminor",
             "prepatch",
             "prerelease"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "add": {
-      "about": "The \"add\" command was removed by default in v7, and is no longer maintained"
+      "about": "The \"add\" command was removed by default in v7, and is no longer maintained",
+      "options": {
+        "--help": {
+          "about": "Show help"
+        },
+        "--version": {
+          "about": "Show version number"
+        }
+      }
     },
     "bootstrap": {
+      "about": "The \"bootstrap\" command was removed by default in v7, and is no longer maintained",
       "options": {
         "--help": {
           "about": "Show help"
@@ -149,10 +763,10 @@
         "--version": {
           "about": "Show version number"
         }
-      },
-      "about": "The \"bootstrap\" command was removed by default in v7, and is no longer maintained"
+      }
     },
     "link": {
+      "about": "The \"link\" command was removed by default in v7, and is no longer maintained",
       "options": {
         "--help": {
           "about": "Show help"
@@ -160,8 +774,7 @@
         "--version": {
           "about": "Show version number"
         }
-      },
-      "about": "The \"link\" command was removed by default in v7, and is no longer maintained"
+      }
     }
   }
 }

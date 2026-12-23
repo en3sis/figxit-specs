@@ -1,4 +1,5 @@
 {
+  "about": "Supabase CLI",
   "name": "supabase",
   "checked": "3.8.0",
   "options": {
@@ -15,6 +16,7 @@
       "inherited": true
     },
     "--completions": {
+      "about": "Print shell completion script (choices: bash, zsh, fish, sh)",
       "args": [
         {
           "choices": [
@@ -25,10 +27,10 @@
           ]
         }
       ],
-      "about": "Print shell completion script (choices: bash, zsh, fish, sh)",
       "inherited": true
     },
     "--log-level": {
+      "about": "Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)",
       "args": [
         {
           "choices": [
@@ -44,32 +46,31 @@
           ]
         }
       ],
-      "about": "Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)",
       "inherited": true
     },
     "--output-format": {
+      "about": "Output format: text, json, or stream-json (NDJSON) (choices: text, json, stream-json) (default: text)",
       "args": [
         {
           "name": "choice"
         }
       ],
-      "about": "Output format: text, json, or stream-json (NDJSON) (choices: text, json, stream-json) (default: text)",
       "inherited": true
     },
     "--output, -o": {
+      "about": "Output format of status variables (choices: env, pretty, json, toml, yaml, table, csv)",
       "args": [
         {
           "name": "choice"
         }
       ],
-      "about": "Output format of status variables (choices: env, pretty, json, toml, yaml, table, csv)",
       "inherited": true
     },
     "--profile": {
+      "about": "Supabase connection profile to use: a built-in profile name or a profile file path (default: supabase)",
       "args": [
         {}
       ],
-      "about": "Supabase connection profile to use: a built-in profile name or a profile file path (default: supabase)",
       "inherited": true
     },
     "--debug": {
@@ -77,10 +78,10 @@
       "inherited": true
     },
     "--workdir": {
+      "about": "Path to the directory containing your supabase/ folder; used exactly as given, with no ancestor directory search (defaults to searching…",
       "args": [
         {}
       ],
-      "about": "Path to the directory containing your supabase/ folder; used exactly as given, with no ancestor directory search (defaults to searching…",
       "inherited": true
     },
     "--experimental": {
@@ -88,10 +89,10 @@
       "inherited": true
     },
     "--network-id": {
+      "about": "Use the specified docker network instead of a generated one",
       "args": [
         {}
       ],
-      "about": "Use the specified docker network instead of a generated one",
       "inherited": true
     },
     "--yes": {
@@ -99,148 +100,3859 @@
       "inherited": true
     },
     "--dns-resolver": {
+      "about": "Lookup domain names using the specified resolver (choices: native, https) (default: native)",
       "args": [
         {
           "name": "choice"
         }
       ],
-      "about": "Lookup domain names using the specified resolver (choices: native, https) (default: native)",
       "inherited": true
     },
     "--agent": {
+      "about": "Override agent detection: yes, no, or auto (choices: auto, yes, no) (default: auto)",
       "args": [
         {
           "name": "choice"
         }
       ],
-      "about": "Override agent detection: yes, no, or auto (choices: auto, yes, no) (default: auto)",
       "inherited": true
     }
   },
   "commands": {
     "backups": {
-      "about": "Manage Supabase physical backups"
+      "about": "Manage Supabase physical backups",
+      "commands": {
+        "list": {
+          "about": "Lists available physical backups [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "restore": {
+          "about": "Restore to a specific timestamp using PITR [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--timestamp, -t": {
+              "about": "The recovery time target in seconds since epoch",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "bootstrap": {
-      "about": "Bootstrap a Supabase project from a starter template"
+      "about": "Bootstrap a Supabase project from a starter template",
+      "args": [
+        {
+          "name": "template",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--password, -p": {
+          "about": "Password to your remote Postgres database",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "branches": {
-      "about": "Manage preview branches"
+      "about": "Manage preview branches",
+      "commands": {
+        "list": {
+          "about": "List all preview branches [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            }
+          }
+        },
+        "create": {
+          "about": "Create a preview branch [remote only]",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            },
+            "--region": {
+              "about": "Select a region to deploy the branch database",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--size": {
+              "about": "Select a desired instance size for the branch database",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--persistent": {
+              "about": "Whether to create a persistent branch"
+            },
+            "--with-data": {
+              "about": "Whether to clone production data to the branch database"
+            },
+            "--notify-url": {
+              "about": "URL to notify when branch is active healthy",
+              "args": [
+                {}
+              ]
+            },
+            "--git-branch": {
+              "about": "Associate a git branch with the new preview branch",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Retrieve details of a preview branch [remote only]",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            }
+          }
+        },
+        "update": {
+          "about": "Update a preview branch [remote only]",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            },
+            "--name": {
+              "about": "Rename the preview branch",
+              "args": [
+                {}
+              ]
+            },
+            "--git-branch": {
+              "about": "Change the associated git branch",
+              "args": [
+                {}
+              ]
+            },
+            "--persistent": {
+              "about": "Switch between ephemeral and persistent branch"
+            },
+            "--notify-url": {
+              "about": "URL to notify when branch is active healthy",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "pause": {
+          "about": "Pause a preview branch [remote only]",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            }
+          }
+        },
+        "unpause": {
+          "about": "Unpause a preview branch [remote only]",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a preview branch [remote only]",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref>",
+              "equals": true,
+              "args": [
+                {
+                  "name": "ref",
+                  "optional": true
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "completion": {
-      "about": "Generate the autocompletion script for the specified shell"
+      "about": "Generate the autocompletion script for the specified shell",
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash [local only]",
+          "options": {
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "fish": {
+          "about": "Generate the autocompletion script for fish [local only]",
+          "options": {
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell [local only]",
+          "options": {
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh [local only]",
+          "options": {
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        }
+      }
     },
     "config": {
-      "about": "Manage project configurations"
+      "about": "Manage project configurations",
+      "commands": {
+        "convert": {
+          "about": "Convert config.toml to config.jsonc, or back with --to toml [local only]",
+          "options": {
+            "--dry-run": {
+              "about": "Print the converted configuration to stdout without writing files"
+            },
+            "--to": {
+              "about": "Choose json to write supabase/config.jsonc or toml to write supabase/config.toml",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--reason": {
+              "about": "Why you're switching back to TOML",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        },
+        "diff": {
+          "about": "Diff local config against a remote project [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--exit-code": {
+              "about": "Exit with status 2 when any difference is found (errors keep exiting 1)"
+            }
+          }
+        },
+        "pull": {
+          "about": "Pull remote config into the project config file [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--remote-label": {
+              "about": "Name of the [remotes.*] block to write into, overriding the block config pull would otherwise reuse or create",
+              "args": [
+                {}
+              ]
+            },
+            "--dry-run": {
+              "about": "Show what would be written without touching the config file"
+            },
+            "--force": {
+              "about": "Write even when the project config file has uncommitted changes in git"
+            }
+          }
+        },
+        "push": {
+          "about": "Push local config to linked project [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "validate": {
+          "about": "Validate the project config file [local only]",
+          "options": {
+            "--resolve-env": {
+              "about": "Read the shell and .env files, and check the values env() references supply"
+            }
+          }
+        }
+      }
     },
     "db": {
-      "about": "Manage databases"
+      "about": "Manage databases",
+      "commands": {
+        "diff": {
+          "about": "Diffs a database for schema changes [local or remote]",
+          "options": {
+            "--use-migra": {
+              "about": "Use migra to generate schema diff"
+            },
+            "--use-pgadmin": {
+              "about": "Use pgAdmin to generate schema diff"
+            },
+            "--use-pg-delta": {
+              "about": "Use pg-delta to generate schema diff"
+            },
+            "--strict-coverage": {
+              "about": "Fail when bundled pg-delta finds schema objects it cannot manage instead of leaving them unmanaged"
+            },
+            "--from": {
+              "about": "Diff from local, migrations, remote (always the linked project), a project ref, a branch, or a Postgres URL",
+              "args": [
+                {}
+              ]
+            },
+            "--to": {
+              "about": "Diff to local, migrations, remote (always the linked project), a project ref, a branch, or a Postgres URL",
+              "args": [
+                {}
+              ]
+            },
+            "--output, -o": {
+              "about": "Write flattened explicit diff SQL to a file for review; this is not a portable apply script",
+              "args": [
+                {}
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "In normal mode, names and saves the complete schema diff as a new migration; it does not filter objects",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--schema, -s": {
+              "about": "Comma separated list of schema to include",
+              "args": [
+                {
+                  "name": "schema",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "dump": {
+          "about": "Dumps data or schemas from a database [local or remote]",
+          "options": {
+            "--dry-run": {
+              "about": "Prints the pg_dump script that would be executed"
+            },
+            "--data-only": {
+              "about": "Dumps only data records"
+            },
+            "--use-copy": {
+              "about": "Use copy statements in place of inserts"
+            },
+            "--exclude, -x": {
+              "about": "List of schema.tables to exclude from data-only dump",
+              "args": [
+                {}
+              ]
+            },
+            "--role-only": {
+              "about": "Dumps only cluster roles"
+            },
+            "--keep-comments": {
+              "about": "Keeps commented lines from pg_dump output"
+            },
+            "--file, -f": {
+              "about": "File path to save the dumped contents",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--password, -p": {
+              "about": "Database password for the project selected with --remote",
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ]
+            },
+            "--schema, -s": {
+              "about": "Comma separated list of schema to include",
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "push": {
+          "about": "Push new migrations to a database [local or remote]",
+          "options": {
+            "--include-all": {
+              "about": "Include all migrations not found in the migration history table"
+            },
+            "--include-roles": {
+              "about": "Include custom roles from supabase/roles.sql"
+            },
+            "--include-seed": {
+              "about": "Include seed data from your config"
+            },
+            "--skip-vault": {
+              "about": "Skip updating vault secrets from the config file"
+            },
+            "--dry-run": {
+              "about": "Print the migrations that would be applied, but don't actually apply them"
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--password, -p": {
+              "about": "Database password for the project selected with --remote",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "pull": {
+          "about": "Pull schema from a database [local or remote]",
+          "args": [
+            {
+              "name": "migration name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--declarative": {
+              "about": "Replace the declarative schema tree from the selected database instead of creating a migration; migration history is not updated"
+            },
+            "--diff-engine": {
+              "about": "Diff engine to use for migration-style db pull",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--strict-coverage": {
+              "about": "Fail when bundled pg-delta finds schema objects it cannot manage instead of leaving them unmanaged"
+            },
+            "--schema, -s": {
+              "about": "Comma separated list of schema to include",
+              "args": [
+                {}
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--password, -p": {
+              "about": "Database password for the project selected with --remote",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "reset": {
+          "about": "Resets a database to current migrations [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--no-seed": {
+              "about": "Skip running the seed script after reset"
+            },
+            "--sql-paths": {
+              "about": "Override db.seed.sql_paths for this reset",
+              "args": [
+                {}
+              ]
+            },
+            "--version": {
+              "about": "Reset up to the specified version",
+              "args": [
+                {}
+              ]
+            },
+            "--last": {
+              "about": "Reset the database and skip the last n local migrations",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            }
+          }
+        },
+        "lint": {
+          "about": "Checks a database for typing error [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--schema, -s": {
+              "about": "Comma separated list of schema to include",
+              "args": [
+                {
+                  "name": "schema",
+                  "values": []
+                }
+              ]
+            },
+            "--level": {
+              "about": "Error level to emit",
+              "args": [
+                {
+                  "name": "choice",
+                  "values": []
+                }
+              ]
+            },
+            "--ignore": {
+              "about": "Ignore issues with this SQLSTATE",
+              "args": [
+                {}
+              ]
+            },
+            "--fail-on": {
+              "about": "Error level to exit with non-zero status",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        },
+        "start": {
+          "about": "Starts local Postgres database [local only]",
+          "options": {
+            "--from-backup": {
+              "about": "Path to a logical backup file",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "query": {
+          "about": "Execute a SQL query against the database [local or remote]",
+          "args": [
+            {
+              "name": "sql",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "Path to a SQL file to execute",
+              "args": [
+                {}
+              ]
+            },
+            "--read-only": {
+              "about": "Runs the statement in a read-only transaction; a hosted target needs no confirmation"
+            }
+          }
+        },
+        "advisors": {
+          "about": "Checks database for security and performance issues [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--type": {
+              "about": "Type of advisors to check: all, security, performance",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--level": {
+              "about": "Minimum issue level to display: info, warn, error",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--fail-on": {
+              "about": "Issue level to exit with non-zero status: none, info, warn, error",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        },
+        "schema": {
+          "about": "Manage database schema",
+          "commands": {
+            "declarative": {
+              "about": "Manage declarative database schemas",
+              "options": {
+                "--no-cache": {
+                  "about": "Disable catalog cache and force fresh shadow database setup",
+                  "inherited": true
+                },
+                "--strict-coverage": {
+                  "about": "Fail when bundled pg-delta finds schema objects it cannot manage instead of leaving them unmanaged",
+                  "inherited": true
+                }
+              },
+              "commands": {
+                "sync": {
+                  "about": "Generate a new migration from declarative schema [local only]",
+                  "options": {
+                    "--schema, -s": {
+                      "about": "Comma separated list of schema to include",
+                      "args": [
+                        {}
+                      ]
+                    },
+                    "--file, -f": {
+                      "about": "Saves schema diff to a new migration file",
+                      "args": [
+                        {}
+                      ]
+                    },
+                    "--name": {
+                      "about": "Name for the generated migration file",
+                      "args": [
+                        {}
+                      ]
+                    },
+                    "--apply": {
+                      "about": "Apply the generated migration to the local database without prompting"
+                    },
+                    "--no-apply": {
+                      "about": "Generate the migration file without prompting or applying it to the local database"
+                    },
+                    "--fail-on-destructive": {
+                      "about": "Exit non-zero without writing a migration when sync warns about destructive changes, like DROP TABLE or DROP COLUMN"
+                    },
+                    "--strict-function-bodies": {
+                      "about": "Fail when a function or procedure body in the declarative schema is invalid or cannot be validated, instead of warning"
+                    },
+                    "--exit-code": {
+                      "about": "Exit with status 2 when schema changes are found, without prompting, writing or applying a migration (errors keep exiting 1)"
+                    }
+                  }
+                },
+                "generate": {
+                  "about": "Generate declarative schema from a database [local or remote]",
+                  "options": {
+                    "--remote": {
+                      "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                      "equals": true,
+                      "args": [
+                        {
+                          "optional": true,
+                          "choices": [
+                            "ref",
+                            "branch",
+                            "url"
+                          ]
+                        }
+                      ]
+                    },
+                    "--overwrite": {
+                      "about": "Overwrite declarative schema files without confirmation"
+                    },
+                    "--output-dir": {
+                      "about": "Write the generated declarative schema to this directory without changing the configured declarative schema path",
+                      "args": [
+                        {}
+                      ]
+                    },
+                    "--reset": {
+                      "about": "Reset local database before generating (local data will be lost)"
+                    },
+                    "--schema, -s": {
+                      "about": "Comma separated list of schema to include",
+                      "args": [
+                        {}
+                      ]
+                    },
+                    "--password, -p": {
+                      "about": "Database password for the project selected with --remote",
+                      "args": [
+                        {}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "branch": {
+          "about": "Manage local database branches",
+          "commands": {
+            "create": {
+              "about": "Removed: local database branches are no longer supported",
+              "args": [
+                {
+                  "name": "branch name",
+                  "optional": true
+                }
+              ]
+            },
+            "delete": {
+              "about": "Removed: local database branches are no longer supported",
+              "args": [
+                {
+                  "name": "branch name",
+                  "optional": true
+                }
+              ]
+            },
+            "list": {
+              "about": "Removed: local database branches are no longer supported"
+            },
+            "switch": {
+              "about": "Removed: local database branches are no longer supported",
+              "args": [
+                {
+                  "name": "branch name",
+                  "optional": true
+                }
+              ]
+            }
+          }
+        },
+        "remote": {
+          "about": "Manage remote databases",
+          "commands": {
+            "changes": {
+              "about": "Removed: use db diff --remote instead",
+              "options": {
+                "--schema, -s": {
+                  "about": "Comma separated list of schema to include",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--db-url": {
+                  "about": "Connect using the specified Postgres URL (must be percent-encoded)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--linked": {
+                  "about": "Connect to the linked project"
+                },
+                "--password, -p": {
+                  "about": "Database password for the project selected with --remote",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "commit": {
+              "about": "Removed: use db pull --remote instead",
+              "options": {
+                "--schema, -s": {
+                  "about": "Comma separated list of schema to include",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--db-url": {
+                  "about": "Connect using the specified Postgres URL (must be percent-encoded)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--linked": {
+                  "about": "Connect to the linked project"
+                },
+                "--password, -p": {
+                  "about": "Database password for the project selected with --remote",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "domains": {
-      "about": "Manage custom domain names for Supabase projects"
+      "about": "Manage custom domain names for Supabase projects",
+      "commands": {
+        "create": {
+          "about": "Create a custom hostname [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--custom-hostname": {
+              "about": "The custom hostname to use for your Supabase project",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get the current custom hostname config [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "reverify": {
+          "about": "Re-verify the custom hostname config [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "activate": {
+          "about": "Activate the custom hostname for a project [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete the custom hostname config [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "encryption": {
-      "about": "Manage encryption keys"
+      "about": "Manage encryption keys",
+      "commands": {
+        "get-root-key": {
+          "about": "Get root encryption key [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "update-root-key": {
+          "about": "Update the root encryption key [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "feedback": {
-      "about": "Send feedback to the Supabase team"
+      "about": "Send feedback to the Supabase team",
+      "commands": {
+        "add": {
+          "about": "Send feedback to the Supabase team",
+          "args": [
+            {
+              "name": "message",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--project-ref": {
+              "about": "Project ref to attribute the feedback to (defaults to SUPABASE_PROJECT_ID, then the linked project)",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete previously submitted feedback",
+          "args": [
+            {
+              "name": "token"
+            }
+          ],
+          "options": {
+            "--project-ref": {
+              "about": "Project ref of the Supabase project the feedback was submitted with",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
     },
     "functions": {
-      "about": "Manage Supabase Edge functions"
+      "about": "Manage Supabase Edge functions",
+      "commands": {
+        "list": {
+          "about": "List all Functions in Supabase [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a Function from Supabase [remote only]",
+          "args": [
+            {
+              "name": "Function name"
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "download": {
+          "about": "Download a Function from Supabase [remote only]",
+          "args": [
+            {
+              "name": "Function name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--use-api": {
+              "about": "Unbundle functions server-side without using Docker"
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploy a Function to Supabase [remote only]",
+          "args": [
+            {
+              "name": "Function name",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--no-verify-jwt": {
+              "about": "Disable JWT verification for the Function"
+            },
+            "--use-api": {
+              "about": "Bundle functions server-side without using Docker"
+            },
+            "--import-map": {
+              "about": "Path to import map file",
+              "args": [
+                {}
+              ]
+            },
+            "--prune": {
+              "about": "Delete Functions that exist in Supabase project but not locally"
+            },
+            "--jobs, -j": {
+              "about": "Maximum number of parallel jobs",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            }
+          }
+        },
+        "new": {
+          "about": "Create a new Function locally [local only]",
+          "args": [
+            {
+              "name": "Function name"
+            }
+          ],
+          "options": {
+            "--auth": {
+              "about": "Use a specific auth mode (choices: none, apikey, user) (default: apikey)",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "about": "Serve all Functions locally [local only]",
+          "args": [
+            {
+              "name": "Function name",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--no-verify-jwt": {
+              "about": "Disable JWT verification for the Function"
+            },
+            "--env-file": {
+              "about": "Path to an env file",
+              "args": [
+                {
+                  "name": "env-file"
+                }
+              ]
+            },
+            "--import-map": {
+              "about": "Path to import map file",
+              "args": [
+                {}
+              ]
+            },
+            "--inspect": {
+              "about": "Alias of --inspect-mode brk"
+            },
+            "--inspect-mode": {
+              "about": "Activate inspector capability for debugging",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--inspect-main": {
+              "about": "Allow inspecting the main worker"
+            }
+          }
+        }
+      }
     },
     "gen": {
-      "about": "Run code generation tools"
+      "about": "Run code generation tools",
+      "commands": {
+        "types": {
+          "about": "Generate types from Postgres schema [local or remote]",
+          "args": [
+            {
+              "name": "language",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--lang": {
+              "about": "Output language of the generated types",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--schema, -s": {
+              "about": "Comma separated list of schema to include",
+              "args": [
+                {}
+              ]
+            },
+            "--query-timeout": {
+              "about": "Maximum timeout allowed for the database query",
+              "args": [
+                {}
+              ]
+            },
+            "--swift-access-control": {
+              "about": "Access control for Swift generated types",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--swift-typegen-source": {
+              "about": "Which supabase-typegen to run: a supabase-swift version (3.0.0-alpha.1), whose verified prebuilt binary is downloaded, or a branch (main), a…",
+              "args": [
+                {}
+              ]
+            },
+            "--csharp-namespace": {
+              "about": "Namespace of the generated C# types",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "signing-key": {
+          "about": "Generate a JWT signing key [local only]",
+          "options": {
+            "--algorithm": {
+              "about": "Algorithm for signing key generation",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--append": {
+              "about": "Append new key to existing keys file instead of overwriting"
+            }
+          }
+        },
+        "bearer-jwt": {
+          "about": "Generate a Bearer Auth JWT for accessing Data API [local only]",
+          "options": {
+            "--role": {
+              "about": "Postgres role to use",
+              "args": [
+                {}
+              ]
+            },
+            "--sub": {
+              "about": "User ID to impersonate",
+              "args": [
+                {}
+              ]
+            },
+            "--exp": {
+              "about": "Expiry timestamp for this token",
+              "args": [
+                {}
+              ]
+            },
+            "--valid-for": {
+              "about": "Validity duration for this token",
+              "args": [
+                {}
+              ]
+            },
+            "--payload": {
+              "about": "Custom claims in JSON format",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
     },
     "init": {
-      "about": "Initialize a local project [local only]"
+      "about": "Initialize a local project [local only]",
+      "options": {
+        "--interactive, -i": {
+          "about": "Enables interactive mode to configure IDE settings"
+        },
+        "--use-orioledb": {
+          "about": "Use OrioleDB storage engine for Postgres"
+        },
+        "--force": {
+          "about": "Write a fresh supabase/config.jsonc, replacing an existing config.jsonc and removing any config.json or config.toml"
+        }
+      }
     },
     "inspect": {
-      "about": "Inspect project tools"
+      "about": "Inspect project tools",
+      "commands": {
+        "report": {
+          "about": "Generate a CSV output for all inspect commands [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--output-dir": {
+              "about": "Path to save CSV files in",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "db": {
+          "about": "Inspect database",
+          "commands": {
+            "db-stats": {
+              "about": "Show database stats [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "replication-slots": {
+              "about": "Show replication slots [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "locks": {
+              "about": "Show exclusive locks [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "blocking": {
+              "about": "Show blocking queries [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "outliers": {
+              "about": "Show query outliers by time [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "calls": {
+              "about": "Show queries by call count [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "index-stats": {
+              "about": "Show index stats [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "collation-drift": {
+              "about": "Show indexes affected by collation version drift [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "bloat": {
+              "about": "Show relation bloat [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "role-stats": {
+              "about": "Show role stats [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "vacuum-stats": {
+              "about": "Show vacuum stats [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "table-stats": {
+              "about": "Show table stats [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "traffic-profile": {
+              "about": "Show traffic profile [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "toast-sizes": {
+              "about": "Show TOAST table sizes and dead chunk counts [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "xid-age": {
+              "about": "Show XID age for user tables [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "cache-hit": {
+              "about": "Show cache hit rates (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "index-usage": {
+              "about": "Show index efficiency (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "index-sizes": {
+              "about": "Show individual index sizes (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "table-sizes": {
+              "about": "Show table sizes (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "unused-indexes": {
+              "about": "Show unused indexes (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "table-record-counts": {
+              "about": "Show table record counts (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "seq-scans": {
+              "about": "Show sequential scans (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "role-configs": {
+              "about": "Show role configs (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "role-connections": {
+              "about": "Show role connections (deprecated) [local or remote]",
+              "options": {
+                "--remote": {
+                  "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+                  "equals": true,
+                  "args": [
+                    {
+                      "optional": true,
+                      "choices": [
+                        "ref",
+                        "branch",
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "issue": {
-      "about": "Open GitHub issue forms"
+      "about": "Open GitHub issue forms",
+      "commands": {
+        "bug": {
+          "about": "Open a bug report [local only]",
+          "options": {
+            "--area": {
+              "about": "Affected CLI area",
+              "args": [
+                {}
+              ]
+            },
+            "--command": {
+              "about": "Command that failed",
+              "args": [
+                {}
+              ]
+            },
+            "--actual-output": {
+              "about": "Actual output or error text",
+              "args": [
+                {}
+              ]
+            },
+            "--expected-behavior": {
+              "about": "Expected behavior",
+              "args": [
+                {}
+              ]
+            },
+            "--reproduce": {
+              "about": "Steps to reproduce",
+              "args": [
+                {}
+              ]
+            },
+            "--impact": {
+              "about": "How much the bug affects your work",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--found-how": {
+              "about": "How you found the bug",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--crash-report-id": {
+              "about": "Crash report or support ticket ID, if you have one",
+              "args": [
+                {}
+              ]
+            },
+            "--docker-services": {
+              "about": "Relevant Docker service status or logs",
+              "args": [
+                {}
+              ]
+            },
+            "--additional-context": {
+              "about": "Extra context to prefill on the issue form",
+              "args": [
+                {}
+              ]
+            },
+            "--no-browser": {
+              "about": "Print the issue form URL without opening a browser"
+            }
+          }
+        },
+        "feature": {
+          "about": "Open a feature request [local only]",
+          "options": {
+            "--existing-issues": {
+              "about": "Prefill the existing issues checklist"
+            },
+            "--area": {
+              "about": "Affected CLI area",
+              "args": [
+                {}
+              ]
+            },
+            "--problem": {
+              "about": "Problem the feature should solve",
+              "args": [
+                {}
+              ]
+            },
+            "--proposed-solution": {
+              "about": "Proposed solution",
+              "args": [
+                {}
+              ]
+            },
+            "--alternatives": {
+              "about": "Alternatives considered",
+              "args": [
+                {}
+              ]
+            },
+            "--additional-context": {
+              "about": "Extra context to prefill on the issue form",
+              "args": [
+                {}
+              ]
+            },
+            "--no-browser": {
+              "about": "Print the issue form URL without opening a browser"
+            }
+          }
+        },
+        "docs": {
+          "about": "Open a documentation issue [local only]",
+          "options": {
+            "--link": {
+              "about": "Relevant documentation link",
+              "args": [
+                {}
+              ]
+            },
+            "--issue-type": {
+              "about": "Documentation issue type",
+              "args": [
+                {}
+              ]
+            },
+            "--problem": {
+              "about": "What is confusing, missing, or incorrect",
+              "args": [
+                {}
+              ]
+            },
+            "--improvement": {
+              "about": "Suggested documentation improvement",
+              "args": [
+                {}
+              ]
+            },
+            "--additional-context": {
+              "about": "Extra context to prefill on the issue form",
+              "args": [
+                {}
+              ]
+            },
+            "--no-browser": {
+              "about": "Print the issue form URL without opening a browser"
+            }
+          }
+        }
+      }
     },
     "issues": {
-      "about": "Checks security, performance, and health issues [local or remote]"
+      "about": "Checks security, performance, and health issues [local or remote]",
+      "options": {
+        "--remote": {
+          "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "ref",
+                "branch",
+                "url"
+              ]
+            }
+          ]
+        },
+        "--type": {
+          "about": "Type of issues to check: all, security, performance, health",
+          "args": [
+            {
+              "name": "choice"
+            }
+          ]
+        },
+        "--severity": {
+          "about": "Minimum issue severity to display: info, warning, critical",
+          "args": [
+            {
+              "name": "choice"
+            }
+          ]
+        },
+        "--fail-on": {
+          "about": "Minimum displayed issue severity to exit with non-zero status",
+          "args": [
+            {
+              "name": "choice"
+            }
+          ]
+        }
+      }
     },
     "link": {
-      "about": "Link to a Supabase project [remote only]"
+      "about": "Link to a Supabase project [remote only]",
+      "args": [
+        {
+          "name": "ref-or-branch",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--project-ref": {
+          "about": "Project ref of the Supabase project, or the name of one of its branches",
+          "args": [
+            {
+              "name": "project-ref",
+              "values": []
+            }
+          ]
+        },
+        "--skip-pooler": {
+          "about": "Use direct connection instead of pooler"
+        }
+      }
     },
     "login": {
-      "about": "Authenticate using an access token"
+      "about": "Authenticate using an access token",
+      "options": {
+        "--token": {
+          "about": "Use provided token instead of automatic login flow",
+          "args": [
+            {}
+          ]
+        },
+        "--name": {
+          "about": "Name that will be used to store token in your settings",
+          "args": [
+            {}
+          ]
+        },
+        "--no-browser": {
+          "about": "Do not open browser automatically"
+        },
+        "--session": {
+          "about": "Sign-in session ID from the link that supabase login prints",
+          "args": [
+            {}
+          ]
+        },
+        "--code": {
+          "about": "Verification code shown after opening the sign-in link",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "logout": {
       "about": "Log out and delete access tokens locally"
     },
     "logs": {
-      "about": "Browse local or hosted logs [local or remote]"
+      "about": "Browse local or hosted logs [local or remote]",
+      "options": {
+        "--remote": {
+          "about": "Target a remote log source: the linked project, or --remote=<ref|branch>",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "ref",
+                "branch"
+              ]
+            }
+          ]
+        },
+        "--stack": {
+          "about": "Select a local stack by name, else by ID or unique ID prefix (defaults to SUPABASE_STACK, else the current project stack)",
+          "args": [
+            {}
+          ]
+        },
+        "--service": {
+          "about": "Service selector; repeat for multiple services",
+          "args": [
+            {}
+          ]
+        },
+        "--resource": {
+          "about": "Compute name or function ID remotely, or a local instance ID",
+          "args": [
+            {}
+          ]
+        },
+        "--kind": {
+          "about": "Compute stream; requires --service compute",
+          "args": [
+            {
+              "name": "choice"
+            }
+          ]
+        },
+        "--level": {
+          "about": "Severity filter; repeat for several levels",
+          "args": [
+            {
+              "name": "choice"
+            }
+          ]
+        },
+        "--search": {
+          "about": "Case-insensitive message substring (hosted only)",
+          "args": [
+            {}
+          ]
+        },
+        "--since": {
+          "about": "Duration or UTC timestamp; defaults to 1h",
+          "args": [
+            {}
+          ]
+        },
+        "--from": {
+          "about": "Start at a UTC timestamp ending in Z",
+          "args": [
+            {}
+          ]
+        },
+        "--to": {
+          "about": "Initial end at a UTC timestamp ending in Z. L advances to now",
+          "args": [
+            {}
+          ]
+        },
+        "--limit": {
+          "about": "Initial filtered history count (maximum 1000)",
+          "args": [
+            {
+              "name": "integer"
+            }
+          ]
+        },
+        "--sql": {
+          "about": "Custom hosted log SQL; requires --remote",
+          "args": [
+            {}
+          ]
+        },
+        "--file": {
+          "about": "Read custom hosted log SQL from a file; use - to read stdin",
+          "args": [
+            {}
+          ]
+        }
+      },
+      "commands": {
+        "sources": {
+          "about": "List supported log sources and filters [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote log source: the linked project, or --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--stack": {
+              "about": "Select a local stack by name, else by ID or unique ID prefix (defaults to SUPABASE_STACK, else the current project stack)",
+              "args": [
+                {}
+              ]
+            },
+            "--service": {
+              "about": "Describe one service",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
     },
     "network-bans": {
-      "about": "Manage network bans"
+      "about": "Manage network bans",
+      "commands": {
+        "get": {
+          "about": "Get the current network bans [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove a network ban [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--db-unban-ip": {
+              "about": "IP to allow DB connections from",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
     },
     "notebooks": {
-      "about": "Manage Supabase notebooks"
+      "about": "Manage Supabase notebooks",
+      "commands": {
+        "push": {
+          "about": "Push notebooks to Supabase [remote only]",
+          "args": [
+            {
+              "name": "Notebook name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "pull": {
+          "about": "Pull notebooks from Supabase [remote only]",
+          "args": [
+            {
+              "name": "Notebook id",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "orgs": {
-      "about": "Manage Supabase organizations"
+      "about": "Manage Supabase organizations",
+      "commands": {
+        "list": {
+          "about": "List all organizations"
+        },
+        "create": {
+          "about": "Create an organization",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        }
+      }
     },
     "postgres-config": {
-      "about": "Manage Postgres database config"
+      "about": "Manage Postgres database config",
+      "commands": {
+        "get": {
+          "about": "Get Postgres database config [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "update": {
+          "about": "Update Postgres database config [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--config": {
+              "about": "Config overrides specified as a 'key=value' pair",
+              "args": [
+                {}
+              ]
+            },
+            "--replace-existing-overrides": {
+              "about": "Replace all existing overrides with the ones provided"
+            },
+            "--no-restart": {
+              "about": "Do not restart the database after updating config"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete Postgres database config overrides [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--config": {
+              "about": "Config keys to delete (comma-separated)",
+              "args": [
+                {}
+              ]
+            },
+            "--no-restart": {
+              "about": "Do not restart the database after deleting config"
+            }
+          }
+        }
+      }
     },
     "projects": {
-      "about": "Manage projects"
+      "about": "Manage projects",
+      "commands": {
+        "list": {
+          "about": "List all projects"
+        },
+        "create": {
+          "about": "Create a project",
+          "args": [
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--org-id": {
+              "about": "Organization ID to create the project in",
+              "args": [
+                {
+                  "name": "org-id",
+                  "values": []
+                }
+              ]
+            },
+            "--db-password": {
+              "about": "Database password of the project",
+              "args": [
+                {
+                  "name": "db-password",
+                  "values": []
+                }
+              ]
+            },
+            "--region": {
+              "about": "Select a region close to you for the best performance",
+              "args": [
+                {
+                  "name": "choice",
+                  "values": []
+                }
+              ]
+            },
+            "--size": {
+              "about": "Select a desired instance size for your project",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--high-availability": {
+              "about": "Enable high availability for the project"
+            }
+          }
+        },
+        "api-keys": {
+          "about": "List API keys [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--reveal": {
+              "about": "Reveal the secret API keys in full (e.g. sb_secret_...)"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a project",
+          "args": [
+            {
+              "name": "ref",
+              "optional": true
+            }
+          ]
+        }
+      }
     },
     "pull": {
-      "about": "Pull remote project state into the local checkout [remote only]"
+      "about": "Pull remote project state into the local checkout [remote only]",
+      "options": {
+        "--remote": {
+          "about": "Target another project: --remote=<ref|branch>",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "ref",
+                "branch"
+              ]
+            }
+          ]
+        },
+        "--remote-label": {
+          "about": "Name of the [remotes.*] block the config step writes into, overriding the block it would otherwise reuse or create",
+          "args": [
+            {}
+          ]
+        },
+        "--dry-run": {
+          "about": "Show what would be pulled without writing or changing anything"
+        },
+        "--force": {
+          "about": "Write even when the project config file, supabase/migrations, or supabase/functions has uncommitted or untracked changes in git"
+        },
+        "--with-migration-history": {
+          "about": "Fetch the remote migration history table into supabase/migrations, even when it already has files"
+        }
+      }
     },
     "secrets": {
-      "about": "Manage Supabase secrets"
+      "about": "Manage Supabase secrets",
+      "commands": {
+        "list": {
+          "about": "List all secrets on Supabase [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "set": {
+          "about": "Set a secret(s) on Supabase [remote only]",
+          "args": [
+            {
+              "name": "NAME=VALUE",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--env-file": {
+              "about": "Read secrets from a .env file",
+              "args": [
+                {
+                  "name": "env-file"
+                }
+              ]
+            }
+          }
+        },
+        "unset": {
+          "about": "Unset a secret(s) on Supabase [remote only]",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--all": {
+              "about": "Unset every secret except SUPABASE_ ones"
+            },
+            "--dry-run": {
+              "about": "Print the secrets that would be unset without unsetting them"
+            }
+          }
+        }
+      }
     },
     "seed": {
-      "about": "Seed a Supabase project"
+      "about": "Seed a Supabase project",
+      "commands": {
+        "buckets": {
+          "about": "Seed buckets declared in storage.buckets [local or remote]"
+        }
+      }
     },
     "services": {
       "about": "Show versions of all Supabase services [local only]"
     },
     "skill": {
-      "about": "Agent skill guidance for this CLI"
+      "about": "Agent skill guidance for this CLI",
+      "commands": {
+        "display": {
+          "about": "Print agent guidance for this CLI version [local only]",
+          "args": [
+            {
+              "name": "topic",
+              "optional": true
+            }
+          ]
+        }
+      }
     },
     "snippets": {
-      "about": "Manage Supabase SQL snippets"
+      "about": "Manage Supabase SQL snippets",
+      "commands": {
+        "list": {
+          "about": "List all SQL snippets [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "download": {
+          "about": "Download contents of a SQL snippet [remote only]",
+          "args": [
+            {
+              "name": "snippet-id"
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "ssl-enforcement": {
-      "about": "Manage SSL enforcement"
+      "about": "Manage SSL enforcement",
+      "commands": {
+        "get": {
+          "about": "Get SSL enforcement configuration [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "update": {
+          "about": "Update SSL enforcement configuration [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--enable-db-ssl-enforcement": {
+              "about": "Whether the DB should enable SSL enforcement for all external connections"
+            },
+            "--disable-db-ssl-enforcement": {
+              "about": "Whether the DB should disable SSL enforcement for all external connections"
+            }
+          }
+        }
+      }
     },
     "sso": {
-      "about": "Manage Single Sign-On (SSO) authentication"
+      "about": "Manage Single Sign-On (SSO) authentication",
+      "commands": {
+        "list": {
+          "about": "List all SSO identity providers [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "add": {
+          "about": "Add a new SSO identity provider [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "Type of identity provider (according to supported protocol)",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            "--domains": {
+              "about": "Comma separated list of email domains to associate with the added identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--metadata-file": {
+              "about": "File containing a SAML 2.0 Metadata XML document describing the identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--metadata-url": {
+              "about": "URL pointing to a SAML 2.0 Metadata XML document describing the identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-url-validation": {
+              "about": "Skip local validation of the SAML 2.0 Metadata URL (HTTPS requirement, live GET probe, and UTF-8 body decode)"
+            },
+            "--attribute-mapping-file": {
+              "about": "File containing a JSON mapping between SAML attributes to custom JWT claims",
+              "args": [
+                {}
+              ]
+            },
+            "--dedicated-scope": {
+              "about": "Scope the SAML entity ID, metadata URL and ACS URL to this identity provider instead of the shared project-wide URLs"
+            },
+            "--name-id-format": {
+              "about": "URI reference representing the classification of string-based identifier information",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove an existing SSO identity provider [remote only]",
+          "args": [
+            {
+              "name": "provider-id"
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "update": {
+          "about": "Update information about an SSO identity provider [remote only]",
+          "args": [
+            {
+              "name": "provider-id"
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--domains": {
+              "about": "Replace domains with this comma separated list of email domains",
+              "args": [
+                {}
+              ]
+            },
+            "--add-domains": {
+              "about": "Add this comma separated list of email domains to the identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--remove-domains": {
+              "about": "Remove this comma separated list of email domains from the identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--metadata-file": {
+              "about": "File containing a SAML 2.0 Metadata XML document describing the identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--metadata-url": {
+              "about": "URL pointing to a SAML 2.0 Metadata XML document describing the identity provider",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-url-validation": {
+              "about": "Skip local validation of the SAML 2.0 Metadata URL (HTTPS requirement, live GET probe, and UTF-8 body decode)"
+            },
+            "--attribute-mapping-file": {
+              "about": "File containing a JSON mapping between SAML attributes to custom JWT claims",
+              "args": [
+                {}
+              ]
+            },
+            "--name-id-format": {
+              "about": "URI reference representing the classification of string-based identifier information",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        },
+        "show": {
+          "about": "Show information about an SSO identity provider [remote only]",
+          "args": [
+            {
+              "name": "provider-id"
+            }
+          ],
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--metadata": {
+              "about": "Show SAML 2.0 XML Metadata only"
+            }
+          }
+        },
+        "info": {
+          "about": "Returns the SAML SSO settings required for the identity provider [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "start": {
-      "about": "Start local Supabase stack [local only]"
+      "about": "Start local Supabase stack [local only]",
+      "options": {
+        "--exclude, -x": {
+          "about": "Names of containers to not start",
+          "args": [
+            {}
+          ]
+        },
+        "--ignore-health-check": {
+          "about": "Ignore unhealthy services and exit 0"
+        }
+      }
     },
     "status": {
-      "about": "Show status of local Supabase containers [local only]"
+      "about": "Show status of local Supabase containers [local only]",
+      "options": {
+        "--override-name": {
+          "about": "Override specific variable names in machine-readable output, for example api.url=NEXT_PUBLIC_SUPABASE_URL",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "stop": {
-      "about": "Stop all local Supabase containers [local only]"
+      "about": "Stop all local Supabase containers [local only]",
+      "options": {
+        "--project-id": {
+          "about": "Local project ID to stop",
+          "args": [
+            {}
+          ]
+        },
+        "--no-backup": {
+          "about": "Deletes all data volumes after stopping"
+        },
+        "--all": {
+          "about": "Stop all local Supabase instances from all projects across the machine"
+        }
+      }
     },
     "storage": {
-      "about": "Manage Supabase Storage objects"
+      "about": "Manage Supabase Storage objects",
+      "commands": {
+        "ls": {
+          "about": "List objects by path prefix [local or remote]",
+          "args": [
+            {
+              "name": "path",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--recursive, -r": {
+              "about": "Recursively list a directory"
+            },
+            "--remote": {
+              "about": "Target a remote Storage API: the linked project, or --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "cp": {
+          "about": "Copy objects from src to dst path [local or remote]",
+          "args": [
+            {
+              "name": "src"
+            },
+            {
+              "name": "dst"
+            }
+          ],
+          "options": {
+            "--recursive, -r": {
+              "about": "Recursively copy a directory"
+            },
+            "--cache-control": {
+              "about": "Custom Cache-Control header for HTTP upload",
+              "args": [
+                {}
+              ]
+            },
+            "--content-type": {
+              "about": "Custom Content-Type header for HTTP upload",
+              "args": [
+                {}
+              ]
+            },
+            "--jobs, -j": {
+              "about": "Maximum number of parallel jobs",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote Storage API: the linked project, or --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "mv": {
+          "about": "Move objects from src to dst path [local or remote]",
+          "args": [
+            {
+              "name": "src"
+            },
+            {
+              "name": "dst"
+            }
+          ],
+          "options": {
+            "--recursive, -r": {
+              "about": "Recursively move a directory"
+            },
+            "--remote": {
+              "about": "Target a remote Storage API: the linked project, or --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "rm": {
+          "about": "Remove objects by file path [local or remote]",
+          "args": [
+            {
+              "name": "file",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--recursive, -r": {
+              "about": "Recursively remove a directory"
+            },
+            "--remote": {
+              "about": "Target a remote Storage API: the linked project, or --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "telemetry": {
-      "about": "Manage telemetry"
+      "about": "Manage telemetry",
+      "commands": {
+        "enable": {
+          "about": "Enable telemetry [local only]"
+        },
+        "disable": {
+          "about": "Disable telemetry [local only]"
+        },
+        "status": {
+          "about": "Show telemetry status [local only]"
+        }
+      }
     },
     "test": {
-      "about": "Run tests on local Supabase containers"
+      "about": "Run tests on local Supabase containers",
+      "commands": {
+        "db": {
+          "about": "Tests a database with pgTAP [local or remote]",
+          "args": [
+            {
+              "name": "path",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--jobs, -j": {
+              "about": "Maximum number of test files to run in parallel",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "new": {
+          "about": "Create a new test file [local only]",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--template, -t": {
+              "about": "Template framework to generate",
+              "args": [
+                {
+                  "name": "choice"
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "unlink": {
       "about": "Unlink a Supabase project [local only]"
     },
     "vanity-subdomains": {
-      "about": "Manage vanity subdomains"
+      "about": "Manage vanity subdomains",
+      "commands": {
+        "get": {
+          "about": "Get the current vanity subdomain [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "check-availability": {
+          "about": "Check subdomain availability [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--desired-subdomain": {
+              "about": "The desired vanity subdomain to use for your Supabase project",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "activate": {
+          "about": "Activate a vanity subdomain [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            },
+            "--desired-subdomain": {
+              "about": "The desired vanity subdomain to use for your Supabase project",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete the vanity subdomain [remote only]",
+          "options": {
+            "--remote": {
+              "about": "Target another project: --remote=<ref|branch>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "whoami": {
       "about": "Show the current user"
+    },
+    "migration": {
+      "about": "Manage database migration scripts",
+      "commands": {
+        "list": {
+          "about": "List local files and the target database's migration history [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--password, -p": {
+              "about": "Database password for the project selected with --remote",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "new": {
+          "about": "Create an empty migration script [local only]",
+          "args": [
+            {
+              "name": "migration name",
+              "values": []
+            }
+          ]
+        },
+        "repair": {
+          "about": "Repair the migration history table [local or remote]",
+          "args": [
+            {
+              "name": "version",
+              "optional": true,
+              "many": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--status": {
+              "about": "Version status to update",
+              "args": [
+                {
+                  "name": "choice",
+                  "values": [],
+                  "choices": [
+                    "applied",
+                    "reverted"
+                  ]
+                }
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--password, -p": {
+              "about": "Database password for the project selected with --remote",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "squash": {
+          "about": "Squash migrations to a single file [local or remote]",
+          "options": {
+            "--version": {
+              "about": "Squash up to the specified version",
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            },
+            "--password, -p": {
+              "about": "Database password for the project selected with --remote",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "up": {
+          "about": "Apply pending migrations to a database [local or remote]",
+          "options": {
+            "--include-all": {
+              "about": "Include all migrations not found in the migration history table"
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "down": {
+          "about": "Resets applied migrations up to the last n versions [local or remote]",
+          "options": {
+            "--last": {
+              "about": "Reset up to the last n migration versions",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            },
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "fetch": {
+          "about": "Fetch migration files from history table [local or remote]",
+          "options": {
+            "--remote": {
+              "about": "Target a remote database: the linked project, or --remote=<ref|branch|url>",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "ref",
+                    "branch",
+                    "url"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command",
+      "commands": {
+        "completion": {
+          "about": "Generate the autocompletion script for the specified shell",
+          "commands": {
+            "bash": {
+              "about": "Generate the autocompletion script for bash"
+            },
+            "fish": {
+              "about": "Generate the autocompletion script for fish"
+            },
+            "powershell": {
+              "about": "Generate the autocompletion script for powershell"
+            },
+            "zsh": {
+              "about": "Generate the autocompletion script for zsh"
+            }
+          }
+        },
+        "db": {
+          "about": "Manage local Postgres databases",
+          "commands": {
+            "branch": {
+              "about": "Manage local database branches",
+              "commands": {
+                "create": {
+                  "about": "Create a branch"
+                },
+                "delete": {
+                  "about": "Delete a branch"
+                },
+                "list": {
+                  "about": "List branches"
+                },
+                "switch": {
+                  "about": "Switch the active branch"
+                }
+              }
+            },
+            "diff": {
+              "about": "Diffs the local database for schema changes"
+            },
+            "lint": {
+              "about": "Checks local database for typing error"
+            },
+            "push": {
+              "about": "Push new migrations to the remote database"
+            },
+            "remote": {
+              "about": "Manage remote databases",
+              "commands": {
+                "changes": {
+                  "about": "Show changes on the remote database"
+                },
+                "commit": {
+                  "about": "Commit remote changes as a new migration"
+                }
+              }
+            },
+            "reset": {
+              "about": "Resets the local database to current migrations"
+            }
+          }
+        },
+        "functions": {
+          "about": "Manage Supabase Edge functions",
+          "commands": {
+            "delete": {
+              "about": "Delete a Function from Supabase"
+            },
+            "deploy": {
+              "about": "Deploy a Function to Supabase"
+            },
+            "new": {
+              "about": "Create a new Function locally"
+            },
+            "serve": {
+              "about": "Serve a Function locally"
+            }
+          }
+        },
+        "gen": {
+          "about": "Run code generation tools",
+          "commands": {
+            "types": {
+              "about": "Generate types from Postgres schema",
+              "commands": {
+                "typescript": {
+                  "about": "Generate types for TypeScript"
+                }
+              }
+            }
+          }
+        },
+        "init": {
+          "about": "Initialize a local project"
+        },
+        "link": {
+          "about": "Link to a Supabase project"
+        },
+        "login": {
+          "about": "Authenticate using an access token"
+        },
+        "migration": {
+          "about": "Manage database migration scripts",
+          "commands": {
+            "list": {
+              "about": "List local and remote migrations"
+            },
+            "new": {
+              "about": "Create an empty migration script"
+            }
+          }
+        },
+        "orgs": {
+          "about": "Manage Supabase organizations",
+          "commands": {
+            "list": {
+              "about": "List all organizations"
+            }
+          }
+        },
+        "projects": {
+          "about": "Manage Supabase projects",
+          "commands": {
+            "create": {
+              "about": "Create a project on Supabase"
+            },
+            "list": {
+              "about": "List all Supabase projects"
+            }
+          }
+        },
+        "secrets": {
+          "about": "Manage Supabase secrets",
+          "commands": {
+            "list": {
+              "about": "List all secrets on Supabase"
+            },
+            "set": {
+              "about": "Set a secret(s) on Supabase"
+            },
+            "unset": {
+              "about": "Unset a secret(s) on Supabase"
+            }
+          }
+        },
+        "start": {
+          "about": "Start containers for Supabase local development"
+        },
+        "status": {
+          "about": "Show status of local Supabase containers"
+        },
+        "stop": {
+          "about": "Stop all local Supabase containers"
+        }
+      }
     }
-  },
-  "about": "Supabase CLI"
+  }
 }
