@@ -1,0 +1,947 @@
+{
+  "aliases": {
+    "run": ["git", "{after git:-C=,--git-dir=}", "config", "--get-regexp", "^alias\\."],
+    "line": "alias.{name} {expands}"
+  },
+  "values": {
+    "branches": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "for-each-ref",
+        "refs/heads",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=2) %(if)%(HEAD)%(then)Current branch%(else)Local branch%(end)"
+      ],
+      "line": "{name} {about}"
+    },
+    "local-only": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "for-each-ref",
+        "refs/heads",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=2) %(if)%(HEAD)%(then)Current branch%(else)Local branch%(end)"
+      ],
+      "line": "{name} {about}",
+      "unless": "--remotes, -r"
+    },
+    "remote-only": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "for-each-ref",
+        "refs/remotes",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=2) Remote branch"
+      ],
+      "line": "{name} {about}",
+      "when": "--remotes, -r"
+    },
+    "remote-branches": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "for-each-ref",
+        "refs/remotes",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=2) Remote branch"
+      ],
+      "line": "{name} {about}"
+    },
+    "branches-to-track": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "for-each-ref",
+        "refs/remotes",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=3) Remote branch"
+      ],
+      "line": "{name} {about}"
+    },
+    "tags": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "for-each-ref",
+        "refs/tags",
+        "--sort=-creatordate",
+        "--format=%(refname:lstrip=2)"
+      ],
+      "about": "Tag"
+    },
+    "remotes": {
+      "run": ["git", "--no-optional-locks", "{after git:-C=,--git-dir=,--work-tree=}", "remote", "-v"],
+      "line": "{name}\t{about} ("
+    },
+    "commits": {
+      "run": ["git", "--no-optional-locks", "{after git:-C=,--git-dir=,--work-tree=}", "log", "--oneline", "--max-count=1000"],
+      "line": "{name} {about}"
+    },
+    "every-commit": {
+      "run": ["git", "--no-optional-locks", "{after git:-C=,--git-dir=,--work-tree=}", "log", "--all", "--oneline", "--max-count=1000"],
+      "line": "{name} {about}"
+    },
+    "stashes": {
+      "run": ["git", "--no-optional-locks", "{after git:-C=,--git-dir=,--work-tree=}", "stash", "list"],
+      "line": "{name}: {about}"
+    },
+    "changed-files": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "-c",
+        "core.quotePath=false",
+        "diff",
+        "--name-only",
+        "--relative",
+        "{given:--staged,--cached}"
+      ],
+      "kind": "file",
+      "about": "Changed file"
+    },
+    "staged-files": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "{after git:-C=,--git-dir=,--work-tree=}",
+        "-c",
+        "core.quotePath=false",
+        "diff",
+        "--name-only",
+        "--relative",
+        "--cached"
+      ],
+      "kind": "file",
+      "about": "Staged file"
+    },
+    "worktrees": {
+      "run": ["git", "--no-optional-locks", "{after git:-C=,--git-dir=,--work-tree=}", "worktree", "list", "--porcelain"],
+      "line": "worktree {name}",
+      "kind": "folder",
+      "about": "Worktree"
+    },
+    "settings": { "run": [
+  "git",
+  "help",
+  "--config-for-completion"
+], "about": "Setting", "cache": "1d" },
+    "own-settings": {
+      "run": ["git", "--no-optional-locks", "{after git:-C=,--git-dir=,--work-tree=}", "config", "--list", "--name-only"],
+      "about": "Setting you have set"
+    },
+    "heads": {
+      "choices": [
+        { "name": "HEAD", "about": "The latest commit" },
+        { "name": "HEAD~1", "about": "The commit before" },
+        { "name": "HEAD~2", "about": "Two commits before" }
+      ]
+    },
+    "strategies": { "choices": [
+  "ort",
+  "recursive",
+  "resolve",
+  "octopus",
+  "ours",
+  "subtree"
+] },
+    "strategy-options": {
+      "choices": [
+        "ours",
+        "theirs",
+        "patience",
+        "diff-algorithm=patience",
+        "diff-algorithm=minimal",
+        "diff-algorithm=histogram",
+        "diff-algorithm=myers",
+        "ignore-space-change",
+        "ignore-all-space",
+        "ignore-space-at-eol",
+        "ignore-cr-at-eol",
+        "renormalize",
+        "no-renormalize",
+        "find-renames",
+        "no-renames",
+        "subtree"
+      ]
+    },
+    "cleanups": { "choices": [
+  "strip",
+  "whitespace",
+  "verbatim",
+  "scissors",
+  "default"
+] },
+    "daemon-services": { "choices": [
+  "upload-pack",
+  "upload-archive",
+  "receive-pack"
+] }
+  },
+  "add": {
+    ".": { "options": {
+  "-c": {
+    "about": "Set a setting for this command",
+    "args": [{
+  "name": "name=value"
+}]
+  }
+} },
+    "commit": { "options": {
+  "-am": {
+    "about": "Stage tracked files and commit with a message",
+    "args": [{
+  "name": "message"
+}]
+  }
+} },
+    "blame": {
+      "options": {
+        "--minimal": { "about": "Spend extra time to find a better match" },
+        "-C": { "about": "Find lines copied from other files" },
+        "-M": { "about": "Find lines moved within a file" }
+      }
+    },
+    "diff": {
+      "options": {
+        "--staged": { "about": "Compare staged changes with the last commit" },
+        "--cached": { "about": "Compare staged changes with the last commit" }
+      }
+    },
+    "pull": { "options": {
+  "--prune-tags, -P": {
+    "about": "Remove local tags the remote no longer has"
+  }
+} },
+    "clone": { "options": {} },
+    "bisect start": {
+      "options": {
+        "--term-new, --term-bad": { "about": "Another word for new", "args": [
+  {
+    "name": "term"
+  }
+] },
+        "--term-old, --term-good": { "about": "Another word for old", "args": [
+  {
+    "name": "term"
+  }
+] },
+        "--no-checkout": { "about": "Leave the working tree alone" },
+        "--first-parent": { "about": "Follow only the first parent of merges" }
+      }
+    },
+    "submodule": { "options": {
+  "--quiet, -q": {
+    "about": "Print only errors"
+  }
+} },
+    "submodule update": {
+      "options": {
+        "--depth": { "about": "Clone with that many commits", "args": [
+  {
+    "name": "depth"
+  }
+] },
+        "--jobs, -j": { "about": "Clone that many submodules at once", "args": [
+  {
+    "name": "n"
+  }
+] }
+      }
+    },
+    "submodule add": { "options": {
+  "--depth": {
+    "about": "Clone with that many commits",
+    "args": [{
+  "name": "depth"
+}]
+  }
+} },
+    "submodule set-branch": {
+      "options": {
+        "-b": { "about": "Branch to follow", "args": [
+  {
+    "name": "branch"
+  }
+] },
+        "-d": { "about": "Follow the default branch" }
+      }
+    },
+    "submodule summary": { "options": {
+  "-n": {
+    "about": "Show that many commits at most",
+    "args": [{
+  "name": "n"
+}]
+  }
+} },
+    "tag": { "options": {
+  "-n": {
+    "about": "Show that many lines of each tag message",
+    "args": [{
+  "name": "n"
+}]
+  }
+} },
+    "config": {
+      "options": {
+        "--global": { "about": "Use ~/.gitconfig" },
+        "--system": { "about": "Use the file for all users" },
+        "--local": { "about": "Use the file of this repository" },
+        "--worktree": { "about": "Use the file of this worktree" },
+        "--file, -f": { "about": "Use the given file", "args": [
+  {
+    "name": "file"
+  }
+] },
+        "--blob": { "about": "Read from a blob", "args": [
+  {
+    "name": "blob-id"
+  }
+] },
+        "--list, -l": { "about": "List every setting and its value" },
+        "--edit, -e": { "about": "Open the file in an editor" },
+        "--get": { "about": "Print the value of a setting" },
+        "--get-all": { "about": "Print every value of a setting" },
+        "--get-regexp": { "about": "Print the settings that match", "args": [
+  {
+    "name": "regex"
+  }
+] },
+        "--get-urlmatch": { "about": "Print the value for a URL" },
+        "--add": { "about": "Add a line and keep the others" },
+        "--unset": { "about": "Remove a setting" },
+        "--unset-all": { "about": "Remove every line of a setting" },
+        "--replace-all": { "about": "Replace every line of a setting" },
+        "--rename-section": { "about": "Rename a section" },
+        "--remove-section": { "about": "Remove a section" },
+        "--fixed-value": { "about": "Match values as plain text" },
+        "--type": {
+          "about": "Check and print the value as this type",
+          "args": [{
+  "choices": [
+    "bool",
+    "int",
+    "bool-or-int",
+    "path",
+    "expiry-date",
+    "color"
+  ]
+}]
+        },
+        "--no-type": { "about": "Print the value as it is" },
+        "--null, -z": { "about": "End values with a null byte" },
+        "--name-only": { "about": "Print only names" },
+        "--show-origin": { "about": "Print where each setting comes from" },
+        "--show-scope": { "about": "Print the scope of each setting" },
+        "--includes": { "about": "Follow include lines" },
+        "--no-includes": { "about": "Do not follow include lines" },
+        "--default": { "about": "Value to print when there is none", "args": [
+  {
+    "name": "value"
+  }
+] },
+        "--get-color": { "about": "Print a color as an escape code", "args": [
+  {
+    "name": "name"
+  }
+] }
+      }
+    }
+  },
+  "edit": {
+    "*": {
+      "options": {
+        "--strategy": { "args": [
+  {
+    "values": "strategies"
+  }
+] },
+        "--strategy-option": { "args": [
+  {
+    "values": "strategy-options"
+  }
+] },
+        "--cleanup": { "args": [
+  {
+    "values": "cleanups"
+  }
+] },
+        "--conflict": { "args": [
+  {
+    "choices": ["merge", "diff3", "zdiff3"]
+  }
+] },
+        "--contains": { "args": [
+  {
+    "values": "commits"
+  }
+] },
+        "--no-contains": { "args": [
+  {
+    "values": "commits"
+  }
+] },
+        "--points-at": { "args": [
+  {
+    "values": ["heads", "commits"]
+  }
+] }
+      }
+    },
+    "status, stash push": { "args": [
+  {
+    "values": "engine:git-changes"
+  }
+] },
+    "add": {
+      "args": [{
+  "values": [
+    "engine:git-changes",
+    "folders"
+  ]
+}],
+      "options": { "--chmod": {
+  "args": [
+    { "choices": [
+  "+x",
+  "-x"
+] }
+  ]
+} }
+    },
+    "stage": {
+      "about": "Another name for add",
+      "args": [{
+  "name": "pathspec",
+  "many": true,
+  "values": [
+    "engine:git-changes",
+    "folders"
+  ]
+}]
+    },
+    "remote rm": { "about": "Another name for remove", "args": [
+  {
+    "name": "name",
+    "values": "remotes"
+  }
+] },
+    "stash save": { "about": "Stash changes with a message, use push instead", "args": [
+  {
+    "name": "message",
+    "optional": true
+  }
+] },
+    "rm": { "args": [
+  {
+    "values": ["engine:git-changes", "files"]
+  }
+] },
+    "restore": {
+      "args": [{
+  "values": [
+    "engine:git-changes",
+    "files"
+  ]
+}],
+      "options": { "--source": {
+  "args": [
+    { "values": [
+  "branches",
+  "commits",
+  "heads"
+] }
+  ]
+} }
+    },
+    "checkout": {
+      "args": [
+        {
+          "values": ["branches", "branches-to-track", "tags", "files"],
+          "choices": [{
+  "name": "-",
+  "about": "The branch you were on before"
+}]
+        }
+      ]
+    },
+    "switch": {
+      "args": [
+        { "values": [
+  "branches",
+  "branches-to-track"
+], "choices": [
+  {
+    "name": "-",
+    "about": "The branch you were on before"
+  }
+] }
+      ],
+      "options": { "--force": {
+  "danger": true
+}, "--discard-changes": {
+  "danger": true
+} }
+    },
+    "clone": { "options": {
+  "--shared": {
+    "danger": true
+  }
+} },
+    "branch": {
+      "args": [{
+  "values": [
+    "local-only",
+    "remote-only"
+  ]
+}, {
+  "values": [
+    "branches",
+    "remote-branches"
+  ]
+}],
+      "options": {
+        "--set-upstream-to": { "args": [
+  {
+    "values": "remote-branches"
+  }
+] },
+        "--delete": { "danger": true },
+        "-D": { "danger": true },
+        "--color": { "args": [
+  {
+    "optional": true,
+    "choices": ["always", "never", "auto"]
+  }
+] }
+      }
+    },
+    "mv, submodule deinit, bisect replay": { "args": [
+  {
+    "values": "files"
+  },
+  {
+    "values": "files"
+  }
+] },
+    "merge": {
+      "args": [
+        { "values": [
+  "branches",
+  "remote-branches"
+], "choices": [
+  {
+    "name": "-",
+    "about": "The branch you were on before"
+  }
+] }
+      ]
+    },
+    "rebase": {
+      "args": [
+        {
+          "values": ["branches", "remote-branches", "heads"],
+          "choices": [{
+  "name": "-",
+  "about": "The branch you were on before"
+}]
+        },
+        { "values": "branches" }
+      ],
+      "options": {
+        "--onto": { "args": [
+  {
+    "values": ["branches", "commits"]
+  }
+] },
+        "--rebase-merges": { "args": [
+  {
+    "choices": ["rebase-cousins", "no-rebase-cousins"]
+  }
+] },
+        "--empty": { "args": [
+  {
+    "choices": ["drop", "keep", "stop", "ask"]
+  }
+] }
+      }
+    },
+    "diff": {
+      "args": [
+        { "values": [
+  "heads",
+  "changed-files",
+  "branches",
+  "remote-branches",
+  "commits"
+] },
+        { "values": [
+  "changed-files",
+  "files"
+] }
+      ]
+    },
+    "difftool": { "args": [
+  {
+    "values": ["heads", "branches", "commits"]
+  },
+  {
+    "values": ["changed-files", "files"]
+  }
+] },
+    "log": { "args": [
+  {
+    "values": ["heads", "branches", "remote-branches", "commits", "files"]
+  }
+] },
+    "show": { "args": [
+  {
+    "values": ["heads", "commits", "branches", "tags", "stashes"]
+  }
+] },
+    "reset": {
+      "args": [{
+  "values": [
+    "heads",
+    "branches",
+    "remote-branches",
+    "commits",
+    "staged-files"
+  ]
+}],
+      "options": { "--hard": {
+  "danger": true
+} }
+    },
+    "revert": { "args": [
+  {
+    "values": ["commits", "heads"]
+  }
+] },
+    "cherry-pick": { "args": [
+  {
+    "values": ["every-commit", "branches"]
+  }
+] },
+    "blame": {
+      "args": [{
+  "values": "files"
+}, {
+  "values": "files"
+}],
+      "options": { "--ignore-rev": {
+  "args": [
+    { "values": "every-commit" }
+  ]
+} }
+    },
+    "archive": {
+      "args": [{
+  "values": [
+    "heads",
+    "branches",
+    "tags"
+  ]
+}, {
+  "values": [
+    "staged-files",
+    "files"
+  ]
+}],
+      "options": { "--format": {
+  "args": [
+    { "choices": [
+  "tar",
+  "tar.gz",
+  "tgz",
+  "zip"
+] }
+  ]
+} }
+    },
+    "commit": {
+      "args": [{
+  "values": [
+    "engine:git-changes",
+    "files"
+  ]
+}],
+      "options": {
+        "--reuse-message": { "args": [
+  {
+    "values": "commits"
+  }
+] },
+        "--reedit-message": { "args": [
+  {
+    "values": "commits"
+  }
+] },
+        "--fixup": { "args": [
+  {
+    "name": "commit",
+    "choices": ["amend:", "reword:"],
+    "values": "commits"
+  }
+] },
+        "--squash": { "args": [
+  {
+    "values": "commits"
+  }
+] }
+      }
+    },
+    "push": {
+      "args": [{
+  "values": "remotes"
+}, {
+  "values": [
+    "branches",
+    "tags"
+  ]
+}],
+      "options": {
+        "--signed": { "args": [
+  {
+    "choices": ["true", "false", "if-asked"]
+  }
+] },
+        "--recurse-submodules": { "args": [
+  {
+    "choices": ["check", "on-demand", "only", "no"]
+  }
+] },
+        "--force": { "danger": true }
+      }
+    },
+    "pull": {
+      "args": [{
+  "values": "remotes"
+}, {
+  "values": [
+    "branches",
+    "branches-to-track"
+  ]
+}],
+      "options": {
+        "--rebase": { "danger": true, "args": [
+  {
+    "choices": ["false", "true", "merges", "interactive"],
+    "values": "remotes"
+  }
+] },
+        "--recurse-submodules": { "args": [
+  {
+    "choices": ["yes", "on-demand", "no"]
+  }
+] },
+        "--negotiation-tip": { "args": [
+  {
+    "values": "commits"
+  }
+] }
+      }
+    },
+    "fetch": {
+      "args": [{
+  "values": "remotes"
+}, {
+  "values": [
+    "branches",
+    "branches-to-track"
+  ]
+}],
+      "options": {
+        "--recurse-submodules": { "args": [
+  {
+    "choices": ["yes", "on-demand", "no"]
+  }
+] },
+        "--negotiation-tip": { "args": [
+  {
+    "values": "commits"
+  }
+] }
+      }
+    },
+    "remote get-url, remote prune, remote remove, remote rename, remote set-branches, remote set-head, remote set-url, remote show, remote update": {
+      "args": [{
+  "values": "remotes"
+}]
+    },
+    "stash apply, stash drop, stash pop, stash show": { "args": [
+  {
+    "values": "stashes"
+  }
+] },
+    "stash branch": { "args": [
+  {
+    "values": "branches"
+  },
+  {
+    "values": "stashes"
+  }
+] },
+    "stash store": { "args": [
+  {
+    "values": "commits"
+  }
+] },
+    "stash clear, stash drop": { "danger": true },
+    "clean": { "danger": true },
+    "bisect start": {
+      "args": [
+        { "name": "bad", "optional": true, "values": [
+  "heads",
+  "every-commit"
+] },
+        { "name": "good", "optional": true, "many": true, "values": [
+  "heads",
+  "every-commit"
+] }
+      ]
+    },
+    "bisect bad, bisect good, bisect new, bisect old, bisect skip": {
+      "args": [{
+  "name": "rev",
+  "optional": true,
+  "values": [
+    "heads",
+    "every-commit"
+  ]
+}]
+    },
+    "bisect reset": { "args": [
+  {
+    "name": "commit",
+    "optional": true,
+    "values": ["heads", "commits"]
+  }
+] },
+    "tag": {
+      "args": [{
+  "values": "tags"
+}, {
+  "values": [
+    "heads",
+    "commits"
+  ]
+}],
+      "options": { "--delete": {
+  "danger": true
+} }
+    },
+    "config": { "args": [
+  {
+    "values": ["settings", "own-settings"]
+  },
+  {
+    "name": "value",
+    "optional": true
+  }
+] },
+    "config get, config unset": { "args": [
+  {
+    "values": "own-settings"
+  }
+] },
+    "config set": { "args": [
+  {
+    "values": ["settings", "own-settings"]
+  }
+] },
+    "worktree remove, worktree lock, worktree unlock, worktree move": { "args": [
+  {
+    "values": "worktrees"
+  }
+] },
+    "worktree add": { "args": [
+  {
+    "values": "folders"
+  },
+  {
+    "values": ["branches", "branches-to-track"]
+  }
+] },
+    "status": {
+      "options": {
+        "--ignore-submodules": { "args": [
+  {
+    "choices": ["none", "untracked", "dirty", "all"]
+  }
+] },
+        "--untracked-files": { "args": [
+  {
+    "choices": ["no", "normal", "all"]
+  }
+] }
+      }
+    },
+    "init": {
+      "options": {
+        "--object-format": { "args": [
+  {
+    "choices": ["sha1", "sha256"]
+  }
+] },
+        "--shared": { "args": [
+  {
+    "choices": ["false", "true", "umask", "group", "all", "world", "everybody"]
+  }
+] }
+      }
+    },
+    "apply": {
+      "options": { "--whitespace": {
+  "args": [
+    { "choices": [
+  "nowarn",
+  "warn",
+  "fix",
+  "error",
+  "error-all"
+] }
+  ]
+} }
+    },
+    "daemon": {
+      "options": {
+        "--log-destination": { "args": [
+  {
+    "choices": ["stderr", "syslog", "none"]
+  }
+] },
+        "--enable": { "args": [
+  {
+    "values": "daemon-services"
+  }
+] },
+        "--disable": { "args": [
+  {
+    "values": "daemon-services"
+  }
+] },
+        "--allow-override": { "args": [
+  {
+    "values": "daemon-services"
+  }
+] },
+        "--forbid-override": { "args": [
+  {
+    "values": "daemon-services"
+  }
+] }
+      }
+    }
+  }
+}
