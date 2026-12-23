@@ -1,0 +1,136 @@
+{
+  "aliases": { "run": ["gh", "alias", "list"], "line": "{name}: {expands}", "cache": "1m" },
+  "values": {
+    "alias-names": { "run": ["gh", "alias", "list"], "line": "{name}: {about}" },
+    "prs": {
+      "run": ["gh", "pr", "list", "{given:--repo=,-R=}", "--json", "number,title,headRefName"],
+      "each": { "name": "number", "show": "title", "about": "#{number} from {headRefName}" },
+      "cache": "30s"
+    },
+    "issues": {
+      "run": ["gh", "issue", "list", "{given:--repo=,-R=}", "--json", "number,title"],
+      "each": { "name": "number", "show": "title", "about": "#{number}" },
+      "cache": "30s"
+    },
+    "runs": {
+      "run": ["gh", "run", "list", "{given:--repo=,-R=}", "--json", "databaseId,displayTitle,workflowName,headBranch"],
+      "each": { "name": "databaseId", "show": "displayTitle", "about": "{workflowName} on {headBranch}" },
+      "cache": "15s"
+    },
+    "workflows": {
+      "run": ["gh", "workflow", "list", "{given:--repo=,-R=}", "--json", "name,path"],
+      "each": { "name": "name", "about": "path" },
+      "cache": "5m"
+    },
+    "releases": {
+      "run": ["gh", "release", "list", "{given:--repo=,-R=}", "--json", "tagName,name"],
+      "each": { "name": "tagName", "about": "name" },
+      "cache": "1m"
+    },
+    "labels": {
+      "run": ["gh", "label", "list", "{given:--repo=,-R=}", "--json", "name,description"],
+      "each": { "name": "name", "about": "description" },
+      "cache": "5m"
+    },
+    "secrets": {
+      "run": ["gh", "secret", "list", "{given:--repo=,-R=,--env=,-e=,--org=,-o=}", "--json", "name"],
+      "each": { "name": "name" },
+      "about": "Secret",
+      "cache": "1m"
+    },
+    "variables": {
+      "run": ["gh", "variable", "list", "{given:--repo=,-R=,--env=,-e=,--org=,-o=}", "--json", "name,value"],
+      "each": { "name": "name", "about": "value" },
+      "cache": "1m"
+    },
+    "codespaces": {
+      "run": ["gh", "codespace", "list", "--json", "name,displayName,repository"],
+      "each": { "name": "name", "show": "displayName", "about": "repository" },
+      "cache": "30s"
+    },
+    "own-repos": {
+      "run": [
+        "gh", "api", "graphql", "--paginate", "-f",
+        "query=query($endCursor: String) { viewer { repositories(first: 100, after: $endCursor) { nodes { nameWithOwner, description } pageInfo { hasNextPage endCursor }}}}",
+        "--jq", ".data.viewer.repositories.nodes[]"
+      ],
+      "each": { "name": "nameWithOwner", "about": "description" },
+      "cache": "5m"
+    },
+    "owner-repos": {
+      "run": ["gh", "repo", "list", "{before:/}", "--limit", "1000", "--json", "nameWithOwner,description"],
+      "each": { "name": "nameWithOwner", "about": "description" },
+      "cache": "5m"
+    },
+    "remote-branches": {
+      "run": ["git", "--no-optional-locks", "for-each-ref", "refs/remotes", "--sort=-committerdate", "--format=%(refname:lstrip=3) %(refname:lstrip=2)"],
+      "line": "{name} {about}"
+    },
+    "local-branches": {
+      "run": ["git", "--no-optional-locks", "for-each-ref", "refs/heads", "--sort=-committerdate", "--format=%(refname:lstrip=2)"],
+      "about": "Local branch"
+    },
+    "settings": {
+      "choices": [
+        { "name": "git_protocol", "about": "Protocol for git clone and push: https or ssh" },
+        { "name": "editor", "about": "Text editor for authoring text" },
+        { "name": "prompt", "about": "Interactive prompts: enabled or disabled" },
+        { "name": "pager", "about": "Pager for standard output" },
+        { "name": "http_unix_socket", "about": "Unix socket for HTTP requests" },
+        { "name": "browser", "about": "Web browser for opening URLs" }
+      ]
+    }
+  },
+  "edit": {
+    "*": {
+      "options": {
+        "--codespace": { "args": [{ "name": "codespace", "values": "codespaces" }] }
+      }
+    },
+    "alias delete": { "args": [{ "name": "alias", "values": "alias-names" }] },
+    "browse": { "args": [{ "values": ["prs", "files"] }], "options": { "--branch": { "args": [{ "name": "branch", "values": "remote-branches" }] } } },
+    "pr checkout, pr checks, pr close, pr comment, pr diff, pr edit, pr lock, pr merge, pr ready, pr reopen, pr revert, pr review, pr unlock, pr update-branch, pr view": { "args": [{ "values": "prs" }] },
+    "pr create": {
+      "options": {
+        "--base": { "args": [{ "values": "remote-branches" }] },
+        "--head": { "args": [{ "values": "local-branches" }] },
+        "--label": { "args": [{ "values": "labels" }] }
+      }
+    },
+    "pr edit": {
+      "options": {
+        "--base": { "args": [{ "values": "remote-branches" }] },
+        "--add-label": { "args": [{ "values": "labels" }] },
+        "--remove-label": { "args": [{ "values": "labels" }] }
+      }
+    },
+    "pr list": { "options": { "--base": { "args": [{ "name": "branch", "values": "remote-branches" }] }, "--label": { "args": [{ "name": "label", "values": "labels" }] } } },
+    "issue close, issue comment, issue delete, issue develop, issue edit, issue lock, issue pin, issue reopen, issue transfer, issue unlock, issue unpin, issue view": { "args": [{ "values": "issues" }] },
+    "issue create": { "options": { "--label": { "args": [{ "values": "labels" }] } } },
+    "issue edit": { "options": { "--add-label": { "args": [{ "values": "labels" }] }, "--remove-label": { "args": [{ "values": "labels" }] } } },
+    "issue list": { "options": { "--label": { "args": [{ "name": "label", "values": "labels" }] } } },
+    "issue delete": { "danger": true },
+    "run cancel, run delete, run download, run rerun, run view, run watch": { "args": [{ "values": "runs" }] },
+    "run list": { "options": { "--workflow": { "args": [{ "name": "workflow", "values": "workflows" }] } } },
+    "run delete": { "danger": true },
+    "workflow disable, workflow enable, workflow run, workflow view": { "args": [{ "values": "workflows" }] },
+    "release delete, release delete-asset, release download, release edit, release upload, release verify, release verify-asset, release view": { "args": [{ "values": "releases" }] },
+    "release delete, release delete-asset": { "danger": true },
+    "label delete, label edit": { "args": [{ "values": "labels" }] },
+    "label delete": { "danger": true },
+    "secret delete": { "danger": true, "args": [{ "values": "secrets" }] },
+    "variable delete": { "danger": true },
+    "variable delete, variable get, variable set": { "args": [{ "values": "variables" }] },
+    "repo clone, repo fork, repo set-default, repo view": { "args": [{ "values": ["own-repos", "owner-repos"] }] },
+    "repo archive, repo delete, repo edit": { "args": [{ "values": "own-repos" }] },
+    "repo archive, repo delete": { "danger": true },
+    "repo edit": { "options": { "--visibility": { "args": [{ "choices": ["public", "private", "internal"] }] } } },
+    "config get, config set": { "args": [{ "values": "settings" }] },
+    "gist create": { "args": [{ "values": "files" }], "options": { "--filename": { "args": [{ "name": "file" }] } } },
+    "gist edit": { "options": { "--add": { "args": [{ "name": "file" }] } } },
+    "codespace create": { "options": { "--devcontainer-path": { "args": [{ "name": "file", "values": "files:*.json" }] } } },
+    "codespace delete": { "options": { "--force": { "danger": true } } },
+    "codespace ssh": { "options": { "--debug-file": { "args": [{ "name": "file" }] } } },
+    "codespace ports visibility": { "args": [{ "name": "port:visibility", "choices": [], "values": [] }] }
+  }
+}
