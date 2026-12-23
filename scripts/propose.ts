@@ -75,7 +75,8 @@ export async function propose(readings: string, out: string, figxit: string[]): 
       const changes = changesBetween(old, fresh);
       const versions = `${old.checked} to ${fresh.checked}`;
       const body = describe(tool, old.checked, fresh.checked, changes);
-      const test = await run([...figxit, "specs", "test", tool], { cwd: dirname(TOOLS) });
+      const passed = await run([...figxit, "specs", "test", tool], { cwd: dirname(TOOLS) });
+      const test = passed.code === 0 ? await run([...figxit, "specs", "audit", tool], { cwd: dirname(TOOLS) }) : passed;
       if (changes.lostPart >= LARGE_PART) {
         proposals.push({ kind: "issue", branch: "", title: `${tool}: a large part is gone in ${fresh.checked}`, body: `The reader probably broke.\n\n${body}`, tools: [tool] });
       } else if (test.code !== 0) {

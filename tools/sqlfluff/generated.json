@@ -1,4 +1,5 @@
 {
+  "about": "A dialect-flexible and configurable SQL linter",
   "name": "sqlfluff",
   "checked": "4.6.1",
   "args": [
@@ -10,52 +11,1000 @@
   ],
   "options": {
     "--version": {
-      "about": "Show the version and exit"
+      "about": "Show the version and exit",
+      "inherited": true
     },
     "--help, -h": {
-      "about": "Show this message and exit"
+      "about": "Show this message and exit",
+      "inherited": true
     }
   },
   "commands": {
     "dialects": {
-      "about": "Show the current dialects available"
+      "about": "Show the current dialects available",
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        }
+      }
     },
     "fix": {
       "about": "Fix SQL files",
       "args": [
         {
+          "name": "PATHS",
           "optional": true,
           "many": true
         }
-      ]
+      ],
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        },
+        "--stdin-filename": {
+          "about": "When using stdin as an input, load the configuration as if the contents of stdin was in a file in the listed location",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--library-path": {
+          "about": "Override the `library_path` value from the [sqlfluff:templater:jinja] configuration value",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa-except": {
+          "about": "Ignore all but the listed rules inline noqa comments",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa": {
+          "about": "Set this flag to ignore inline noqa comments"
+        },
+        "--logger": {
+          "about": "Choose to limit the logging to one of the loggers",
+          "args": [
+            {
+              "name": "logger",
+              "about": "Name of logger to limit to, eg. templater",
+              "values": [],
+              "choices": [
+                "templater",
+                "lexer",
+                "parser",
+                "linter",
+                "rules",
+                "config"
+              ]
+            }
+          ]
+        },
+        "--bench": {
+          "about": "Set this flag to engage the benchmarking tool output"
+        },
+        "--ignore, -i": {
+          "about": "Ignore particular families of errors so that they don't cause a failed run",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--encoding": {
+          "about": "Specify encoding to use when reading and writing files",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--ignore-local-config": {
+          "about": "Ignore config files in default search path locations"
+        },
+        "--config": {
+          "about": "Include additional config file",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--exclude-rules, -e": {
+          "about": "Exclude specific rules",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--rules, -r": {
+          "about": "Narrow the search to only specific rules",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--templater, -t": {
+          "about": "The templater to use (default=jinja)",
+          "args": [
+            {
+              "name": "templater",
+              "about": "Name of templater to use, eg. raw",
+              "values": [],
+              "choices": [
+                "raw",
+                "jinja",
+                "python",
+                "placeholder"
+              ]
+            }
+          ]
+        },
+        "--dialect, -d": {
+          "about": "The dialect of SQL to lint",
+          "args": [
+            {
+              "name": "TEXT",
+              "about": "Name of dialect, eg. ANSI",
+              "values": [],
+              "choices": [
+                "ansi",
+                "bigquery",
+                "exasol",
+                "hive",
+                "mysql",
+                "oracle",
+                "postgres",
+                "redshift",
+                "snowflake",
+                "spark3",
+                "sqllite",
+                "teradata",
+                "tsql"
+              ]
+            }
+          ]
+        },
+        "--disregard-sqlfluffignores": {
+          "about": "Perform the operation regardless of .sqlfluffignore configurations"
+        },
+        "--warn-unused-ignores": {
+          "about": "Warn about unneeded '-- noqa:' comments"
+        },
+        "--persist-timing": {
+          "about": "A filename to persist the timing information for a linting run to in csv format for external analysis",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-progress-bar": {
+          "about": "Disables progress bars"
+        },
+        "--processes, -p": {
+          "about": "The number of parallel processes to run",
+          "args": [
+            {
+              "name": "INTEGER",
+              "values": []
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Suppresses routine status and progress output while preserving diagnostics and command results"
+        },
+        "--force, -f": {
+          "about": "[DEPRECATED - From 3.0 onward this is the default behaviour] Apply fixes will also be applied file by file, during the linting process,…",
+          "args": [
+            {
+              "name": "format",
+              "values": [],
+              "choices": [
+                "human",
+                "json",
+                "yaml",
+                "github-annotation",
+                "github-annotation-native"
+              ]
+            }
+          ]
+        },
+        "--check": {
+          "about": "Analyse all files and ask for confirmation before applying any fixes"
+        },
+        "--fixed-suffix, -x": {
+          "about": "An optional suffix to add to fixed files",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--FIX-EVEN-UNPARSABLE": {
+          "about": "Enables fixing of files that have templating or parse errors"
+        },
+        "--show-lint-violations": {
+          "about": "Show lint violations"
+        },
+        "--recursion-limit": {
+          "about": "Set the Python recursion limit before fixing",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        }
+      }
     },
     "format": {
-      "about": "Autoformat SQL files"
+      "about": "Autoformat SQL files",
+      "args": [
+        {
+          "name": "PATHS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        },
+        "--stdin-filename": {
+          "about": "When using stdin as an input, load the configuration as if the contents of stdin was in a file in the listed location",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--library-path": {
+          "about": "Override the `library_path` value from the [sqlfluff:templater:jinja] configuration value",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa-except": {
+          "about": "Ignore all but the listed rules inline noqa comments",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa": {
+          "about": "Set this flag to ignore inline noqa comments"
+        },
+        "--logger": {
+          "about": "Choose to limit the logging to one of the loggers",
+          "args": [
+            {
+              "choices": [
+                "templater",
+                "lexer",
+                "parser",
+                "linter",
+                "rules",
+                "config"
+              ]
+            }
+          ]
+        },
+        "--bench": {
+          "about": "Set this flag to engage the benchmarking tool output"
+        },
+        "--ignore, -i": {
+          "about": "Ignore particular families of errors so that they don't cause a failed run",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--encoding": {
+          "about": "Specify encoding to use when reading and writing files",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--ignore-local-config": {
+          "about": "Ignore config files in default search path locations"
+        },
+        "--config": {
+          "about": "Include additional config file",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--exclude-rules, -e": {
+          "about": "Exclude specific rules",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--rules, -r": {
+          "about": "Narrow the search to only specific rules",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--templater, -t": {
+          "about": "The templater to use (default=jinja)",
+          "args": [
+            {
+              "choices": [
+                "raw",
+                "jinja",
+                "python",
+                "placeholder"
+              ]
+            }
+          ]
+        },
+        "--dialect, -d": {
+          "about": "The dialect of SQL to lint",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disregard-sqlfluffignores": {
+          "about": "Perform the operation regardless of .sqlfluffignore configurations"
+        },
+        "--warn-unused-ignores": {
+          "about": "Warn about unneeded '-- noqa:' comments"
+        },
+        "--persist-timing": {
+          "about": "A filename to persist the timing information for a linting run to in csv format for external analysis",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-progress-bar": {
+          "about": "Disables progress bars"
+        },
+        "--processes, -p": {
+          "about": "The number of parallel processes to run",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Suppresses routine status and progress output while preserving diagnostics and command results"
+        },
+        "--fixed-suffix, -x": {
+          "about": "An optional suffix to add to fixed files",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--recursion-limit": {
+          "about": "Set the Python recursion limit before formatting",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        }
+      }
     },
     "lint": {
       "about": "Lint SQL files via passing a list of files or using stdin",
       "args": [
         {
+          "name": "PATHS",
           "optional": true,
           "many": true
         }
-      ]
+      ],
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        },
+        "--stdin-filename": {
+          "about": "When using stdin as an input, load the configuration as if the contents of stdin was in a file in the listed location",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--library-path": {
+          "about": "Override the `library_path` value from the [sqlfluff:templater:jinja] configuration value",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa-except": {
+          "about": "Ignore all but the listed rules inline noqa comments",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa": {
+          "about": "Set this flag to ignore inline noqa comments"
+        },
+        "--logger": {
+          "about": "Choose to limit the logging to one of the loggers",
+          "args": [
+            {
+              "name": "logger",
+              "about": "Name of logger to limit to, eg. templater",
+              "values": [],
+              "choices": [
+                "templater",
+                "lexer",
+                "parser",
+                "linter",
+                "rules",
+                "config"
+              ]
+            }
+          ]
+        },
+        "--bench": {
+          "about": "Set this flag to engage the benchmarking tool output"
+        },
+        "--ignore, -i": {
+          "about": "Ignore particular families of errors so that they don't cause a failed run",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--encoding": {
+          "about": "Specify encoding to use when reading and writing files",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--ignore-local-config": {
+          "about": "Ignore config files in default search path locations"
+        },
+        "--config": {
+          "about": "Include additional config file",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--exclude-rules, -e": {
+          "about": "Exclude specific rules",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--rules, -r": {
+          "about": "Narrow the search to only specific rules",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--templater, -t": {
+          "about": "The templater to use (default=jinja)",
+          "args": [
+            {
+              "name": "templater",
+              "about": "Name of templater to use, eg. raw",
+              "values": [],
+              "choices": [
+                "raw",
+                "jinja",
+                "python",
+                "placeholder"
+              ]
+            }
+          ]
+        },
+        "--dialect, -d": {
+          "about": "The dialect of SQL to lint",
+          "args": [
+            {
+              "name": "TEXT",
+              "about": "Name of dialect, eg. ANSI",
+              "values": [],
+              "choices": [
+                "ansi",
+                "bigquery",
+                "exasol",
+                "hive",
+                "mysql",
+                "oracle",
+                "postgres",
+                "redshift",
+                "snowflake",
+                "spark3",
+                "sqllite",
+                "teradata",
+                "tsql"
+              ]
+            }
+          ]
+        },
+        "--disregard-sqlfluffignores": {
+          "about": "Perform the operation regardless of .sqlfluffignore configurations"
+        },
+        "--warn-unused-ignores": {
+          "about": "Warn about unneeded '-- noqa:' comments"
+        },
+        "--persist-timing": {
+          "about": "A filename to persist the timing information for a linting run to in csv format for external analysis",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-progress-bar": {
+          "about": "Disables progress bars"
+        },
+        "--processes, -p": {
+          "about": "The number of parallel processes to run",
+          "args": [
+            {
+              "name": "INTEGER",
+              "values": []
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Suppresses routine status and progress output while preserving diagnostics and command results"
+        },
+        "--format, -f": {
+          "about": "What format to return the lint result in (default=human)",
+          "args": [
+            {
+              "name": "format",
+              "values": [],
+              "choices": [
+                "human",
+                "json",
+                "yaml",
+                "sarif",
+                "github-annotation",
+                "github-annotation-native",
+                "gitlab",
+                "none"
+              ]
+            }
+          ]
+        },
+        "--write-output": {
+          "about": "Optionally provide a filename to write the results to, mostly used in tandem with --format",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--annotation-level": {
+          "about": "When format is set to \"github-annotation\" or \"github-annotation-native\", default annotation level (default=\"warning\")",
+          "args": [
+            {
+              "name": "annotation-level",
+              "about": "Level of annotation, eg. notice",
+              "values": [],
+              "choices": [
+                "notice",
+                "warning",
+                "failure",
+                "error"
+              ]
+            }
+          ]
+        },
+        "--nofail": {
+          "about": "If set, the exit code will always be zero, regardless of violations found"
+        },
+        "--recursion-limit": {
+          "about": "Set the Python recursion limit before linting",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        }
+      }
     },
     "parse": {
       "about": "Parse SQL files and just spit out the result",
       "args": [
-        {}
-      ]
+        {
+          "name": "PATH"
+        }
+      ],
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        },
+        "--stdin-filename": {
+          "about": "When using stdin as an input, load the configuration as if the contents of stdin was in a file in the listed location",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--library-path": {
+          "about": "Override the `library_path` value from the [sqlfluff:templater:jinja] configuration value",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa-except": {
+          "about": "Ignore all but the listed rules inline noqa comments",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa": {
+          "about": "Set this flag to ignore inline noqa comments"
+        },
+        "--logger": {
+          "about": "Choose to limit the logging to one of the loggers",
+          "args": [
+            {
+              "name": "logger",
+              "about": "Name of logger to limit to, eg. templater",
+              "values": [],
+              "choices": [
+                "templater",
+                "lexer",
+                "parser",
+                "linter",
+                "rules",
+                "config"
+              ]
+            }
+          ]
+        },
+        "--bench": {
+          "about": "Set this flag to engage the benchmarking tool output"
+        },
+        "--ignore, -i": {
+          "about": "Ignore particular families of errors so that they don't cause a failed run",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--encoding": {
+          "about": "Specify encoding to use when reading and writing files",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--ignore-local-config": {
+          "about": "Ignore config files in default search path locations"
+        },
+        "--config": {
+          "about": "Include additional config file",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--exclude-rules, -e": {
+          "about": "Exclude specific rules",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--rules, -r": {
+          "about": "Narrow the search to only specific rules",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--templater, -t": {
+          "about": "The templater to use (default=jinja)",
+          "args": [
+            {
+              "name": "templater",
+              "about": "Name of templater to use, eg. raw",
+              "values": [],
+              "choices": [
+                "raw",
+                "jinja",
+                "python",
+                "placeholder"
+              ]
+            }
+          ]
+        },
+        "--dialect, -d": {
+          "about": "The dialect of SQL to lint",
+          "args": [
+            {
+              "name": "TEXT",
+              "about": "Name of dialect, eg. ANSI",
+              "values": [],
+              "choices": [
+                "ansi",
+                "bigquery",
+                "exasol",
+                "hive",
+                "mysql",
+                "oracle",
+                "postgres",
+                "redshift",
+                "snowflake",
+                "spark3",
+                "sqllite",
+                "teradata",
+                "tsql"
+              ]
+            }
+          ]
+        },
+        "--recursion-limit": {
+          "about": "Set the Python recursion limit before parsing",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--code-only, -c": {
+          "about": "Output only the code elements of the parse tree"
+        },
+        "--include-meta, -m": {
+          "about": "Include meta segments (indents, dedents and placeholders) in the output"
+        },
+        "--format, -f": {
+          "about": "What format to return the parse result in",
+          "args": [
+            {
+              "name": "format",
+              "values": [],
+              "choices": [
+                "human",
+                "json",
+                "yaml",
+                "none"
+              ]
+            }
+          ]
+        },
+        "--write-output": {
+          "about": "Optionally provide a filename to write the results to, mostly used in tandem with --format",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--parse-statistics": {
+          "about": "Set this flag to enabled detailed debugging readout on the use of terminators in the parser"
+        },
+        "--nofail": {
+          "about": "If set, the exit code will always be zero, regardless of violations found"
+        }
+      }
     },
     "render": {
-      "about": "Render SQL files and just spit out the result"
+      "about": "Render SQL files and just spit out the result",
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ],
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        },
+        "--stdin-filename": {
+          "about": "When using stdin as an input, load the configuration as if the contents of stdin was in a file in the listed location",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--library-path": {
+          "about": "Override the `library_path` value from the [sqlfluff:templater:jinja] configuration value",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa-except": {
+          "about": "Ignore all but the listed rules inline noqa comments",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--disable-noqa": {
+          "about": "Set this flag to ignore inline noqa comments"
+        },
+        "--logger": {
+          "about": "Choose to limit the logging to one of the loggers",
+          "args": [
+            {
+              "choices": [
+                "templater",
+                "lexer",
+                "parser",
+                "linter",
+                "rules",
+                "config"
+              ]
+            }
+          ]
+        },
+        "--bench": {
+          "about": "Set this flag to engage the benchmarking tool output"
+        },
+        "--ignore, -i": {
+          "about": "Ignore particular families of errors so that they don't cause a failed run",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--encoding": {
+          "about": "Specify encoding to use when reading and writing files",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--ignore-local-config": {
+          "about": "Ignore config files in default search path locations"
+        },
+        "--config": {
+          "about": "Include additional config file",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--exclude-rules, -e": {
+          "about": "Exclude specific rules",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--rules, -r": {
+          "about": "Narrow the search to only specific rules",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--templater, -t": {
+          "about": "The templater to use (default=jinja)",
+          "args": [
+            {
+              "choices": [
+                "raw",
+                "jinja",
+                "python",
+                "placeholder"
+              ]
+            }
+          ]
+        },
+        "--dialect, -d": {
+          "about": "The dialect of SQL to lint",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
     },
     "rules": {
-      "about": "Show the current rules in use"
+      "about": "Show the current rules in use",
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        }
+      }
     },
     "version": {
-      "about": "Show the version of sqlfluff"
+      "about": "Show the version of sqlfluff",
+      "options": {
+        "--nocolor, --color, -n": {
+          "about": "No color - output will be without ANSI color codes"
+        },
+        "--verbose, -v": {
+          "about": "Verbosity, how detailed should the output be"
+        }
+      }
     }
-  },
-  "about": "A dialect-flexible and configurable SQL linter"
+  }
 }

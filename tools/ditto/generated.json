@@ -1,21 +1,25 @@
 {
   "name": "ditto",
+  "checked": "27.3",
   "about": "Copy directory hierarchies, create and extract archives",
   "args": [
     {
-      "name": "source",
+      "name": "src",
       "many": true
     },
     {
-      "name": "dest"
+      "name": "dst_directory"
     }
   ],
   "options": {
-    "--help": {
-      "about": "Show help for ditto"
-    },
-    "-h": {
+    "--help, -h": {
       "about": "Print full usage"
+    },
+    "-v": {
+      "about": "Print a line of output to stderr for each source directory copied"
+    },
+    "-V": {
+      "about": "Print a line of output to stderr for every file, symbolic link, and device copied"
     },
     "-X": {
       "about": "When copying one or more source directories, do not descend into directories that have a different device ID"
@@ -29,12 +33,6 @@
     "-j": {
       "about": "Create compressed CPIO archives, using bzip2(1) compression"
     },
-    "-v": {
-      "about": "Print a line of output to stderr for each source directory copied"
-    },
-    "-V": {
-      "about": "Print a line of output to stderr for every file, symbolic link, and device copied"
-    },
     "-x": {
       "about": "Extract the archives given as source arguments"
     },
@@ -45,77 +43,137 @@
       "about": "When creating an archive, embed the parent directory name src in dst_archive"
     },
     "--arch": {
-      "about": "Thin Universal binaries to the specified architecture.  If multiple --arch options are specified then the resulting destination file will contain each of the specified architectures (if they are present in the source file).  arch should be specified as 'i386', 'x86_64', etc",
       "args": [
         {
           "name": "arch",
           "values": []
         }
       ],
-      "repeat": true
+      "about": "Thin Universal binaries to the specified architecture"
     },
     "--bom": {
-      "about": "Copy only files, links, devices, and directories that are present in the specified BOM",
       "args": [
         {
           "name": "bom",
           "values": []
         }
-      ]
+      ],
+      "about": "Copy only files, links, devices, and directories that are present in the specified BOM"
     },
-    "-rsrc": {
-      "about": "Preserve resource forks and HFS meta-data.  ditto will store this data in Carbon-compatible ._ AppleDouble files on filesystems that do not natively support resource forks.  As of Mac OS X 10.4, --rsrc is default behavior"
+    "--rsrc": {
+      "about": "Preserve resource forks and HFS meta-data"
     },
     "--norsrc": {
-      "about": "Do not preserve resource forks and HFS meta-data.  If both --norsrc and --rsrc are passed, whichever is passed last will take precedence.  Both options override DITTONORSRC. Unless explicitly specified, --norsrc also implies --noextattr and --noacl to match the behavior of Mac OS X 10.4"
+      "about": "Do not preserve resource forks and HFS meta-data"
     },
     "--extattr": {
-      "about": "Preserve extended attributes (requires --rsrc). As of Mac OS X 10.5, --extattr is the default"
+      "about": "Preserve extended attributes (requires --rsrc)"
     },
     "--noextattr": {
       "about": "Do not preserve extended attributes (requires --norsrc)"
     },
     "--qtn": {
-      "about": "Preserve quarantine information.  As of Mac OS X 10.5, --qtn is the default"
+      "about": "Preserve quarantine information"
     },
     "--noqtn": {
       "about": "Do not preserve quarantine information"
     },
     "--acl": {
-      "about": "Preserve Access Control Lists (ACLs).  As of Mac OS X 10.5, --acl is the default"
+      "about": "Preserve Access Control Lists (ACLs)"
     },
     "--noacl": {
       "about": "Do not preserve ACLs"
     },
     "--nocache": {
-      "about": "Do not perform copies using the Mac OS X Unified Buffer Cache. Files read and written will not be cached, although if the file is already present in the cache, the cached information will be used"
+      "about": "Do not perform copies using the Mac OS X Unified Buffer Cache"
     },
     "--hfsCompression": {
-      "about": "When copying files or extracting content from an archive, if the destination is an HFS+ volume that supports compression, all the content will be compressed if appropriate. This is only supported on Mac OS X 10.6 or later, and is only intended to be used in installation and backup scenarios that involve system files. Since files using HFS+ compression are not readable on versions of Mac OS X earlier than 10.6, this flag should not be used when dealing with non-system files or other user-generated content that will be used on a version of Mac OS X earlier than 10.6"
+      "about": "When copying files or extracting content from an archive, if the destination is an HFS+ or APFS volume that supports filesystem compression,…"
     },
     "--nohfsCompression": {
-      "about": "Do not compress files with HFS+ compression when copying or extracting content from an archive unless the content is already compressed with HFS+ compression.  This flag is only supported on Mac OS X 10.6 or later.  --nohfsCompression is the default"
+      "about": "Do not compress files with filesystem compression when copying or extracting content from an archive unless the content is already…"
     },
     "--preserveHFSCompression": {
-      "about": "When copying files to an HFS+ volume that supports compression, ditto will preserve the compression of any source files that were using HFS+ compression.  This flag is only supported on Mac OS X 10.6 or later. --preserveHFSCompression is the default"
+      "about": "When copying files to an HFS+ or APFS volume that supports filesystem compression, ditto will preserve the compression of any source files…"
     },
     "--nopreserveHFSCompression": {
-      "about": "Do not preserve HFS+ compression when copying files that are already compressed with HFS+ compression. This is only supported on Mac OS X 10.6 or later"
+      "about": "Do not preserve filesystem compression when copying files that are already compressed with filesystem compression"
     },
     "--sequesterRsrc": {
-      "about": "When creating a PKZip archive, preserve resource forks and HFS meta-data in the subdirectory __MACOSX.  PKZip extraction will automatically find these resources"
+      "about": "When creating a PKZip archive, preserve resource forks and HFS meta-data in the subdirectory __MACOSX"
     },
     "--zlibCompressionLevel": {
-      "about": "Sets the compression level to use when creating a PKZip archive. The compression level can be set from 0 to 9, where 0 represents no compression, and 9 represents optimal (slowest) compression. By default, ditto will use the default compression level as defined by zlib",
       "args": [
         {
-          "name": "compression level",
+          "name": "num",
           "values": []
         }
-      ]
+      ],
+      "about": "Sets the compression level to use when creating a PKZip archive"
     },
     "--password": {
-      "about": "When extracting a password-encrypted ZIP archive, you must specify --password to allow ditto to prompt for a password to use to extract the contents of the file. If this option is not provided, and a password-encrypted file is encountered, ditto will emit an error message"
+      "about": "When extracting a password-encrypted ZIP archive, you must specify --password to allow ditto to prompt for a password to use to extract the…"
+    },
+    "--persistRootless": {
+      "about": "If a file being replaced has the SF_RESTRICTED flag or the com.apple.rootless extended attribute set, retain it even if the source file may…"
+    },
+    "--nopersistRootless": {
+      "about": "Do not persist the SF_RESTRICTED flag or the com.apple.rootless extended attribute for files being replaced"
+    },
+    "--nonAtomicCopies": {
+      "about": "Do not perform atomic copies when replacing existing files"
+    },
+    "--segmentLargeFiles": {
+      "about": "When copying files to a CPIO archive, segment files larger than 8 gigabytes into multiple entries"
+    },
+    "--keepBinaries": {
+      "about": "When copying files ditto will set aside the original Mach-O binary when it is being replaced"
+    },
+    "--keepBinariesList": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "When ditto keeps binary files it will record the location of the kept file in the file at the specified path"
+    },
+    "--keepBinariesPattern": {
+      "args": [
+        {
+          "name": "regex"
+        }
+      ],
+      "about": "Keep any regular file that matches the specified regular expression"
+    },
+    "--lang": {
+      "args": [
+        {
+          "name": "lang"
+        }
+      ],
+      "about": "When copying files with an index bom specified via -b option the user can specify language variants to filter from the index bom"
+    },
+    "--outBom": {
+      "args": [
+        {
+          "name": "bom"
+        }
+      ],
+      "about": "Specify an explicit path for the output bom"
+    },
+    "--clone": {
+      "about": "Attempt to clone regular files when copying"
+    },
+    "--noclone": {
+      "about": "Do not attempt to clone files"
+    },
+    "--option": {
+      "args": [
+        {
+          "name": "key=value"
+        }
+      ],
+      "about": "Specify an arbitrary key value pair to be passed to the copier"
     }
   }
 }

@@ -1,22 +1,90 @@
 {
+  "about": "The StepZen CLI",
   "name": "stepzen",
   "checked": "0.61.0",
-  "about": "The StepZen CLI",
   "commands": {
     "import": {
       "about": "Import a schema for an external data source or an API endpoint into your GraphQL API",
       "args": [
         {
-          "name": "name",
+          "name": "SOURCE",
+          "optional": true,
+          "many": true,
           "about": "The name of the generator to import"
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--dir": {
+          "about": "Working directory",
+          "args": [
+            {
+              "name": "path",
+              "about": "Path to directory"
+            }
+          ]
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        }
+      }
     },
     "delete": {
-      "about": "Delete an endpoint from your StepZen account"
+      "about": "Delete an endpoint from your StepZen account",
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        }
+      }
     },
     "deploy": {
-      "about": "Deploy to StepZen"
+      "about": "Deploy to StepZen",
+      "args": [
+        {
+          "name": "ENDPOINT",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--config": {
+          "about": "[default: config.yaml] Configuration file to use (relative to the current directory)",
+          "args": [
+            {
+              "name": "path/to/config.yaml"
+            }
+          ]
+        },
+        "--configurationsets": {
+          "about": "Name(s) of configuration sets uploaded earlier with stepzen upload [DEPRECATED: this flag will be removed in future versions]",
+          "args": [
+            {}
+          ]
+        },
+        "--dir": {
+          "about": "Working directory",
+          "args": [
+            {}
+          ]
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        },
+        "--schema": {
+          "about": "Name of a schema uploaded earlier with stepzen upload [DEPRECATED: this flag will be removed in future versions]",
+          "args": [
+            {}
+          ]
+        },
+        "--silent": {}
+      }
     },
     "help": {
       "about": "Display help for StepZen",
@@ -29,30 +97,177 @@
       ]
     },
     "init": {
-      "about": "Initialize a StepZen workspace in the current directory"
+      "about": "Initialize a StepZen workspace in the current directory",
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--endpoint": {
+          "about": "Endpoint name (e.g. api/myapp)",
+          "args": [
+            {}
+          ]
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        },
+        "--yes": {
+          "about": "Accept default answers to interactive prompts"
+        }
+      }
     },
     "list": {
       "about": "List endpoints, schemas and configuration sets in your StepZen account",
       "args": [
         {
-          "name": "type",
+          "name": "TYPE",
+          "optional": true,
           "about": "The type of asset to list (schemas or configurationsets)",
+          "values": [],
           "choices": [
             "schemas",
             "configurationsets"
-          ],
-          "values": []
+          ]
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--folder": {
+          "about": "Filter the list to only show endpoints within a specific folder",
+          "args": [
+            {}
+          ]
+        },
+        "--name": {
+          "about": "Filter the list to only show endpoints with a specific name",
+          "args": [
+            {}
+          ]
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        }
+      }
     },
     "login": {
-      "about": "Log in to StepZen"
+      "about": "Log in to StepZen",
+      "args": [
+        {
+          "name": "DOMAIN",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--account, -a": {
+          "about": "StepZen account name (copy from https://stepzen.com/account)",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--instanceId, -i": {
+          "about": "Instance ID of your subscribed StepZen instance",
+          "args": [
+            {}
+          ]
+        },
+        "--adminkey, -k": {
+          "about": "Key used for authentication",
+          "args": [
+            {}
+          ]
+        },
+        "--introspection": {
+          "about": "Override the default StepZen introspection service URL for all stepzen import commands",
+          "args": [
+            {}
+          ]
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        }
+      }
     },
     "logout": {
-      "about": "Log out of StepZen"
+      "about": "Log out of StepZen",
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        }
+      }
     },
     "request": {
-      "about": "Send a GraphQL request to a StepZen endpoint and print the response, using the API key and the target endpoint from the current StepZen…"
+      "about": "Send a GraphQL request to a StepZen endpoint and print the response, using the API key and the target endpoint from the current StepZen…",
+      "args": [
+        {
+          "name": "QUERY",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--file": {
+          "args": [
+            {
+              "name": "file."
+            }
+          ]
+        },
+        "--header, -H": {
+          "about": "Add an additional HTTP header to the request",
+          "args": [
+            {}
+          ]
+        },
+        "-f": {
+          "about": "Read the query text from a file instead of the command line",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--dir": {
+          "about": "StepZen workspace directory (defaults to the current directory)",
+          "args": [
+            {}
+          ]
+        },
+        "--endpoint": {
+          "about": "StepZen endpoint to call (defaults to the endpoint in current StepZen workspace)",
+          "args": [
+            {}
+          ]
+        },
+        "--non-interactive": {
+          "about": "Disable all interactive prompts"
+        },
+        "--operation-name": {
+          "about": "Specify the operation name (in case if the provided query includes multiple operations)",
+          "args": [
+            {}
+          ]
+        },
+        "--var": {
+          "about": "Add a request variable, in the name=value format",
+          "args": [
+            {}
+          ]
+        },
+        "--var-file": {
+          "about": "Read request variables from a JSON file",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "service": {
       "about": "Manage the local StepZen service instance (requires Docker)",
@@ -66,20 +281,26 @@
         "--help, -h": {
           "about": "Show CLI help"
         },
-        "--dsn": {
+        "--driver-path": {
+          "about": "(Optional) Mount a local directory containing additional JDBC drivers to the API Connect Essentials Docker container for the introspection…",
           "args": [
             {}
-          ],
-          "about": "DSN of a StepZen metadata database, e.g. postgres://user:password@172.17.0.1:5432/zenctl"
+          ]
+        },
+        "--dsn": {
+          "about": "DSN of a StepZen metadata database, e.g. postgres://user:password@172.17.0.1:5432/zenctl",
+          "args": [
+            {}
+          ]
         },
         "--non-interactive": {
           "about": "Disable all interactive prompts"
         },
         "--port": {
+          "about": "Override the TCP port on which the local StepZen service instance will listen for connections (port 9000 by default)",
           "args": [
             {}
-          ],
-          "about": "Override the TCP port on which the local StepZen service instance will listen for connections (port 9000 by default)"
+          ]
         },
         "--prompt": {
           "about": "Opens an interactive prompt to ask for database details (or fails, if running in a non-interactive mode)"
@@ -96,43 +317,43 @@
           "about": "Show CLI help"
         },
         "--dashboard": {
+          "about": "Which GraphiQL dashboard to use to explore the deployed endpoint",
           "args": [
             {
               "name": "option"
             }
-          ],
-          "about": "Which GraphiQL dashboard to use to explore the deployed endpoint"
+          ]
         },
         "--dir": {
+          "about": "Working directory",
           "args": [
             {
               "name": "path",
               "about": "Path to StepZen directory"
             }
-          ],
-          "about": "Working directory"
+          ]
         },
         "--endpoint": {
+          "about": "Override workspace endpoint",
           "args": [
             {
               "name": "endpoint",
               "about": "The StepZen endpoint"
             }
-          ],
-          "about": "Override workspace endpoint"
+          ]
         },
         "--non-interactive": {
           "about": "Disable all interactive prompts"
         },
         "--port": {
+          "about": "[default: 5001, env: PORT] Port for the local GraphiQL dashboard (when using",
           "args": [
             {
               "name": "port",
               "about": "A port to run on",
               "values": []
             }
-          ],
-          "about": "[default: 5001, env: PORT] Port for the local GraphiQL dashboard (when using"
+          ]
         }
       }
     },

@@ -1,2874 +1,355 @@
 {
   "name": "tar",
-  "about": "Manipulating archive files",
-  "wholeFlags": true,
-  "commands": {
-    "--concatenate, --catenate, -A, A": {
-      "about": "Append archive to the end of another archive",
-      "args": [
-        {
-          "name": "ARCHIVE",
-          "many": true,
-          "values": [
-            "files"
-          ]
-        }
-      ]
+  "checked": "27.3",
+  "about": "Manipulate tape archives",
+  "args": [
+    {
+      "name": "args",
+      "optional": true
     },
-    "--create, -c, c": {
-      "about": "Create a new archive",
-      "args": [
-        {
-          "name": "FILE",
-          "many": true,
-          "values": [
-            "files"
-          ]
-        }
-      ],
-      "options": {
-        "--check-device": {
-          "about": "Check device numbers when creating incremental archives"
-        },
-        "--level": {
-          "about": "Set dump level for created listed-incremental archive",
-          "args": [
-            {
-              "name": "NUMBER",
-              "values": []
-            }
-          ],
-          "equals": true
-        },
-        "--no-check-device": {
-          "about": "Do not check device numbers when creating incremental archives"
-        },
-        "--ignore-failed-read": {
-          "about": "Do not exit with nonzero on unreadable files"
-        },
-        "--restrict": {
-          "about": "Disable the use of some potentially harmful options"
-        },
-        "--remove-files": {
-          "about": "Remove files from disk after adding them to the archive"
-        },
-        "-W, --verify": {
-          "about": "Verify the archive after writing it"
-        },
-        "--atime-preserve": {
-          "about": "Preserve access times on dumped files",
-          "args": [
-            {
-              "name": "METHOD",
-              "optional": true,
-              "choices": [
-                {
-                  "name": "replace",
-                  "about": "Restore the times after reading"
-                },
-                {
-                  "name": "system",
-                  "about": "Not setting the times in the first place"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--group": {
-          "about": "Force NAME as group for added files",
-          "args": [
-            {
-              "name": "NAME[:GID]",
-              "about": "If GID is not supplied, NAME can be either a user name or numeric GID",
-              "values": []
-            }
-          ]
-        },
-        "--group-map": {
-          "about": "Read group translation map from FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Each non-empty line in FILE defines translation for a single group",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--mode": {
-          "about": "Force symbolic mode CHANGES for added files",
-          "args": [
-            {
-              "name": "CHANGES",
-              "values": []
-            }
-          ]
-        },
-        "--mtime": {
-          "about": "Set mtime for added files",
-          "args": [
-            {
-              "name": "DATE-OR-FILE",
-              "about": "Either a date/time in almost arbitrary format, or the name of an existing file",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--owner": {
-          "about": "Force NAME as owner for added files",
-          "args": [
-            {
-              "name": "NAME[:GID]",
-              "about": "If UID is not supplied, NAME can be either a user name or numeric UID",
-              "values": []
-            }
-          ]
-        },
-        "--owner-map": {
-          "about": "Read owner translation map from FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Each non-empty line in FILE defines translation for a single UID",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--sort": {
-          "about": "When creating an archive, sort directory entries according to ORDER",
-          "args": [
-            {
-              "name": "ORDER",
-              "choices": [
-                "none",
-                "name",
-                "inode"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--add-file": {
-          "about": "Add FILE to the archive",
-          "args": [
-            {
-              "name": "FILE",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--exclude": {
-          "about": "Exclude files matching PATTERN",
-          "args": [
-            {
-              "name": "PATTERN",
-              "about": "A glob-style wildcard pattern",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-backups": {
-          "about": "Exclude backup and lock files"
-        },
-        "--exclude-caches": {
-          "about": "Exclude contents of directories containing file CACHEDIR.TAG, except for the tag file itself"
-        },
-        "--exclude-caches-all": {
-          "about": "Exclude directories containing file CACHEDIR.TAG and the file itself"
-        },
-        "--exclude-caches-under": {
-          "about": "Exclude everything under directories containing CACHEDIR.TAG"
-        },
-        "--exclude-ignore": {
-          "about": "Read exclusion patterns from FILE in directory before dumping",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-ignore-recursive": {
-          "about": "Same  as --exclude-ignore, except that patterns from FILE affect both the directory and all its subdirectories",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag": {
-          "about": "Exclude contents of directories containing FILE, except for FILE itself",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag-all": {
-          "about": "Exclude directories containing FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag-under": {
-          "about": "Exclude everything under directories containing FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-vcs": {
-          "about": "Exclude version control system directories"
-        },
-        "--exclude-vcs-ignores": {
-          "about": "Exclude files that match patterns read from VCS-specific ignore files"
-        },
-        "-h, --dereference": {
-          "about": "Follow symlinks; archive and dump the files they point to"
-        },
-        "--hard-dereference": {
-          "about": "Follow hard links; archive and dump the files they refer to"
-        },
-        "-N, --newer, --after-date": {
-          "about": "Only store files newer than DATE",
-          "args": [
-            {
-              "name": "DATE",
-              "about": "If DATE starts with / or . it is taken to be a file name",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--one-file-system": {
-          "about": "Stay in local file system when creating archive"
-        },
-        "-P, --absolute-names": {
-          "about": "Don't strip leading slashes from file names"
-        },
-        "--anchored": {
-          "about": "Patterns match file name start"
-        },
-        "--ignore-case": {
-          "about": "Ignore case"
-        },
-        "--no-anchored": {
-          "about": "Patterns match after any /"
-        },
-        "--no-ignore-case": {
-          "about": "Case sensitive matching"
-        },
-        "--no-wildcards": {
-          "about": "Verbatim string matching"
-        },
-        "--no-wildcards-match-slash": {
-          "about": "Wildcards do not match /"
-        },
-        "--wildcards": {
-          "about": "Use wildcards"
-        },
-        "--wildcards-match-slash": {
-          "about": "Wildcards match /"
-        },
-        "--clamp-mtime": {
-          "about": "Only set time when the file is more recent than what was given with --mtime"
-        },
-        "-l, --check-links": {
-          "about": "Print a message if not all links are dumped"
-        },
-        "-a, --auto-compress": {
-          "about": "Use archive suffix to determine the compression program"
-        },
-        "-I, --use-compress-program": {
-          "about": "Filter data through COMMAND",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-j, --bzip2": {
-          "about": "Filter the archive through bzip2"
-        },
-        "-J, --xz": {
-          "about": "Filter the archive through xz"
-        },
-        "--lzip": {
-          "about": "Filter the archive through lzip"
-        },
-        "--lzma": {
-          "about": "Filter the archive through lzma"
-        },
-        "--lzop": {
-          "about": "Filter the archive through lzop"
-        },
-        "--no-auto-compress": {
-          "about": "Do not use archive suffix to determine the compression program"
-        },
-        "-z, --gzip, --gunzip, --ungzip": {
-          "about": "Filter the archive through gzip"
-        },
-        "-Z, --compress, --uncompress": {
-          "about": "Filter the archive through compress"
-        },
-        "--zstd": {
-          "about": "Filter the archive through zstd"
-        },
-        "--transform, --xform": {
-          "about": "Use sed replace EXPRESSION to transform file names",
-          "args": [
-            {
-              "name": "EXPRESSION",
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint": {
-          "about": "Display progress messages every Nth record",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint-action": {
-          "about": "Run ACTION on each checkpoint",
-          "args": [
-            {
-              "name": "ACTION",
-              "values": []
-            }
-          ]
-        },
-        "--full-time": {
-          "about": "Print file time to its full resolution"
-        },
-        "--utc": {
-          "about": "Print file modification times in UTC"
-        },
-        "-b, --blocking-factor": {
-          "about": "Set record size to BLOCKSx512 bytes",
-          "args": [
-            {
-              "name": "BLOCKS",
-              "values": []
-            }
-          ]
-        },
-        "--record-size": {
-          "about": "Set record size",
-          "args": [
-            {
-              "name": "NUMBER",
-              "about": "The number of bytes per record",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-H, --format": {
-          "about": "Create archive of the given format",
-          "args": [
-            {
-              "name": "FORMAT",
-              "choices": [
-                {
-                  "name": "gnu",
-                  "about": "GNU tar 1.13.x format"
-                },
-                {
-                  "name": "oldgnu",
-                  "about": "GNU format as per tar <= 1.12"
-                },
-                {
-                  "name": "pax",
-                  "about": "POSIX 1003.1-2001 (pax) format"
-                },
-                {
-                  "name": "posix",
-                  "about": "POSIX 1003.1-2001 (pax) format"
-                },
-                {
-                  "name": "ustar",
-                  "about": "POSIX 1003.1-1988 (ustar) format"
-                },
-                {
-                  "name": "v7",
-                  "about": "Old V7 tar format"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--old-archive, --portability": {
-          "about": "Same as --format=v7"
-        },
-        "--pax-option": {
-          "about": "Control pax keywords when creating PAX archives",
-          "args": [
-            {
-              "name": "keyword[[:]=value][,keyword[[:]=value]]...",
-              "values": []
-            }
-          ]
-        },
-        "--posix": {
-          "about": "Same as --format=posix"
-        },
-        "-V, --label": {
-          "about": "Create archive with volume name TEXT",
-          "args": [
-            {
-              "name": "TEXT",
-              "values": []
-            }
-          ]
-        },
-        "--warning": {
-          "about": "Enable or disable warning messages identified by KEYWORD",
-          "args": [
-            {
-              "name": "KEYWORD",
-              "choices": [
-                {
-                  "name": "all",
-                  "about": "Enable all warning messages"
-                },
-                {
-                  "name": "none",
-                  "about": "Disable all warning messages"
-                },
-                {
-                  "name": "filename-with-nuls",
-                  "about": "\"%s: file name read contains nul character\""
-                },
-                {
-                  "name": "no-filename-with-nuls",
-                  "about": "No \"%s: file name read contains nul character\""
-                },
-                {
-                  "name": "alone-zero-block",
-                  "about": "\"A lone zero block at %s\""
-                },
-                {
-                  "name": "no-alone-zero-block",
-                  "about": "No \"A lone zero block at %s\""
-                },
-                {
-                  "name": "cachedir",
-                  "about": "\"%s: contains a cache directory tag %s; %s\""
-                },
-                {
-                  "name": "no-cachedir",
-                  "about": "No \"%s: contains a cache directory tag %s; %s\""
-                },
-                {
-                  "name": "file-shrank",
-                  "about": "\"%s: File shrank by %s bytes; padding with zeros\""
-                },
-                {
-                  "name": "no-file-shrank",
-                  "about": "No \"%s: File shrank by %s bytes; padding with zeros\""
-                },
-                {
-                  "name": "xdev",
-                  "about": "\"%s: file is on a different filesystem; not dumped\""
-                },
-                {
-                  "name": "no-xdev",
-                  "about": "No \"%s: file is on a different filesystem; not dumped\""
-                },
-                {
-                  "name": "file-ignored",
-                  "about": "\"%s: Unknown file type; file ignored\", \"%s: socket ignored\", \"%s: door ignored\""
-                },
-                {
-                  "name": "no-file-ignored",
-                  "about": "No \"%s: Unknown file type; file ignored\", \"%s: socket ignored\", \"%s: door ignored\""
-                },
-                {
-                  "name": "file-unchanged",
-                  "about": "\"%s: file is unchanged; not dumped\""
-                },
-                {
-                  "name": "no-file-unchanged",
-                  "about": "No \"%s: file is unchanged; not dumped\""
-                },
-                {
-                  "name": "ignore-archive",
-                  "about": "\"%s: file is the archive; not dumped\""
-                },
-                {
-                  "name": "no-ignore-archive",
-                  "about": "No \"%s: file is the archive; not dumped\""
-                },
-                {
-                  "name": "file-removed",
-                  "about": "\"%s: File removed before we read it\""
-                },
-                {
-                  "name": "no-file-removed",
-                  "about": "No \"%s: File removed before we read it\""
-                },
-                {
-                  "name": "file-changed",
-                  "about": "\"%s: file changed as we read it\""
-                },
-                {
-                  "name": "no-file-changed",
-                  "about": "No \"%s: file changed as we read it\""
-                },
-                {
-                  "name": "failed-read",
-                  "about": "Enables warnings about unreadable files or directories"
-                },
-                {
-                  "name": "no-failed-read",
-                  "about": "Suppresses warnings about unreadable files or directories"
-                }
-              ],
-              "values": []
-            }
-          ],
-          "repeat": true,
-          "inherited": true
-        },
-        "-o": {
-          "about": "Same as --old-archive"
-        },
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "--compare, --diff, -d, d": {
-      "about": "Find differences between archive and file system",
-      "args": [
-        {
-          "name": "FILE",
-          "optional": true,
-          "many": true,
-          "values": [
-            "files"
-          ]
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--occurrence": {
-          "about": "Process only the Nth occurrence of each file in the archive",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "--list, -t, t": {
-      "about": "List the contents of an archive",
-      "args": [
-        {
-          "name": "MEMBER",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "-n, --seek": {
-          "about": "Assume the archive is seekable"
-        },
-        "--no-seek": {
-          "about": "Assume the archive is not seekable"
-        },
-        "--occurrence": {
-          "about": "Process only the Nth occurrence of each file in the archive",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "-B, --read-full-records": {
-          "about": "When listing or extracting, accept incomplete input records after end-of-file marker"
-        },
-        "-i, --ignore-zeros": {
-          "about": "Ignore zeroed blocks in archive"
-        },
-        "-V, --label": {
-          "about": "Use TEXT as a globbing pattern for volume name",
-          "args": [
-            {
-              "name": "TEXT",
-              "values": []
-            }
-          ]
-        },
-        "-a, --auto-compress": {
-          "about": "Use archive suffix to determine the compression program"
-        },
-        "-I, --use-compress-program": {
-          "about": "Filter data through COMMAND",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-j, --bzip2": {
-          "about": "Filter the archive through bzip2"
-        },
-        "-J, --xz": {
-          "about": "Filter the archive through xz"
-        },
-        "--lzip": {
-          "about": "Filter the archive through lzip"
-        },
-        "--lzma": {
-          "about": "Filter the archive through lzma"
-        },
-        "--lzop": {
-          "about": "Filter the archive through lzop"
-        },
-        "--no-auto-compress": {
-          "about": "Do not use archive suffix to determine the compression program"
-        },
-        "-z, --gzip, --gunzip, --ungzip": {
-          "about": "Filter the archive through gzip"
-        },
-        "-Z, --compress, --uncompress": {
-          "about": "Filter the archive through compress"
-        },
-        "--zstd": {
-          "about": "Filter the archive through zstd"
-        },
-        "--transform, --xform": {
-          "about": "Use sed replace EXPRESSION to transform file names",
-          "args": [
-            {
-              "name": "EXPRESSION",
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint": {
-          "about": "Display progress messages every Nth record",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint-action": {
-          "about": "Run ACTION on each checkpoint",
-          "args": [
-            {
-              "name": "ACTION",
-              "values": []
-            }
-          ]
-        },
-        "--full-time": {
-          "about": "Print file time to its full resolution"
-        },
-        "--utc": {
-          "about": "Print file modification times in UTC"
-        },
-        "-K, --starting-file": {
-          "about": "Begin at the given member in the archive",
-          "args": [
-            {
-              "name": "MEMBER",
-              "values": []
-            }
-          ]
-        },
-        "--show-omitted-dirs": {
-          "about": "List each directory that does not match search criteria"
-        }
-      }
-    },
-    "--append, -r, r": {
-      "about": "Append files to the end of an archive",
-      "args": [
-        {
-          "name": "FILE",
-          "many": true,
-          "values": [
-            "files"
-          ]
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--ignore-failed-read": {
-          "about": "Do not exit with nonzero on unreadable files"
-        },
-        "--restrict": {
-          "about": "Disable the use of some potentially harmful options"
-        },
-        "--remove-files": {
-          "about": "Remove files from disk after adding them to the archive"
-        },
-        "-W, --verify": {
-          "about": "Verify the archive after writing it"
-        },
-        "--atime-preserve": {
-          "about": "Preserve access times on dumped files",
-          "args": [
-            {
-              "name": "METHOD",
-              "optional": true,
-              "choices": [
-                {
-                  "name": "replace",
-                  "about": "Restore the times after reading"
-                },
-                {
-                  "name": "system",
-                  "about": "Not setting the times in the first place"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--group": {
-          "about": "Force NAME as group for added files",
-          "args": [
-            {
-              "name": "NAME[:GID]",
-              "about": "If GID is not supplied, NAME can be either a user name or numeric GID",
-              "values": []
-            }
-          ]
-        },
-        "--group-map": {
-          "about": "Read group translation map from FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Each non-empty line in FILE defines translation for a single group",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--mode": {
-          "about": "Force symbolic mode CHANGES for added files",
-          "args": [
-            {
-              "name": "CHANGES",
-              "values": []
-            }
-          ]
-        },
-        "--mtime": {
-          "about": "Set mtime for added files",
-          "args": [
-            {
-              "name": "DATE-OR-FILE",
-              "about": "Either a date/time in almost arbitrary format, or the name of an existing file",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--owner": {
-          "about": "Force NAME as owner for added files",
-          "args": [
-            {
-              "name": "NAME[:GID]",
-              "about": "If UID is not supplied, NAME can be either a user name or numeric UID",
-              "values": []
-            }
-          ]
-        },
-        "--owner-map": {
-          "about": "Read owner translation map from FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Each non-empty line in FILE defines translation for a single UID",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--sort": {
-          "about": "When creating an archive, sort directory entries according to ORDER",
-          "args": [
-            {
-              "name": "ORDER",
-              "choices": [
-                "none",
-                "name",
-                "inode"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--add-file": {
-          "about": "Add FILE to the archive",
-          "args": [
-            {
-              "name": "FILE",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--exclude": {
-          "about": "Exclude files matching PATTERN",
-          "args": [
-            {
-              "name": "PATTERN",
-              "about": "A glob-style wildcard pattern",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-backups": {
-          "about": "Exclude backup and lock files"
-        },
-        "--exclude-caches": {
-          "about": "Exclude contents of directories containing file CACHEDIR.TAG, except for the tag file itself"
-        },
-        "--exclude-caches-all": {
-          "about": "Exclude directories containing file CACHEDIR.TAG and the file itself"
-        },
-        "--exclude-caches-under": {
-          "about": "Exclude everything under directories containing CACHEDIR.TAG"
-        },
-        "--exclude-ignore": {
-          "about": "Read exclusion patterns from FILE in directory before dumping",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-ignore-recursive": {
-          "about": "Same  as --exclude-ignore, except that patterns from FILE affect both the directory and all its subdirectories",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag": {
-          "about": "Exclude contents of directories containing FILE, except for FILE itself",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag-all": {
-          "about": "Exclude directories containing FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag-under": {
-          "about": "Exclude everything under directories containing FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-vcs": {
-          "about": "Exclude version control system directories"
-        },
-        "--exclude-vcs-ignores": {
-          "about": "Exclude files that match patterns read from VCS-specific ignore files"
-        },
-        "-h, --dereference": {
-          "about": "Follow symlinks; archive and dump the files they point to"
-        },
-        "--hard-dereference": {
-          "about": "Follow hard links; archive and dump the files they refer to"
-        },
-        "-N, --newer, --after-date": {
-          "about": "Only store files newer than DATE",
-          "args": [
-            {
-              "name": "DATE",
-              "about": "If DATE starts with / or . it is taken to be a file name",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--one-file-system": {
-          "about": "Stay in local file system when creating archive"
-        },
-        "-P, --absolute-names": {
-          "about": "Don't strip leading slashes from file names"
-        },
-        "--anchored": {
-          "about": "Patterns match file name start"
-        },
-        "--ignore-case": {
-          "about": "Ignore case"
-        },
-        "--no-anchored": {
-          "about": "Patterns match after any /"
-        },
-        "--no-ignore-case": {
-          "about": "Case sensitive matching"
-        },
-        "--no-wildcards": {
-          "about": "Verbatim string matching"
-        },
-        "--no-wildcards-match-slash": {
-          "about": "Wildcards do not match /"
-        },
-        "--wildcards": {
-          "about": "Use wildcards"
-        },
-        "--wildcards-match-slash": {
-          "about": "Wildcards match /"
-        },
-        "--clamp-mtime": {
-          "about": "Only set time when the file is more recent than what was given with --mtime"
-        },
-        "-l, --check-links": {
-          "about": "Print a message if not all links are dumped"
-        },
-        "-a, --auto-compress": {
-          "about": "Use archive suffix to determine the compression program"
-        },
-        "-I, --use-compress-program": {
-          "about": "Filter data through COMMAND",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-j, --bzip2": {
-          "about": "Filter the archive through bzip2"
-        },
-        "-J, --xz": {
-          "about": "Filter the archive through xz"
-        },
-        "--lzip": {
-          "about": "Filter the archive through lzip"
-        },
-        "--lzma": {
-          "about": "Filter the archive through lzma"
-        },
-        "--lzop": {
-          "about": "Filter the archive through lzop"
-        },
-        "--no-auto-compress": {
-          "about": "Do not use archive suffix to determine the compression program"
-        },
-        "-z, --gzip, --gunzip, --ungzip": {
-          "about": "Filter the archive through gzip"
-        },
-        "-Z, --compress, --uncompress": {
-          "about": "Filter the archive through compress"
-        },
-        "--zstd": {
-          "about": "Filter the archive through zstd"
-        },
-        "--transform, --xform": {
-          "about": "Use sed replace EXPRESSION to transform file names",
-          "args": [
-            {
-              "name": "EXPRESSION",
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint": {
-          "about": "Display progress messages every Nth record",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint-action": {
-          "about": "Run ACTION on each checkpoint",
-          "args": [
-            {
-              "name": "ACTION",
-              "values": []
-            }
-          ]
-        },
-        "--full-time": {
-          "about": "Print file time to its full resolution"
-        },
-        "--utc": {
-          "about": "Print file modification times in UTC"
-        }
-      }
-    },
-    "--update, -u, u": {
-      "about": "Append files which are newer than the corresponding copy in  the archive",
-      "args": [
-        {
-          "name": "FILE",
-          "many": true,
-          "values": [
-            "files"
-          ]
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--ignore-failed-read": {
-          "about": "Do not exit with nonzero on unreadable files"
-        },
-        "--restrict": {
-          "about": "Disable the use of some potentially harmful options"
-        },
-        "--remove-files": {
-          "about": "Remove files from disk after adding them to the archive"
-        },
-        "-W, --verify": {
-          "about": "Verify the archive after writing it"
-        },
-        "--atime-preserve": {
-          "about": "Preserve access times on dumped files",
-          "args": [
-            {
-              "name": "METHOD",
-              "optional": true,
-              "choices": [
-                {
-                  "name": "replace",
-                  "about": "Restore the times after reading"
-                },
-                {
-                  "name": "system",
-                  "about": "Not setting the times in the first place"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--group": {
-          "about": "Force NAME as group for added files",
-          "args": [
-            {
-              "name": "NAME[:GID]",
-              "about": "If GID is not supplied, NAME can be either a user name or numeric GID",
-              "values": []
-            }
-          ]
-        },
-        "--group-map": {
-          "about": "Read group translation map from FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Each non-empty line in FILE defines translation for a single group",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--mode": {
-          "about": "Force symbolic mode CHANGES for added files",
-          "args": [
-            {
-              "name": "CHANGES",
-              "values": []
-            }
-          ]
-        },
-        "--mtime": {
-          "about": "Set mtime for added files",
-          "args": [
-            {
-              "name": "DATE-OR-FILE",
-              "about": "Either a date/time in almost arbitrary format, or the name of an existing file",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--owner": {
-          "about": "Force NAME as owner for added files",
-          "args": [
-            {
-              "name": "NAME[:GID]",
-              "about": "If UID is not supplied, NAME can be either a user name or numeric UID",
-              "values": []
-            }
-          ]
-        },
-        "--owner-map": {
-          "about": "Read owner translation map from FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Each non-empty line in FILE defines translation for a single UID",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--sort": {
-          "about": "When creating an archive, sort directory entries according to ORDER",
-          "args": [
-            {
-              "name": "ORDER",
-              "choices": [
-                "none",
-                "name",
-                "inode"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--add-file": {
-          "about": "Add FILE to the archive",
-          "args": [
-            {
-              "name": "FILE",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--exclude": {
-          "about": "Exclude files matching PATTERN",
-          "args": [
-            {
-              "name": "PATTERN",
-              "about": "A glob-style wildcard pattern",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-backups": {
-          "about": "Exclude backup and lock files"
-        },
-        "--exclude-caches": {
-          "about": "Exclude contents of directories containing file CACHEDIR.TAG, except for the tag file itself"
-        },
-        "--exclude-caches-all": {
-          "about": "Exclude directories containing file CACHEDIR.TAG and the file itself"
-        },
-        "--exclude-caches-under": {
-          "about": "Exclude everything under directories containing CACHEDIR.TAG"
-        },
-        "--exclude-ignore": {
-          "about": "Read exclusion patterns from FILE in directory before dumping",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-ignore-recursive": {
-          "about": "Same  as --exclude-ignore, except that patterns from FILE affect both the directory and all its subdirectories",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag": {
-          "about": "Exclude contents of directories containing FILE, except for FILE itself",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag-all": {
-          "about": "Exclude directories containing FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-tag-under": {
-          "about": "Exclude everything under directories containing FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--exclude-vcs": {
-          "about": "Exclude version control system directories"
-        },
-        "--exclude-vcs-ignores": {
-          "about": "Exclude files that match patterns read from VCS-specific ignore files"
-        },
-        "-h, --dereference": {
-          "about": "Follow symlinks; archive and dump the files they point to"
-        },
-        "--hard-dereference": {
-          "about": "Follow hard links; archive and dump the files they refer to"
-        },
-        "-N, --newer, --after-date": {
-          "about": "Only store files newer than DATE",
-          "args": [
-            {
-              "name": "DATE",
-              "about": "If DATE starts with / or . it is taken to be a file name",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--one-file-system": {
-          "about": "Stay in local file system when creating archive"
-        },
-        "-P, --absolute-names": {
-          "about": "Don't strip leading slashes from file names"
-        },
-        "--anchored": {
-          "about": "Patterns match file name start"
-        },
-        "--ignore-case": {
-          "about": "Ignore case"
-        },
-        "--no-anchored": {
-          "about": "Patterns match after any /"
-        },
-        "--no-ignore-case": {
-          "about": "Case sensitive matching"
-        },
-        "--no-wildcards": {
-          "about": "Verbatim string matching"
-        },
-        "--no-wildcards-match-slash": {
-          "about": "Wildcards do not match /"
-        },
-        "--wildcards": {
-          "about": "Use wildcards"
-        },
-        "--wildcards-match-slash": {
-          "about": "Wildcards match /"
-        },
-        "--clamp-mtime": {
-          "about": "Only set time when the file is more recent than what was given with --mtime"
-        },
-        "-l, --check-links": {
-          "about": "Print a message if not all links are dumped"
-        },
-        "-a, --auto-compress": {
-          "about": "Use archive suffix to determine the compression program"
-        },
-        "-I, --use-compress-program": {
-          "about": "Filter data through COMMAND",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-j, --bzip2": {
-          "about": "Filter the archive through bzip2"
-        },
-        "-J, --xz": {
-          "about": "Filter the archive through xz"
-        },
-        "--lzip": {
-          "about": "Filter the archive through lzip"
-        },
-        "--lzma": {
-          "about": "Filter the archive through lzma"
-        },
-        "--lzop": {
-          "about": "Filter the archive through lzop"
-        },
-        "--no-auto-compress": {
-          "about": "Do not use archive suffix to determine the compression program"
-        },
-        "-z, --gzip, --gunzip, --ungzip": {
-          "about": "Filter the archive through gzip"
-        },
-        "-Z, --compress, --uncompress": {
-          "about": "Filter the archive through compress"
-        },
-        "--zstd": {
-          "about": "Filter the archive through zstd"
-        },
-        "--transform, --xform": {
-          "about": "Use sed replace EXPRESSION to transform file names",
-          "args": [
-            {
-              "name": "EXPRESSION",
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint": {
-          "about": "Display progress messages every Nth record",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint-action": {
-          "about": "Run ACTION on each checkpoint",
-          "args": [
-            {
-              "name": "ACTION",
-              "values": []
-            }
-          ]
-        },
-        "--full-time": {
-          "about": "Print file time to its full resolution"
-        },
-        "--utc": {
-          "about": "Print file modification times in UTC"
-        }
-      }
-    },
-    "--extract, --get, -x, x": {
-      "about": "Extract files from an archive",
-      "args": [
-        {
-          "name": "MEMBER",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "-n, --seek": {
-          "about": "Assume the archive is seekable"
-        },
-        "--no-seek": {
-          "about": "Assume the archive is not seekable"
-        },
-        "--occurrence": {
-          "about": "Process only the Nth occurrence of each file in the archive",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "-B, --read-full-records": {
-          "about": "When listing or extracting, accept incomplete input records after end-of-file marker"
-        },
-        "-i, --ignore-zeros": {
-          "about": "Ignore zeroed blocks in archive"
-        },
-        "-V, --label": {
-          "about": "Use TEXT as a globbing pattern for volume name",
-          "args": [
-            {
-              "name": "TEXT",
-              "values": []
-            }
-          ]
-        },
-        "-a, --auto-compress": {
-          "about": "Use archive suffix to determine the compression program"
-        },
-        "-I, --use-compress-program": {
-          "about": "Filter data through COMMAND",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-j, --bzip2": {
-          "about": "Filter the archive through bzip2"
-        },
-        "-J, --xz": {
-          "about": "Filter the archive through xz"
-        },
-        "--lzip": {
-          "about": "Filter the archive through lzip"
-        },
-        "--lzma": {
-          "about": "Filter the archive through lzma"
-        },
-        "--lzop": {
-          "about": "Filter the archive through lzop"
-        },
-        "--no-auto-compress": {
-          "about": "Do not use archive suffix to determine the compression program"
-        },
-        "-z, --gzip, --gunzip, --ungzip": {
-          "about": "Filter the archive through gzip"
-        },
-        "-Z, --compress, --uncompress": {
-          "about": "Filter the archive through compress"
-        },
-        "--zstd": {
-          "about": "Filter the archive through zstd"
-        },
-        "--transform, --xform": {
-          "about": "Use sed replace EXPRESSION to transform file names",
-          "args": [
-            {
-              "name": "EXPRESSION",
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint": {
-          "about": "Display progress messages every Nth record",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--checkpoint-action": {
-          "about": "Run ACTION on each checkpoint",
-          "args": [
-            {
-              "name": "ACTION",
-              "values": []
-            }
-          ]
-        },
-        "--full-time": {
-          "about": "Print file time to its full resolution"
-        },
-        "--utc": {
-          "about": "Print file modification times in UTC"
-        },
-        "-K, --starting-file": {
-          "about": "Begin at the given member in the archive",
-          "args": [
-            {
-              "name": "MEMBER",
-              "values": []
-            }
-          ]
-        },
-        "--show-omitted-dirs": {
-          "about": "List each directory that does not match search criteria"
-        },
-        "-k, --keep-old-files": {
-          "about": "Don't replace existing files when extracting"
-        },
-        "--keep-newer-files": {
-          "about": "Don't replace existing files that are newer than their archive copies"
-        },
-        "--keep-directory-symlink": {
-          "about": "Don't replace existing symlinks to directories when extracting"
-        },
-        "--no-overwrite-dir": {
-          "about": "Preserve metadata of existing directories"
-        },
-        "--one-top-level": {
-          "about": "Extract all files into DIR",
-          "args": [
-            {
-              "name": "DIR",
-              "values": []
-            }
-          ]
-        },
-        "--overwrite": {
-          "about": "Overwrite existing files when extracting"
-        },
-        "--overwrite-dir": {
-          "about": "Overwrite metadata of existing directories when extracting"
-        },
-        "--recursive-unlink": {
-          "about": "Recursively remove all files in the directory prior to extracting it"
-        },
-        "--skip-old-files": {
-          "about": "Don't replace existing files when extracting, silently skip over them"
-        },
-        "-U, --unlink-first": {
-          "about": "Remove each file prior to extracting over it"
-        },
-        "-O, --to-stdout": {
-          "about": "Extract files to standard output"
-        },
-        "--to-command": {
-          "about": "Pipe extracted files to COMMAND",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "--delay-directory-restore": {
-          "about": "Delay setting modification times and permissions of extracted directories until the end of extraction"
-        },
-        "-m, --touch": {
-          "about": "Don't extract file modified time"
-        },
-        "--no-delay-directory-restore": {
-          "about": "Cancel the effect of the prior --delay-directory-restore option"
-        },
-        "--no-same-owner": {
-          "about": "Extract files as yourself"
-        },
-        "--no-same-permissions": {
-          "about": "Apply the user's umask when extracting permissions from the archive"
-        },
-        "-p, --preserve-permissions, --same-permissions": {
-          "about": "Extract information about file permissions"
-        },
-        "--preserve": {
-          "about": "Same as both -p and -s"
-        },
-        "--same-owner": {
-          "about": "Try extracting files with the same ownership as exists in the archive"
-        },
-        "-s, --preserve-order, --same-order": {
-          "about": "Sort names to extract to match archive"
-        },
-        "--strip-components": {
-          "about": "Strip NUMBER leading components from file names on extraction",
-          "args": [
-            {
-              "name": "NUMBER",
-              "values": []
-            }
-          ]
-        },
-        "--warning": {
-          "about": "Enable or disable warning messages identified by KEYWORD",
-          "args": [
-            {
-              "name": "KEYWORD",
-              "choices": [
-                {
-                  "name": "all",
-                  "about": "Enable all warning messages"
-                },
-                {
-                  "name": "none",
-                  "about": "Disable all warning messages"
-                },
-                {
-                  "name": "filename-with-nuls",
-                  "about": "\"%s: file name read contains nul character\""
-                },
-                {
-                  "name": "no-filename-with-nuls",
-                  "about": "No \"%s: file name read contains nul character\""
-                },
-                {
-                  "name": "alone-zero-block",
-                  "about": "\"A lone zero block at %s\""
-                },
-                {
-                  "name": "no-alone-zero-block",
-                  "about": "No \"A lone zero block at %s\""
-                },
-                {
-                  "name": "existing-file",
-                  "about": "\"%s: skipping existing file\""
-                },
-                {
-                  "name": "no-existing-file",
-                  "about": "No \"%s: skipping existing file\""
-                },
-                {
-                  "name": "timestamp",
-                  "about": "\"%s: implausibly old time stamp %s\", \"%s: time stamp %s is %s s in the future\""
-                },
-                {
-                  "name": "no-timestamp",
-                  "about": "No \"%s: implausibly old time stamp %s\", \"%s: time stamp %s is %s s in the future\""
-                },
-                {
-                  "name": "contiguous-cast",
-                  "about": "\"Extracting contiguous files as regular files\""
-                },
-                {
-                  "name": "no-contiguous-cast",
-                  "about": "No \"Extracting contiguous files as regular files\""
-                },
-                {
-                  "name": "symlink-cast",
-                  "about": "\"Attempting extraction of symbolic links as hard links\""
-                },
-                {
-                  "name": "no-symlink-cast",
-                  "about": "No \"Attempting extraction of symbolic links as hard links\""
-                },
-                {
-                  "name": "unknown-cast",
-                  "about": "\"%s: Unknown file type '%c', extracted as normal file\""
-                },
-                {
-                  "name": "no-unknown-cast",
-                  "about": "No \"%s: Unknown file type '%c', extracted as normal file\""
-                },
-                {
-                  "name": "ignore-newer",
-                  "about": "\"Current %s is newer or same age\""
-                },
-                {
-                  "name": "no-ignore-newer",
-                  "about": "No \"Current %s is newer or same age\""
-                },
-                {
-                  "name": "unknown-keyword",
-                  "about": "\"Ignoring unknown extended header keyword '%s'\""
-                },
-                {
-                  "name": "no-unknown-keyword",
-                  "about": "No \"Ignoring unknown extended header keyword '%s'\""
-                },
-                {
-                  "name": "decompress-program",
-                  "about": "Enables verbose description of failures occurring when trying to run alternative decompressor programs"
-                },
-                {
-                  "name": "no-decompress-program",
-                  "about": "Suppresses verbose description of failures occurring when trying to run alternative decompressor programs"
-                },
-                {
-                  "name": "record-size",
-                  "about": "\"Record size = %lu blocks\""
-                },
-                {
-                  "name": "no-record-size",
-                  "about": "No \"Record size = %lu blocks\""
-                },
-                {
-                  "name": "rename-directory",
-                  "about": "\"%s: Directory has been renamed from %s\", \"%s: Directory has been renamed\""
-                },
-                {
-                  "name": "no-rename-directory",
-                  "about": "No \"%s: Directory has been renamed from %s\", \"%s: Directory has been renamed\""
-                },
-                {
-                  "name": "new-directory",
-                  "about": "\"%s: Directory is new\""
-                },
-                {
-                  "name": "no-new-directory",
-                  "about": "No \"%s: Directory is new\""
-                },
-                {
-                  "name": "xdev",
-                  "about": "\"%s: directory is on a different device: not purging\""
-                },
-                {
-                  "name": "no-xdev",
-                  "about": "No \"%s: directory is on a different device: not purging\""
-                },
-                {
-                  "name": "bad-dumpdir",
-                  "about": "\"Malformed dumpdir: 'X' never used\""
-                }
-              ],
-              "values": []
-            }
-          ],
-          "repeat": true,
-          "inherited": true
-        },
-        "-o": {
-          "about": "Same as --no-same-owner"
-        }
-      }
-    },
-    "--delete": {
-      "about": "Delete from the archive",
-      "args": [
-        {
-          "name": "MEMBER",
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        },
-        "--occurrence": {
-          "about": "Process only the Nth occurrence of each file in the archive",
-          "args": [
-            {
-              "name": "N",
-              "optional": true,
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "--test-label": {
-      "about": "Test the archive volume label and exit",
-      "args": [
-        {
-          "name": "LABEL",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --file": {
-          "about": "Use archive file or device ARCHIVE",
-          "args": [
-            {
-              "name": "ARCHIVE",
-              "values": []
-            }
-          ]
-        },
-        "--force-local": {
-          "about": "Archive file is local even if it has a colon"
-        },
-        "-F, --info-script, --new-volume-script": {
-          "about": "Run  COMMAND  at the end of each tape",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "-L, --tape-length": {
-          "about": "Change tape after writing Nx1024 bytes",
-          "args": [
-            {
-              "name": "N",
-              "choices": [
-                {
-                  "name": "Blocks",
-                  "insert": "b"
-                },
-                {
-                  "name": "Bytes",
-                  "insert": "c"
-                },
-                {
-                  "name": "Gigabytes",
-                  "insert": "G"
-                },
-                {
-                  "name": "Kilobytes",
-                  "insert": "K"
-                },
-                {
-                  "name": "Megabytes",
-                  "insert": "M"
-                },
-                {
-                  "name": "Petabytes",
-                  "insert": "P"
-                },
-                {
-                  "name": "Terabytes",
-                  "insert": "T"
-                },
-                {
-                  "name": "Words",
-                  "insert": "w"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-M, --multi-volume": {
-          "about": "Create/list/extract multi-volume archive"
-        },
-        "--rmt-command": {
-          "about": "Use  COMMAND instead of rmt when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--rsh-command": {
-          "about": "Use  COMMAND instead of rsh when accessing remote archives",
-          "args": [
-            {
-              "name": "COMMAND",
-              "values": []
-            }
-          ]
-        },
-        "--volno-file": {
-          "about": "Tar will keep track of which volume of a multi-volume archive it is working in FILE",
-          "args": [
-            {
-              "name": "FILE",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "--show-defaults": {
-      "about": "Show built-in defaults for various tar options and exit"
-    },
-    "--help, -?, ?": {
-      "about": "Display a short option summary and exit"
-    },
-    "--usage": {
-      "about": "Display a list of available options and exit"
-    },
-    "--version": {
-      "about": "Print program version and copyright information and exit"
+    {
+      "name": "file | pattern",
+      "optional": true,
+      "many": true
     }
-  },
+  ],
   "options": {
-    "-g, --listed-incremental": {
-      "about": "Handle new GNU-format incremental backups",
-      "args": [
-        {
-          "name": "FILE",
-          "about": "The name of a snapshot file",
-          "values": []
-        }
-      ],
-      "inherited": true
+    "-c": {
+      "about": "Create a new archive containing the specified items"
     },
-    "--hole-detection": {
-      "about": "Use METHOD to detect holes in sparse files",
-      "args": [
-        {
-          "name": "METHOD",
-          "optional": true,
-          "choices": [
-            "seek",
-            "raw"
-          ],
-          "values": []
-        }
-      ],
-      "inherited": true
+    "-r": {
+      "about": "Like -c, but new entries are appended to the archive"
     },
-    "-G, --incremental": {
-      "about": "Handle old GNU-format incremental backups",
-      "inherited": true
+    "-t": {
+      "about": "List archive contents to stdout"
     },
-    "--sparse-version": {
-      "about": "Set version of the sparse format to use",
-      "args": [
-        {
-          "name": "MAJOR[.MINOR]",
-          "choices": [
-            "0",
-            "0.1",
-            "1"
-          ],
-          "values": []
-        }
-      ],
-      "inherited": true
+    "-u": {
+      "about": "Like -r, but new entries are added only if they have a modification date newer than the corresponding entry in the archive"
     },
-    "-S, --sparse": {
-      "about": "Handle sparse files efficiently",
-      "inherited": true
+    "-x": {
+      "about": "Extract to disk from the archive"
     },
-    "--ignore-command-error": {
-      "about": "Ignore subprocess exit codes",
-      "inherited": true
-    },
-    "--no-ignore-command-error": {
-      "about": "Treat non-zero exit codes of children as error",
-      "inherited": true
-    },
-    "--numeric-owner": {
-      "about": "Always use numbers for user/group names",
-      "inherited": true
+    "--auto-compress, -a": {
+      "about": "Use the archive suffix to decide a set of the format and the compressions"
     },
     "--acls": {
-      "about": "Enable POSIX ACLs support",
-      "inherited": true
+      "about": "Archive or extract POSIX.1e or NFSv4 ACLs"
     },
-    "--no-acls": {
-      "about": "Disable POSIX ACLs support",
-      "inherited": true
+    "--read-full-blocks, -B": {
+      "about": "Ignored for compatibility with other tar(1) implementations"
     },
-    "--selinux": {
-      "about": "Enable SELinux context support",
-      "inherited": true
-    },
-    "--no-selinux": {
-      "about": "Disable SELinux context support",
-      "inherited": true
-    },
-    "--xattrs": {
-      "about": "Enable extended attributes support",
-      "inherited": true
-    },
-    "--no-xattrs": {
-      "about": "Disable extended attributes support",
-      "inherited": true
-    },
-    "--xattrs-exclude": {
-      "about": "Specify the exclude pattern for xattr keys",
+    "--block-size, -b": {
       "args": [
         {
-          "name": "PATTERN",
-          "about": "A POSIX regular expression",
-          "values": []
+          "name": "blocksize"
         }
       ],
-      "inherited": true
+      "about": "Specify the block size, in 512-byte records, for tape drive I/O"
     },
-    "--xattrs-include": {
-      "about": "Specify the include pattern for xattr keys",
+    "--cd, --directory, -C": {
       "args": [
         {
-          "name": "PATTERN",
-          "about": "A POSIX regular expression",
-          "values": []
+          "name": "directory"
         }
       ],
-      "inherited": true
+      "about": "In c and r mode, this changes the directory before adding the following files"
     },
-    "--backup": {
-      "about": "Backup before removal",
+    "--chroot": {
+      "about": "Chroot() to the current directory after processing any -C options and before extracting any files"
+    },
+    "--clear-nochange-fflags": {
+      "about": "Before removing file system objects to replace them, clear platform-specific file attributes or file flags that might prevent removal"
+    },
+    "--exclude": {
       "args": [
         {
-          "name": "CONTROL",
-          "optional": true,
-          "choices": [
-            {
-              "name": "none",
-              "about": "Never make backups"
-            },
-            {
-              "name": "off",
-              "about": "Never make backups"
-            },
-            {
-              "name": "t",
-              "about": "Make numbered backups"
-            },
-            {
-              "name": "numbered",
-              "about": "Make numbered backups"
-            },
-            {
-              "name": "nil",
-              "about": "Make numbered backups if numbered backups  exist"
-            },
-            {
-              "name": "existing",
-              "about": "Make numbered backups if numbered backups  exist"
-            },
-            {
-              "name": "never",
-              "about": "Always make simple backups"
-            },
-            {
-              "name": "simple",
-              "about": "Always make simple backups"
-            }
-          ],
-          "values": []
+          "name": "pattern"
         }
       ],
-      "inherited": true
+      "about": "Do not process files or directories that match the specified pattern"
     },
-    "-C, --directory": {
-      "about": "Change to DIR before performing any operations",
+    "--exclude-vcs": {
+      "about": "Do not process files or directories internally used by the version control systems Arch, Bazaar, CVS, Darcs, Mercurial, RCS, SCCS, SVN and…"
+    },
+    "--fflags": {
+      "about": "Archive or extract platform-specific file attributes or file flags"
+    },
+    "--format": {
       "args": [
         {
-          "name": "DIR"
+          "name": "format"
         }
       ],
-      "repeat": true,
-      "inherited": true
+      "about": "Use the specified format for the created archive"
+    },
+    "--file, -f": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Read the archive from or write the archive to the specified file"
+    },
+    "--gid": {
+      "args": [
+        {
+          "name": "id"
+        }
+      ],
+      "about": "Use the provided group id number"
+    },
+    "--gname": {
+      "args": [
+        {
+          "name": "name"
+        }
+      ],
+      "about": "Use the provided group name"
+    },
+    "-H": {
+      "about": "Symbolic links named on the command line will be followed; the target of the link will be archived, not the link itself"
+    },
+    "-h": {
+      "about": "Synonym for -L"
+    },
+    "-I": {
+      "about": "Synonym for -T"
+    },
+    "--help": {
+      "about": "Show usage"
+    },
+    "--hfsCompression": {
+      "about": "Mac OS X specific (v10.6 or later)"
+    },
+    "--ignore-zeros": {
+      "about": "An alias of --options read_concatenated_archives for compatibility with GNU tar"
+    },
+    "--include": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Process only files or directories that match the specified pattern"
+    },
+    "--xz, -J": {
+      "about": "Compress the resulting archive with xz(1)"
+    },
+    "--bzip, --bzip2, --bunzip2, -j": {
+      "about": "Compress the resulting archive with bzip2(1)"
+    },
+    "--keep-old-files, -k": {
+      "about": "Do not overwrite existing files"
+    },
+    "--keep-newer-files": {
+      "about": "Do not overwrite existing files that are newer than the versions appearing in the archive being extracted"
+    },
+    "--dereference, -L": {
+      "about": "All symbolic links will be followed"
+    },
+    "--check-links, -l": {
+      "about": "Issue a warning message unless all links to each file are archived"
+    },
+    "--lrzip": {
+      "about": "Compress the resulting archive with lrzip(1)"
+    },
+    "--lz4": {
+      "about": "Compress the archive with lz4-compatible compression before writing it"
+    },
+    "--zstd": {
+      "about": "Compress the archive with zstd-compatible compression before writing it"
+    },
+    "--lzma": {
+      "about": "Compress the resulting archive with the original LZMA algorithm"
+    },
+    "--lzop": {
+      "about": "Compress the resulting archive with lzop(1)"
+    },
+    "--modification-time, -m": {
+      "about": "Do not extract modification time"
+    },
+    "--mac-metadata": {
+      "about": "Mac OS X specific"
+    },
+    "--norecurse, --no-recursion, -n": {
+      "about": "Do not operate recursively on the content of directories"
+    },
+    "--newer": {
+      "args": [
+        {
+          "name": "date"
+        }
+      ],
+      "about": "Only include files and directories newer than the specified date"
     },
     "--newer-mtime": {
-      "about": "Work on files whose data changed after the DATE",
       "args": [
         {
-          "name": "DATE",
+          "name": "date",
           "about": "If DATE starts with / or . it is taken to be a file name"
         }
       ],
-      "inherited": true
+      "about": "Like --newer, except it compares mtime entries instead of ctime entries"
     },
-    "--no-null": {
-      "about": "Disable the effect of the previous --null option",
-      "inherited": true
-    },
-    "--no-recursion": {
-      "about": "Avoid descending automatically in directories",
-      "inherited": true
-    },
-    "--no-unquote": {
-      "about": "Do not unquote input file or member names",
-      "inherited": true
-    },
-    "--no-verbatim-files-from": {
-      "about": "Treat each line read from a file list as if it were supplied in the command line",
-      "repeat": true,
-      "inherited": true
-    },
-    "-null": {
-      "about": "Instruct subsequent -T options to read null-terminated names verbatim",
-      "inherited": true
-    },
-    "--recursion": {
-      "about": "Recurse into directories",
-      "inherited": true
-    },
-    "--suffix": {
-      "about": "Backup before removal, override usual suffix",
+    "--newer-than": {
       "args": [
         {
-          "name": "STRING",
-          "values": []
+          "name": "file"
         }
       ],
-      "inherited": true
+      "about": "Only include files and directories newer than the specified file"
     },
-    "-T, --files-from": {
-      "about": "Get names to extract or create from FILE",
+    "--newer-mtime-than": {
       "args": [
         {
-          "name": "FILE"
+          "name": "file"
         }
       ],
-      "repeat": true,
-      "inherited": true
+      "about": "Like --newer-than, except it compares mtime entries instead of ctime entries"
     },
-    "--unquote": {
-      "about": "Unquote file or member names",
-      "inherited": true
+    "--nodump": {
+      "about": "Honor the nodump file flag by skipping this file"
     },
-    "--verbatim-files-from": {
-      "about": "Treat each line obtained from a file list as a file name, even if it starts with a dash",
-      "repeat": true,
-      "inherited": true
+    "--nopreserveHFSCompression": {
+      "about": "Mac OS X specific (v10.6 or later)"
     },
-    "-X, --exclude-from": {
-      "about": "Exclude files matching patterns listed in FILE",
+    "--null": {
+      "about": "Filenames or patterns are separated by null characters, not by newlines"
+    },
+    "--no-acls": {
+      "about": "Do not archive or extract POSIX.1e or NFSv4 ACLs"
+    },
+    "--no-fflags": {
+      "about": "Do not archive or extract file attributes or file flags"
+    },
+    "--no-mac-metadata": {
+      "about": "Mac OS X specific"
+    },
+    "--no-read-sparse": {
+      "about": "Do not read sparse file information from disk"
+    },
+    "--no-safe-writes": {
+      "about": "Do not create temporary files and use rename(2) to replace the original ones"
+    },
+    "--no-same-owner": {
+      "about": "Do not extract owner and group IDs"
+    },
+    "--no-same-permissions": {
+      "about": "Do not extract full permissions (SGID, SUID, sticky bit, file attributes or file flags, extended file attributes and ACLs)"
+    },
+    "--no-xattrs": {
+      "about": "Do not archive or extract extended file attributes"
+    },
+    "--numeric-owner": {
+      "about": "This is equivalent to --uname \"\" --gname \"\""
+    },
+    "--to-stdout, -O": {
+      "about": "In extract (-x) mode, files will be written to standard out rather than being extracted to disk"
+    },
+    "-o": {
+      "about": "Use the user and group of the user running the program rather than those specified in the archive"
+    },
+    "--older": {
       "args": [
         {
-          "name": "FILE"
+          "name": "date"
         }
       ],
-      "repeat": true,
-      "inherited": true
+      "about": "Only include files and directories older than the specified date"
     },
-    "--index-file": {
-      "about": "Send verbose output to FILE",
+    "--older-mtime": {
       "args": [
         {
-          "name": "FILE",
-          "values": []
+          "name": "date"
         }
       ],
-      "inherited": true
+      "about": "Like --older, except it compares mtime entries instead of ctime entries"
     },
-    "--no-quote-chars": {
-      "about": "Disable quoting for characters from STRING",
+    "--older-than": {
       "args": [
         {
-          "name": "STRING",
-          "values": []
+          "name": "file"
         }
       ],
-      "inherited": true
+      "about": "Only include files and directories older than the specified file"
     },
-    "--quote-chars": {
-      "about": "Additionally quote characters from STRING",
+    "--older-mtime-than": {
       "args": [
         {
-          "name": "STRING",
-          "values": []
+          "name": "file"
         }
       ],
-      "inherited": true
+      "about": "Like --older-than, except it compares mtime entries instead of ctime entries"
     },
-    "--quoting-style": {
-      "about": "Set quoting style for file and member names",
+    "--one-file-system": {
+      "about": "Do not cross mount points"
+    },
+    "--options": {
       "args": [
         {
-          "name": "STYLE",
-          "choices": [
-            "literal",
-            "shell",
-            "shell-always",
-            "c",
-            "c-maybe",
-            "escape",
-            "locale",
-            "clocale"
-          ],
-          "values": []
+          "name": "options"
         }
       ],
-      "inherited": true
+      "about": "Select optional behaviors for particular modules"
     },
-    "-R, --block-number": {
-      "about": "Show block number within archive with each message",
-      "inherited": true
+    "--absolute-paths, -P": {
+      "about": "Preserve pathnames"
     },
-    "--show-transformed-names, --show-stored-names": {
-      "about": "Show file or archive names after transformation by --strip and --transform options",
-      "inherited": true
+    "--insecure, --preserve-permissions, -p": {
+      "about": "Preserve file permissions"
+    },
+    "--passphrase": {
+      "args": [
+        {
+          "name": "passphrase"
+        }
+      ],
+      "about": "The passphrase is used to extract or create an encrypted archive"
+    },
+    "--posix": {
+      "about": "Synonym for --format pax"
+    },
+    "--fast-read, -q": {
+      "about": "Extract or list only the first archive entry that matches each pattern or filename operand"
+    },
+    "--read-sparse": {
+      "about": "Read sparse file information from disk"
+    },
+    "-S": {
+      "about": "Extract files as sparse files"
+    },
+    "-s": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Modify file or archive member names according to pattern"
+    },
+    "--safe-writes": {
+      "about": "Extract files atomically"
+    },
+    "--same-owner": {
+      "about": "Extract owner and group IDs"
+    },
+    "--strip-components": {
+      "args": [
+        {
+          "name": "count"
+        }
+      ],
+      "about": "Remove the specified number of leading path elements"
+    },
+    "--files-from, -T": {
+      "args": [
+        {
+          "name": "filename"
+        }
+      ],
+      "about": "In x or t mode, tar will read the list of names to be extracted from filename"
     },
     "--totals": {
-      "about": "Print total bytes after processing the archive",
+      "about": "After archiving all files, print a summary to stderr",
       "args": [
         {
           "name": "SIGNAL",
@@ -2888,16 +369,63 @@
           ],
           "values": []
         }
+      ]
+    },
+    "--unlink, --unlink-first, -U": {
+      "about": "Unlink files before creating them"
+    },
+    "--uid": {
+      "args": [
+        {
+          "name": "id"
+        }
       ],
-      "inherited": true
+      "about": "Use the provided user id number and ignore the user name from the archive"
     },
-    "-v, --verbose": {
-      "about": "Verbosely list files processed",
-      "repeat": true,
-      "inherited": true
+    "--uname": {
+      "args": [
+        {
+          "name": "name"
+        }
+      ],
+      "about": "Use the provided user name"
     },
-    "-w, --interactive, --confirmation": {
+    "--use-compress-program": {
+      "args": [
+        {
+          "name": "program"
+        }
+      ],
+      "about": "Pipe the input (in x or t mode) or the output (in c mode) through program instead of using the builtin compression support"
+    },
+    "--verbose, -v": {
+      "about": "Produce verbose output"
+    },
+    "--version": {
+      "about": "Print version of tar and libarchive, and exit"
+    },
+    "--confirmation, --interactive, -w": {
       "about": "Ask for confirmation for every action"
+    },
+    "--exclude-from, -X": {
+      "args": [
+        {
+          "name": "filename"
+        }
+      ],
+      "about": "Read a list of exclusion patterns from the specified file"
+    },
+    "--xattrs": {
+      "about": "Archive or extract extended file attributes"
+    },
+    "-y": {
+      "about": "Compress the resulting archive with bzip2(1)"
+    },
+    "--compress, --uncompress, -Z": {
+      "about": "Compress the resulting archive with compress(1)"
+    },
+    "--gunzip, --gzip, -z": {
+      "about": "Compress the resulting archive with gzip(1)"
     }
   }
 }

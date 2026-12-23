@@ -1,13 +1,26 @@
 {
   "name": "sqlite3",
+  "checked": "27.3",
   "about": "A command line interface for SQLite version 3",
-  "wholeFlags": true,
   "args": [
     {
-      "name": "FILENAME"
+      "name": "databasefile",
+      "optional": true
+    },
+    {
+      "name": "SQL",
+      "optional": true
     }
   ],
   "options": {
+    "-A": {
+      "args": [
+        {
+          "name": "ARGS"
+        }
+      ],
+      "about": "Run .archive ARGS and exit"
+    },
     "-append": {
       "about": "Append the database to the end of the file"
     },
@@ -20,141 +33,175 @@
     "-batch": {
       "about": "Force batch I/O"
     },
+    "-box": {
+      "about": "Set output mode to 'box'"
+    },
     "-column": {
-      "about": "Set output mode to 'column'"
+      "about": "Query results will be displayed in a table like form, using whitespace characters to separate the columns and align the output"
     },
     "-cmd": {
-      "about": "Run \"COMMAND\" before reading stdin",
       "args": [
         {
-          "name": "COMMAND",
+          "name": "command",
           "values": []
         }
-      ]
+      ],
+      "about": "Run command before reading stdin"
     },
     "-csv": {
-      "about": "Set output mode to 'csv'"
+      "about": "Set output mode to CSV (comma separated values)"
+    },
+    "-deserialize": {
+      "about": "Open the database using sqlite3_deserialize()"
     },
     "-echo": {
       "about": "Print commands before execution"
     },
     "-init": {
-      "about": "Read/process named file",
       "args": [
         {
-          "name": "FILENAME"
+          "name": "file"
         }
-      ]
-    },
-    "-header": {
-      "about": "Turn headers on"
-    },
-    "-noheader": {
-      "about": "Turn headers off"
+      ],
+      "about": "Read and execute commands from file , which can contain a mix of SQL statements and meta-commands"
     },
     "-help": {
-      "about": "Show help message"
+      "about": "Show help on options and exit"
+    },
+    "-hexkey": {
+      "args": [
+        {
+          "name": "key"
+        }
+      ],
+      "about": "Open database with hexadecimal encryption key"
     },
     "-html": {
-      "about": "Set output mode to HTML"
+      "about": "Query results will be output as simple HTML tables"
     },
     "-interactive": {
       "about": "Force interactive I/O"
     },
-    "-line": {
-      "about": "Set output mode to 'line'"
-    },
-    "-list": {
-      "about": "Set output mode to 'list'"
-    },
-    "-lookaside": {
-      "about": "Use N entries of SZ bytes for lookaside memory",
+    "-key": {
       "args": [
         {
-          "name": "SIZE",
+          "name": "key"
+        }
+      ],
+      "about": "Open database with raw encryption key key"
+    },
+    "-json": {
+      "about": "Set output mode to 'json'"
+    },
+    "-line": {
+      "about": "Query results will be displayed with one value per line, rows separated by a blank line"
+    },
+    "-list": {
+      "about": "Query results will be displayed with the separator (|, by default) character between each field value"
+    },
+    "-lookaside": {
+      "args": [
+        {
+          "name": "size",
           "values": []
         },
         {
-          "name": "N",
+          "name": "n",
           "values": []
         }
-      ]
+      ],
+      "about": "Use n entries of size bytes for lookaside memory"
+    },
+    "-markdown": {
+      "about": "Set output mode to 'markdown'"
+    },
+    "-maxsize": {
+      "args": [
+        {
+          "name": "N"
+        }
+      ],
+      "about": "Limits size of a -deserialize database to N bytes"
     },
     "-memtrace": {
-      "about": "Trace all memory allocations and deallocations"
-    },
-    "-mmap": {
-      "about": "Default mmap size set to N",
-      "args": [
-        {
-          "name": "N",
-          "values": []
-        }
-      ]
+      "about": "Trace all memory allocations"
     },
     "-newline": {
-      "about": "Set output row separator",
       "args": [
         {
-          "name": "SEP",
+          "name": "sep",
           "values": []
         }
-      ]
+      ],
+      "about": "Set output row separator"
     },
     "-nofollow": {
-      "about": "Refuse to open symbolic links to database files"
+      "about": "Refuse to open paths containing symbolic links"
+    },
+    "-nonce": {
+      "args": [
+        {}
+      ],
+      "about": "Set the safe-mode escape nonce to string"
     },
     "-nullvalue": {
-      "about": "Set text string for NULL values",
       "args": [
         {
           "name": "TEXT",
           "values": []
         }
-      ]
-    },
-    "-pagecache": {
-      "about": "Use N slots of SZ bytes each for page cache memory",
-      "args": [
-        {
-          "name": "SIZE",
-          "values": []
-        },
-        {
-          "name": "N",
-          "values": []
-        }
-      ]
+      ],
+      "about": "Set string used to represent NULL values"
     },
     "-quote": {
-      "about": "Set output mode to 'quote'"
+      "about": "Set output mode to quote"
     },
     "-readonly": {
       "about": "Open the database read-only"
     },
+    "-safe": {
+      "about": "Enable safe-mode"
+    },
     "-separator": {
-      "about": "Set output column separator",
       "args": [
         {
-          "name": "SEP",
+          "name": "separator",
           "values": []
         }
-      ]
+      ],
+      "about": "Set output field separator"
     },
     "-stats": {
       "about": "Print memory stats before each finalize"
+    },
+    "-textkey": {
+      "args": [
+        {
+          "name": "PASSPHRASE"
+        }
+      ],
+      "about": "Text to be hashed into the encryption key"
+    },
+    "-table": {
+      "about": "Set output mode to 'table'"
+    },
+    "-tabs": {
+      "about": "Set output mode to 'tabs'"
     },
     "-version": {
       "about": "Show SQLite version"
     },
     "-vfs": {
-      "about": "Use NAME as the default VFS",
       "args": [
         {
-          "name": "NAME",
+          "name": "name",
           "values": []
         }
-      ]
+      ],
+      "about": "Use name as the default VFS"
+    },
+    "-zip": {
+      "about": "Open the file as a zip archive"
     }
   }
 }

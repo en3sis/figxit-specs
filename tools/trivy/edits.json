@@ -36,7 +36,7 @@
     "config": {
       "commands": {
         "--template, -t": {
-          "about": "Output template [$TRIVY_TEMPLATE]",
+          "about": "Output template (file path must have .tpl extension)",
           "args": [
             {
               "name": "output",
@@ -45,22 +45,22 @@
           ]
         },
         "--format, -f": {
-          "about": "Format (table, json, sarif, template) (default: \"table\") [$TRIVY_FORMAT]",
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
           "args": [
             {
               "name": "format",
+              "values": [],
               "choices": [
                 "table",
                 "json",
                 "sarif",
                 "template"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--severity, -s": {
-          "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
           "args": [
             {
               "name": "severity",
@@ -71,7 +71,7 @@
           ]
         },
         "--output, -o": {
-          "about": "Output file name [$TRIVY_OUTPUT]",
+          "about": "Output file name",
           "args": [
             {
               "name": "input",
@@ -82,7 +82,7 @@
           ]
         },
         "--exit-code": {
-          "about": "Exit code when vulnerabilities were found (default: 0) [$TRIVY_EXIT_CODE]",
+          "about": "Specify exit code when any security issues are found",
           "args": [
             {
               "name": "exitCode",
@@ -94,7 +94,7 @@
           "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
         },
         "--ignorefile": {
-          "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
           "args": [
             {
               "name": "ignorefile",
@@ -114,7 +114,7 @@
           ]
         },
         "--skip-files": {
-          "about": "Specify the file paths to skip traversal [$TRIVY_SKIP_FILES]",
+          "about": "Specify the files or glob patterns to skip",
           "args": [
             {
               "name": "skipFiles",
@@ -125,7 +125,7 @@
           ]
         },
         "--skip-dirs": {
-          "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]",
+          "about": "Specify the directories or glob patterns to skip",
           "args": [
             {
               "name": "skipDirs",
@@ -136,7 +136,7 @@
           ]
         },
         "--config-data": {
-          "about": "Specify paths from which data for the Rego policies will be recursively loaded [$TRIVY_CONFIG_DATA]",
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded",
           "args": [
             {
               "name": "configData",
@@ -147,7 +147,7 @@
           ]
         },
         "--file-patterns": {
-          "about": "Specify file patterns [$TRIVY_FILE_PATTERNS",
+          "about": "Specify config file patterns",
           "args": [
             {
               "name": "filePatterns",
@@ -156,14 +156,23 @@
           ]
         },
         "--include-non-failures": {
-          "about": "Enable more verbose trace output for custom queries [$TRIVY_TRACE]"
+          "about": "Include successes, available with '--scanners misconfig'",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         }
       }
     },
     "filesystem": {
       "commands": {
         "--template, -t": {
-          "about": "Output template [$TRIVY_TEMPLATE]",
+          "about": "Output template (file path must have .tpl extension)",
           "args": [
             {
               "name": "output",
@@ -172,22 +181,22 @@
           ]
         },
         "--format, -f": {
-          "about": "Format (table, json, sarif, template) (default: \"table\") [$TRIVY_FORMAT]",
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
           "args": [
             {
               "name": "format",
+              "values": [],
               "choices": [
                 "table",
                 "json",
                 "sarif",
                 "template"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--severity, -s": {
-          "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
           "args": [
             {
               "name": "severity",
@@ -198,7 +207,7 @@
           ]
         },
         "--output, -o": {
-          "about": "Output file name [$TRIVY_OUTPUT]",
+          "about": "Output file name",
           "args": [
             {
               "name": "input",
@@ -209,7 +218,7 @@
           ]
         },
         "--exit-code": {
-          "about": "Exit code when vulnerabilities were found (default: 0) [$TRIVY_EXIT_CODE]",
+          "about": "Specify exit code when any security issues are found",
           "args": [
             {
               "name": "exitCode",
@@ -221,7 +230,7 @@
           "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
         },
         "--ignorefile": {
-          "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
           "args": [
             {
               "name": "ignorefile",
@@ -241,7 +250,7 @@
           ]
         },
         "--ignore-policy": {
-          "about": "Specify the Rego file to evaluate each vulnerability [$TRIVY_IGNORE_POLICY]",
+          "about": "Specify the Rego file path to evaluate each vulnerability",
           "args": [
             {
               "name": "ignorePolicy",
@@ -252,10 +261,19 @@
           ]
         },
         "--list-all-pkgs": {
-          "about": "Enabling the option will output all packages regardless of vulnerability (default: false) [$TRIVY_LIST_ALL_PKGS]"
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--cache-backend": {
-          "about": "Cache backend (e.g. redis://localhost:6379) (default: \"fs\") [$TRIVY_CACHE_BACKEND]",
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"memory\")",
           "args": [
             {
               "name": "cacheBackend",
@@ -264,13 +282,31 @@
           ]
         },
         "--no-progress": {
-          "about": "Suppress progress bar [$TRIVY_NO_PROGRESS]"
+          "about": "Suppress progress bar",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--offline-scan": {
-          "about": "Do not issue API requests to identify dependencies [$TRIVY_OFFLINE_SCAN]"
+          "about": "Do not issue API requests to identify dependencies",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--skip-files": {
-          "about": "Specify the file paths to skip traversal [$TRIVY_SKIP_FILES]",
+          "about": "Specify the files or glob patterns to skip",
           "args": [
             {
               "name": "skipFiles",
@@ -281,7 +317,7 @@
           ]
         },
         "--skip-dirs": {
-          "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]",
+          "about": "Specify the directories or glob patterns to skip",
           "args": [
             {
               "name": "skipDirs",
@@ -292,10 +328,19 @@
           ]
         },
         "--ignore-unfixed": {
-          "about": "Display only fixed vulnerabilities [$TRIVY_IGNORE_UNFIXED]"
+          "about": "Display only fixed vulnerabilities",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--config-data": {
-          "about": "Specify paths from which data for the Rego policies will be recursively loaded [$TRIVY_CONFIG_DATA]",
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded",
           "args": [
             {
               "name": "configData",
@@ -306,10 +351,19 @@
           ]
         },
         "--skip-db-update, --skip-update": {
-          "about": "Skip updating vulnerability database [$TRIVY_SKIP_UPDATE, $TRIVY_SKIP_DB_UPDATE]"
+          "about": "Skip updating vulnerability database",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--server": {
-          "about": "Server address [$TRIVY_SERVER]",
+          "about": "Server address in client mode",
           "args": [
             {
               "name": "server",
@@ -318,7 +372,7 @@
           ]
         },
         "--token": {
-          "about": "For authentication in client/server mode [$TRIVY_TOKEN]",
+          "about": "For authentication in client/server mode",
           "args": [
             {
               "name": "token",
@@ -327,7 +381,7 @@
           ]
         },
         "--token-header": {
-          "about": "Specify a header name for token in client/server mode (default: \"Trivy-Token\") [$TRIVY_TOKEN_HEADER]",
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")",
           "args": [
             {
               "name": "tokenHeader",
@@ -336,7 +390,7 @@
           ]
         },
         "--custom-headers": {
-          "about": "Custom headers in client/server mode [$TRIVY_CUSTOM_HEADERS]",
+          "about": "Custom headers in client mode",
           "args": [
             {
               "name": "customHeaders",
@@ -349,7 +403,7 @@
     "image": {
       "commands": {
         "--template, -t": {
-          "about": "Output template [$TRIVY_TEMPLATE]",
+          "about": "Output template (file path must have .tpl extension)",
           "args": [
             {
               "name": "output",
@@ -358,22 +412,22 @@
           ]
         },
         "--format, -f": {
-          "about": "Format (table, json, sarif, template) (default: \"table\") [$TRIVY_FORMAT]",
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
           "args": [
             {
               "name": "format",
+              "values": [],
               "choices": [
                 "table",
                 "json",
                 "sarif",
                 "template"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--severity, -s": {
-          "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
           "args": [
             {
               "name": "severity",
@@ -384,7 +438,7 @@
           ]
         },
         "--output, -o": {
-          "about": "Output file name [$TRIVY_OUTPUT]",
+          "about": "Output file name",
           "args": [
             {
               "name": "input",
@@ -395,7 +449,7 @@
           ]
         },
         "--exit-code": {
-          "about": "Exit code when vulnerabilities were found (default: 0) [$TRIVY_EXIT_CODE]",
+          "about": "Specify exit code when any security issues are found",
           "args": [
             {
               "name": "exitCode",
@@ -407,7 +461,7 @@
           "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
         },
         "--ignorefile": {
-          "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
           "args": [
             {
               "name": "ignorefile",
@@ -427,7 +481,7 @@
           ]
         },
         "--ignore-policy": {
-          "about": "Specify the Rego file to evaluate each vulnerability [$TRIVY_IGNORE_POLICY]",
+          "about": "Specify the Rego file path to evaluate each vulnerability",
           "args": [
             {
               "name": "ignorePolicy",
@@ -438,10 +492,19 @@
           ]
         },
         "--list-all-pkgs": {
-          "about": "Enabling the option will output all packages regardless of vulnerability (default: false) [$TRIVY_LIST_ALL_PKGS]"
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--cache-backend": {
-          "about": "Cache backend (e.g. redis://localhost:6379) (default: \"fs\") [$TRIVY_CACHE_BACKEND]",
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")",
           "args": [
             {
               "name": "cacheBackend",
@@ -450,13 +513,31 @@
           ]
         },
         "--no-progress": {
-          "about": "Suppress progress bar [$TRIVY_NO_PROGRESS]"
+          "about": "Suppress progress bar",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--offline-scan": {
-          "about": "Do not issue API requests to identify dependencies [$TRIVY_OFFLINE_SCAN]"
+          "about": "Do not issue API requests to identify dependencies",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--skip-files": {
-          "about": "Specify the file paths to skip traversal [$TRIVY_SKIP_FILES]",
+          "about": "Specify the files or glob patterns to skip",
           "args": [
             {
               "name": "skipFiles",
@@ -467,7 +548,7 @@
           ]
         },
         "--skip-dirs": {
-          "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]",
+          "about": "Specify the directories or glob patterns to skip",
           "args": [
             {
               "name": "skipDirs",
@@ -478,13 +559,31 @@
           ]
         },
         "--skip-db-update, --skip-update": {
-          "about": "Skip updating vulnerability database [$TRIVY_SKIP_UPDATE, $TRIVY_SKIP_DB_UPDATE]"
+          "about": "Skip updating vulnerability database",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--removed-pkgs": {
-          "about": "Detect vulnerabilities of removed packages (default: false) [$TRIVY_REMOVED_PKGS]"
+          "about": "Detect vulnerabilities of removed packages (only for Alpine)",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--input, -i": {
-          "about": "Input file path instead of image name [$TRIVY_INPUT]",
+          "about": "Input file path instead of image name",
           "args": [
             {
               "name": "input",
@@ -495,10 +594,28 @@
           ]
         },
         "--download-db-only": {
-          "about": "Download/update vulnerability database but don't run a scan [$TRIVY_DOWNLOAD_DB_ONLY]"
+          "about": "Download/update vulnerability database but don't run a scan",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--ignore-unfixed": {
-          "about": "Display only fixed vulnerabilities [$TRIVY_IGNORE_UNFIXED]"
+          "about": "Display only fixed vulnerabilities",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--insecure": {
           "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]"
@@ -508,7 +625,7 @@
     "repository": {
       "commands": {
         "--template, -t": {
-          "about": "Output template [$TRIVY_TEMPLATE]",
+          "about": "Output template (file path must have .tpl extension)",
           "args": [
             {
               "name": "output",
@@ -517,22 +634,22 @@
           ]
         },
         "--format, -f": {
-          "about": "Format (table, json, sarif, template) (default: \"table\") [$TRIVY_FORMAT]",
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
           "args": [
             {
               "name": "format",
+              "values": [],
               "choices": [
                 "table",
                 "json",
                 "sarif",
                 "template"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--severity, -s": {
-          "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
           "args": [
             {
               "name": "severity",
@@ -543,7 +660,7 @@
           ]
         },
         "--output, -o": {
-          "about": "Output file name [$TRIVY_OUTPUT]",
+          "about": "Output file name",
           "args": [
             {
               "name": "input",
@@ -554,7 +671,7 @@
           ]
         },
         "--exit-code": {
-          "about": "Exit code when vulnerabilities were found (default: 0) [$TRIVY_EXIT_CODE]",
+          "about": "Specify exit code when any security issues are found",
           "args": [
             {
               "name": "exitCode",
@@ -566,7 +683,7 @@
           "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
         },
         "--ignorefile": {
-          "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
           "args": [
             {
               "name": "ignorefile",
@@ -586,7 +703,7 @@
           ]
         },
         "--ignore-policy": {
-          "about": "Specify the Rego file to evaluate each vulnerability [$TRIVY_IGNORE_POLICY]",
+          "about": "Specify the Rego file path to evaluate each vulnerability",
           "args": [
             {
               "name": "ignorePolicy",
@@ -597,10 +714,19 @@
           ]
         },
         "--list-all-pkgs": {
-          "about": "Enabling the option will output all packages regardless of vulnerability (default: false) [$TRIVY_LIST_ALL_PKGS]"
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--cache-backend": {
-          "about": "Cache backend (e.g. redis://localhost:6379) (default: \"fs\") [$TRIVY_CACHE_BACKEND]",
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")",
           "args": [
             {
               "name": "cacheBackend",
@@ -609,13 +735,31 @@
           ]
         },
         "--no-progress": {
-          "about": "Suppress progress bar [$TRIVY_NO_PROGRESS]"
+          "about": "Suppress progress bar",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--offline-scan": {
-          "about": "Do not issue API requests to identify dependencies [$TRIVY_OFFLINE_SCAN]"
+          "about": "Do not issue API requests to identify dependencies",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--skip-files": {
-          "about": "Specify the file paths to skip traversal [$TRIVY_SKIP_FILES]",
+          "about": "Specify the files or glob patterns to skip",
           "args": [
             {
               "name": "skipFiles",
@@ -626,7 +770,7 @@
           ]
         },
         "--skip-dirs": {
-          "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]",
+          "about": "Specify the directories or glob patterns to skip",
           "args": [
             {
               "name": "skipDirs",
@@ -637,10 +781,28 @@
           ]
         },
         "--skip-db-update, --skip-update": {
-          "about": "Skip updating vulnerability database [$TRIVY_SKIP_UPDATE, $TRIVY_SKIP_DB_UPDATE]"
+          "about": "Skip updating vulnerability database",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--ignore-unfixed": {
-          "about": "Display only fixed vulnerabilities [$TRIVY_IGNORE_UNFIXED]"
+          "about": "Display only fixed vulnerabilities",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--quiet, -q": {
           "about": "Suppress progress bar and log output [$TRIVY_QUIET]"
@@ -653,7 +815,7 @@
     "rootfs": {
       "commands": {
         "--template, -t": {
-          "about": "Output template [$TRIVY_TEMPLATE]",
+          "about": "Output template (file path must have .tpl extension)",
           "args": [
             {
               "name": "output",
@@ -662,22 +824,22 @@
           ]
         },
         "--format, -f": {
-          "about": "Format (table, json, sarif, template) (default: \"table\") [$TRIVY_FORMAT]",
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
           "args": [
             {
               "name": "format",
+              "values": [],
               "choices": [
                 "table",
                 "json",
                 "sarif",
                 "template"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--severity, -s": {
-          "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
           "args": [
             {
               "name": "severity",
@@ -688,7 +850,7 @@
           ]
         },
         "--output, -o": {
-          "about": "Output file name [$TRIVY_OUTPUT]",
+          "about": "Output file name",
           "args": [
             {
               "name": "input",
@@ -699,7 +861,7 @@
           ]
         },
         "--exit-code": {
-          "about": "Exit code when vulnerabilities were found (default: 0) [$TRIVY_EXIT_CODE]",
+          "about": "Specify exit code when any security issues are found",
           "args": [
             {
               "name": "exitCode",
@@ -711,7 +873,7 @@
           "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
         },
         "--ignorefile": {
-          "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
           "args": [
             {
               "name": "ignorefile",
@@ -731,7 +893,7 @@
           ]
         },
         "--ignore-policy": {
-          "about": "Specify the Rego file to evaluate each vulnerability [$TRIVY_IGNORE_POLICY]",
+          "about": "Specify the Rego file path to evaluate each vulnerability",
           "args": [
             {
               "name": "ignorePolicy",
@@ -742,10 +904,19 @@
           ]
         },
         "--list-all-pkgs": {
-          "about": "Enabling the option will output all packages regardless of vulnerability (default: false) [$TRIVY_LIST_ALL_PKGS]"
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--cache-backend": {
-          "about": "Cache backend (e.g. redis://localhost:6379) (default: \"fs\") [$TRIVY_CACHE_BACKEND]",
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"memory\")",
           "args": [
             {
               "name": "cacheBackend",
@@ -754,13 +925,31 @@
           ]
         },
         "--no-progress": {
-          "about": "Suppress progress bar [$TRIVY_NO_PROGRESS]"
+          "about": "Suppress progress bar",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--offline-scan": {
-          "about": "Do not issue API requests to identify dependencies [$TRIVY_OFFLINE_SCAN]"
+          "about": "Do not issue API requests to identify dependencies",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--skip-files": {
-          "about": "Specify the file paths to skip traversal [$TRIVY_SKIP_FILES]",
+          "about": "Specify the files or glob patterns to skip",
           "args": [
             {
               "name": "skipFiles",
@@ -771,7 +960,7 @@
           ]
         },
         "--skip-dirs": {
-          "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]",
+          "about": "Specify the directories or glob patterns to skip",
           "args": [
             {
               "name": "skipDirs",
@@ -782,7 +971,7 @@
           ]
         },
         "--config-data": {
-          "about": "Specify paths from which data for the Rego policies will be recursively loaded [$TRIVY_CONFIG_DATA]",
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded",
           "args": [
             {
               "name": "configData",
@@ -793,14 +982,23 @@
           ]
         },
         "--skip-db-update, --skip-update": {
-          "about": "Skip updating vulnerability database [$TRIVY_SKIP_UPDATE, $TRIVY_SKIP_DB_UPDATE]"
+          "about": "Skip updating vulnerability database",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         }
       }
     },
     "sbom": {
       "commands": {
         "--output, -o": {
-          "about": "Output file name [$TRIVY_OUTPUT]",
+          "about": "Output file name",
           "args": [
             {
               "name": "input",
@@ -814,7 +1012,7 @@
           "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
         },
         "--ignorefile": {
-          "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
           "args": [
             {
               "name": "ignorefile",
@@ -834,7 +1032,7 @@
           ]
         },
         "--severity, -s": {
-          "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
           "args": [
             {
               "name": "severity",
@@ -845,17 +1043,26 @@
           ]
         },
         "--offline-scan": {
-          "about": "Do not issue API requests to identify dependencies [$TRIVY_OFFLINE_SCAN]"
+          "about": "Do not issue API requests to identify dependencies",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
-        "--sbom-format, --format": {
-          "about": "SBOM format (cyclonedx) (default: \"cyclonedx\") [$TRIVY_SBOM_FORMAT]",
+        "--sbom-format, --format, -f": {
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
           "args": [
             {
               "name": "sbomFormat",
+              "values": [],
               "choices": [
                 "cyclonedx"
-              ],
-              "values": []
+              ]
             }
           ]
         }
@@ -877,13 +1084,31 @@
     "server": {
       "commands": {
         "--skip-db-update, --skip-update": {
-          "about": "Skip updating vulnerability database [$TRIVY_SKIP_UPDATE, $TRIVY_SKIP_DB_UPDATE]"
+          "about": "Skip updating vulnerability database",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--download-db-only": {
-          "about": "Download/update vulnerability database but don't run a scan [$TRIVY_DOWNLOAD_DB_ONLY]"
+          "about": "Download/update vulnerability database but don't run a scan",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
         "--cache-backend": {
-          "about": "Cache backend (e.g. redis://localhost:6379) (default: \"fs\") [$TRIVY_CACHE_BACKEND]",
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")",
           "args": [
             {
               "name": "cacheBackend",
@@ -892,7 +1117,7 @@
           ]
         },
         "--token": {
-          "about": "For authentication in client/server mode [$TRIVY_TOKEN]",
+          "about": "For authentication in client/server mode",
           "args": [
             {
               "name": "token",
@@ -901,7 +1126,7 @@
           ]
         },
         "--token-header": {
-          "about": "Specify a header name for token in client/server mode (default: \"Trivy-Token\") [$TRIVY_TOKEN_HEADER]",
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")",
           "args": [
             {
               "name": "tokenHeader",
@@ -910,7 +1135,7 @@
           ]
         },
         "--listen": {
-          "about": "Listen address (default: \"localhost:4954\") [$TRIVY_LISTEN]",
+          "about": "Listen address in server mode (default \"localhost:4954\")",
           "args": [
             {
               "name": "listen",
@@ -920,230 +1145,214 @@
         }
       }
     },
-    ".": {
+    "client": {
       "commands": {
-        "client, c": {
-          "about": "Client mode",
-          "commands": {
-            "--template, -t": {
-              "about": "Output template [$TRIVY_TEMPLATE]",
-              "args": [
-                {
-                  "name": "output",
-                  "values": []
-                }
-              ]
-            },
-            "--format, -f": {
-              "about": "Format (table, json, sarif, template) (default: \"table\") [$TRIVY_FORMAT]",
-              "args": [
-                {
-                  "name": "format",
-                  "choices": [
-                    "table",
-                    "json",
-                    "sarif",
-                    "template"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--severity, -s": {
-              "about": "Severities of vulnerabilities to be displayed (comma separated) (default: \"UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL\") [$TRIVY_SEVERITY]",
-              "args": [
-                {
-                  "name": "severity",
-                  "values": [
-                    "fig"
-                  ]
-                }
-              ]
-            },
-            "--output, -o": {
-              "about": "Output file name [$TRIVY_OUTPUT]",
-              "args": [
-                {
-                  "name": "input",
-                  "values": [
-                    "files"
-                  ]
-                }
-              ]
-            },
-            "--exit-code": {
-              "about": "Exit code when vulnerabilities were found (default: 0) [$TRIVY_EXIT_CODE]",
-              "args": [
-                {
-                  "name": "exitCode",
-                  "values": []
-                }
-              ]
-            },
-            "--clear-cache, -c": {
-              "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
-            },
-            "--vuln-type": {
-              "about": "Comma-separated list of vulnerability types (os,library) (default: \"os,library\") [$TRIVY_VULN_TYPE]",
-              "args": [
-                {
-                  "name": "vulnType",
-                  "values": [
-                    "fig"
-                  ]
-                }
-              ]
-            },
-            "--security-checks": {
-              "about": "Comma-separated list of what security issues to detect (vuln,config) (default: \"vuln\") [$TRIVY_SECURITY_CHECKS]",
-              "args": [
-                {
-                  "name": "securityChecks",
-                  "values": [
-                    "fig"
-                  ]
-                }
-              ]
-            },
-            "--ignorefile": {
-              "about": "Specify .trivyignore file (default: \".trivyignore\") [$TRIVY_IGNOREFILE]]",
-              "args": [
-                {
-                  "name": "ignorefile",
-                  "values": [
-                    "files"
-                  ]
-                }
-              ]
-            },
-            "--timeout": {
-              "about": "Timeout (default: 5m0s) [$TRIVY_TIMEOUT]",
-              "args": [
-                {
-                  "name": "timeout",
-                  "values": []
-                }
-              ]
-            },
-            "--ignore-policy": {
-              "about": "Specify the Rego file to evaluate each vulnerability [$TRIVY_IGNORE_POLICY]",
-              "args": [
-                {
-                  "name": "ignorePolicy",
-                  "values": [
-                    "files"
-                  ]
-                }
-              ]
-            },
-            "--list-all-pkgs": {
-              "about": "Enabling the option will output all packages regardless of vulnerability (default: false) [$TRIVY_LIST_ALL_PKGS]"
-            },
-            "--cache-backend": {
-              "about": "Cache backend (e.g. redis://localhost:6379) (default: \"fs\") [$TRIVY_CACHE_BACKEND]",
-              "args": [
-                {
-                  "name": "cacheBackend",
-                  "values": []
-                }
-              ]
-            },
-            "--no-progress": {
-              "about": "Suppress progress bar [$TRIVY_NO_PROGRESS]"
-            },
-            "--offline-scan": {
-              "about": "Do not issue API requests to identify dependencies [$TRIVY_OFFLINE_SCAN]"
-            },
-            "--skip-files": {
-              "about": "Specify the file paths to skip traversal [$TRIVY_SKIP_FILES]",
-              "args": [
-                {
-                  "name": "skipFiles",
-                  "values": [
-                    "files"
-                  ]
-                }
-              ]
-            },
-            "--skip-dirs": {
-              "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]",
-              "args": [
-                {
-                  "name": "skipDirs",
-                  "values": [
-                    "folders"
-                  ]
-                }
-              ]
-            },
-            "--input, -i": {
-              "about": "Input file path instead of image name [$TRIVY_INPUT]",
-              "args": [
-                {
-                  "name": "input",
-                  "values": [
-                    "files"
-                  ]
-                }
-              ]
-            },
-            "--ignore-unfixed": {
-              "about": "Display only fixed vulnerabilities [$TRIVY_IGNORE_UNFIXED]"
-            },
-            "--insecure": {
-              "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]"
-            },
-            "--removed-pkgs": {
-              "about": "Detect vulnerabilities of removed packages (default: false) [$TRIVY_REMOVED_PKGS]"
-            },
-            "--config-policy": {
-              "about": "Specify paths to the Rego policy files directory, applying config files [$TRIVY_CONFIG_POLICY]",
-              "args": [
-                {
-                  "name": "configPolicy",
-                  "values": [
-                    "folders"
-                  ]
-                }
-              ]
-            },
-            "--token": {
-              "about": "For authentication in client/server mode [$TRIVY_TOKEN]",
-              "args": [
-                {
-                  "name": "token",
-                  "values": []
-                }
-              ]
-            },
-            "--token-header": {
-              "about": "Specify a header name for token in client/server mode (default: \"Trivy-Token\") [$TRIVY_TOKEN_HEADER]",
-              "args": [
-                {
-                  "name": "tokenHeader",
-                  "values": []
-                }
-              ]
-            },
-            "--custom-headers": {
-              "about": "Custom headers in client/server mode [$TRIVY_CUSTOM_HEADERS]",
-              "args": [
-                {
-                  "name": "customHeaders",
-                  "values": []
-                }
-              ]
-            },
-            "--remote": {
-              "about": "Server address (default: \"http://localhost:4954\") [$TRIVY_REMOTE]",
-              "args": [
-                {
-                  "name": "remote",
-                  "values": []
-                }
+        "--template, -t": {
+          "about": "Output template (file path must have .tpl extension)",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--format, -f": {
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")",
+          "args": [
+            {
+              "name": "format",
+              "values": [],
+              "choices": [
+                "table",
+                "json",
+                "sarif",
+                "template"
               ]
             }
-          }
+          ]
+        },
+        "--severity, -s": {
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…",
+          "args": [
+            {
+              "name": "severity",
+              "values": [
+                "fig"
+              ]
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "Output file name",
+          "args": [
+            {
+              "name": "input",
+              "values": [
+                "files"
+              ]
+            }
+          ]
+        },
+        "--exit-code": {
+          "about": "Specify exit code when any security issues are found",
+          "args": [
+            {
+              "name": "exitCode",
+              "values": []
+            }
+          ]
+        },
+        "--clear-cache, -c": {
+          "about": "Clear image caches without scanning [$TRIVY_CLEAR_CACHE]"
+        },
+        "--ignorefile": {
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")",
+          "args": [
+            {
+              "name": "ignorefile",
+              "values": [
+                "files"
+              ]
+            }
+          ]
+        },
+        "--timeout": {
+          "about": "Timeout (default: 5m0s) [$TRIVY_TIMEOUT]",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--ignore-policy": {
+          "about": "Specify the Rego file path to evaluate each vulnerability",
+          "args": [
+            {
+              "name": "ignorePolicy",
+              "values": [
+                "files"
+              ]
+            }
+          ]
+        },
+        "--list-all-pkgs": {
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--cache-backend": {
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")",
+          "args": [
+            {
+              "name": "cacheBackend",
+              "values": []
+            }
+          ]
+        },
+        "--no-progress": {
+          "about": "Suppress progress bar",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--offline-scan": {
+          "about": "Do not issue API requests to identify dependencies",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--skip-files": {
+          "about": "Specify the files or glob patterns to skip",
+          "args": [
+            {
+              "name": "skipFiles",
+              "values": [
+                "files"
+              ]
+            }
+          ]
+        },
+        "--skip-dirs": {
+          "about": "Specify the directories or glob patterns to skip",
+          "args": [
+            {
+              "name": "skipDirs",
+              "values": [
+                "folders"
+              ]
+            }
+          ]
+        },
+        "--ignore-unfixed": {
+          "about": "Display only fixed vulnerabilities",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Allow insecure server connections when using SSL [$TRIVY_INSECURE]"
+        },
+        "--token": {
+          "about": "For authentication in client/server mode",
+          "args": [
+            {
+              "name": "token",
+              "values": []
+            }
+          ]
+        },
+        "--token-header": {
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")",
+          "args": [
+            {
+              "name": "tokenHeader",
+              "values": []
+            }
+          ]
+        },
+        "--custom-headers": {
+          "about": "Custom headers in client mode",
+          "args": [
+            {
+              "name": "customHeaders",
+              "values": []
+            }
+          ]
+        },
+        "--remote": {
+          "about": "Server address (default \"http://localhost:4954\")",
+          "args": [
+            {
+              "name": "remote",
+              "values": []
+            }
+          ]
         }
       }
     }

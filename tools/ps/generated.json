@@ -1,12 +1,13 @@
 {
   "name": "ps",
-  "about": "Report a snapshot of the current processes",
+  "checked": "27.3",
+  "about": "Process status",
   "options": {
-    "-A, -e": {
-      "about": "Select all processes"
+    "-A": {
+      "about": "Display information about other users' processes, including those without controlling terminals"
     },
     "-a": {
-      "about": "Select all processes except both session leaders",
+      "about": "Display information about other users' processes as well as your own",
       "args": [
         {
           "name": "getsid",
@@ -14,53 +15,82 @@
         }
       ]
     },
+    "-C": {
+      "about": "Change the way the CPU percentage is calculated by using a \"raw\" CPU calculation that ignores \"resident\" time (this normally has no effect)"
+    },
+    "-c": {
+      "about": "Change the \"command\" column output to just contain the executable name, rather than the full command line"
+    },
     "-d": {
-      "about": "Select all processes except session leaders"
+      "about": "Like -A, but excludes session leaders"
     },
-    "--deselect": {
-      "about": "Select all processes except those that fulfill the specified conditions"
+    "-E": {
+      "about": "Display the environment as well"
     },
-    "-N": {
-      "about": "Select all processes except those that fulfill the specified conditions (negates the selection)"
+    "-e": {
+      "about": "Identical to -A"
     },
-    "--pid": {
-      "about": "Select by process ID",
+    "-f": {
+      "about": "Display the uid, pid, parent pid, recent CPU usage, process start time, controlling tty, elapsed CPU usage, and the associated command"
+    },
+    "-G": {
+      "about": "Display information about processes which are running with the specified real group IDs"
+    },
+    "-g": {
+      "about": "Display information about processes with the specified process group leaders"
+    },
+    "-h": {
+      "about": "Repeat the information header as often as necessary to guarantee one header per page of information"
+    },
+    "-j": {
+      "about": "Print information associated with the following keywords: user, pid, ppid, pgid, sess, jobc, state, tt, time, and command"
+    },
+    "-L": {
+      "about": "List the set of keywords available for the -O and -o options"
+    },
+    "-l": {
+      "about": "Display information associated with the following keywords: uid, pid, ppid, flags, cpu, pri, nice, vsz=SZ, rss, wchan, state=S, paddr=ADDR,…"
+    },
+    "-M": {
+      "about": "Print the threads corresponding to each task"
+    },
+    "-m": {
+      "about": "Sort by memory usage, instead of the combination of controlling terminal and process ID"
+    },
+    "-O": {
+      "about": "Add the information associated with the space or comma separated list of keywords specified, after the process ID, in the default…",
       "args": [
         {
-          "name": "pidlist",
+          "name": "fmt"
+        }
+      ]
+    },
+    "-o": {
+      "about": "Display information associated with the space or comma separated list of keywords specified",
+      "args": [
+        {
+          "name": "fmt",
           "values": []
         }
       ]
     },
-    "--ppid": {
-      "about": "Select by parent process ID. This selects the processes with a parent process ID in pidlist",
-      "args": [
-        {
-          "name": "pidlist",
-          "values": []
-        }
-      ]
+    "-p": {
+      "about": "Display information about processes which match the specified process IDs"
     },
-    "--sid": {
-      "about": "Select by session ID",
-      "args": [
-        {
-          "name": "sesslist",
-          "values": []
-        }
-      ]
+    "-r": {
+      "about": "Sort by current CPU usage, instead of the combination of controlling terminal and process ID"
     },
-    "--tty": {
-      "about": "Select by terminal",
-      "args": [
-        {
-          "name": "ttylist",
-          "values": []
-        }
-      ]
+    "-S": {
+      "about": "Change the way the process time is calculated by summing all exited children to their parent process"
+    },
+    "-T": {
+      "about": "Display information about processes attached to the device associated with the standard input"
+    },
+    "-t": {
+      "about": "Display information about processes attached to the specified terminal devices"
     },
     "-U": {
-      "about": "Select by real user ID (RUID) or name",
+      "about": "Display the processes belonging to the specified real user IDs",
       "args": [
         {
           "name": "userlist",
@@ -69,7 +99,7 @@
       ]
     },
     "-u": {
-      "about": "Select by effective user ID (EUID) or name",
+      "about": "Display the processes belonging to the specified usernames",
       "args": [
         {
           "name": "userlist",
@@ -77,141 +107,17 @@
         }
       ]
     },
-    "--User": {
-      "about": "Select by real user ID (RUID) or name",
-      "args": [
-        {
-          "name": "userlist",
-          "values": []
-        }
-      ]
+    "-v": {
+      "about": "Display information associated with the following keywords: pid, state, time, sl, re, pagein, vsz, rss, lim, tsiz, %cpu, %mem, and command"
     },
-    "--user": {
-      "about": "Select by effective user ID (EUID) or name",
-      "args": [
-        {
-          "name": "userlist",
-          "values": []
-        }
-      ]
+    "-w": {
+      "about": "Use 132 columns to display information, instead of the default which is your window size"
     },
-    "-c": {
-      "about": "Show different scheduler information for the -l option"
+    "-X": {
+      "about": "When displaying processes matched by other options, skip any processes which do not have a controlling terminal"
     },
-    "--context": {
-      "about": "Display security context format (for SE Linux)"
-    },
-    "-f": {
-      "about": "Do full-format listing"
-    },
-    "-F": {
-      "about": "Extra full format"
-    },
-    "--format, -o": {
-      "args": [
-        {
-          "name": "format",
-          "values": []
-        }
-      ],
-      "repeat": true
-    },
-    "-M": {
-      "about": "(for SE Linux)"
-    },
-    "-y, -l": {},
-    "--cols": {
-      "about": "Set screen width",
-      "args": [
-        {
-          "name": "n",
-          "values": []
-        }
-      ]
-    },
-    "--columns": {
-      "about": "Set screen width",
-      "args": [
-        {
-          "name": "n",
-          "values": []
-        }
-      ]
-    },
-    "--cumulative": {
-      "about": "Include some dead child process data (as a sum with the parent)"
-    },
-    "--forest": {
-      "about": "ASCII art process tree"
-    },
-    "-H": {
-      "about": "Show process hierarchy (forest)"
-    },
-    "--headers": {
-      "about": "Repeat header lines, one per page of output"
-    },
-    "-n": {
-      "about": "Set namelist file",
-      "args": [
-        {
-          "name": "namelist",
-          "values": []
-        }
-      ]
-    },
-    "--lines": {
-      "about": "Set screen height",
-      "args": [
-        {
-          "name": "n",
-          "values": []
-        }
-      ]
-    },
-    "--no-headers, --no-heading": {
-      "about": "Print no header line at all"
-    },
-    "--rows": {
-      "about": "Set screen height",
-      "args": [
-        {
-          "name": "n",
-          "values": []
-        }
-      ]
-    },
-    "--sort": {
-      "about": "Specify sorting order",
-      "args": [
-        {
-          "name": "spec",
-          "values": []
-        }
-      ]
-    },
-    "--width": {
-      "about": "Set screen width",
-      "args": [
-        {
-          "name": "n",
-          "values": []
-        }
-      ]
-    },
-    "-L": {
-      "about": "Show threads, possibly with LWP and NLWP columns"
-    },
-    "-T": {
-      "about": "Show threads, possibly with SPID column"
-    },
-    "--help": {
-      "about": "Print a help message"
-    },
-    "--info": {
-      "about": "Print debugging info"
-    },
-    "--version": {
-      "about": "Print the procps version"
+    "-x": {
+      "about": "When displaying processes matched by other options, include processes which do not have a controlling terminal"
     }
   }
 }

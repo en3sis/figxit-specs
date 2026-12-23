@@ -1,4 +1,5 @@
 {
+  "about": "Configure your YubiKey via the command line",
   "name": "ykman",
   "checked": "5.9.2",
   "args": [
@@ -10,68 +11,68 @@
   ],
   "options": {
     "--device, -d": {
+      "about": "Specify which YubiKey to interact with by serial number",
       "args": [
         {
           "name": "SERIAL"
         }
-      ],
-      "about": "Specify which YubiKey to interact with by serial number"
+      ]
     },
     "--reader, -r": {
+      "about": "Specify a YubiKey by smart card reader name (can't be used with --device or list)",
       "args": [
         {
           "name": "NAME"
         }
-      ],
-      "about": "Specify a YubiKey by smart card reader name (can't be used with --device or list)"
+      ]
     },
     "--scp-ca, -t": {
+      "about": "Specify the CA to use to verify the SCP11 card key (CA-KLCC)",
       "args": [
         {
           "name": "FILENAME"
         }
-      ],
-      "about": "Specify the CA to use to verify the SCP11 card key (CA-KLCC)"
+      ]
     },
     "--scp, -s": {
+      "about": "Specify private key and certificate chain for secure messaging, can be used multiple times to provide key and certificates in multiple files…",
       "args": [
         {
           "name": "CRED"
         }
-      ],
-      "about": "Specify private key and certificate chain for secure messaging, can be used multiple times to provide key and certificates in multiple files…"
+      ]
     },
     "--scp-password, -p": {
+      "about": "Specify a password required to access the --scp file, if needed",
       "args": [
         {
           "name": "PASSWORD"
         }
-      ],
-      "about": "Specify a password required to access the --scp file, if needed"
+      ]
     },
     "--log-level, -l": {
+      "about": "Enable logging at given verbosity level",
       "args": [
         {
+          "name": "log level",
+          "values": [],
           "choices": [
             "error",
             "warning",
             "info",
             "debug",
             "traffic"
-          ],
-          "name": "log level",
-          "values": []
+          ]
         }
-      ],
-      "about": "Enable logging at given verbosity level"
+      ]
     },
     "--log-file": {
+      "about": "Write log to FILE instead of printing to stderr (requires --log-level)",
       "args": [
         {
           "name": "FILE"
         }
-      ],
-      "about": "Write log to FILE instead of printing to stderr (requires --log-level)"
+      ]
     },
     "--diagnose": {
       "about": "Show diagnostics information useful for troubleshooting"
@@ -83,38 +84,1661 @@
       "about": "Show --help output, including hidden commands"
     },
     "--help, -h": {
-      "about": "Show this message and exit"
+      "about": "Show this message and exit",
+      "inherited": true
     }
   },
   "commands": {
     "info": {
-      "about": "Show general information"
+      "about": "Show general information",
+      "options": {
+        "--check-fips, -c": {
+          "about": "Check if YubiKey is in FIPS Approved mode (4 Series only)"
+        }
+      }
     },
     "list": {
-      "about": "List connected YubiKeys"
+      "about": "List connected YubiKeys",
+      "options": {
+        "--serials, -s": {
+          "about": "Output only serial numbers, one per line (devices without serial will be omitted)"
+        },
+        "--readers, -r": {
+          "about": "List available smart card readers"
+        }
+      }
     },
     "script": {
-      "about": "Run a python script"
+      "about": "Run a python script",
+      "args": [
+        {
+          "name": "FILE"
+        },
+        {
+          "name": "ARGUMENTS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--site-dir, -s": {
+          "about": "Specify additional path(s) to load python modules from",
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Confirm the action without prompting"
+        }
+      }
     },
     "config": {
-      "about": "Configure the YubiKey, enable or disable applications"
+      "about": "Configure the YubiKey, enable or disable applications",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "mode": {
+          "about": "Manage connection modes (USB Interfaces)",
+          "args": [
+            {
+              "name": "MODE",
+              "about": "MODE can be a string, such as 'OTP+FIDO+CCID', or a shortened form: 'o+f+c'. It can also be a mode number"
+            }
+          ]
+        },
+        "nfc": {
+          "about": "Enable or disable applications over NFC",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            },
+            "--enable, -e": {
+              "about": "Enable applications",
+              "args": [
+                {
+                  "name": "application",
+                  "values": [],
+                  "choices": [
+                    "otp",
+                    "u2f",
+                    "fido2",
+                    "oath",
+                    "piv",
+                    "openpgp",
+                    "hsmauth"
+                  ]
+                }
+              ]
+            },
+            "--disable, -d": {
+              "about": "Disable applications",
+              "args": [
+                {
+                  "name": "application",
+                  "values": [],
+                  "choices": [
+                    "otp",
+                    "u2f",
+                    "fido2",
+                    "oath",
+                    "piv",
+                    "openpgp",
+                    "hsmauth"
+                  ]
+                }
+              ]
+            },
+            "--enable-all, -a": {
+              "about": "Enable all applications"
+            },
+            "--disable-all, -D": {
+              "about": "Disable all applications"
+            },
+            "--list, -l": {
+              "about": "List enabled applications"
+            },
+            "--lock-code, -L": {
+              "about": "Current application configuration lock code",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--restrict, -R": {
+              "about": "Disable NFC for transport, re-enabled by USB power"
+            }
+          }
+        },
+        "reset": {
+          "about": "Reset all YubiKey data",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "set-lock-code": {
+          "about": "Set or change the configuration lock code",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            },
+            "--lock-code, -l": {
+              "about": "Current lock code",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--new-lock-code, -n": {
+              "about": "New lock code (can't be used with --generate)",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--clear, -c": {
+              "about": "Clear the lock code"
+            },
+            "--generate, -g": {
+              "about": "Generate a random lock code (can't be used with --new-lock-code)"
+            }
+          }
+        },
+        "usb": {
+          "about": "Enable or disable applications over USB",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            },
+            "--enable, -e": {
+              "about": "Enable applications",
+              "args": [
+                {
+                  "name": "applications",
+                  "values": [],
+                  "choices": [
+                    "otp",
+                    "u2f",
+                    "fido2",
+                    "oath",
+                    "piv",
+                    "openpgp",
+                    "hsmauth"
+                  ]
+                }
+              ]
+            },
+            "--disable, -d": {
+              "about": "Disable applications",
+              "args": [
+                {
+                  "name": "application",
+                  "values": [],
+                  "choices": [
+                    "otp",
+                    "u2f",
+                    "fido2",
+                    "oath",
+                    "piv",
+                    "openpgp",
+                    "hsmauth"
+                  ]
+                }
+              ]
+            },
+            "--list, -l": {
+              "about": "List enabled applications"
+            },
+            "--enable-all, -a": {
+              "about": "Enable all applications"
+            },
+            "--lock-code, -L": {
+              "about": "Current application configuration lock code",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--touch-eject": {
+              "about": "When set, the button toggles the state of the smartcard between ejected and inserted (CCID only)"
+            },
+            "--no-touch-eject": {
+              "about": "Disable touch eject (CCID only)"
+            },
+            "--autoeject-timeout": {
+              "about": "When set, the smartcard will automatically eject after the given time (implies --touch- eject)",
+              "args": [
+                {
+                  "name": "SECONDS",
+                  "values": []
+                }
+              ]
+            },
+            "--chalresp-timeout": {
+              "about": "Sets the timeout when waiting for touch for challenge-response in the OTP application",
+              "args": [
+                {
+                  "name": "SECONDS",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "fido": {
-      "about": "Manage the FIDO applications"
+      "about": "Manage the FIDO applications",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "info": {
+          "about": "Display general status of the FIDO2 application"
+        },
+        "reset": {
+          "about": "Reset all FIDO applications",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "access": {
+          "about": "Manage the PIN for FIDO",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "change-pin": {
+              "about": "Set or change the PIN code",
+              "options": {
+                "--pin, -P": {
+                  "about": "Current PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--new-pin, -n": {
+                  "about": "A new PIN",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--u2f, -u": {
+                  "about": "Set FIDO U2F PIN instead of FIDO2 PIN (YubiKey FIPS only)"
+                }
+              }
+            },
+            "force-change": {
+              "about": "Force the PIN to be changed to a new value before use",
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "set-min-length": {
+              "about": "Set the minimum length allowed for PIN",
+              "args": [
+                {
+                  "name": "LENGTH"
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--rp-id, -R": {
+                  "about": "RP ID to allow",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "verify-pin": {
+              "about": "Verify the FIDO PIN against a YubiKey",
+              "options": {
+                "--pin, -P": {
+                  "about": "Current PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "config": {
+          "about": "Manage FIDO configuration",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "enable-ep-attestation": {
+              "about": "Enables Enterprise Attestation for",
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "toggle-always-uv": {
+              "about": "Toggles the state of Always Require User",
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "credentials": {
+          "about": "Manage discoverable (resident) credentials",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "delete": {
+              "about": "Delete a credential",
+              "args": [
+                {
+                  "name": "CREDENTIAL_ID",
+                  "about": "A unique substring match of a credentials RP ID, user ID (hex) or name, or credential ID",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Confirm deletion without prompting"
+                }
+              }
+            },
+            "list": {
+              "about": "List credentials",
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--csv, -c": {
+                  "about": "Output full credential information as CSV"
+                }
+              }
+            }
+          }
+        },
+        "fingerprints": {
+          "about": "Manage fingerprints",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "add": {
+              "about": "Add a new fingerprint",
+              "args": [
+                {
+                  "name": "NAME",
+                  "about": "A short readable name for the fingerprint (eg. \"Left thumb\")",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a fingerprint",
+              "args": [
+                {
+                  "name": "ID",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Confirm deletion without prompting"
+                }
+              }
+            },
+            "list": {
+              "about": "List registered fingerprints",
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "rename": {
+              "about": "Set the label for a fingerprint",
+              "args": [
+                {
+                  "name": "ID",
+                  "about": "The ID of the fingerprint to rename (as shown in \"list\")",
+                  "values": []
+                },
+                {
+                  "name": "NAME",
+                  "about": "A short readable name for the fingerprint (eg. \"Left thumb\")",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "hsmauth": {
-      "about": "Manage the YubiHSM Auth application"
+      "about": "Manage the YubiHSM Auth application",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "info": {
+          "about": "Display general status of the YubiHSM Auth application"
+        },
+        "reset": {
+          "about": "Reset all YubiHSM Auth data",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            },
+            "--help, -h": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "access": {
+          "about": "Manage Management Key for YubiHSM Auth",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit"
+            }
+          },
+          "commands": {
+            "change-management-password": {
+              "about": "Change the management key",
+              "options": {
+                "--management-password, -m": {
+                  "about": "Current management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--new-management-password, -n": {
+                  "about": "A new management password to set",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Show this message and exit"
+                }
+              }
+            }
+          }
+        },
+        "credentials": {
+          "about": "Manage YubiHSM Auth credentials",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "change-password": {
+              "about": "Change the password of a credential",
+              "args": [
+                {
+                  "name": "LABEL"
+                }
+              ],
+              "options": {
+                "--credential-password, -c": {
+                  "about": "Current credential password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--management-password, --management-key, -m": {
+                  "about": "The management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--new-credential-password, -n": {
+                  "about": "A new credential password to set",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a credential",
+              "args": [
+                {
+                  "name": "LABEL"
+                }
+              ],
+              "options": {
+                "--management-password, --management-key, -m": {
+                  "about": "The management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                }
+              }
+            },
+            "derive": {
+              "about": "Import a symmetric credential derived from a password",
+              "args": [
+                {
+                  "name": "LABEL"
+                }
+              ],
+              "options": {
+                "--derivation-password, -d": {
+                  "about": "Deriviation password for ENC and MAC keys",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--credential-password, -c": {
+                  "about": "Password to protect credential",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--management-password, --management-key, -m": {
+                  "about": "The management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to access credential"
+                }
+              }
+            },
+            "export": {
+              "about": "Export the public key corresponding to an asymmetric",
+              "args": [
+                {
+                  "name": "LABEL"
+                },
+                {
+                  "name": "PUBLIC-KEY"
+                }
+              ],
+              "options": {
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "generate": {
+              "about": "Generate an asymmetric credential",
+              "args": [
+                {
+                  "name": "LABEL"
+                }
+              ],
+              "options": {
+                "--credential-password, -c": {
+                  "about": "Password to protect credential",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--management-password, --management-key, -m": {
+                  "about": "The management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to access credential"
+                }
+              }
+            },
+            "import": {
+              "about": "Import an asymmetric credential",
+              "args": [
+                {
+                  "name": "LABEL"
+                },
+                {
+                  "name": "PRIVATE-KEY"
+                }
+              ],
+              "options": {
+                "--password, -p": {
+                  "about": "Password used to decrypt the private key",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--credential-password, -c": {
+                  "about": "Password to protect credential",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--management-password, --management-key, -m": {
+                  "about": "The management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to access credential"
+                }
+              }
+            },
+            "list": {
+              "about": "List all credentials"
+            },
+            "symmetric": {
+              "about": "Import a symmetric credential",
+              "args": [
+                {
+                  "name": "LABEL"
+                }
+              ],
+              "options": {
+                "--enc-key, -E": {
+                  "about": "The ENC key",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--mac-key, -M": {
+                  "about": "The MAC key",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--generate, -g": {
+                  "about": "Generate a random encryption and mac key"
+                },
+                "--credential-password, -c": {
+                  "about": "Password to protect credential",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--management-password, --management-key, -m": {
+                  "about": "The management password",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to access credential"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "oath": {
-      "about": "Manage the OATH application"
+      "about": "Manage the OATH application",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "info": {
+          "about": "Display general status of the OATH application"
+        },
+        "reset": {
+          "about": "Reset all OATH data",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "access": {
+          "about": "Manage password protection for OATH",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "change": {
+              "about": "Change the password used to protect OATH accounts",
+              "options": {
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--clear, -c": {
+                  "about": "Remove the current password"
+                },
+                "--new-password, -n": {
+                  "about": "Provide a new password as an argument",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "forget": {
+              "about": "Remove a stored password from this computer",
+              "options": {
+                "--all, -a": {
+                  "about": "Remove all stored passwords"
+                }
+              }
+            },
+            "remember": {
+              "about": "Store the YubiKeys password on this computer to avoid having",
+              "options": {
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "accounts": {
+          "about": "Manage and use OATH accounts",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "add": {
+              "about": "Add a new account",
+              "args": [
+                {
+                  "name": "NAME",
+                  "about": "Human readable name of the account, such as a username or e-mail address",
+                  "values": []
+                },
+                {
+                  "name": "SECRET",
+                  "optional": true,
+                  "about": "Base32-encoded secret/key value provided by the server",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--oath-type, -o": {
+                  "about": "Time-based (TOTP) or counter-based (HOTP) account [default: TOTP]",
+                  "args": [
+                    {
+                      "name": "oath type",
+                      "values": [],
+                      "choices": [
+                        "hotp",
+                        "totp"
+                      ]
+                    }
+                  ]
+                },
+                "--digits, -d": {
+                  "about": "Number of digits in generated code [default: 6]",
+                  "args": [
+                    {
+                      "name": "number of digits",
+                      "values": [],
+                      "choices": [
+                        "6",
+                        "7",
+                        "8"
+                      ]
+                    }
+                  ]
+                },
+                "--algorithm, -a": {
+                  "about": "Algorithm to use for code generation [default: SHA1]",
+                  "args": [
+                    {
+                      "name": "algorithm",
+                      "values": [],
+                      "choices": [
+                        "sha1",
+                        "sha256",
+                        "sha512"
+                      ]
+                    }
+                  ]
+                },
+                "--counter, -c": {
+                  "about": "Initial counter value for HOTP accounts",
+                  "args": [
+                    {
+                      "name": "INTEGER",
+                      "values": []
+                    }
+                  ]
+                },
+                "--issuer, -i": {
+                  "about": "Issuer of the account (optional)",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--period, -P": {
+                  "about": "Number of seconds a TOTP code is valid [default: 30]",
+                  "args": [
+                    {
+                      "name": "INTEGER",
+                      "values": []
+                    }
+                  ]
+                },
+                "--generate, -g": {
+                  "about": "Generate a random credential key (cannot be used with SECRET)"
+                },
+                "--output, -O": {
+                  "about": "Write the credential to a PSKC file in addition to adding it to the YubiKey",
+                  "args": [
+                    {
+                      "name": "FILENAME"
+                    }
+                  ]
+                },
+                "--pskc-key": {
+                  "about": "Encrypt the PSKC file with a pre-shared key (hex)",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--pskc-passphrase": {
+                  "about": "Encrypt the PSKC file with a passphrase",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to generate code"
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "code": {
+              "about": "Generate codes",
+              "args": [
+                {
+                  "name": "QUERY",
+                  "optional": true,
+                  "about": "Provide a query string to match one or more specific accounts",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--show-hidden, -H": {
+                  "about": "Include hidden accounts"
+                },
+                "--single, -s": {
+                  "about": "Ensure only a single match, and output only the code"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete an account",
+              "args": [
+                {
+                  "name": "QUERY",
+                  "about": "A query to match a single account (as shown in \"list\")",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Confirm deletion without prompting"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "import": {
+              "about": "Add new account(s) from a PSKC file",
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ],
+              "options": {
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to generate code"
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "list": {
+              "about": "List all accounts",
+              "options": {
+                "--show-hidden, -H": {
+                  "about": "Include hidden accounts"
+                },
+                "--oath-type, -o": {
+                  "about": "Display the OATH type"
+                },
+                "--period, -P": {
+                  "about": "Display the period"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "rename": {
+              "about": "Rename an account (requires YubiKey 5.3 or later)",
+              "args": [
+                {
+                  "name": "QUERY",
+                  "about": "A query to match a single account (as shown in \"list\")",
+                  "values": []
+                },
+                {
+                  "name": "NAME",
+                  "about": "The name of the account (use \"<issuer>:<name>\" to specify issuer)",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Confirm rename without prompting"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            },
+            "uri": {
+              "about": "Add a new account from an otpauth:// URI",
+              "args": [
+                {
+                  "name": "URI",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey to generate code"
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                },
+                "--password, -p": {
+                  "about": "The password to unlock the YubiKey",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--remember, -r": {
+                  "about": "Remember the password on this machine"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "openpgp": {
-      "about": "Manage the OpenPGP application"
+      "about": "Manage the OpenPGP application",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "info": {
+          "about": "Display general status of the OpenPGP application"
+        },
+        "reset": {
+          "about": "Reset all OpenPGP data",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "access": {
+          "about": "Manage PIN, Reset Code, and Admin PIN",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "change-admin-pin": {
+              "about": "Change the Admin PIN",
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Current Admin PIN",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--new-admin-pin, -n": {
+                  "about": "New Admin PIN",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "change-pin": {
+              "about": "Change the User PIN",
+              "options": {
+                "--pin, -P": {
+                  "about": "Current PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--new-pin, -n": {
+                  "about": "A new PIN",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "change-reset-code": {
+              "about": "Change the Reset Code",
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--reset-code, -r": {
+                  "about": "A new Reset Code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "set-retries": {
+              "about": "Set the number of retry attempts for the User",
+              "args": [
+                {
+                  "name": "PIN-RETRIES",
+                  "values": []
+                },
+                {
+                  "name": "RESET-CODE-",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN for OpenPGP",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                }
+              }
+            },
+            "set-signature-policy": {
+              "about": "Set the Signature PIN policy",
+              "args": [
+                {
+                  "name": "POLICY"
+                }
+              ],
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN for OpenPGP",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "unblock-pin": {
+              "about": "Unblock the PIN (using Reset Code or Admin PIN)",
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN (use \"-\" as a value to prompt for input)",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--reset-code, -r": {
+                  "about": "Reset Code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--new-pin, -n": {
+                  "about": "A new PIN",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "certificates": {
+          "about": "Manage certificates",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "delete": {
+              "about": "Delete an OpenPGP certificate",
+              "args": [
+                {
+                  "name": "KEY",
+                  "about": "Key slot to delete certificate from (sig, enc, aut, or att)",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN for OpenPGP",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "export": {
+              "about": "Export an OpenPGP certificate",
+              "args": [
+                {
+                  "name": "KEY",
+                  "about": "Key slot to read from (sig, enc, aut, or att)",
+                  "values": []
+                },
+                {
+                  "name": "CERTIFICATE",
+                  "about": "File to write certificate to. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "name": "format",
+                      "values": [],
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "import": {
+              "about": "Import an OpenPGP certificate",
+              "args": [
+                {
+                  "name": "KEY",
+                  "about": "Key slot to import certificates to (sig, enc, aut, or att)",
+                  "values": []
+                },
+                {
+                  "name": "CERTIFICATE",
+                  "about": "File containing the certificate. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN for OpenPGP",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "keys": {
+          "about": "Manage private keys",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "attest": {
+              "about": "Generate an attestation certificate for a key",
+              "args": [
+                {
+                  "name": "KEY",
+                  "about": "Key slot to attest (sig, enc, aut, or att)",
+                  "values": []
+                },
+                {
+                  "name": "CERTIFICATE",
+                  "about": "File to write attestation certificate to. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "name": "format",
+                      "values": [],
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "import": {
+              "about": "Import a private key for OpenPGP attestation",
+              "args": [
+                {
+                  "name": "KEY",
+                  "values": []
+                },
+                {
+                  "name": "PRIVATE-KEY",
+                  "about": "File containing the private key. Use '-' to use stdin",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN for OpenPGP",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "info": {
+              "about": "Show metadata about a private key",
+              "args": [
+                {
+                  "name": "KEY"
+                }
+              ]
+            },
+            "set-touch": {
+              "about": "Set the touch policy for OpenPGP keys",
+              "args": [
+                {
+                  "name": "KEY",
+                  "about": "Key slot to set (sig, enc, aut or att)",
+                  "values": []
+                },
+                {
+                  "name": "POLICY",
+                  "about": "Touch policy to set (on, off, fixed, cached or cached-fixed)",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--admin-pin, -a": {
+                  "about": "Admin PIN for OpenPGP",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "otp": {
-      "about": "Manage the YubiOTP application"
-    },
-    "piv": {
+      "about": "Manage the YubiOTP application",
       "args": [
         {
           "name": "ARGS",
@@ -123,32 +1747,1266 @@
         }
       ],
       "options": {
-        "--help, -h": {
-          "about": "Show this message and exit"
+        "--access-code": {
+          "about": "6 byte access code (use \"-\" as a value to prompt for input)",
+          "args": [
+            {
+              "name": "HEX",
+              "values": []
+            }
+          ]
         }
       },
       "commands": {
+        "calculate": {
+          "about": "Perform a challenge-response operation",
+          "args": [
+            {
+              "name": "1|2"
+            },
+            {
+              "name": "CHALLENGE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--totp, -T": {
+              "about": "Generate a TOTP code, use the current time if challenge is omitted"
+            },
+            "--digits, -d": {
+              "about": "Number of digits in generated TOTP code, ignored unless --totp is set [default: 6]",
+              "args": [
+                {
+                  "name": "number of digits",
+                  "values": [],
+                  "choices": [
+                    "6",
+                    "8"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "chalresp": {
+          "about": "Program a challenge-response credential",
+          "args": [
+            {
+              "name": "1|2",
+              "values": [],
+              "choices": [
+                "1",
+                "2"
+              ]
+            },
+            {
+              "name": "KEY",
+              "optional": true,
+              "about": "A key given in hex (or base32, if --totp is specified)",
+              "values": []
+            }
+          ],
+          "options": {
+            "--touch, -t": {
+              "about": "Require touch on the YubiKey to generate a response"
+            },
+            "--totp, -T": {
+              "about": "Use a base32 encoded key (optionally padded) for TOTP credentials"
+            },
+            "--generate, -g": {
+              "about": "Generate a random secret key (can't be used with KEY argument)"
+            },
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes the configuration stored in a slot",
+          "args": [
+            {
+              "name": "1|2",
+              "values": [],
+              "choices": [
+                "1",
+                "2"
+              ]
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "hotp": {
+          "about": "Program an HMAC-SHA1 OATH-HOTP credential",
+          "args": [
+            {
+              "name": "1|2",
+              "values": [],
+              "choices": [
+                "1",
+                "2"
+              ]
+            },
+            {
+              "name": "KEY",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--digits, -d": {
+              "about": "Number of digits in generated code [default: 6]",
+              "args": [
+                {
+                  "name": "number of digits",
+                  "values": [],
+                  "choices": [
+                    "6",
+                    "8"
+                  ]
+                }
+              ]
+            },
+            "--counter, -c": {
+              "about": "Initial counter value",
+              "args": [
+                {
+                  "name": "INTEGER",
+                  "values": []
+                }
+              ]
+            },
+            "--identifier, -i": {
+              "about": "Token identifier",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--enter, --no-enter": {
+              "about": "Send an Enter keystroke after slot output [default: enter]"
+            },
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
         "info": {
-          "about": "Display general status of the PIV application"
+          "about": "Display general status of the YubiKey OTP slots"
+        },
+        "ndef": {
+          "about": "Configure a slot to be used over NDEF (NFC)",
+          "args": [
+            {
+              "name": "1|2",
+              "values": [],
+              "choices": [
+                "1",
+                "2"
+              ]
+            }
+          ],
+          "options": {
+            "--prefix, -p": {
+              "about": "Added before the NDEF payload, typically a URI",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--ndef-type, -t": {
+              "about": "NDEF payload type [default: URI]",
+              "args": [
+                {
+                  "name": "NDEF type",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "uri"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "settings": {
+          "about": "Update the settings for a slot",
+          "args": [
+            {
+              "name": "1|2"
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            },
+            "--new-access-code, -A": {
+              "about": "A new 6 byte access code to set (use \"-\" as a value to prompt for input)",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--delete-access-code": {
+              "about": "Remove access code from the slot"
+            },
+            "--enter, --no-enter": {
+              "about": "Send an Enter keystroke after slot output [default: enter]"
+            },
+            "--pacing, -p": {
+              "about": "Throttle output speed by adding a delay (in ms) between characters emitted [default: 0]",
+              "args": [
+                {
+                  "name": "milliseconds",
+                  "values": [],
+                  "choices": [
+                    "0",
+                    "20",
+                    "40",
+                    "60"
+                  ]
+                }
+              ]
+            },
+            "--use-numeric-keypad": {
+              "about": "Use scancodes for numeric keypad when sending digits (helps for some keyboard layouts)"
+            },
+            "--serial-usb-visible": {
+              "about": "Make the serial number visible in the USB descriptor"
+            }
+          }
+        },
+        "static": {
+          "about": "Configure a static password",
+          "args": [
+            {
+              "name": "1|2",
+              "values": [],
+              "choices": [
+                "1",
+                "2"
+              ]
+            },
+            {
+              "name": "PASSWORD",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--generate, -g": {
+              "about": "Generate a random password"
+            },
+            "--length, -l": {
+              "about": "Length of generated password [default: 38; 1<=x<=38]",
+              "args": [
+                {
+                  "name": "LENGTH",
+                  "values": []
+                }
+              ]
+            },
+            "--keyboard-layout, -k": {
+              "about": "Keyboard layout to use for the static password [default: MODHEX]",
+              "args": [
+                {
+                  "name": "layout",
+                  "values": [],
+                  "choices": [
+                    "modhex",
+                    "us",
+                    "uk",
+                    "de",
+                    "fr",
+                    "it",
+                    "bepo",
+                    "norman"
+                  ]
+                }
+              ]
+            },
+            "--enter, --no-enter": {
+              "about": "Send an Enter keystroke after slot output [default: enter]"
+            },
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "swap": {
+          "about": "Swaps the two slot configurations",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        },
+        "yubiotp": {
+          "about": "Program a Yubico OTP credential",
+          "args": [
+            {
+              "name": "1|2",
+              "values": [],
+              "choices": [
+                "1",
+                "2"
+              ]
+            }
+          ],
+          "options": {
+            "--public-id, -P": {
+              "about": "Public identifier prefix",
+              "args": [
+                {
+                  "name": "MODHEX",
+                  "values": []
+                }
+              ]
+            },
+            "--private-id, -p": {
+              "about": "6 byte private identifier",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--key, -k": {
+              "about": "16 byte secret key",
+              "args": [
+                {
+                  "name": "HEX",
+                  "values": []
+                }
+              ]
+            },
+            "--enter, --no-enter": {
+              "about": "Send an Enter keystroke after slot output [default: enter]"
+            },
+            "--serial-public-id, -S": {
+              "about": "Use YubiKey serial number as public ID (can't be used with --public-id)"
+            },
+            "--generate-private-id, -g": {
+              "about": "Generate a random private ID (can't be used with --private-id)"
+            },
+            "--generate-key, -G": {
+              "about": "Generate a random secret key (can't be used with --key)"
+            },
+            "--config-output, -O": {
+              "about": "File to output the configuration to (existing file will be appended to)",
+              "args": [
+                {
+                  "name": "FILENAME"
+                }
+              ]
+            },
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            }
+          }
+        }
+      }
+    },
+    "piv": {
+      "about": "Manage the PIV application",
+      "commands": {
+        "info": {
+          "about": "Display general status of the PIV application",
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit"
+            }
+          }
         },
         "reset": {
-          "about": "Reset all PIV data"
+          "about": "Reset all PIV data",
+          "options": {
+            "--force, -f": {
+              "about": "Confirm the action without prompting"
+            },
+            "--help, -h": {
+              "about": "Show this message and exit"
+            }
+          }
         },
         "access": {
-          "about": "Manage PIN, PUK, and Management Key"
+          "about": "Manage PIN, PUK, and Management Key",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "change-management-key": {
+              "about": "Change the management key",
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--touch, -t": {
+                  "about": "Require touch on YubiKey when prompted for management key"
+                },
+                "--new-management-key, -n": {
+                  "about": "A new management key to set",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--management-key, -m": {
+                  "about": "Current management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--algorithm, -a": {
+                  "about": "Management key algorithm",
+                  "args": [
+                    {
+                      "name": "algorithm",
+                      "values": [],
+                      "choices": [
+                        "tdes",
+                        "aes128",
+                        "aes192",
+                        "aes256"
+                      ]
+                    }
+                  ]
+                },
+                "--protect, -p": {
+                  "about": "Store new management key on the YubiKey, protected by PIN (a random key will be used if no key is provided)"
+                },
+                "--generate, -g": {
+                  "about": "Generate a random management key (implied by --protect unless --new-management-key is also given, can't be used with --new- management-key)"
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                }
+              }
+            },
+            "change-pin": {
+              "about": "Change the PIN code",
+              "options": {
+                "--pin, -P": {
+                  "about": "Current PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--new-pin, -n": {
+                  "about": "A new PIN to set",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "change-puk": {
+              "about": "Change the PUK code",
+              "options": {
+                "--puk, -p": {
+                  "about": "Current PUK code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--new-puk, -n": {
+                  "about": "A new PUK code to set",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "set-retries": {
+              "about": "Set the number of PIN and PUK retry attempts",
+              "args": [
+                {
+                  "name": "PIN-RETRIES",
+                  "values": []
+                },
+                {
+                  "name": "PUK-RETRIES",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Confirm the action without prompting"
+                }
+              }
+            },
+            "unblock-pin": {
+              "about": "Unblock the PIN (using PUK)",
+              "options": {
+                "--puk, -p": {
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--new-pin, -n": {
+                  "args": [
+                    {
+                      "name": "NEW-PIN",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
         },
         "certificates": {
-          "about": "Manage certificates"
+          "about": "Manage certificates",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "delete": {
+              "about": "Delete a certificate",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the certificate",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--update-chuid, --no-update-chuid": {
+                  "about": "Update the CHUID GUID to a new random value [default: update-chuid]"
+                }
+              }
+            },
+            "export": {
+              "about": "Export an X.509 certificate",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the certificate",
+                  "values": []
+                },
+                {
+                  "name": "CERTIFICATE",
+                  "about": "File to write certificate to. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "name": "format",
+                      "values": [],
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "generate": {
+              "about": "Generate a self-signed X.509 certificate",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the certificate",
+                  "values": []
+                },
+                {
+                  "name": "PUBLIC-KEY",
+                  "about": "File containing a public key. Use '-' to use stdin",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--subject, -s": {
+                  "about": "Subject for the certificate, as an RFC 4514 string",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--valid-days, -d": {
+                  "about": "Number of days until the certificate expires [default: 365]",
+                  "args": [
+                    {
+                      "name": "INTEGER",
+                      "values": []
+                    }
+                  ]
+                },
+                "--hash-algorithm, -a": {
+                  "about": "Hash algorithm [default: SHA256]",
+                  "args": [
+                    {
+                      "name": "hash algorithm",
+                      "values": [],
+                      "choices": [
+                        "sha256",
+                        "sha384",
+                        "sha512"
+                      ]
+                    }
+                  ]
+                },
+                "--update-chuid, --no-update-chuid": {
+                  "about": "Update the CHUID GUID to a new random value [default: update-chuid]"
+                }
+              }
+            },
+            "import": {
+              "about": "Import an X.509 certificate",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the certificate",
+                  "values": []
+                },
+                {
+                  "name": "CERTIFICATE",
+                  "about": "File containing the certificate. Use '-' to use stdin",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--password, -p": {
+                  "about": "A password may be needed to decrypt the data",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--verify, -v": {
+                  "about": "Verify that the certificate matches the private key in the slot"
+                },
+                "--compress, -c": {
+                  "about": "Compresses the certificate before storing"
+                },
+                "--update-chuid, --no-update-chuid": {
+                  "about": "Update the CHUID GUID to a new random value [default: update-chuid]"
+                }
+              }
+            },
+            "request": {
+              "about": "Generate a Certificate Signing Request (CSR)",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the certificate",
+                  "values": []
+                },
+                {
+                  "name": "PUBLIC-KEY",
+                  "about": "File containing a public key. Use '-' to use stdin"
+                },
+                {
+                  "name": "CSR",
+                  "about": "File to write CSR to. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--subject, -s": {
+                  "about": "Subject for the requested certificate, as an RFC 4514 string",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--hash-algorithm, -a": {
+                  "about": "Hash algorithm [default: SHA256]",
+                  "args": [
+                    {
+                      "name": "hash algorithm",
+                      "values": [],
+                      "choices": [
+                        "sha256",
+                        "sha384",
+                        "sha512"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
         },
         "keys": {
-          "about": "Manage private keys"
+          "about": "Manage private keys",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "attest": {
+              "about": "Generate an attestation certificate for a key pair",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the private key",
+                  "values": []
+                },
+                {
+                  "name": "CERTIFICATE",
+                  "about": "File to write attestation certificate to. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "name": "format",
+                      "values": [],
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a key",
+              "args": [
+                {
+                  "name": "SLOT"
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            },
+            "export": {
+              "about": "Export a public key corresponding to a stored private key",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the private key",
+                  "values": []
+                },
+                {
+                  "name": "PUBLIC-KEY",
+                  "about": "File containing the generated public key. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "name": "format",
+                      "values": [],
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                },
+                "--verify, -v": {
+                  "about": "Verify that the public key matches the private key in the slot"
+                },
+                "--pin, -P": {
+                  "about": "PIN code (used for --verify)",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "generate": {
+              "about": "Generate an asymmetric key pair",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the private key",
+                  "values": []
+                },
+                {
+                  "name": "PUBLIC-KEY",
+                  "about": "File containing the generated public key. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--algorithm, -a": {
+                  "about": "Algorithm to use in key generation [default: RSA2048]",
+                  "args": [
+                    {
+                      "name": "algorithm",
+                      "values": [],
+                      "choices": [
+                        "rsa1024",
+                        "rsa2048",
+                        "rsa3072",
+                        "rsa4096",
+                        "eccp256",
+                        "eccp384",
+                        "ed25519",
+                        "x25519"
+                      ]
+                    }
+                  ]
+                },
+                "--format, -F": {
+                  "about": "Encoding format [default: PEM]",
+                  "args": [
+                    {
+                      "name": "format",
+                      "values": [],
+                      "choices": [
+                        "pem",
+                        "der"
+                      ]
+                    }
+                  ]
+                },
+                "--pin-policy": {
+                  "about": "PIN policy for slot",
+                  "args": [
+                    {
+                      "name": "policy",
+                      "values": [],
+                      "choices": [
+                        "default",
+                        "never",
+                        "once",
+                        "always",
+                        "match-once",
+                        "match-always"
+                      ]
+                    }
+                  ]
+                },
+                "--touch-policy": {
+                  "about": "Touch policy for slot",
+                  "args": [
+                    {
+                      "name": "policy",
+                      "values": [],
+                      "choices": [
+                        "default",
+                        "never",
+                        "always",
+                        "cached"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "import": {
+              "about": "Import a private key from file",
+              "args": [
+                {
+                  "name": "SLOT",
+                  "about": "PIV slot of the private key",
+                  "values": []
+                },
+                {
+                  "name": "PRIVATE-KEY",
+                  "about": "File containing the private key. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--pin-policy": {
+                  "about": "PIN policy for slot",
+                  "args": [
+                    {
+                      "name": "policy",
+                      "values": [],
+                      "choices": [
+                        "default",
+                        "never",
+                        "once",
+                        "always",
+                        "match-once",
+                        "match-always"
+                      ]
+                    }
+                  ]
+                },
+                "--touch-policy": {
+                  "about": "Touch policy for slot",
+                  "args": [
+                    {
+                      "name": "policy",
+                      "values": [],
+                      "choices": [
+                        "default",
+                        "never",
+                        "always",
+                        "cached"
+                      ]
+                    }
+                  ]
+                },
+                "--password, -p": {
+                  "about": "Password used to decrypt the private key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "info": {
+              "about": "Show metadata about a private key",
+              "args": [
+                {
+                  "name": "SLOT"
+                }
+              ]
+            },
+            "move": {
+              "about": "Moves a key",
+              "args": [
+                {
+                  "name": "SOURCE"
+                },
+                {
+                  "name": "DEST"
+                }
+              ],
+              "options": {
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                },
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT"
+                    }
+                  ]
+                }
+              }
+            }
+          }
         },
         "objects": {
-          "about": "Manage PIV data objects"
+          "about": "Manage PIV data objects",
+          "args": [
+            {
+              "name": "ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show this message and exit",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "export": {
+              "about": "Export an arbitrary PIV data object",
+              "args": [
+                {
+                  "name": "OBJECT",
+                  "about": "Name of PIV data object, or ID in HEX",
+                  "values": []
+                },
+                {
+                  "name": "OUTPUT",
+                  "about": "File to write object to. Use '-' to use stdout"
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "generate": {
+              "about": "Generate and write data for a supported data object",
+              "args": [
+                {
+                  "name": "OBJECT",
+                  "about": "Name of PIV data object, or ID in HEX",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "import": {
+              "about": "Write an arbitrary PIV object",
+              "args": [
+                {
+                  "name": "OBJECT",
+                  "about": "Name of PIV data object, or ID in HEX",
+                  "values": []
+                },
+                {
+                  "name": "DATA",
+                  "about": "File containing the data to be written. Use '-' to use stdin",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--pin, -P": {
+                  "about": "PIN code",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--management-key, -m": {
+                  "about": "The management key",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
         }
-      },
-      "about": "Manage the PIV application"
+      }
     }
-  },
-  "about": "Configure your YubiKey via the command line"
+  }
 }

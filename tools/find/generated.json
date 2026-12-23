@@ -1,53 +1,465 @@
 {
   "name": "find",
+  "checked": "27.3",
   "about": "Walk a file hierarchy",
   "args": [
     {
       "name": "path",
-      "optional": true,
       "many": true
     },
     {
       "name": "expression",
-      "about": "Composition of primaries and operands",
       "optional": true,
-      "many": true,
+      "about": "Composition of primaries and operands",
       "values": []
     }
   ],
   "options": {
     "-E": {
-      "about": "Interpret regular expressions followed by -regex and -iregex primaries as extended"
+      "about": "Interpret regular expressions following the -regex and -iregex primaries as extended (modern) regular expressions rather than basic regular…"
     },
     "-H": {
-      "about": "Cause the file information and file type returned for each symbolic link specified to be those referenced by the link"
+      "about": "Cause the file information and file type (see stat(2)) returned for each symbolic link specified on the command line to be those of the file…"
     },
     "-L": {
-      "about": "Cause the file information and file type returned for each symbolic link to be those of the file referenced by the link"
+      "about": "Cause the file information and file type (see stat(2)) returned for each symbolic link to be those of the file referenced by the link, not…"
     },
     "-P": {
-      "about": "Cause the file information and file type returned for each symbolic link to be those for the link itself"
+      "about": "Cause the file information and file type (see stat(2)) returned for each symbolic link to be those of the link itself"
     },
     "-X": {
-      "about": "Permit find to be safely used in conjunction with xargs"
+      "about": "Permit find to be safely used in conjunction with xargs(1)"
     },
     "-d": {
       "about": "Cause find to perform a depth-first traversal"
     },
     "-f": {
-      "about": "Specify a file hierarch for find to traverse",
       "args": [
         {
           "name": "path",
           "values": []
         }
-      ]
+      ],
+      "about": "Add path to the list of paths that will be recursed into"
     },
     "-s": {
-      "about": "Cause find to traverse the file hierarchies in lexicographical order"
+      "about": "Cause find to traverse the file hierarchies in lexicographical order, i.e., alphabetical order within each directory"
     },
     "-x": {
       "about": "Prevent find from descending into directories that have a device number different than that of the file from which the descent began"
+    },
+    "-Bmin": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the difference between the time of a file's inode creation and the time find was started, rounded up to the next full minute, is n…"
+    },
+    "-Bnewer": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Same as -newerBm"
+    },
+    "-Btime": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "If no units are specified, this primary evaluates to true if the difference between the time of a file's inode creation and the time find…"
+    },
+    "-acl": {
+      "about": "May be used in conjunction with other primaries to locate files with extended ACLs"
+    },
+    "-amin": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the difference between the file last access time and the time find was started, rounded up to the next full minute, is more than n…"
+    },
+    "-anewer": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Same as -neweram"
+    },
+    "-atime": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "If no units are specified, this primary evaluates to true if the difference between the file last access time and the time find was started,…"
+    },
+    "-cmin": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the difference between the time of last change of file status information and the time find was started, rounded up to the next full…"
+    },
+    "-cnewer": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Same as -newercm"
+    },
+    "-ctime": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "If no units are specified, this primary evaluates to true if the difference between the time of last change of file status information and…"
+    },
+    "-delete": {
+      "about": "Delete found files and/or directories"
+    },
+    "-depth": {
+      "about": "Always true; same as the non-portable -d option"
+    },
+    "-empty": {
+      "about": "True if the current file or directory is empty"
+    },
+    "-exec": {
+      "args": [
+        {
+          "name": "utility"
+        },
+        {
+          "name": "argument",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "about": "True if the program named utility returns a zero value as its exit status"
+    },
+    "-execdir": {
+      "args": [
+        {
+          "name": "utility"
+        },
+        {
+          "name": "argument",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "about": "The -execdir primary is identical to the -exec primary with the exception that utility will be executed from the directory that holds the…"
+    },
+    "-fstype": {
+      "args": [
+        {
+          "name": "type"
+        }
+      ],
+      "about": "True if the file is contained in a file system of type type"
+    },
+    "-gid": {
+      "args": [
+        {
+          "name": "gname"
+        }
+      ],
+      "about": "The same thing as -group gname for compatibility with GNU find"
+    },
+    "-group": {
+      "args": [
+        {
+          "name": "gname"
+        }
+      ],
+      "about": "True if the file belongs to the group gname"
+    },
+    "-ignore_readdir_race": {
+      "about": "Ignore errors because a file or a directory is deleted after reading the name from a directory"
+    },
+    "-ilname": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Like -lname, but the match is case insensitive"
+    },
+    "-iname": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Like -name, but the match is case insensitive"
+    },
+    "-inum": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the file has inode number n"
+    },
+    "-ipath": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Like -path, but the match is case insensitive"
+    },
+    "-iregex": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Like -regex, but the match is case insensitive"
+    },
+    "-iwholename": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "The same thing as -ipath, for GNU find compatibility"
+    },
+    "-links": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the file has n links"
+    },
+    "-lname": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "Like -name, but the contents of the symbolic link are matched instead of the file name"
+    },
+    "-ls": {
+      "about": "This primary always evaluates to true"
+    },
+    "-maxdepth": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "Always true; descend at most n directory levels below the command line arguments"
+    },
+    "-mindepth": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "Always true; do not apply any tests or actions at levels less than n. If any -mindepth primary is specified, it applies to the entire…"
+    },
+    "-mmin": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the difference between the file last modification time and the time find was started, rounded up to the next full minute, is more…"
+    },
+    "-mnewer": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Same as -newer"
+    },
+    "-mount": {
+      "about": "The same thing as -xdev, for GNU find compatibility"
+    },
+    "-mtime": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "If no units are specified, this primary evaluates to true if the difference between the file last modification time and the time find was…"
+    },
+    "-name": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "True if the last component of the pathname being examined matches pattern"
+    },
+    "-newer": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "True if the current file has a more recent last modification time than file"
+    },
+    "-nogroup": {
+      "about": "True if the file belongs to an unknown group"
+    },
+    "-noignore_readdir_race": {
+      "about": "Turn off the effect of -ignore_readdir_race"
+    },
+    "-noleaf": {
+      "about": "This option is for GNU find compatibility"
+    },
+    "-nouser": {
+      "about": "True if the file belongs to an unknown user"
+    },
+    "-ok": {
+      "args": [
+        {
+          "name": "utility"
+        },
+        {
+          "name": "argument",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "about": "The -ok primary is identical to the -exec primary with the exception that find requests user affirmation for the execution of the utility by…"
+    },
+    "-okdir": {
+      "args": [
+        {
+          "name": "utility"
+        },
+        {
+          "name": "argument",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "about": "The -okdir primary is identical to the -execdir primary with the same exception as described for the -ok primary"
+    },
+    "-path": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "True if the pathname being examined matches pattern"
+    },
+    "-perm": {
+      "args": [
+        {
+          "name": "mode"
+        }
+      ],
+      "about": "The mode may be either symbolic (see chmod(1)) or an octal number"
+    },
+    "-print": {
+      "about": "This primary always evaluates to true"
+    },
+    "-print0": {
+      "about": "This primary always evaluates to true"
+    },
+    "-prune": {
+      "about": "This primary always evaluates to true"
+    },
+    "-quit": {
+      "about": "Causes find to terminate immediately"
+    },
+    "-regex": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "True if the whole path of the file matches pattern using regular expression"
+    },
+    "-samefile": {
+      "args": [
+        {
+          "name": "name"
+        }
+      ],
+      "about": "True if the file is a hard link to name"
+    },
+    "-size": {
+      "args": [
+        {
+          "name": "n"
+        }
+      ],
+      "about": "True if the file's size, rounded up, in 512-byte blocks is n. If n is followed by a c, then the primary is true if the file's size is n…"
+    },
+    "-sparse": {
+      "about": "True if the current file is sparse, i.e. has fewer blocks allocated than expected based on its size in bytes"
+    },
+    "-type": {
+      "args": [
+        {
+          "name": "t"
+        }
+      ],
+      "about": "True if the file is of the specified type"
+    },
+    "-uid": {
+      "args": [
+        {
+          "name": "uname"
+        }
+      ],
+      "about": "The same thing as -user uname for compatibility with GNU find"
+    },
+    "-user": {
+      "args": [
+        {
+          "name": "uname"
+        }
+      ],
+      "about": "True if the file belongs to the user uname"
+    },
+    "-wholename": {
+      "args": [
+        {
+          "name": "pattern"
+        }
+      ],
+      "about": "The same thing as -path, for GNU find compatibility"
+    },
+    "-xattr": {
+      "about": "True if the file has any extended attributes"
+    },
+    "-xattrname": {
+      "args": [
+        {
+          "name": "name"
+        }
+      ],
+      "about": "True if the file has an extended attribute with the specified name"
+    },
+    "-not": {
+      "args": [
+        {
+          "name": "expression"
+        }
+      ],
+      "about": "This is the unary NOT operator"
+    },
+    "-false": {
+      "about": "Always false"
+    },
+    "-true": {
+      "about": "Always true"
     }
   }
 }

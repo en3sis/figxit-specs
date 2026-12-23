@@ -6,31 +6,31 @@
       "about": "Output the version number"
     },
     "--project, -P": {
+      "about": "The Firebase project to use for this command",
       "args": [
         {
           "name": "alias_or_project_id"
         }
-      ],
-      "about": "The Firebase project to use for this command"
+      ]
     },
     "--account": {
+      "about": "The Google account to use for authorization",
       "args": [
         {
           "name": "email"
         }
-      ],
-      "about": "The Google account to use for authorization"
+      ]
     },
     "--json, -j": {
       "about": "Output JSON instead of text, also triggers non-interactive mode"
     },
     "--token": {
+      "about": "DEPRECATED - will be removed in a future major version - supply an auth token for this command",
       "args": [
         {
           "name": "token"
         }
-      ],
-      "about": "DEPRECATED - will be removed in a future major version - supply an auth token for this command"
+      ]
     },
     "--non-interactive": {
       "about": "Error out of the command instead of waiting for prompts"
@@ -42,20 +42,63 @@
       "about": "Print verbose debug output and keep a debug log file"
     },
     "--config, -c": {
+      "about": "Path to the firebase.json file to use for configuration",
       "args": [
         {
           "name": "path"
         }
-      ],
-      "about": "Path to the firebase.json file to use for configuration"
+      ]
     },
     "--help, -h": {
-      "about": "Display help for command"
+      "about": "Display help for command",
+      "inherited": true
     }
   },
   "commands": {
     "deploy": {
-      "about": "Deploy code and assets to your Firebase project"
+      "about": "Deploy code and assets to your Firebase project",
+      "options": {
+        "--force, -f": {
+          "about": "Delete Cloud Functions missing from the current working directory and bypass interactive prompts"
+        },
+        "--public, -p": {
+          "about": "Override the Hosting public directory specified in firebase.json",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--message, -m": {
+          "about": "An optional message describing this deploy",
+          "args": [
+            {
+              "name": "message",
+              "values": []
+            }
+          ]
+        },
+        "--only": {
+          "about": "Only deploy to specified, comma-separated targets (e.g. \"hosting,storage\")",
+          "args": [
+            {
+              "name": "targets"
+            }
+          ]
+        },
+        "--except": {
+          "about": "Deploy to all targets except specified (e.g. \"database\")",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Perform a dry run of your deployment"
+        }
+      }
     },
     "ext": {
       "about": "(deprecated) display information on how to use ext commands and extensions installed to your project"
@@ -72,7 +115,21 @@
       "about": "Interactively configure the current directory as a Firebase project directory"
     },
     "login": {
-      "about": "Log the CLI into Firebase"
+      "about": "Log the CLI into Firebase",
+      "args": [
+        {
+          "name": "auth_code",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--no-localhost": {
+          "about": "Login from a device without an accessible localhost"
+        },
+        "--reauth": {
+          "about": "Force reauthentication even if already logged in"
+        }
+      }
     },
     "logout": {
       "about": "Log the CLI out of Firebase",
@@ -84,7 +141,52 @@
       ]
     },
     "mcp, experimental:mcp": {
-      "about": "Run the multi-modal conversational platform (MCP) server"
+      "about": "Run the multi-modal conversational platform (MCP) server",
+      "options": {
+        "--dir": {
+          "about": "Project root directory (defaults to current working directory)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--only": {
+          "about": "Comma-separated list of features to enable (e.g. core, firestore)",
+          "args": [
+            {
+              "name": "features"
+            }
+          ]
+        },
+        "--tools": {
+          "about": "Comma-separated list of specific tools to enable",
+          "args": [
+            {
+              "name": "tools"
+            }
+          ]
+        },
+        "--mode": {
+          "about": "Server mode: stdio, sse (defaults to stdio)",
+          "args": [
+            {
+              "name": "mode"
+            }
+          ]
+        },
+        "--port": {
+          "about": "The port to listen on when running in SSE mode (defaults to 3000)",
+          "args": [
+            {
+              "name": "port"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Show this help message"
+        }
+      }
     },
     "open": {
       "about": "Quickly open a browser to relevant project resources",
@@ -96,13 +198,51 @@
       ]
     },
     "serve": {
-      "about": "Start a local server for your static assets"
+      "about": "Start a local server for your static assets",
+      "options": {
+        "--port, -p": {
+          "about": "The port on which to listen (default: 5000) (default: 5000)",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        },
+        "--host, -o": {
+          "about": "The host on which to listen (default: localhost) (default: \"localhost\")",
+          "args": [
+            {
+              "name": "host",
+              "values": []
+            }
+          ]
+        },
+        "--only": {
+          "about": "Only serve specified targets (valid targets are: hosting, functions)",
+          "args": [
+            {
+              "name": "targets"
+            }
+          ]
+        },
+        "--except": {
+          "about": "Serve all except specified targets (valid targets are: hosting, functions)",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ]
+        }
+      }
     },
     "target": {
       "about": "Display configured deploy targets for the current project",
       "args": [
         {
           "name": "type",
+          "optional": true,
           "values": []
         }
       ]
@@ -111,9 +251,41 @@
       "about": "Set an active Firebase project for your working directory",
       "args": [
         {
-          "name": "alias or project id"
+          "name": "alias_or_project_id",
+          "optional": true
         }
-      ]
+      ],
+      "options": {
+        "--add": {
+          "about": "Create a new project alias interactively",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--alias": {
+          "about": "Create a new alias for the provided project id",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "--unalias": {
+          "about": "Remove an already created project alias",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "--clear": {
+          "about": "Clear the active project selection"
+        }
+      }
     },
     "appcheck": {
       "about": "Manage appcheck resources"
@@ -174,6 +346,4149 @@
     },
     "studio": {
       "about": "Manage studio resources"
+    },
+    "ext:configure": {
+      "about": "(deprecated) configure an existing extension instance",
+      "args": [
+        {
+          "name": "extensionInstanceId",
+          "values": []
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        },
+        "--local": {
+          "about": "Deprecated"
+        }
+      }
+    },
+    "ext:info": {
+      "about": "(deprecated) display information about an extension by name (extensionName@x.y.z for a specific version)",
+      "args": [
+        {
+          "name": "extensionName",
+          "values": []
+        }
+      ],
+      "options": {
+        "--markdown": {
+          "about": "Output info in Markdown suitable for constructing a README file"
+        }
+      }
+    },
+    "ext:export": {
+      "about": "(deprecated) export Extension instances installed on a project to a local Firebase directory",
+      "options": {
+        "--mode": {
+          "about": "Experimental: controls the target system of the export (supports \"extensions\", \"functions\")",
+          "args": [
+            {
+              "name": "target"
+            }
+          ]
+        },
+        "--instance": {
+          "about": "Scope the export to the single instance with the specified instance id",
+          "args": [
+            {
+              "name": "instanceId"
+            }
+          ]
+        },
+        "--kit-instance, -k": {
+          "about": "Write the .env export from --mode functions to the config path for a kit instance currently defined in firebase.json",
+          "args": [
+            {
+              "name": "kitId"
+            }
+          ]
+        },
+        "--outputDir": {
+          "about": "Override the .env export from --mode functions to a specific arbitrary path",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "ext:install": {
+      "about": "(deprecated) add an extension to firebase.json",
+      "args": [
+        {
+          "name": "extensionRefOrLocalPath",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--local": {
+          "about": "Deprecated"
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "ext:list": {
+      "about": "(deprecated) list all the extensions that are installed in your Firebase project"
+    },
+    "ext:uninstall": {
+      "about": "Uninstall an extension that is installed in your Firebase project by instance ID",
+      "args": [
+        {
+          "name": "extensionInstanceId",
+          "values": []
+        }
+      ],
+      "options": {
+        "--local": {
+          "about": "Deprecated"
+        },
+        "--immediate": {
+          "about": "Immediately destroy GCP resources instead of waiting on next deploy"
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "ext:update": {
+      "about": "(deprecated) update an existing extension instance to the latest version, or to a specific version if provided",
+      "args": [
+        {
+          "name": "extensionInstanceId",
+          "values": []
+        },
+        {
+          "name": "updateSource",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "ext:migrate": {
+      "about": "Migrate an extension instance to a function kit",
+      "options": {
+        "--package, -p": {
+          "about": "Optional kit package override to use",
+          "args": [
+            {
+              "name": "package"
+            }
+          ]
+        },
+        "--ext-instance": {
+          "about": "Extension instance ID to migrate",
+          "args": [
+            {
+              "name": "instanceId"
+            }
+          ]
+        },
+        "--extension, -e": {
+          "about": "Extension reference or name to migrate",
+          "args": [
+            {
+              "name": "extensionRef"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Force update and migration without prompting"
+        }
+      }
+    },
+    "ext:sdk": {
+      "about": "Manage ext:sdk resources"
+    },
+    "ext:dev": {
+      "about": "Manage ext:dev resources"
+    },
+    "login:add": {
+      "about": "Authorize the CLI for an additional account",
+      "options": {
+        "--no-localhost": {
+          "about": "Copy and paste a code instead of starting a local server for authentication"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "values": []
+        }
+      ]
+    },
+    "login:ci": {
+      "about": "Generate an access token for use in non-interactive environments",
+      "options": {
+        "--no-localhost": {
+          "about": "Copy and paste a code instead of starting a local server for authentication"
+        }
+      }
+    },
+    "login:list": {
+      "about": "List authorized CLI accounts"
+    },
+    "login:use": {
+      "about": "Set the default account to use for this project directory or the global default account if not in a Firebase project directory",
+      "args": [
+        {
+          "name": "email",
+          "values": []
+        }
+      ]
+    },
+    "target:apply": {
+      "about": "Apply a deploy target to a resource",
+      "args": [
+        {
+          "name": "type",
+          "values": []
+        },
+        {
+          "name": "name",
+          "values": []
+        },
+        {
+          "name": "resources",
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "target:clear": {
+      "about": "Clear all resources from a named resource target",
+      "args": [
+        {
+          "name": "type",
+          "values": []
+        },
+        {
+          "name": "target",
+          "values": []
+        }
+      ]
+    },
+    "target:remove": {
+      "about": "Remove a resource target",
+      "args": [
+        {
+          "name": "type",
+          "values": []
+        },
+        {
+          "name": "resource",
+          "values": []
+        }
+      ]
+    },
+    "appcheck:debugtokens": {
+      "about": "Manage appcheck:debugtokens resources"
+    },
+    "appcheck:services": {
+      "about": "Manage appcheck:services resources"
+    },
+    "appcheck:providers": {
+      "about": "Manage appcheck:providers resources"
+    },
+    "appcheck:apps": {
+      "about": "Manage appcheck:apps resources"
+    },
+    "appdistribution:distribute": {
+      "about": "Upload a release binary and optionally distribute it to testers and run automated tests",
+      "args": [
+        {
+          "name": "release-binary-file",
+          "values": []
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "app_id",
+              "values": []
+            }
+          ]
+        },
+        "--release-notes": {
+          "about": "Release notes to include",
+          "args": [
+            {}
+          ]
+        },
+        "--release-notes-file": {
+          "about": "Path to file with release notes",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "--testers": {
+          "about": "A comma-separated list of tester emails to distribute to",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--testers-file": {
+          "about": "Path to file with a comma- or newline-separated list of tester emails to distribute to",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "--groups": {
+          "about": "A comma-separated list of group aliases to distribute to",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--groups-file": {
+          "about": "Path to file with a comma- or newline-separated list of group aliases to distribute to",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "--test-devices": {
+          "about": "Semicolon-separated list of devices to run automated tests on, in the format…",
+          "args": [
+            {}
+          ]
+        },
+        "--test-devices-file": {
+          "about": "Path to file containing a list of semicolon- or newline-separated devices to run automated tests on, in the format…",
+          "args": [
+            {}
+          ]
+        },
+        "--test-username": {
+          "about": "Username for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-password": {
+          "about": "Password for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-password-file": {
+          "about": "Path to file containing password for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-username-resource": {
+          "about": "Resource name for the username field for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-password-resource": {
+          "about": "Resource name for the password field for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-non-blocking": {
+          "about": "Run automated tests without waiting for them to complete"
+        },
+        "--test-case-ids": {
+          "about": "A comma-separated list of test case IDs",
+          "args": [
+            {}
+          ]
+        },
+        "--test-case-ids-file": {
+          "about": "Path to file with a comma- or newline-separated list of test case IDs",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--results-bucket": {
+          "about": "The name of a Google Cloud Storage bucket where raw results of any automated tests will be stored",
+          "args": [
+            {
+              "name": "bucket"
+            }
+          ]
+        }
+      }
+    },
+    "appdistribution:testers": {
+      "about": "Manage appdistribution:testers resources"
+    },
+    "appdistribution:groups": {
+      "about": "Manage appdistribution:groups resources"
+    },
+    "appdistribution:testcases": {
+      "about": "Manage appdistribution:testcases resources"
+    },
+    "apptesting:execute": {
+      "about": "Run mobile automated tests written in natural language driven by AI",
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase web app",
+          "args": [
+            {
+              "name": "app_id"
+            }
+          ]
+        },
+        "--test-file-pattern": {
+          "about": "Test file pattern",
+          "args": [
+            {
+              "name": "pattern"
+            }
+          ]
+        },
+        "--test-name-pattern": {
+          "about": "Test name pattern",
+          "args": [
+            {
+              "name": "pattern"
+            }
+          ]
+        },
+        "--test-dir": {
+          "about": "Directory where tests can be found",
+          "args": [
+            {
+              "name": "test_dir"
+            }
+          ]
+        },
+        "--test-devices": {
+          "about": "Semicolon-separated list of devices to run automated tests on, in the format…",
+          "args": [
+            {}
+          ]
+        },
+        "--test-devices-file": {
+          "about": "Path to file containing a list of semicolon- or newline-separated devices to run automated tests on, in the format…",
+          "args": [
+            {}
+          ]
+        },
+        "--test-non-blocking": {
+          "about": "Run automated tests without waiting for them to complete"
+        },
+        "--results-bucket": {
+          "about": "The name of a Google Cloud Storage bucket where raw test results will be stored",
+          "args": [
+            {
+              "name": "bucket"
+            }
+          ]
+        },
+        "--test-username": {
+          "about": "Username for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-password": {
+          "about": "Password for automatic login",
+          "args": [
+            {}
+          ]
+        },
+        "--test-password-file": {
+          "about": "Path to file containing password for automatic login",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "apps:create": {
+      "about": "Create a new Firebase app",
+      "args": [
+        {
+          "name": "displayName",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--package-name, -a": {
+          "about": "Required package name for the Android app",
+          "args": [
+            {
+              "name": "packageName",
+              "values": []
+            }
+          ]
+        },
+        "--bundle-id, -b": {
+          "about": "Required bundle id for the iOS app",
+          "args": [
+            {
+              "name": "bundleId",
+              "values": []
+            }
+          ]
+        },
+        "--app-store-id, -s": {
+          "about": "(optional) app store id for the iOS app",
+          "args": [
+            {
+              "name": "appStoreId",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "apps:list": {
+      "about": "List the registered apps of a Firebase project"
+    },
+    "apps:init": {
+      "about": "Automatically download and create config of a Firebase app",
+      "args": [
+        {
+          "name": "appId",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--out, -o": {
+          "about": "(optional) write config output to a file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
+    },
+    "apps:sdkconfig": {
+      "about": "Print the Google Services config of a Firebase app",
+      "args": [
+        {
+          "name": "appId",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--out, -o": {
+          "about": "(optional) write config output to a file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
+    },
+    "apps:android": {
+      "about": "Manage apps:android resources"
+    },
+    "auth:export": {
+      "about": "Export accounts from your Firebase project into a data file",
+      "args": [
+        {
+          "name": "dataFile",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--format": {
+          "about": "Format of exported data (csv, json)",
+          "args": [
+            {
+              "name": "format",
+              "values": [],
+              "choices": [
+                "csv",
+                "json"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "auth:import": {
+      "about": "Import users into your Firebase project from a data file (.csv or .json)",
+      "args": [
+        {
+          "name": "dataFile",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--hash-algo": {
+          "about": "Specify the hash algorithm used in password for these accounts",
+          "args": [
+            {
+              "name": "hashAlgo",
+              "values": []
+            }
+          ]
+        },
+        "--hash-key": {
+          "about": "Specify the key used in hash algorithm",
+          "args": [
+            {
+              "name": "hashKey",
+              "values": []
+            }
+          ]
+        },
+        "--salt-separator": {
+          "about": "Specify the salt separator which will be appended to salt when verifying password",
+          "args": [
+            {
+              "name": "saltSeparator",
+              "values": []
+            }
+          ]
+        },
+        "--rounds": {
+          "about": "Specify how many rounds for hash calculation",
+          "args": [
+            {
+              "name": "rounds",
+              "values": []
+            }
+          ]
+        },
+        "--mem-cost": {
+          "about": "Specify the memory cost for firebase scrypt, or cpu/memory cost for standard scrypt",
+          "args": [
+            {
+              "name": "memCost",
+              "values": []
+            }
+          ]
+        },
+        "--parallelization": {
+          "about": "Specify the parallelization for standard scrypt",
+          "args": [
+            {
+              "name": "parallelization",
+              "values": []
+            }
+          ]
+        },
+        "--block-size": {
+          "about": "Specify the block size (normally is 8) for standard scrypt",
+          "args": [
+            {
+              "name": "blockSize",
+              "values": []
+            }
+          ]
+        },
+        "--dk-len": {
+          "about": "Specify derived key length for standard scrypt",
+          "args": [
+            {
+              "name": "dkLen",
+              "values": []
+            }
+          ]
+        },
+        "--hash-input-order": {
+          "about": "Specify the order of password and salt",
+          "args": [
+            {
+              "name": "hashInputOrder",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "crashlytics:setup": {
+      "about": "Set up a Firebase web app for Crashlytics",
+      "args": [
+        {
+          "name": "appId",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        },
+        "--location": {
+          "about": "Region for configuring Crashlytics telemetry, for example 'us-east5' (default: 'global')",
+          "args": [
+            {
+              "name": "locationId"
+            }
+          ]
+        }
+      }
+    },
+    "crashlytics:symbols": {
+      "about": "Manage crashlytics:symbols resources"
+    },
+    "crashlytics:mappingfile": {
+      "about": "Manage crashlytics:mappingfile resources"
+    },
+    "crashlytics:sourcemap": {
+      "about": "Manage crashlytics:sourcemap resources"
+    },
+    "crashlytics:heapdumps": {
+      "about": "Manage crashlytics:heapdumps resources"
+    },
+    "crashlytics:issues": {
+      "about": "Manage crashlytics:issues resources"
+    },
+    "crashlytics:events": {
+      "about": "Manage crashlytics:events resources"
+    },
+    "crashlytics:reports": {
+      "about": "Manage crashlytics:reports resources"
+    },
+    "database:get": {
+      "about": "Fetch and print JSON data at the specified path",
+      "args": [
+        {
+          "name": "path",
+          "values": []
+        }
+      ],
+      "options": {
+        "--output, -o": {
+          "about": "Save output to the specified file",
+          "args": [
+            {
+              "name": "filename"
+            }
+          ]
+        },
+        "--pretty": {
+          "about": "Pretty print response"
+        },
+        "--shallow": {
+          "about": "Return shallow response"
+        },
+        "--export": {
+          "about": "Include priorities in the output response"
+        },
+        "--order-by": {
+          "about": "Select a child key by which to order results",
+          "args": [
+            {
+              "name": "key"
+            }
+          ]
+        },
+        "--order-by-key": {
+          "about": "Order by key name"
+        },
+        "--order-by-value": {
+          "about": "Order by primitive value"
+        },
+        "--limit-to-first": {
+          "about": "Limit to the first <num> results",
+          "args": [
+            {
+              "name": "num"
+            }
+          ]
+        },
+        "--limit-to-last": {
+          "about": "Limit to the last <num> results",
+          "args": [
+            {
+              "name": "num"
+            }
+          ]
+        },
+        "--start-at": {
+          "about": "Start results at <val> (based on specified ordering)",
+          "args": [
+            {
+              "name": "val"
+            }
+          ]
+        },
+        "--end-at": {
+          "about": "End results at <val> (based on specified ordering)",
+          "args": [
+            {
+              "name": "val"
+            }
+          ]
+        },
+        "--equal-to": {
+          "about": "Restrict results to <val> (based on specified ordering)",
+          "args": [
+            {
+              "name": "val"
+            }
+          ]
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance"
+            }
+          ]
+        }
+      }
+    },
+    "database:import": {
+      "about": "Non-atomically import the contents of a JSON file to the specified path in Realtime Database",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "infile",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance"
+            }
+          ]
+        },
+        "--disable-triggers": {
+          "about": "Suppress any Cloud functions triggered by this operation, default to true (default: true)"
+        },
+        "--filter": {
+          "about": "Import only data at this path in the JSON file (if omitted, import entire file)",
+          "args": [
+            {
+              "name": "dataPath"
+            }
+          ]
+        },
+        "--chunk-size": {
+          "about": "Max chunk size in megabytes, default to 1 MB",
+          "args": [
+            {
+              "name": "mb"
+            }
+          ]
+        },
+        "--concurrency": {
+          "about": "Concurrency limit, default to 5",
+          "args": [
+            {
+              "name": "val"
+            }
+          ]
+        }
+      }
+    },
+    "database:profile": {
+      "about": "Profile the Realtime Database and generate a usage report",
+      "options": {
+        "--output, -o": {
+          "about": "Save the output to the specified file",
+          "args": [
+            {
+              "name": "filename",
+              "values": []
+            }
+          ]
+        },
+        "--duration, -d": {
+          "about": "Collect database usage information for the specified number of seconds",
+          "args": [
+            {
+              "name": "seconds",
+              "values": []
+            }
+          ]
+        },
+        "--raw": {
+          "about": "Output the raw stats collected as newline delimited json",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--no-collapse": {
+          "about": "Prevent collapsing similar paths into $wildcard locations"
+        },
+        "--input, -i": {
+          "about": "Generate the report based on the specified file instead of streaming logs from the database",
+          "args": [
+            {
+              "name": "filename",
+              "values": []
+            }
+          ]
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "database:push": {
+      "about": "Add a new JSON object to a list of data in your Firebase",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "infile",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--data, -d": {
+          "about": "Specify escaped JSON directly",
+          "args": [
+            {
+              "name": "data",
+              "values": []
+            }
+          ]
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        },
+        "--disable-triggers": {
+          "about": "Suppress any Cloud functions triggered by this operation"
+        }
+      }
+    },
+    "database:remove": {
+      "about": "Remove data from your Firebase at the specified path",
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Pass this option to bypass confirmation prompt"
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        },
+        "--disable-triggers": {
+          "about": "Suppress any Cloud functions triggered by this operation"
+        }
+      }
+    },
+    "database:set": {
+      "about": "Store JSON data at the specified path via STDIN, arg, or file",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "infile",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--data, -d": {
+          "about": "Specify escaped JSON directly",
+          "args": [
+            {
+              "name": "data",
+              "values": []
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Pass this option to bypass confirmation prompt"
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        },
+        "--disable-triggers": {
+          "about": "Suppress any Cloud functions triggered by this operation"
+        }
+      }
+    },
+    "database:update": {
+      "about": "Update some of the keys for the defined path in your Realtime Database",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "infile",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--data, -d": {
+          "about": "Specify escaped JSON directly",
+          "args": [
+            {
+              "name": "data",
+              "values": []
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Pass this option to bypass confirmation prompt"
+        },
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        },
+        "--disable-triggers": {
+          "about": "Suppress any Cloud functions triggered by this operation"
+        }
+      }
+    },
+    "database:instances": {
+      "about": "Manage database:instances resources"
+    },
+    "database:settings": {
+      "about": "Manage database:settings resources"
+    },
+    "developerknowledge:answer": {
+      "about": "Answer a natural language developer question using grounded generation",
+      "args": [
+        {
+          "name": "query"
+        }
+      ],
+      "options": {
+        "--filter": {
+          "about": "Apply an AIP-160 filter to grounding search results (default: 'data_source = \"firebase.google.com\"'; pass \"\" for all Google developer docs)",
+          "args": [
+            {
+              "name": "expression"
+            }
+          ]
+        }
+      }
+    },
+    "developerknowledge:documents": {
+      "about": "Manage developerknowledge:documents resources"
+    },
+    "emulators:exec": {
+      "about": "Start the local Firebase emulators, run a test script, then shut down the emulators",
+      "args": [
+        {
+          "name": "script",
+          "values": []
+        }
+      ],
+      "options": {
+        "--only": {
+          "about": "Only specific emulators",
+          "args": [
+            {
+              "name": "emulators",
+              "values": []
+            }
+          ]
+        },
+        "--inspect-functions": {
+          "about": "Emulate Cloud Functions in debug mode with the node inspector on the given port (9229 if not specified)",
+          "args": [
+            {
+              "name": "port"
+            }
+          ]
+        },
+        "--import": {
+          "about": "Import emulator data from a previous export (see emulators:export)",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "--export-on-exit": {
+          "about": "Automatically export emulator data (emulators:export) when the emulators make a clean exit (SIGINT), when no dir is provided the location of…",
+          "args": [
+            {
+              "name": "dir"
+            }
+          ]
+        },
+        "--log-verbosity": {
+          "about": "One of: DEBUG, INFO, QUIET, SILENT",
+          "args": [
+            {
+              "name": "verbosity"
+            }
+          ]
+        },
+        "--ui": {
+          "about": "Run the Emulator UI"
+        }
+      }
+    },
+    "emulators:export": {
+      "about": "Export data from running emulators",
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Overwrite any export data in the target directory"
+        },
+        "--only": {
+          "about": "Only specific emulators",
+          "args": [
+            {
+              "name": "emulators",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "emulators:start": {
+      "about": "Start the local Firebase emulators",
+      "options": {
+        "--only": {
+          "about": "Only specific emulators",
+          "args": [
+            {
+              "name": "emulators",
+              "values": []
+            }
+          ]
+        },
+        "--inspect-functions": {
+          "about": "Emulate Cloud Functions in debug mode with the node inspector on the given port (9229 if not specified)",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        },
+        "--import": {
+          "about": "Import emulator data from a previous export (see emulators:export)",
+          "args": [
+            {
+              "name": "dir"
+            }
+          ]
+        },
+        "--export-on-exit": {
+          "about": "Automatically export emulator data (emulators:export) when the emulators make a clean exit (SIGINT), when no dir is provided the location of…",
+          "args": [
+            {
+              "name": "dir"
+            }
+          ]
+        },
+        "--log-verbosity": {
+          "about": "One of: DEBUG, INFO, QUIET, SILENT",
+          "args": [
+            {
+              "name": "verbosity"
+            }
+          ]
+        }
+      }
+    },
+    "experiments:list": {
+      "about": "List all experiments, along with a description of each experiment and whether it is currently enabled"
+    },
+    "experiments:describe": {
+      "about": "Describe what an experiment does when enabled",
+      "args": [
+        {
+          "name": "experiment"
+        }
+      ]
+    },
+    "experiments:enable": {
+      "about": "Enable an experiment on this machine",
+      "args": [
+        {
+          "name": "experiment"
+        }
+      ]
+    },
+    "experiments:disable": {
+      "about": "Disable an experiment on this machine",
+      "args": [
+        {
+          "name": "experiment"
+        }
+      ]
+    },
+    "firestore:delete": {
+      "about": "Delete data from a Cloud Firestore database",
+      "options": {
+        "--recursive, -r": {
+          "about": "If set, recursively delete all documents and subcollections at and under the specified level"
+        },
+        "--shallow": {
+          "about": "Delete only documents at the specified level and ignore documents in subcollections"
+        },
+        "--all-collections": {
+          "about": "Deletes all collections and documents in the Firestore database"
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        },
+        "--database": {
+          "about": "Database ID for database to delete from",
+          "args": [
+            {
+              "name": "databaseId"
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "path",
+          "values": []
+        }
+      ]
+    },
+    "firestore:bulkdelete": {
+      "about": "Managed bulk delete service to delete data from one or more collection groups",
+      "options": {
+        "--database": {
+          "about": "Database ID for database to delete from",
+          "args": [
+            {
+              "name": "databaseName"
+            }
+          ]
+        },
+        "--collection-ids": {
+          "about": "A comma-separated list of collection group IDs to delete",
+          "args": [
+            {
+              "name": "collectionIds"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:indexes": {
+      "about": "List indexes in a Cloud Firestore database",
+      "options": {
+        "--pretty": {
+          "about": "Pretty print the indexes"
+        },
+        "--database": {
+          "about": "Database ID of the firestore database from which to list indexes",
+          "args": [
+            {
+              "name": "databaseId"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:locations": {
+      "about": "List possible locations for your Cloud Firestore database"
+    },
+    "firestore:operations": {
+      "about": "Manage firestore:operations resources"
+    },
+    "firestore:databases": {
+      "about": "Manage firestore:databases resources"
+    },
+    "firestore:backups": {
+      "about": "Manage firestore:backups resources"
+    },
+    "functions:delete": {
+      "about": "Delete one or more Cloud Functions by name, group name, or codebase",
+      "args": [
+        {
+          "name": "filters",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--region": {
+          "about": "Specify region of the function to be deleted",
+          "args": [
+            {
+              "name": "region"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "functions:log": {
+      "about": "Read logs from deployed functions",
+      "options": {
+        "--only": {
+          "about": "Only show logs of specified, comma-seperated functions (e.g. \"funcA,funcB\")",
+          "args": [
+            {
+              "name": "function_names",
+              "values": []
+            }
+          ]
+        },
+        "--lines, -n": {
+          "about": "Specify number of log lines to fetch",
+          "args": [
+            {
+              "name": "num_lines",
+              "values": []
+            }
+          ]
+        },
+        "--open": {
+          "about": "Open logs page in web browser"
+        }
+      }
+    },
+    "functions:shell": {
+      "about": "Launch full Node shell with emulated functions",
+      "options": {
+        "--port, -p": {
+          "about": "The port on which to emulate functions",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        },
+        "--inspect-functions": {
+          "about": "Emulate Cloud Functions in debug mode with the node inspector on the given port (9229 if not specified)",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "functions:list": {
+      "about": "List all deployed functions in your Firebase project"
+    },
+    "functions:config": {
+      "about": "Manage functions:config resources"
+    },
+    "functions:lifecycle": {
+      "about": "Manage functions:lifecycle resources"
+    },
+    "functions:secrets": {
+      "about": "Manage functions:secrets resources"
+    },
+    "functions:artifacts": {
+      "about": "Manage functions:artifacts resources"
+    },
+    "functions:kits": {
+      "about": "Manage functions:kits resources"
+    },
+    "hosting:clone": {
+      "about": "Clone a version from one site to another",
+      "args": [
+        {
+          "name": "source",
+          "values": []
+        },
+        {
+          "name": "targetChannel",
+          "values": []
+        }
+      ]
+    },
+    "hosting:disable": {
+      "about": "Stop serving web traffic to your Firebase Hosting site",
+      "options": {
+        "--force, -f": {
+          "about": "Skip confirmation"
+        },
+        "--site, -s": {
+          "about": "The site to disable",
+          "args": [
+            {
+              "name": "siteName",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosting:channel": {
+      "about": "Manage hosting:channel resources"
+    },
+    "hosting:sites": {
+      "about": "Manage hosting:sites resources"
+    },
+    "apphosting:backends": {
+      "about": "Manage apphosting:backends resources"
+    },
+    "apphosting:secrets": {
+      "about": "Manage apphosting:secrets resources"
+    },
+    "apphosting:rollouts": {
+      "about": "Manage apphosting:rollouts resources"
+    },
+    "ailogic:providers": {
+      "about": "Manage ailogic:providers resources"
+    },
+    "ailogic:config": {
+      "about": "Manage ailogic:config resources"
+    },
+    "ailogic:templates": {
+      "about": "Manage ailogic:templates resources"
+    },
+    "projects:addfirebase": {
+      "about": "Add Firebase resources to a Google Cloud Platform project",
+      "args": [
+        {
+          "name": "projectId",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "projects:create": {
+      "about": "Creates a new Google Cloud Platform project, then adds Firebase resources to the project",
+      "args": [
+        {
+          "name": "projectId",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--display-name, -n": {
+          "about": "(optional) display name for the project",
+          "args": [
+            {
+              "name": "displayName",
+              "values": []
+            }
+          ]
+        },
+        "--organization, -o": {
+          "about": "(optional) ID of the parent Google Cloud Platform organization under which to create this project",
+          "args": [
+            {
+              "name": "organizationId",
+              "values": []
+            }
+          ]
+        },
+        "--folder, -f": {
+          "about": "(optional) ID of the parent Google Cloud Platform folder in which to create this project",
+          "args": [
+            {
+              "name": "folderId",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "projects:list": {
+      "about": "List all Firebase projects you have access to"
+    },
+    "remoteconfig:get": {
+      "about": "Get a Firebase project's Remote Config template",
+      "options": {
+        "--version-number, -v": {
+          "about": "Grabs the specified version of the template",
+          "args": [
+            {
+              "name": "versionNumber"
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "Write config output to a filename (if omitted, will use the default file path)",
+          "args": [
+            {
+              "name": "filename",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "remoteconfig:rollback": {
+      "about": "Roll back a project's published Remote Config template to the one specified by the provided version number",
+      "options": {
+        "--version-number, -v": {
+          "about": "Rollback to the specified version of the template",
+          "args": [
+            {
+              "name": "versionNumber",
+              "values": []
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "remoteconfig:versions": {
+      "about": "Manage remoteconfig:versions resources"
+    },
+    "remoteconfig:rollouts": {
+      "about": "Manage remoteconfig:rollouts resources"
+    },
+    "remoteconfig:experiments": {
+      "about": "Manage remoteconfig:experiments resources"
+    },
+    "setup:emulators": {
+      "about": "Manage setup:emulators resources"
+    },
+    "dataconnect:execute": {
+      "about": "Execute a SQL Connect query or mutation",
+      "args": [
+        {
+          "name": "operationName",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--service": {
+          "about": "The service ID to execute against (optional if there's only one service)",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location ID to execute against (optional if there's only one service)",
+          "args": [
+            {
+              "name": "locationId"
+            }
+          ]
+        },
+        "--vars, --variables": {
+          "about": "Supply variables to the operation execution, which must be a JSON object whose keys are variable names",
+          "args": [
+            {
+              "name": "vars"
+            }
+          ]
+        },
+        "--no-debug-details": {
+          "about": "Disables debug information in the response"
+        }
+      }
+    },
+    "dataconnect:compile": {
+      "about": "Compile your SQL Connect schema and connector config and GQL files",
+      "options": {
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        }
+      }
+    },
+    "dataconnect:services": {
+      "about": "Manage dataconnect:services resources"
+    },
+    "dataconnect:sql": {
+      "about": "Manage dataconnect:sql resources"
+    },
+    "dataconnect:sdk": {
+      "about": "Manage dataconnect:sdk resources"
+    },
+    "studio:export": {
+      "about": "Bootstrap Firebase Studio apps for migration to Antigravity",
+      "options": {
+        "--no-start-antigravity": {
+          "about": "Skip starting the Antigravity IDE after migration"
+        }
+      }
+    },
+    "ext:sdk:install": {
+      "about": "(deprecated) get an SDK for this extension",
+      "args": [
+        {
+          "name": "extensionName"
+        }
+      ],
+      "options": {
+        "--codebase": {
+          "about": "Specifies a codebase to install the SDK into",
+          "args": [
+            {
+              "name": "codebase"
+            }
+          ]
+        },
+        "--force": {
+          "about": "Will overwrite existing sdk files if true"
+        }
+      }
+    },
+    "ext:dev:init": {
+      "about": "(deprecated) initialize files for writing an extension in the current directory"
+    },
+    "ext:dev:list": {
+      "about": "(deprecated) list all extensions uploaded under publisher ID",
+      "args": [
+        {
+          "name": "publisherId"
+        }
+      ]
+    },
+    "ext:dev:register": {
+      "about": "(deprecated) register a publisher ID; run this before publishing your first extension"
+    },
+    "ext:dev:deprecate": {
+      "about": "Deprecate extension versions that match the version predicate",
+      "args": [
+        {
+          "name": "extensionRef"
+        },
+        {
+          "name": "versionPredicate",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--message, -m": {
+          "about": "Deprecation message",
+          "args": [
+            {
+              "name": "deprecationMessage"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Override deprecation message for existing deprecated extension versions that match"
+        }
+      }
+    },
+    "ext:dev:undeprecate": {
+      "about": "(deprecated) undeprecate extension versions that match the version predicate",
+      "args": [
+        {
+          "name": "extensionRef"
+        },
+        {
+          "name": "versionPredicate"
+        }
+      ]
+    },
+    "ext:dev:upload": {
+      "about": "(deprecated) upload a new version of an extension",
+      "args": [
+        {
+          "name": "extensionRef"
+        }
+      ],
+      "options": {
+        "--stage, -s": {
+          "about": "Release stage (supports \"alpha\", \"beta\", \"rc\", and \"stable\")",
+          "args": [
+            {
+              "name": "stage"
+            }
+          ]
+        },
+        "--repo": {
+          "about": "Public GitHub repo URI that contains the extension source",
+          "args": [
+            {
+              "name": "repo"
+            }
+          ]
+        },
+        "--ref": {
+          "about": "Commit hash, branch, or tag to build from the repo (defaults to HEAD)",
+          "args": [
+            {
+              "name": "ref"
+            }
+          ]
+        },
+        "--root": {
+          "about": "Root directory that contains this extension (defaults to last uploaded root or \"/\" if none set)",
+          "args": [
+            {
+              "name": "root"
+            }
+          ]
+        },
+        "--local": {
+          "about": "Upload from local source instead"
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "ext:dev:usage": {
+      "about": "(deprecated) get usage statistics for an extension",
+      "args": [
+        {
+          "name": "publisherId"
+        }
+      ]
+    },
+    "appcheck:debugtokens:create": {
+      "about": "Generate and register an App Check debug token for an app",
+      "args": [
+        {
+          "name": "debugToken",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--display-name": {
+          "about": "Display name for the debug token (max 50 characters)",
+          "args": [
+            {
+              "name": "displayName"
+            }
+          ]
+        },
+        "--no-save-local": {
+          "about": "Do not save the debug token to the local machine config"
+        },
+        "--force, -f": {
+          "about": "Accept default prompts and overwrite any existing debug token with the same display name"
+        }
+      }
+    },
+    "appcheck:debugtokens:list": {
+      "about": "List Firebase App Check debug tokens for an app or stored locally on this machine",
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--local": {
+          "about": "List debug tokens stored locally on this machine instead of querying all server tokens for an app"
+        }
+      }
+    },
+    "appcheck:debugtokens:prune": {
+      "about": "Remove stale App Check debug tokens from the local machine config",
+      "options": {
+        "--force, -f": {
+          "about": "Remove stale local debug tokens without prompting"
+        }
+      }
+    },
+    "appcheck:debugtokens:delete": {
+      "about": "Delete a Firebase App Check debug token for an app",
+      "args": [
+        {
+          "name": "debugTokenId"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Attempt to delete debug token without prompting for confirmation"
+        }
+      }
+    },
+    "appcheck:services:list": {
+      "about": "List App Check enforcement for each service"
+    },
+    "appcheck:services:get": {
+      "about": "Show App Check enforcement for one service",
+      "args": [
+        {
+          "name": "service"
+        }
+      ]
+    },
+    "appcheck:services:set": {
+      "about": "Set App Check baseline protection (and optional replay protection) for one service",
+      "args": [
+        {
+          "name": "service"
+        },
+        {
+          "name": "mode"
+        }
+      ],
+      "options": {
+        "--replay-protection": {
+          "about": "Replay protection level: off, unenforced, or enforced",
+          "args": [
+            {
+              "name": "replay-protection-mode"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Bypass confirmation prompt"
+        }
+      }
+    },
+    "appcheck:providers:list": {
+      "about": "List App Check attestation providers for an app",
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        }
+      }
+    },
+    "appcheck:providers:get": {
+      "about": "Show one App Check attestation provider for an app",
+      "args": [
+        {
+          "name": "provider"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        }
+      }
+    },
+    "appcheck:providers:set": {
+      "about": "Configure an App Check attestation provider for an app",
+      "args": [
+        {
+          "name": "provider"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--token-ttl": {
+          "about": "How long App Check tokens stay valid, e.g. 30m, 1h, 1d",
+          "args": [
+            {
+              "name": "duration"
+            }
+          ]
+        },
+        "--key-id": {
+          "about": "Device-check: the Apple key identifier",
+          "args": [
+            {
+              "name": "keyId"
+            }
+          ]
+        },
+        "--private-key": {
+          "about": "Device-check: the .p8 contents, or @path to the file",
+          "args": [
+            {}
+          ]
+        },
+        "--site-key": {
+          "about": "Recaptcha-enterprise: the reCAPTCHA Enterprise site key",
+          "args": [
+            {
+              "name": "siteKey"
+            }
+          ]
+        },
+        "--min-score": {
+          "about": "Recaptcha-enterprise: minimum score to accept, 0.0 to 1.0",
+          "args": [
+            {
+              "name": "score"
+            }
+          ]
+        },
+        "--min-device-integrity": {
+          "about": "Play-integrity: minimum device level (none, basic, device, strong)",
+          "args": [
+            {
+              "name": "level"
+            }
+          ]
+        },
+        "--require-licensed": {
+          "about": "Play-integrity: require the LICENSED account verdict"
+        },
+        "--no-require-licensed": {
+          "about": "Play-integrity: stop requiring the LICENSED verdict"
+        },
+        "--allow-unrecognized-version": {
+          "about": "Play-integrity: allow unrecognized app versions"
+        },
+        "--no-allow-unrecognized-version": {
+          "about": "Play-integrity: reject unrecognized app versions"
+        }
+      }
+    },
+    "appcheck:apps:list": {
+      "about": "List apps with their App Check attestation providers"
+    },
+    "appdistribution:testers:list": {
+      "about": "List testers in project"
+    },
+    "appdistribution:testers:add": {
+      "about": "Add testers to project (and App Distribution group, if specified via flag)",
+      "args": [
+        {
+          "name": "emails",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--file": {
+          "about": "A path to a file containing a list of tester emails to be added",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--group-alias": {
+          "about": "If specified, the testers are also added to the group identified by this alias",
+          "args": [
+            {
+              "name": "group-alias"
+            }
+          ]
+        }
+      }
+    },
+    "appdistribution:testers:remove": {
+      "about": "Remove testers from a project (or App Distribution group, if specified via flag)",
+      "args": [
+        {
+          "name": "emails",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--file": {
+          "about": "A path to a file containing a list of tester emails to be removed",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--group-alias": {
+          "about": "If specified, the testers are only removed from the group identified by this alias, but not the project",
+          "args": [
+            {
+              "name": "group-alias"
+            }
+          ]
+        }
+      }
+    },
+    "appdistribution:groups:list": {
+      "about": "List App Distribution groups"
+    },
+    "appdistribution:groups:create": {
+      "about": "Create an App Distribution group"
+    },
+    "appdistribution:groups:delete": {
+      "about": "Delete an App Distribution group"
+    },
+    "appdistribution:testcases:export": {
+      "about": "Export test cases as a YAML file",
+      "args": [
+        {
+          "name": "test-cases-yaml-file"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "app_id"
+            }
+          ]
+        }
+      }
+    },
+    "appdistribution:testcases:import": {
+      "about": "Import test cases from YAML file",
+      "args": [
+        {
+          "name": "test-cases-yaml-file"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "app_id"
+            }
+          ]
+        }
+      }
+    },
+    "apps:android:sha": {
+      "about": "Manage apps:android:sha resources"
+    },
+    "crashlytics:symbols:upload": {
+      "about": "Upload symbols for native code, to symbolicate stack traces",
+      "args": [
+        {
+          "name": "symbolFiles",
+          "many": true
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        },
+        "--generator": {
+          "about": "The symbol generator being used, default is breakpad",
+          "args": [
+            {
+              "choices": [
+                "breakpad",
+                "csym"
+              ]
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Generate symbols without uploading them"
+        }
+      }
+    },
+    "crashlytics:mappingfile:generateid": {
+      "about": "Generate a mapping file id and write it to an Android resource file, which will be built into the app",
+      "options": {
+        "--resource-file": {
+          "about": "Path to the Android resource XML file that will be created or updated",
+          "args": [
+            {
+              "name": "resourceFile"
+            }
+          ]
+        }
+      }
+    },
+    "crashlytics:mappingfile:upload": {
+      "about": "Upload a ProGuard/R8-compatible mapping file to deobfuscate stack traces",
+      "args": [
+        {
+          "name": "mappingFile"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        },
+        "--resource-file": {
+          "about": "Path to the Android resource XML file that includes the mapping file id",
+          "args": [
+            {
+              "name": "resourceFile"
+            }
+          ]
+        }
+      }
+    },
+    "crashlytics:sourcemap:upload": {
+      "about": "Upload javascript source maps to de-minify stack traces",
+      "args": [
+        {
+          "name": "mappingFiles",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        },
+        "--location": {
+          "about": "Region for registering sourcemap files, for example 'us-east5' (default: 'global')",
+          "args": [
+            {
+              "name": "locationId"
+            }
+          ]
+        },
+        "--bucket-location": {
+          "about": "The location of the Google Cloud Storage bucket (default: \"US-CENTRAL1\")",
+          "args": [
+            {
+              "name": "bucketLocation"
+            }
+          ]
+        },
+        "--app-version": {
+          "about": "The version of your Firebase app (defaults to Git commit hash, if available)",
+          "args": [
+            {
+              "name": "appVersion"
+            }
+          ]
+        },
+        "--clean": {
+          "about": "Delete source map (.js.map) files after successful upload"
+        }
+      }
+    },
+    "crashlytics:heapdumps:enable": {
+      "about": "Enable Crashlytics heap dump collection for an Android app",
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase Android app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location for the Cloud Storage bucket (default: \"us-east1\")",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Automatically configure without prompting for confirmation"
+        }
+      }
+    },
+    "crashlytics:heapdumps:disable": {
+      "about": "Disable Crashlytics heap dump collection for an Android app",
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase Android app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        }
+      }
+    },
+    "crashlytics:heapdumps:status": {
+      "about": "Get Crashlytics heap dump collection status and configuration for an Android app",
+      "options": {
+        "--app": {
+          "about": "The app id of your Firebase Android app",
+          "args": [
+            {
+              "name": "appID"
+            }
+          ]
+        }
+      }
+    },
+    "crashlytics:issues:get": {
+      "about": "Get details for a Crashlytics issue",
+      "args": [
+        {
+          "name": "issueId"
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The Firebase App ID",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "Write raw JSON output to a file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Overwrite output file without prompting"
+        }
+      }
+    },
+    "crashlytics:events:list": {
+      "about": "List the most recent Crashlytics events matching the given filters",
+      "options": {
+        "--issue-id": {
+          "about": "Filter by Crashlytics issue ID",
+          "args": [
+            {
+              "name": "id"
+            }
+          ]
+        },
+        "--variant-id": {
+          "about": "Filter by issue variant ID (mobile only)",
+          "args": [
+            {
+              "name": "id"
+            }
+          ]
+        },
+        "--versions": {
+          "about": "Comma-separated version display names (mobile: \"2.4.0 (240)\", web: \"2.4.0\")",
+          "args": [
+            {}
+          ]
+        },
+        "--error-types": {
+          "about": "Comma-separated error types: FATAL, NON_FATAL, ANR (mobile only; ANR is Android only)",
+          "args": [
+            {}
+          ]
+        },
+        "--signals": {
+          "about": "Comma-separated issue signals: SIGNAL_EARLY, SIGNAL_FRESH, SIGNAL_REGRESSED, SIGNAL_REPETITIVE (mobile only)",
+          "args": [
+            {}
+          ]
+        },
+        "--os-names": {
+          "about": "Comma-separated operating system display names (e.g. \"Android (14)\")",
+          "args": [
+            {}
+          ]
+        },
+        "--device-names": {
+          "about": "Comma-separated device display names (e.g. \"Google (Pixel 8)\", \"Apple (iPhone16,2)\", mobile only)",
+          "args": [
+            {}
+          ]
+        },
+        "--device-form-factors": {
+          "about": "Comma-separated device form factors: PHONE, TABLET, DESKTOP, TV, WATCH (mobile only)",
+          "args": [
+            {}
+          ]
+        },
+        "--browser-names": {
+          "about": "Comma-separated browser display names (e.g. \"Chrome (123)\", web only)",
+          "args": [
+            {}
+          ]
+        },
+        "--start-time": {
+          "about": "Start of the time interval as an ISO 8601 date or timestamp (e.g. \"2026-11-01\" or \"2026-11-01T08:00:00Z\"); within the last 90 days, default:…",
+          "args": [
+            {
+              "name": "iso"
+            }
+          ]
+        },
+        "--end-time": {
+          "about": "End of the time interval as an ISO 8601 date or timestamp; requires --start-time (default: now)",
+          "args": [
+            {
+              "name": "iso"
+            }
+          ]
+        },
+        "--app": {
+          "about": "The Firebase App ID",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--filter": {
+          "about": "AIP-160 filter expression for custom keys (e.g. 'custom_keys.env = \"prod\"')",
+          "args": [
+            {
+              "name": "expression"
+            }
+          ]
+        },
+        "--limit, -n": {
+          "about": "Maximum number of events to return (1-100, default: 10)",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--max-frames": {
+          "about": "Maximum stack frames per thread or exception (default: 20, ignored when --full is set)",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--full": {
+          "about": "Include all threads, stack frames, logs, and breadcrumbs without truncation"
+        },
+        "--output, -o": {
+          "about": "Write raw JSON output to a file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Overwrite output file without prompting"
+        }
+      }
+    },
+    "crashlytics:events:get": {
+      "about": "Get one or more Crashlytics events by event ID or resource name",
+      "args": [
+        {
+          "name": "eventIds",
+          "many": true
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "The Firebase App ID",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--max-frames": {
+          "about": "Maximum stack frames per thread or exception (default: 20, ignored when --full is set)",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--full": {
+          "about": "Include all threads, stack frames, logs, and breadcrumbs without truncation"
+        },
+        "--output, -o": {
+          "about": "Write raw JSON output to a file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Overwrite output file without prompting"
+        }
+      }
+    },
+    "crashlytics:reports:list": {
+      "about": "List the Crashlytics reports available for an app",
+      "options": {
+        "--app": {
+          "about": "The Firebase App ID",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "Write raw JSON output to a file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Overwrite output file without prompting"
+        }
+      }
+    },
+    "crashlytics:reports:get": {
+      "about": "Get a Crashlytics report, such as top issues or top versions",
+      "args": [
+        {
+          "name": "report"
+        }
+      ],
+      "options": {
+        "--issue-id": {
+          "about": "Filter by Crashlytics issue ID",
+          "args": [
+            {
+              "name": "id"
+            }
+          ]
+        },
+        "--variant-id": {
+          "about": "Filter by issue variant ID (mobile only)",
+          "args": [
+            {
+              "name": "id"
+            }
+          ]
+        },
+        "--versions": {
+          "about": "Comma-separated version display names (mobile: \"2.4.0 (240)\", web: \"2.4.0\")",
+          "args": [
+            {}
+          ]
+        },
+        "--error-types": {
+          "about": "Comma-separated error types: FATAL, NON_FATAL, ANR (mobile only; ANR is Android only)",
+          "args": [
+            {}
+          ]
+        },
+        "--signals": {
+          "about": "Comma-separated issue signals: SIGNAL_EARLY, SIGNAL_FRESH, SIGNAL_REGRESSED, SIGNAL_REPETITIVE (mobile only)",
+          "args": [
+            {}
+          ]
+        },
+        "--os-names": {
+          "about": "Comma-separated operating system display names (e.g. \"Android (14)\")",
+          "args": [
+            {}
+          ]
+        },
+        "--device-names": {
+          "about": "Comma-separated device display names (e.g. \"Google (Pixel 8)\", \"Apple (iPhone16,2)\", mobile only)",
+          "args": [
+            {}
+          ]
+        },
+        "--device-form-factors": {
+          "about": "Comma-separated device form factors: PHONE, TABLET, DESKTOP, TV, WATCH (mobile only)",
+          "args": [
+            {}
+          ]
+        },
+        "--browser-names": {
+          "about": "Comma-separated browser display names (e.g. \"Chrome (123)\", web only)",
+          "args": [
+            {}
+          ]
+        },
+        "--start-time": {
+          "about": "Start of the time interval as an ISO 8601 date or timestamp (e.g. \"2026-11-01\" or \"2026-11-01T08:00:00Z\"); within the last 90 days, default:…",
+          "args": [
+            {
+              "name": "iso"
+            }
+          ]
+        },
+        "--end-time": {
+          "about": "End of the time interval as an ISO 8601 date or timestamp; requires --start-time (default: now)",
+          "args": [
+            {
+              "name": "iso"
+            }
+          ]
+        },
+        "--app": {
+          "about": "The Firebase App ID",
+          "args": [
+            {
+              "name": "appId"
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Custom key filter expression for web reports (e.g. 'custom_keys.env = \"prod\"'; not supported for topIssues)",
+          "args": [
+            {
+              "name": "expression"
+            }
+          ]
+        },
+        "--limit, -n": {
+          "about": "Maximum number of groups to return (1-100, default: 10)",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "Write raw JSON output to a file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Overwrite output file without prompting"
+        }
+      }
+    },
+    "database:instances:create": {
+      "about": "Create a Realtime Database instance",
+      "args": [
+        {
+          "name": "instanceName",
+          "values": []
+        }
+      ],
+      "options": {
+        "--location, -l": {
+          "about": "(optional) location for the database instance, defaults to us-central1",
+          "args": [
+            {
+              "name": "location",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "database:instances:list": {
+      "about": "List realtime database instances, optionally filtered by a specified location",
+      "options": {
+        "--location, -l": {
+          "about": "(optional) location for the database instance, defaults to all regions",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        }
+      }
+    },
+    "database:settings:get": {
+      "about": "Read the realtime database setting at path",
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "options": {
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, uses default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "database:settings:set": {
+      "about": "Set the Realtime Database setting at path",
+      "args": [
+        {
+          "name": "path",
+          "values": []
+        },
+        {
+          "name": "value",
+          "values": []
+        }
+      ],
+      "options": {
+        "--instance": {
+          "about": "Use the database <instance>.firebaseio.com (if omitted, use default database instance)",
+          "args": [
+            {
+              "name": "instance",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "developerknowledge:documents:get": {
+      "about": "Retrieve one or more Google developer documentation pages",
+      "args": [
+        {
+          "name": "names",
+          "many": true
+        }
+      ],
+      "options": {
+        "--view": {
+          "about": "Fields to include in the response: basic or full (default)",
+          "args": [
+            {
+              "name": "view"
+            }
+          ]
+        }
+      }
+    },
+    "developerknowledge:documents:search": {
+      "about": "Search Firebase and Google developer documentation chunks",
+      "args": [
+        {
+          "name": "query"
+        }
+      ],
+      "options": {
+        "--filter": {
+          "about": "Apply an AIP-160 filter to search results (default: 'data_source = \"firebase.google.com\"'; pass \"\" for all Google developer docs)",
+          "args": [
+            {
+              "name": "expression"
+            }
+          ]
+        },
+        "--limit": {
+          "about": "Maximum number of document chunks to return (default: 5)",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:operations:cancel": {
+      "about": "Cancels a long-running Cloud Firestore admin operation",
+      "args": [
+        {
+          "name": "operationName"
+        }
+      ],
+      "options": {
+        "--database": {
+          "about": "Database ID for which the operation is running",
+          "args": [
+            {
+              "name": "databaseName"
+            }
+          ]
+        },
+        "--force": {
+          "about": "Forces the operation cancellation without asking for confirmation"
+        }
+      }
+    },
+    "firestore:operations:describe": {
+      "about": "Retrieves information about a Cloud Firestore admin operation",
+      "args": [
+        {
+          "name": "operationName"
+        }
+      ],
+      "options": {
+        "--database": {
+          "about": "Database ID for which the operation is running",
+          "args": [
+            {
+              "name": "databaseName"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:operations:list": {
+      "about": "List pending Cloud Firestore admin operations and their status",
+      "options": {
+        "--database": {
+          "about": "Database ID for database to list operations for",
+          "args": [
+            {
+              "name": "databaseName"
+            }
+          ]
+        },
+        "--limit": {
+          "about": "The maximum number of operations to list",
+          "args": [
+            {
+              "name": "number"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:databases:list": {
+      "about": "List the Cloud Firestore databases on your project"
+    },
+    "firestore:databases:get": {
+      "about": "Get information about a Cloud Firestore database"
+    },
+    "firestore:databases:create": {
+      "about": "Create a database in your Firebase project",
+      "args": [
+        {
+          "name": "database"
+        }
+      ],
+      "options": {
+        "--location": {
+          "about": "Region to create database, for example 'nam5'",
+          "args": [
+            {
+              "name": "locationId"
+            }
+          ]
+        },
+        "--edition": {
+          "about": "The edition of the database to create, for example 'standard' or 'enterprise'",
+          "args": [
+            {
+              "name": "edition"
+            }
+          ]
+        },
+        "--delete-protection": {
+          "about": "Whether or not to prevent deletion of database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "deleteProtectionState"
+            }
+          ]
+        },
+        "--point-in-time-recovery": {
+          "about": "Whether to enable the PITR feature on this database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "enablement"
+            }
+          ]
+        },
+        "--realtime-updates": {
+          "about": "Whether realtime updates are enabled for this database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "enablement"
+            }
+          ]
+        },
+        "--firestore-data-access": {
+          "about": "Whether the Firestore API can be used for this database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "enablement"
+            }
+          ]
+        },
+        "--mongodb-compatible-data-access": {
+          "about": "Whether the MongoDB compatible API can be used for this database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "enablement"
+            }
+          ]
+        },
+        "--kms-key-name, -k": {
+          "about": "The resource ID of a Cloud KMS key",
+          "args": [
+            {
+              "name": "kmsKeyName"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:databases:update": {
+      "about": "Update a database in your Firebase project",
+      "args": [
+        {
+          "name": "database"
+        }
+      ],
+      "options": {
+        "--json": {
+          "about": "Prints raw json response of the create API call if specified"
+        },
+        "--delete-protection": {
+          "about": "Whether or not to prevent deletion of database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "deleteProtectionState"
+            }
+          ]
+        },
+        "--point-in-time-recovery": {
+          "about": "Whether to enable the PITR feature on this database, for example 'ENABLED' or 'DISABLED'",
+          "args": [
+            {
+              "name": "enablement"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:databases:delete": {
+      "about": "Delete a database in your Cloud Firestore project",
+      "args": [
+        {
+          "name": "database"
+        }
+      ],
+      "options": {
+        "--force": {
+          "about": "Attempt to delete database without prompting for confirmation"
+        }
+      }
+    },
+    "firestore:databases:restore": {
+      "about": "Restore a Firestore database from a backup",
+      "options": {
+        "--database, -d": {
+          "about": "ID of the database to restore into",
+          "args": [
+            {
+              "name": "databaseID"
+            }
+          ]
+        },
+        "--backup, -b": {
+          "about": "Backup from which to restore",
+          "args": [
+            {
+              "name": "backup"
+            }
+          ]
+        },
+        "--encryption-type, -e": {
+          "about": "Encryption method of the restored database; one of USE_SOURCE_ENCRYPTION (default), CUSTOMER_MANAGED_ENCRYPTION, GOOGLE_DEFAULT_ENCRYPTION",
+          "args": [
+            {
+              "name": "encryptionType"
+            }
+          ]
+        },
+        "--kms-key-name, -k": {
+          "about": "Resource ID of the Cloud KMS key to encrypt the restored database",
+          "args": [
+            {
+              "name": "kmsKeyName"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:databases:clone": {
+      "about": "Clone one Firestore database to another",
+      "args": [
+        {
+          "name": "sourceDatabase"
+        },
+        {
+          "name": "targetDatabase"
+        }
+      ],
+      "options": {
+        "--encryption-type, -e": {
+          "about": "Encryption method of the cloned database; one of USE_SOURCE_ENCRYPTION (default), CUSTOMER_MANAGED_ENCRYPTION, GOOGLE_DEFAULT_ENCRYPTION",
+          "args": [
+            {
+              "name": "encryptionType"
+            }
+          ]
+        },
+        "--kms-key-name, -k": {
+          "about": "Resource ID of the Cloud KMS key to encrypt the cloned database",
+          "args": [
+            {
+              "name": "kmsKeyName"
+            }
+          ]
+        },
+        "--snapshot-time, -s": {
+          "about": "Snapshot time of the source database to use, in ISO 8601 format",
+          "args": [
+            {
+              "name": "snapshotTime"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:backups:list": {
+      "about": "List all Cloud Firestore backups in a given location",
+      "options": {
+        "--location, -l": {
+          "about": "Location to search for backups, for example 'nam5'",
+          "args": [
+            {
+              "name": "locationId"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:backups:get": {
+      "about": "Get a Cloud Firestore database backup",
+      "args": [
+        {
+          "name": "backup"
+        }
+      ]
+    },
+    "firestore:backups:delete": {
+      "about": "Delete a backup under your Cloud Firestore database",
+      "args": [
+        {
+          "name": "backup"
+        }
+      ],
+      "options": {
+        "--force": {
+          "about": "Attempt to delete backup without prompting for confirmation"
+        }
+      }
+    },
+    "firestore:backups:schedules": {
+      "about": "Manage firestore:backups:schedules resources"
+    },
+    "functions:config:clone": {
+      "about": "Clone environment config from another project",
+      "options": {
+        "--from": {
+          "about": "The project from which to clone configuration",
+          "args": [
+            {
+              "name": "projectId",
+              "values": []
+            }
+          ]
+        },
+        "--only": {
+          "about": "A comma-separated list of keys to clone",
+          "args": [
+            {
+              "name": "keys",
+              "values": []
+            }
+          ]
+        },
+        "--except": {
+          "about": "A comma-separated list of keys to not clone",
+          "args": [
+            {
+              "name": "keys",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "functions:config:export": {
+      "about": "Export environment config as a JSON secret to store in Cloud Secret Manager",
+      "options": {
+        "--secret": {
+          "about": "Name of the secret to create (default: FUNCTIONS_CONFIG_EXPORT)",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Use default secret name without prompting"
+        }
+      }
+    },
+    "functions:config:get": {
+      "about": "Fetch environment config stored at the given path",
+      "args": [
+        {
+          "name": "path",
+          "values": []
+        }
+      ]
+    },
+    "functions:config:set": {
+      "about": "Set environment config with key=value syntax",
+      "args": [
+        {
+          "name": "values",
+          "optional": true,
+          "many": true,
+          "about": "Key=value",
+          "values": []
+        }
+      ]
+    },
+    "functions:config:unset": {
+      "about": "Unset environment config at the specified path(s)",
+      "args": [
+        {
+          "name": "keys",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "functions:lifecycle:list": {
+      "about": "List all the lifecycle hooks defined in a codebase",
+      "args": [
+        {
+          "name": "codebase"
+        }
+      ]
+    },
+    "functions:lifecycle:run": {
+      "about": "Run a specific lifecycle hook in isolation",
+      "args": [
+        {
+          "name": "hookName"
+        },
+        {
+          "name": "codebase"
+        }
+      ]
+    },
+    "functions:secrets:access": {
+      "about": "Access secret value given secret and its version",
+      "args": [
+        {
+          "name": "KEY"
+        }
+      ]
+    },
+    "functions:secrets:destroy": {
+      "about": "Destroy a secret",
+      "args": [
+        {
+          "name": "KEY"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Destroy a secret without confirmation"
+        }
+      }
+    },
+    "functions:secrets:get": {
+      "about": "Get metadata for secret and its versions",
+      "args": [
+        {
+          "name": "KEY"
+        }
+      ]
+    },
+    "functions:secrets:describe": {
+      "about": "Get metadata for secret and its versions",
+      "args": [
+        {
+          "name": "KEY"
+        }
+      ]
+    },
+    "functions:secrets:prune": {
+      "about": "Destroy unused secrets",
+      "options": {
+        "--force, -f": {
+          "about": "Destroy unused secrets without prompt"
+        }
+      }
+    },
+    "functions:secrets:set": {
+      "about": "Create or update a secret for use in Cloud Functions for Firebase",
+      "args": [
+        {
+          "name": "KEY"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically updates functions to use the new secret"
+        },
+        "--data-file": {
+          "about": "File path from which to read secret data",
+          "args": [
+            {
+              "name": "dataFile"
+            }
+          ]
+        },
+        "--format": {
+          "about": "Format of the secret value",
+          "args": [
+            {
+              "name": "format"
+            }
+          ]
+        }
+      }
+    },
+    "functions:artifacts:setpolicy": {
+      "about": "Set up a cleanup policy for Cloud Run functions container images in Artifact Registry to automatically delete old function images",
+      "options": {
+        "--location": {
+          "about": "Specify location to set up the cleanup policy",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--days": {
+          "about": "Number of days to keep container images before deletion",
+          "args": [
+            {
+              "name": "days"
+            }
+          ]
+        },
+        "--none": {
+          "about": "Opt-out from cleanup policy"
+        },
+        "--force, -f": {
+          "about": "Automatically create or modify cleanup policy"
+        }
+      }
+    },
+    "functions:kits:install": {
+      "about": "Install a function kit into your project",
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        },
+        "--package": {
+          "about": "NPM package name or specifier to install as a function kit",
+          "args": [
+            {
+              "name": "package"
+            }
+          ]
+        },
+        "--directory": {
+          "about": "Path to a local functions codebase directory to install as a function kit",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--template": {
+          "about": "Template to use for the kit index file",
+          "args": [
+            {
+              "name": "template",
+              "choices": [
+                "installation",
+                "migration"
+              ]
+            }
+          ]
+        },
+        "--no-configure": {
+          "about": "Skip parameter prompting and configuration during installation"
+        }
+      }
+    },
+    "functions:kits:uninstall": {
+      "about": "Uninstall a function kit or kit instance from your project",
+      "options": {
+        "--kit": {
+          "args": [
+            {
+              "name": "kitId"
+            }
+          ]
+        },
+        "--instance": {
+          "args": [
+            {
+              "name": "instanceId"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "functions:kits:list": {
+      "about": "List all the kits that are installed in your firebase.json"
+    },
+    "hosting:channel:create": {
+      "about": "Create a Firebase Hosting channel",
+      "args": [
+        {
+          "name": "channelId",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--expires, -e": {
+          "about": "Duration string (e.g. 12h or 30d) for channel expiration, max 30d",
+          "args": [
+            {
+              "name": "duration",
+              "values": []
+            }
+          ]
+        },
+        "--site": {
+          "about": "Site for which to create the channel",
+          "args": [
+            {
+              "name": "siteId",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosting:channel:delete": {
+      "about": "Delete a Firebase Hosting channel",
+      "args": [
+        {
+          "name": "channelId",
+          "values": []
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        },
+        "--site": {
+          "about": "Site in which the channel exists",
+          "args": [
+            {
+              "name": "siteId",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosting:channel:deploy": {
+      "about": "Deploy to a specific Firebase Hosting channel",
+      "args": [
+        {
+          "name": "channelId",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--expires, -e": {
+          "about": "Duration string (e.g. 12h, 30d) for channel expiration, max 30d; defaults to 7d",
+          "args": [
+            {
+              "name": "duration",
+              "values": []
+            }
+          ]
+        },
+        "--only": {
+          "about": "Only create previews for specified targets",
+          "args": [
+            {
+              "name": "target1,target2..."
+            }
+          ]
+        },
+        "--open": {
+          "about": "Open a browser to the channel after deploying"
+        },
+        "--no-authorized-domains": {
+          "about": "Do not sync channel domains with Firebase Auth"
+        }
+      }
+    },
+    "hosting:channel:list": {
+      "about": "List all Firebase Hosting channels for your project",
+      "options": {
+        "--site": {
+          "about": "List channels for the specified site",
+          "args": [
+            {
+              "name": "siteName",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosting:channel:open": {
+      "about": "Opens the URL for a Firebase Hosting channel",
+      "args": [
+        {
+          "name": "channelId",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--site": {
+          "about": "The site to which the channel belongs",
+          "args": [
+            {
+              "name": "siteId",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosting:sites:create": {
+      "about": "Create a Firebase Hosting site",
+      "args": [
+        {
+          "name": "siteId",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--app": {
+          "about": "Specify an existing Firebase Web App ID",
+          "args": [
+            {
+              "name": "appId",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosting:sites:delete": {
+      "about": "Delete a Firebase Hosting site",
+      "args": [
+        {
+          "name": "siteId",
+          "values": []
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "hosting:sites:get": {
+      "about": "Print info about a Firebase Hosting site",
+      "args": [
+        {
+          "name": "siteId",
+          "values": []
+        }
+      ]
+    },
+    "hosting:sites:list": {
+      "about": "List Firebase Hosting sites"
+    },
+    "apphosting:backends:list": {
+      "about": "List Firebase App Hosting backends"
+    },
+    "apphosting:backends:create": {
+      "about": "Create a Firebase App Hosting backend",
+      "options": {
+        "--app, -a": {
+          "about": "Specify an existing Firebase web app's ID to associate your App Hosting backend with",
+          "args": [
+            {
+              "name": "webAppId"
+            }
+          ]
+        },
+        "--backend": {
+          "about": "Specify the name of the new backend",
+          "args": [
+            {
+              "name": "backend"
+            }
+          ]
+        },
+        "--service-account, -s": {
+          "about": "Specify the service account used to run the server",
+          "args": [
+            {
+              "name": "serviceAccount"
+            }
+          ]
+        },
+        "--primary-region": {
+          "about": "Specify the primary region for the backend",
+          "args": [
+            {
+              "name": "primaryRegion"
+            }
+          ]
+        },
+        "--root-dir": {
+          "about": "Specify the root directory for the backend",
+          "args": [
+            {
+              "name": "rootDir"
+            }
+          ]
+        },
+        "--runtime": {
+          "about": "Specify the runtime for the backend (e.g., nodejs, nodejs22)",
+          "args": [
+            {
+              "name": "runtime"
+            }
+          ]
+        }
+      }
+    },
+    "apphosting:backends:get": {
+      "about": "Print info about a Firebase App Hosting backend",
+      "args": [
+        {
+          "name": "backend"
+        }
+      ]
+    },
+    "apphosting:backends:delete": {
+      "about": "Delete a Firebase App Hosting backend",
+      "args": [
+        {
+          "name": "backend"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Automatically accept all interactive prompts"
+        }
+      }
+    },
+    "apphosting:secrets:set": {
+      "about": "Create or update a secret for use in Firebase App Hosting",
+      "args": [
+        {
+          "name": "secretName"
+        }
+      ],
+      "options": {
+        "--location, -l": {
+          "about": "Optional location to retrict secret replication",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Automatically create a secret, grant permissions, and add to YAML"
+        },
+        "--data-file": {
+          "about": "File path from which to read secret data",
+          "args": [
+            {
+              "name": "dataFile"
+            }
+          ]
+        }
+      }
+    },
+    "apphosting:secrets:revokeaccess": {
+      "about": "Revoke service accounts, users, or groups permissions from the provided secret(s)",
+      "args": [
+        {
+          "name": "secretNames"
+        }
+      ],
+      "options": {
+        "--location, -l": {
+          "about": "The location of the backend to revoke secret access from",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--backend, -b": {
+          "about": "The name of the backend to revoke secret access from",
+          "args": [
+            {
+              "name": "backend"
+            }
+          ]
+        },
+        "--emails, -e": {
+          "about": "Comma delimited list of user or group emails to revoke secret access from",
+          "args": [
+            {
+              "name": "emails"
+            }
+          ]
+        }
+      }
+    },
+    "apphosting:secrets:grantaccess": {
+      "about": "Grant service accounts, users, or groups permissions to the provided secret(s)",
+      "args": [
+        {
+          "name": "secretNames"
+        }
+      ],
+      "options": {
+        "--location, -l": {
+          "about": "Backend location (default: \"-\")",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--backend, -b": {
+          "about": "Backend name",
+          "args": [
+            {
+              "name": "backend"
+            }
+          ]
+        },
+        "--emails, -e": {
+          "about": "Comma delimited list of user or group emails",
+          "args": [
+            {
+              "name": "emails"
+            }
+          ]
+        }
+      }
+    },
+    "apphosting:secrets:describe": {
+      "about": "Get metadata for secret and its versions",
+      "args": [
+        {
+          "name": "secretName"
+        }
+      ]
+    },
+    "apphosting:secrets:access": {
+      "about": "Access secret value given secret and its version",
+      "args": [
+        {
+          "name": "secretName@version"
+        }
+      ]
+    },
+    "apphosting:rollouts:create": {
+      "about": "Create a rollout using a build for an App Hosting backend",
+      "args": [
+        {
+          "name": "backendId"
+        }
+      ],
+      "options": {
+        "--git-branch, -b": {
+          "about": "Repository branch to deploy (mutually exclusive with -g)",
+          "args": [
+            {
+              "name": "gitBranch"
+            }
+          ]
+        },
+        "--git-commit, -g": {
+          "about": "Git commit to deploy (mutually exclusive with -b)",
+          "args": [
+            {
+              "name": "gitCommit"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Skip confirmation before creating rollout"
+        }
+      }
+    },
+    "ailogic:providers:enable": {
+      "about": "Enable a Gemini API provider service",
+      "args": [
+        {
+          "name": "providerType"
+        }
+      ]
+    },
+    "ailogic:providers:disable": {
+      "about": "Disable a Gemini API provider service",
+      "args": [
+        {
+          "name": "providerType"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Bypass confirmation prompt"
+        }
+      }
+    },
+    "ailogic:providers:list": {
+      "about": "List which Gemini API providers are enabled"
+    },
+    "ailogic:config:get": {
+      "about": "Read AI Logic configuration"
+    },
+    "ailogic:config:set": {
+      "about": "Set one configuration value",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "value"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Bypass confirmation prompt"
+        }
+      }
+    },
+    "ailogic:templates:list": {
+      "about": "List deployed templates"
+    },
+    "ailogic:templates:get": {
+      "about": "Print one template",
+      "args": [
+        {
+          "name": "templateId"
+        }
+      ]
+    },
+    "ailogic:templates:delete": {
+      "about": "Delete a template",
+      "args": [
+        {
+          "name": "templateId"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Bypass confirmation prompt"
+        }
+      }
+    },
+    "ailogic:templates:lock": {
+      "about": "Lock a template",
+      "args": [
+        {
+          "name": "templateId"
+        }
+      ]
+    },
+    "ailogic:templates:unlock": {
+      "about": "Unlock a template",
+      "args": [
+        {
+          "name": "templateId"
+        }
+      ]
+    },
+    "remoteconfig:versions:list": {
+      "about": "Get a list of Remote Config template versions that have been published for a Firebase project",
+      "options": {
+        "--limit": {
+          "about": "Limit the number of versions being returned",
+          "args": [
+            {
+              "name": "maxResults",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "remoteconfig:rollouts:get": {
+      "about": "Get a Remote Config rollout",
+      "args": [
+        {
+          "name": "rolloutId"
+        }
+      ]
+    },
+    "remoteconfig:rollouts:list": {
+      "about": "Get a list of Remote Config rollouts",
+      "options": {
+        "--pageSize": {
+          "about": "Maximum number of rollouts to return per page",
+          "args": [
+            {
+              "name": "pageSize"
+            }
+          ]
+        },
+        "--pageToken": {
+          "about": "Token from a previous list operation to retrieve the next page of results",
+          "args": [
+            {
+              "name": "pageToken"
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Filters rollouts by their full resource name",
+          "args": [
+            {
+              "name": "filter"
+            }
+          ]
+        }
+      }
+    },
+    "remoteconfig:rollouts:delete": {
+      "about": "Delete a Remote Config rollout",
+      "args": [
+        {
+          "name": "rolloutId"
+        }
+      ]
+    },
+    "remoteconfig:experiments:get": {
+      "about": "Get a Remote Config experiment",
+      "args": [
+        {
+          "name": "experimentId"
+        }
+      ]
+    },
+    "remoteconfig:experiments:list": {
+      "about": "Get a list of Remote Config experiments",
+      "options": {
+        "--pageSize": {
+          "about": "Maximum number of experiments to return per page",
+          "args": [
+            {
+              "name": "pageSize"
+            }
+          ]
+        },
+        "--pageToken": {
+          "about": "Token from a previous list operation to retrieve the next page of results",
+          "args": [
+            {
+              "name": "pageToken"
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Filters experiments by their full resource name",
+          "args": [
+            {
+              "name": "filter"
+            }
+          ]
+        }
+      }
+    },
+    "remoteconfig:experiments:delete": {
+      "about": "Delete a Remote Config experiment",
+      "args": [
+        {
+          "name": "experimentId"
+        }
+      ]
+    },
+    "setup:emulators:database": {
+      "about": "Download the database emulator"
+    },
+    "setup:emulators:firestore": {
+      "about": "Download the firestore emulator"
+    },
+    "setup:emulators:pubsub": {
+      "about": "Download the pubsub emulator"
+    },
+    "setup:emulators:storage": {
+      "about": "Download the storage emulator"
+    },
+    "setup:emulators:ui": {
+      "about": "Download the ui emulator"
+    },
+    "setup:emulators:dataconnect": {
+      "about": "Download the dataconnect emulator"
+    },
+    "dataconnect:services:list": {
+      "about": "List all deployed SQL Connect services"
+    },
+    "dataconnect:sql:diff": {
+      "about": "Display the differences between the local SQL Connect schema and your CloudSQL database's schema",
+      "options": {
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        }
+      }
+    },
+    "dataconnect:sql:setup": {
+      "about": "Set up your CloudSQL database",
+      "options": {
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        }
+      }
+    },
+    "dataconnect:sql:migrate": {
+      "about": "Migrate your CloudSQL database's schema to match your local SQL Connect schema",
+      "options": {
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Execute any required database changes without prompting"
+        }
+      }
+    },
+    "dataconnect:sql:grant": {
+      "about": "Grants the SQL role <role> to the provided user or service account <email>",
+      "options": {
+        "--role, -R": {
+          "about": "The SQL role to grant",
+          "args": [
+            {
+              "choices": [
+                "owner",
+                "writer",
+                "or"
+              ]
+            }
+          ]
+        },
+        "--email, -E": {
+          "about": "The email of the user or service account we would like to grant the role to",
+          "args": [
+            {
+              "name": "email"
+            }
+          ]
+        },
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        }
+      }
+    },
+    "dataconnect:sql:shell": {
+      "about": "Start a shell connected directly to your SQL Connect service's linked CloudSQL instance",
+      "options": {
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        }
+      }
+    },
+    "dataconnect:sdk:generate": {
+      "about": "Generate typed SDKs to use SQL Connect in your apps",
+      "options": {
+        "--service": {
+          "about": "The serviceId of the SQL Connect service",
+          "args": [
+            {
+              "name": "serviceId"
+            }
+          ]
+        },
+        "--location": {
+          "about": "The location of the SQL Connect service",
+          "args": [
+            {
+              "name": "location"
+            }
+          ]
+        },
+        "--watch": {
+          "about": "Watch for changes to your connector GQL files and regenerate your SDKs when updates occur"
+        }
+      }
+    },
+    "apps:android:sha:list": {
+      "about": "List the SHA certificate hashes for a given app id",
+      "args": [
+        {
+          "name": "appId"
+        }
+      ]
+    },
+    "apps:android:sha:create": {
+      "about": "Add a SHA certificate hash for a given app id",
+      "args": [
+        {
+          "name": "appId",
+          "values": []
+        },
+        {
+          "name": "shaHash",
+          "values": []
+        }
+      ]
+    },
+    "apps:android:sha:delete": {
+      "about": "Delete a SHA certificate hash for a given app id",
+      "args": [
+        {
+          "name": "appId",
+          "values": []
+        },
+        {
+          "name": "shaId",
+          "values": []
+        }
+      ]
+    },
+    "firestore:backups:schedules:list": {
+      "about": "List backup schedules under your Cloud Firestore database",
+      "options": {
+        "--database, -d": {
+          "about": "Database whose schedules you wish to list",
+          "args": [
+            {
+              "name": "databaseId"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:backups:schedules:create": {
+      "about": "Create a backup schedule under your Cloud Firestore database",
+      "options": {
+        "--database, -d": {
+          "about": "Database under which you want to create a schedule",
+          "args": [
+            {
+              "name": "databaseId"
+            }
+          ]
+        },
+        "--retention": {
+          "about": "Duration string (e.g. 12h or 30d) for backup retention",
+          "args": [
+            {
+              "name": "duration"
+            }
+          ]
+        },
+        "--recurrence": {
+          "about": "Recurrence settings; either DAILY or WEEKLY",
+          "args": [
+            {
+              "name": "recurrence"
+            }
+          ]
+        },
+        "--day-of-week": {
+          "about": "On which day of the week to perform backups; one of MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, or SUNDAY",
+          "args": [
+            {
+              "name": "dayOfWeek"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:backups:schedules:update": {
+      "about": "Update a backup schedule under your Cloud Firestore database",
+      "args": [
+        {
+          "name": "backupSchedule"
+        }
+      ],
+      "options": {
+        "--retention": {
+          "about": "Duration string (e.g. 12h or 30d) for backup retention",
+          "args": [
+            {
+              "name": "duration"
+            }
+          ]
+        }
+      }
+    },
+    "firestore:backups:schedules:delete": {
+      "about": "Delete a backup schedule under your Cloud Firestore database",
+      "args": [
+        {
+          "name": "backupSchedule"
+        }
+      ],
+      "options": {
+        "--force": {
+          "about": "Attempt to delete backup schedule without prompting for confirmation"
+        }
+      }
     }
   }
 }

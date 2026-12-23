@@ -1,251 +1,109 @@
 {
   "name": "screen",
+  "checked": "27.3",
   "about": "Screen manager with VT100/ANSI terminal emulation",
-  "wholeFlags": true,
   "args": [
     {
       "name": "cmd",
+      "optional": true,
       "about": "Command to invoke",
       "values": []
     },
     {
       "name": "args",
+      "optional": true,
       "about": "Arguments to pass",
-      "many": true,
       "values": []
     }
   ],
-  "commands": {
-    "-d": {
-      "about": "Does not start screen, but detaches the elsewhere running screen session",
-      "commands": {
-        "-r": {
-          "about": "Reattach a session and if necessary detach it first",
-          "args": [
-            {
-              "name": "identifier",
-              "choices": [
-                "pid",
-                "pid.tty",
-                "pid.tty.host",
-                "sessionowner/pid",
-                "sessionowner/pid.tty",
-                "sessionowner/pid.tty.host"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-R": {
-          "about": "Reattach a session and if necessary detach or even create it first",
-          "args": [
-            {
-              "name": "identifier",
-              "choices": [
-                "pid",
-                "pid.tty",
-                "pid.tty.host",
-                "sessionowner/pid",
-                "sessionowner/pid.tty",
-                "sessionowner/pid.tty.host"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-RR": {
-          "about": "Reattach a session and if necessary detach or create it. Use the first session if more than one session is available",
-          "args": [
-            {
-              "name": "identifier",
-              "choices": [
-                "pid",
-                "pid.tty",
-                "pid.tty.host",
-                "sessionowner/pid",
-                "sessionowner/pid.tty",
-                "sessionowner/pid.tty.host"
-              ],
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "-D": {
-      "about": "Does not start screen, but detaches the elsewhere running screen session",
-      "commands": {
-        "-r": {
-          "about": "Reattach a session. If necessary detach and logout remotely first",
-          "args": [
-            {
-              "name": "identifier",
-              "choices": [
-                "pid",
-                "pid.tty",
-                "pid.tty.host",
-                "sessionowner/pid",
-                "sessionowner/pid.tty",
-                "sessionowner/pid.tty.host"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-R": {
-          "about": "Attach here and now. In detail this means: If a session is running, then reattach. If necessary detach and logout remotely first",
-          "args": [
-            {
-              "name": "identifier",
-              "choices": [
-                "pid",
-                "pid.tty",
-                "pid.tty.host",
-                "sessionowner/pid",
-                "sessionowner/pid.tty",
-                "sessionowner/pid.tty.host"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-RR": {
-          "about": "Attach here and now. Whatever that means, just do it",
-          "args": [
-            {
-              "name": "identifier",
-              "choices": [
-                "pid",
-                "pid.tty",
-                "pid.tty.host",
-                "sessionowner/pid",
-                "sessionowner/pid.tty",
-                "sessionowner/pid.tty.host"
-              ],
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "-r": {
-      "about": "Resumes a detached screen session",
-      "args": [
-        {
-          "name": "identifier",
-          "choices": [
-            "pid",
-            "pid.tty",
-            "pid.tty.host",
-            "sessionowner/pid",
-            "sessionowner/pid.tty",
-            "sessionowner/pid.tty.host"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-R": {
-      "about": "Attempts to resume the first detached screen session it finds",
-      "args": [
-        {
-          "name": "identifier",
-          "choices": [
-            "pid",
-            "pid.tty",
-            "pid.tty.host",
-            "sessionowner/pid",
-            "sessionowner/pid.tty",
-            "sessionowner/pid.tty.host"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-dmS": {
-      "about": "Start as daemon: Screen session in detached mode",
-      "args": [
-        {
-          "name": "name",
-          "about": "Name of the screen session",
-          "values": []
-        }
-      ]
-    }
-  },
   "options": {
     "-a": {
-      "about": "Force all capabilities into each window's termcap"
+      "about": "Include all capabilities (with some minor exceptions) in each window's termcap, even if screen must redraw parts of the display in order to…"
     },
     "-A": {
-      "about": "Adapt all windows to the new display width & height"
+      "about": "Adapt the sizes of all windows to the size of the current terminal"
     },
     "-c": {
-      "about": "Read configuration file instead of '.screenrc'",
       "args": [
         {
           "name": "file"
         }
-      ]
+      ],
+      "about": "Override the default configuration file from \"$HOME/.screenrc\" to file"
+    },
+    "-d, -D": {
+      "args": [
+        {
+          "name": "pid.tty.host",
+          "optional": true
+        }
+      ],
+      "about": "Does not start screen, but detaches the elsewhere running screen session"
     },
     "-e": {
-      "about": "Change command characters",
       "args": [
         {
           "name": "xy",
           "about": "Specifies the command character to be x and the character generating a literal command character to y",
           "values": []
         }
-      ]
-    },
-    "-f": {
-      "about": "Flow control on"
-    },
-    "-fn": {
-      "about": "Flow control off"
-    },
-    "-fa": {
-      "about": "Flow control automatic"
+      ],
+      "about": "Specifies the command character to be x and the character generating a literal command character to y (when typed after the command…"
     },
     "-h": {
-      "about": "Set the size of the scrollback history buffer",
       "args": [
         {
-          "name": "h",
+          "name": "num",
           "about": "Lines",
           "values": []
         }
-      ]
+      ],
+      "about": "Specifies the history scrollback buffer to be num lines high"
     },
     "-i": {
-      "about": "Interrupt output sooner when flow control is on"
+      "about": "Will cause the interrupt key (usually C-c) to interrupt the display immediately when flow-control is on"
     },
-    "-list, -ls": {
-      "about": "Do nothing, just list our SockDir"
+    "-l, -ln": {
+      "about": "Turns login mode on or off (for /etc/utmp updating)"
+    },
+    "-ls, -list": {
+      "about": "Does not start screen, but prints a list of pid.tty.host strings identifying your screen sessions"
     },
     "-L": {
-      "about": "Turn on output logging"
+      "about": "Tells screen to turn on automatic output logging for the windows"
     },
     "-m": {
-      "about": "Ignore $STY variable, do create a new screen session"
+      "about": "Causes screen to ignore the $STY environment variable"
     },
     "-O": {
-      "about": "Choose optimal output rather than exact vt100 emulation"
+      "about": "Selects a more optimal output mode for your terminal rather than true VT100 emulation (only affects auto-margin terminals without LP)"
     },
     "-p": {
-      "about": "Preselect the named window if it exists",
       "args": [
         {
-          "name": "window",
+          "name": "number_or_name",
           "values": []
         }
-      ]
+      ],
+      "about": "Preselect a window"
     },
     "-q": {
-      "about": "Quiet startup. Exits with non-zero return code if unsuccessful"
+      "about": "Suppress printing of error messages"
+    },
+    "-r": {
+      "args": [
+        {
+          "name": "pid.tty.host",
+          "optional": true
+        }
+      ],
+      "about": "Resumes a detached screen session"
+    },
+    "-R": {
+      "about": "Attempts to resume the first detached screen session it finds"
     },
     "-s": {
-      "about": "Shell to execute rather than $SHELL",
+      "about": "Sets the default shell to the program specified, instead of the value in the environment variable $SHELL (or \"/bin/sh\" if not defined)",
       "args": [
         {
           "name": "shell",
@@ -254,57 +112,51 @@
       ]
     },
     "-S": {
-      "about": "Name this session <pid>.sockname instead of <pid>.<tty>.<host>",
       "args": [
         {
-          "name": "sockname",
+          "name": "sessionname",
           "values": []
         }
-      ]
+      ],
+      "about": "When creating a new session, this option can be used to specify a meaningful name for the session"
     },
     "-t": {
-      "about": "Set title. (window's name)",
       "args": [
         {
-          "name": "title",
+          "name": "name",
           "values": []
         }
-      ]
-    },
-    "-T": {
-      "about": "Use term as $TERM for windows, rather than 'screen'",
-      "args": [
-        {
-          "name": "term",
-          "values": []
-        }
-      ]
+      ],
+      "about": "Sets the title (a.k.a.) for the default shell or specified program"
     },
     "-U": {
-      "about": "Tell screen to use UTF-8 encoding"
+      "about": "Run screen in UTF-8 mode"
     },
     "-v": {
-      "about": "Print 'Screen version 4.00.03 (FAU) 23-Oct-06'"
+      "about": "Print version number"
     },
     "-wipe": {
-      "about": "Do nothing, just clean up SockDir",
       "args": [
         {
           "name": "match",
-          "about": "Screen session to match",
           "optional": true,
+          "about": "Screen session to match",
           "choices": [
             "sessionowner/[pid.tty.host]"
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Does the same as \"screen -ls\", but removes destroyed sessions instead of marking them as dead"
     },
     "-x": {
-      "about": "Attach to a not detached screen. (Multi display mode)"
+      "about": "Attach to a not detached screen session"
     },
     "-X": {
-      "about": "Execute <cmd> as a screen command in the specified session"
+      "about": "Send the specified command to a running screen session"
+    },
+    "-flow": {
+      "about": "Automatic flow control, currently off"
     }
   }
 }
