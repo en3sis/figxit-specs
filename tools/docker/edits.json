@@ -1,0 +1,395 @@
+{
+  "values": {
+    "running": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "ps", "--format", "{{.Names}} {{.Image}}, {{.Status}}"],
+      "line": "{name} {about}"
+    },
+    "containers": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "ps", "--all", "--format", "{{.Names}} {{.Image}}, {{.Status}}"],
+      "line": "{name} {about}"
+    },
+    "paused": {
+      "run": [
+        "docker",
+        "{after docker:--context=,-c=,--host=,-H=,--config=}",
+        "ps",
+        "--filter",
+        "status=paused",
+        "--format",
+        "{{.Names}} {{.Image}}, {{.Status}}"
+      ],
+      "line": "{name} {about}"
+    },
+    "images": {
+      "run": [
+        "docker",
+        "{after docker:--context=,-c=,--host=,-H=,--config=}",
+        "image",
+        "ls",
+        "--format",
+        "{{if or (eq .Repository \"<none>\") (eq .Tag \"<none>\")}}{{.ID}}{{else}}{{.Repository}}:{{.Tag}}{{end}} {{.ID}}, {{.Size}}"
+      ],
+      "line": "{name} {about}"
+    },
+    "volumes": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "volume", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "{Driver} volume" }
+    },
+    "networks": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "network", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "{Driver} network" }
+    },
+    "contexts": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "context", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "Description" }
+    },
+    "nodes": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "node", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Hostname", "about": "{Status} {ManagerStatus}" }
+    },
+    "plugins": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "plugin", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "Description" }
+    },
+    "secrets": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "secret", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "Secret {ID}" }
+    },
+    "configs": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "config", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "Config {ID}" }
+    },
+    "services": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "service", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "Image" }
+    },
+    "service-replicas": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "service", "ls", "--format", "{{json .}}"],
+      "each": { "name": "{Name}=", "about": "{Replicas} now" }
+    },
+    "stacks": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "stack", "ls", "--format", "{{json .}}"],
+      "each": { "name": "Name", "about": "{Services} services" }
+    },
+    "builders": {
+      "run": ["docker", "{after docker:--context=,-c=,--host=,-H=,--config=}", "buildx", "ls", "--format", "{{.Name}}"],
+      "about": "Builder"
+    },
+    "compose-services": {
+      "run": [
+        "docker",
+        "{after docker:--context=,-c=,--host=,-H=,--config=}",
+        "compose",
+        "{after compose:--file=,-f=,--project-name=,-p=,--project-directory=,--env-file=,--profile=}",
+        "config",
+        "--services"
+      ],
+      "about": "Service"
+    },
+    "compose-profiles": {
+      "run": [
+        "docker",
+        "{after docker:--context=,-c=,--host=,-H=,--config=}",
+        "compose",
+        "{after compose:--file=,-f=,--project-name=,-p=,--project-directory=,--env-file=,--profile=}",
+        "config",
+        "--profiles"
+      ],
+      "about": "Profile"
+    },
+    "log-drivers": {
+      "choices": ["json-file", "local", "syslog", "journald", "gelf", "fluentd", "awslogs", "splunk", "etwlogs", "gcplogs", "none"]
+    },
+    "progress": { "choices": [
+  "auto",
+  "plain",
+  "tty",
+  "quiet",
+  "rawjson"
+] },
+    "formats": { "choices": [
+  "table",
+  "json"
+] },
+    "restart-policies": { "choices": [
+  "no",
+  "on-failure",
+  "always",
+  "unless-stopped"
+] },
+    "pull-policies": { "choices": [
+  "always",
+  "missing",
+  "never"
+] }
+  },
+  "add": {
+    "run": { "options": {
+  "-it": {
+    "about": "Keep input open and use a terminal"
+  }
+} },
+    "exec": { "options": {
+  "-it": {
+    "about": "Keep input open and use a terminal"
+  }
+} },
+    "container run": { "options": {
+  "-it": {
+    "about": "Keep input open and use a terminal"
+  }
+} },
+    "container exec": { "options": {
+  "-it": {
+    "about": "Keep input open and use a terminal"
+  }
+} }
+  },
+  "edit": {
+    "*": {
+      "options": {
+        "--builder": { "args": [
+  {
+    "values": "builders"
+  }
+] },
+        "--progress": { "args": [
+  {
+    "values": "progress"
+  }
+] },
+        "--log-driver": { "args": [
+  {
+    "values": "log-drivers"
+  }
+] },
+        "--volumes-from": { "args": [
+  {
+    "values": "containers"
+  }
+] }
+      }
+    },
+    ".": { "options": {
+  "--context": {
+    "args": [{
+  "values": "contexts"
+}]
+  }
+} },
+    "attach, commit, diff, exec, export, kill, logs, pause, port, rename, restart, stats, stop, top, update, wait, container attach, container commit, container diff, container exec, container export, container kill, container logs, container pause, container port, container rename, container restart, container stats, container stop, container top, container update, container wait": {
+      "args": [{
+  "values": "running"
+}]
+    },
+    "start, rm, container start, container rm, container inspect": { "args": [
+  {
+    "values": "containers"
+  }
+] },
+    "unpause, container unpause": { "args": [
+  {
+    "values": "paused"
+  }
+] },
+    "run, create, container run, container create": {
+      "args": [{
+  "values": "images"
+}],
+      "options": {
+        "--network": { "args": [
+  {
+    "values": "networks"
+  }
+] },
+        "--env-file": { "args": [
+  {
+    "values": "files"
+  }
+] },
+        "--restart": { "args": [
+  {
+    "values": "restart-policies"
+  }
+] },
+        "--pull": { "args": [
+  {
+    "values": "pull-policies"
+  }
+] }
+      }
+    },
+    "service create": {
+      "args": [{
+  "values": "images"
+}],
+      "options": {
+        "--mode": { "args": [
+  {
+    "choices": ["replicated", "global", "replicated-job", "global-job"]
+  }
+] },
+        "--network": { "args": [
+  {
+    "values": "networks"
+  }
+] },
+        "--secret": { "args": [
+  {
+    "values": "secrets"
+  }
+] }
+      }
+    },
+    "history, rmi, save, push, tag, image history, image inspect, image rm, image save, image push, image tag": {
+      "args": [{
+  "values": "images"
+}]
+    },
+    "inspect": { "args": [
+  {
+    "values": ["containers", "images", "volumes", "networks"]
+  }
+] },
+    "build, builder build, buildx build, image build": {
+      "args": [{
+  "values": "folders"
+}],
+      "options": {
+        "--target": { "args": [
+  {
+    "values": "engine:dockerfile-stages"
+  }
+] },
+        "--file": { "args": [
+  {
+    "values": "files"
+  }
+] }
+      }
+    },
+    "config create, secret create, context import": { "args": [
+  {},
+  {
+    "values": "files"
+  }
+] },
+    "context inspect, context rm, context update, context use": { "args": [
+  {
+    "values": "contexts"
+  }
+] },
+    "context export": { "args": [
+  {
+    "values": "contexts"
+  },
+  {
+    "values": "files"
+  }
+] },
+    "network connect, network disconnect": { "args": [
+  {
+    "values": "networks"
+  },
+  {
+    "values": "containers"
+  }
+] },
+    "network inspect, network rm": { "args": [
+  {
+    "values": "networks"
+  }
+] },
+    "node demote, node inspect, node promote, node ps, node rm, node update": { "args": [
+  {
+    "values": "nodes"
+  }
+] },
+    "plugin disable, plugin enable, plugin inspect, plugin push, plugin rm, plugin set, plugin upgrade": {
+      "args": [{
+  "values": "plugins"
+}]
+    },
+    "secret inspect, secret rm": { "args": [
+  {
+    "values": "secrets"
+  }
+] },
+    "config inspect, config rm": { "args": [
+  {
+    "values": "configs"
+  }
+] },
+    "service inspect, service logs, service ps, service rm, service rollback, service update": { "args": [
+  {
+    "values": "services"
+  }
+] },
+    "service scale": { "args": [
+  {
+    "values": "service-replicas"
+  }
+] },
+    "stack ps, stack rm, stack services": { "args": [
+  {
+    "values": "stacks"
+  }
+] },
+    "stack deploy": { "options": {
+  "--compose-file": {
+    "args": [{
+  "values": "files"
+}]
+  }
+} },
+    "volume inspect, volume rm, volume update": { "args": [
+  {
+    "values": "volumes"
+  }
+] },
+    "buildx inspect, buildx rm, buildx stop, buildx use": { "args": [
+  {
+    "values": "builders"
+  }
+] },
+    "swarm join-token": { "args": [
+  {
+    "choices": ["worker", "manager"]
+  }
+] },
+    "swarm update": { "options": {
+  "--autolock": {
+    "args": [{
+  "choices": [
+    "true",
+    "false"
+  ]
+}]
+  }
+} },
+    "version, context ls": { "options": {
+  "--format": {
+    "args": [{
+  "values": "formats"
+}]
+  }
+} },
+    "compose": {
+      "options": { "--profile": {
+  "args": [
+    { "values": "compose-profiles" }
+  ]
+}, "--file": {
+  "args": [
+    { "values": "files" }
+  ]
+} }
+    },
+    "compose attach, compose commit, compose exec, compose export, compose port, compose run, compose stats, compose build, compose config, compose create, compose down, compose events, compose images, compose kill, compose logs, compose pause, compose ps, compose pull, compose push, compose restart, compose rm, compose start, compose stop, compose top, compose unpause, compose up, compose volumes, compose wait, compose watch": {
+      "args": [{
+  "values": "compose-services"
+}]
+    },
+    "system prune, volume prune, image prune, container prune, network prune, builder prune, volume rm": { "danger": true }
+  }
+}
