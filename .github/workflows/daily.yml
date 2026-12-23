@@ -1,0 +1,87 @@
+name: Daily
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      tools:
+        description: Tools to read, separated by spaces. Empty reads the ones with a new version
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: daily
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      groups: ${{ steps.versions.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - id: versions
+        env:
+          TOOLS: ${{ inputs.tools }}
+        run: |
+          read -ra tools <<<"$TOOLS"
+          echo "groups=$(bun scripts/versions.ts "${tools[@]}")" >>"$GITHUB_OUTPUT"
+
+  read:
+    needs: versions
+    if: needs.versions.outputs.groups != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        tools: ${{ fromJSON(needs.versions.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: ./.github/actions/figxit
+      - env:
+          TOOLS: ${{ matrix.tools }}
+        run: |
+          read -ra tools <<<"$TOOLS"
+          bun scripts/read.ts readings "${tools[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readings-${{ strategy.job-index }}
+          path: readings
+          retention-days: 7
+
+  propose:
+    needs: read
+    if: ${{ !cancelled() && needs.read.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: ./.github/actions/figxit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: readings-*
+          path: readings
+          merge-multiple: true
+      - run: bun scripts/propose.ts readings proposals
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bun scripts/publish.ts proposals
+        env:
+          GH_TOKEN: ${{ github.token }}

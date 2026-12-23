@@ -1,0 +1,25 @@
+name: Install Figxit
+description: Downloads a Figxit release, checks it and puts figxit on the PATH
+inputs:
+  version:
+    description: Release to use
+    default: "1.0.0"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        name=figxit-linux-$(uname -m).tar.gz
+        base=https://github.com/en3sis/figxit/releases/download/v$VERSION
+        dir=$(mktemp -d)
+        cd "$dir"
+        curl -fsSLO "$base/$name"
+        curl -fsSL "$base/SHA256SUMS" | grep "  $name\$" | sha256sum -c -
+        tar -xzf "$name"
+        engine=$(find "$dir" -name figxit-engine -type f)
+        mkdir -p "$RUNNER_TEMP/bin"
+        ln -s "$engine" "$RUNNER_TEMP/bin/figxit"
+        echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"
