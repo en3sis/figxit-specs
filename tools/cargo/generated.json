@@ -1,0 +1,5209 @@
+{
+  "name": "cargo",
+  "checked": "1.100.1",
+  "about": "Rust's package manager",
+  "args": [
+    {
+      "name": "MANIFEST_RS"
+    },
+    {
+      "name": "ARGS",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--version, -V": {
+      "about": "Print version info and exit"
+    },
+    "--list": {
+      "about": "List installed commands"
+    },
+    "--explain": {
+      "args": [
+        {
+          "name": "CODE"
+        }
+      ],
+      "about": "Provide a detailed explanation of a rustc error message"
+    },
+    "--verbose, -v": {
+      "repeat": true,
+      "about": "Use verbose output (-vv very verbose/build.rs output)"
+    },
+    "--quiet, -q": {
+      "about": "Do not print cargo log messages"
+    },
+    "--color": {
+      "args": [
+        {
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ]
+        }
+      ],
+      "about": "Coloring"
+    },
+    "-C": {
+      "args": [
+        {
+          "name": "DIRECTORY"
+        }
+      ],
+      "about": "Change to DIRECTORY before doing anything (nightly-only)"
+    },
+    "--locked": {
+      "about": "Assert that `Cargo.lock` will remain unchanged"
+    },
+    "--offline": {
+      "about": "Run without accessing the network"
+    },
+    "--frozen": {
+      "about": "Equivalent to specifying both --locked and --offline"
+    },
+    "--config": {
+      "args": [
+        {
+          "name": "KEY=VALUE|PATH"
+        }
+      ],
+      "about": "Override a configuration value"
+    },
+    "-Z": {
+      "args": [
+        {
+          "name": "FLAG"
+        }
+      ],
+      "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+    },
+    "--help, -h": {
+      "about": "Print help"
+    },
+    "-Zscript": {
+      "args": [
+        {
+          "name": "MANIFEST_RS"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "build, b": {
+      "about": "Compile the current package",
+      "options": {
+        "--future-incompat-report": {
+          "about": "Outputs a future incompatibility report at the end of the build"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to build (see `cargo help pkgid`)"
+        },
+        "--workspace": {
+          "about": "Build all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the build"
+        },
+        "--all": {
+          "about": "Alias for --workspace (deprecated)"
+        },
+        "--lib": {
+          "about": "Build only this package's library"
+        },
+        "--bins": {
+          "about": "Build all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified binary"
+        },
+        "--examples": {
+          "about": "Build all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified example"
+        },
+        "--tests": {
+          "about": "Build all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified test target"
+        },
+        "--benches": {
+          "about": "Build all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Build all targets"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--release, -r": {
+          "about": "Build artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--artifact-dir": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Copy final artifacts to this directory (unstable)"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "check, c": {
+      "about": "Analyze the current package and report errors, but don't build object files",
+      "options": {
+        "--future-incompat-report": {
+          "about": "Outputs a future incompatibility report at the end of the build"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package(s) to check"
+        },
+        "--workspace": {
+          "about": "Check all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the check"
+        },
+        "--all": {
+          "about": "Alias for --workspace (deprecated)"
+        },
+        "--lib": {
+          "about": "Check only this package's library"
+        },
+        "--bins": {
+          "about": "Check all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Check only the specified binary"
+        },
+        "--examples": {
+          "about": "Check all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Check only the specified example"
+        },
+        "--tests": {
+          "about": "Check all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Check only the specified test target"
+        },
+        "--benches": {
+          "about": "Check all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Check only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Check all targets"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--release, -r": {
+          "about": "Check artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Check artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Check for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "clean": {
+      "about": "Remove the target directory",
+      "options": {
+        "--doc": {
+          "about": "Clean only the documentation directory"
+        },
+        "--dry-run, -n": {
+          "about": "Display what would be deleted without deleting anything"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to clean artifacts for"
+        },
+        "--workspace": {
+          "about": "Clean artifacts of the workspace members"
+        },
+        "--release, -r": {
+          "about": "Clean only release artifacts"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Clean only artifacts of the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Target tuple to clean output for"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "doc, d": {
+      "about": "Build this package's and its dependencies' documentation",
+      "options": {
+        "--open": {
+          "about": "Opens the docs in a browser after the operation"
+        },
+        "--no-deps": {
+          "about": "Don't build documentation for dependencies"
+        },
+        "--document-private-items": {
+          "about": "Document private items"
+        },
+        "--output-format": {
+          "args": [
+            {
+              "choices": [
+                "html",
+                "json"
+              ]
+            }
+          ],
+          "about": "The output type to write (unstable)"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to document"
+        },
+        "--workspace": {
+          "about": "Document all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the build"
+        },
+        "--all": {
+          "about": "Alias for --workspace (deprecated)"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--lib": {
+          "about": "Document only this package's library"
+        },
+        "--bins": {
+          "about": "Document all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Document only the specified binary"
+        },
+        "--examples": {
+          "about": "Document all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Document only the specified example"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--release, -r": {
+          "about": "Build artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "new": {
+      "about": "Create a new cargo package",
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ],
+      "options": {
+        "--vcs": {
+          "args": [
+            {
+              "name": "VCS",
+              "choices": [
+                "git",
+                "hg",
+                "pijul",
+                "fossil",
+                "none"
+              ]
+            }
+          ],
+          "about": "Initialize a new repository for the given version control system, overriding a global configuration"
+        },
+        "--bin": {
+          "about": "Use a binary (application) template [default]"
+        },
+        "--lib": {
+          "about": "Use a library template"
+        },
+        "--edition": {
+          "args": [
+            {
+              "name": "YEAR",
+              "choices": [
+                "2015",
+                "2018",
+                "2021",
+                "2024"
+              ]
+            }
+          ],
+          "about": "Edition to set for the crate generated"
+        },
+        "--name": {
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "about": "Set the resulting package name, defaults to the directory name"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to use"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "init": {
+      "about": "Create a new cargo package in an existing directory",
+      "args": [
+        {
+          "name": "PATH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--vcs": {
+          "args": [
+            {
+              "name": "VCS",
+              "choices": [
+                "git",
+                "hg",
+                "pijul",
+                "fossil",
+                "none"
+              ]
+            }
+          ],
+          "about": "Initialize a new repository for the given version control system, overriding a global configuration"
+        },
+        "--bin": {
+          "about": "Use a binary (application) template [default]"
+        },
+        "--lib": {
+          "about": "Use a library template"
+        },
+        "--edition": {
+          "args": [
+            {
+              "name": "YEAR",
+              "choices": [
+                "2015",
+                "2018",
+                "2021",
+                "2024"
+              ]
+            }
+          ],
+          "about": "Edition to set for the crate generated"
+        },
+        "--name": {
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "about": "Set the resulting package name, defaults to the directory name"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to use"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "add": {
+      "about": "Add dependencies to a manifest file",
+      "args": [
+        {
+          "name": "DEP_ID",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--no-default-features": {
+          "about": "Disable the default features"
+        },
+        "--default-features": {
+          "about": "Re-enable the default features"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--optional": {
+          "about": "Mark the dependency as optional"
+        },
+        "--no-optional": {
+          "about": "Mark the dependency as required"
+        },
+        "--public": {
+          "about": "Mark the dependency as public (unstable)"
+        },
+        "--no-public": {
+          "about": "Mark the dependency as private (unstable)"
+        },
+        "--rename": {
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "about": "Rename the dependency"
+        },
+        "--dry-run, -n": {
+          "about": "Don't actually write the manifest"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to modify"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Filesystem path to local crate to add"
+        },
+        "--base": {
+          "args": [
+            {
+              "name": "BASE"
+            }
+          ],
+          "about": "The path base to use when adding from a local crate (unstable)"
+        },
+        "--git": {
+          "args": [
+            {
+              "name": "URI"
+            }
+          ],
+          "about": "Git repository location"
+        },
+        "--branch": {
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ],
+          "about": "Git branch to download the crate from"
+        },
+        "--tag": {
+          "args": [
+            {
+              "name": "TAG"
+            }
+          ],
+          "about": "Git tag to download the crate from"
+        },
+        "--rev": {
+          "args": [
+            {
+              "name": "REV"
+            }
+          ],
+          "about": "Git reference to download the crate from"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "about": "Package registry for this dependency"
+        },
+        "--dev": {
+          "about": "Add as development dependency"
+        },
+        "--build": {
+          "about": "Add as build dependency"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TARGET"
+            }
+          ],
+          "about": "Add as dependency to the given target platform"
+        }
+      }
+    },
+    "remove, rm": {
+      "about": "Remove dependencies from a manifest file",
+      "args": [
+        {
+          "name": "DEP_ID",
+          "many": true
+        }
+      ],
+      "options": {
+        "--dry-run, -n": {
+          "about": "Don't actually write the manifest"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--dev": {
+          "about": "Remove from dev-dependencies"
+        },
+        "--build": {
+          "about": "Remove from build-dependencies"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TARGET"
+            }
+          ],
+          "about": "Remove from target-dependencies"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to remove from"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "run, r": {
+      "about": "Run a binary or example of the local package",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package with the target to run"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Name of the bin target to run"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Name of the example target to run"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--release, -r": {
+          "about": "Build artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "test, t": {
+      "about": "Run the tests",
+      "args": [
+        {
+          "name": "TESTNAME",
+          "optional": true
+        },
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--no-run": {
+          "about": "Compile, but don't run tests"
+        },
+        "--no-fail-fast": {
+          "about": "Run all tests regardless of failure"
+        },
+        "--future-incompat-report": {
+          "about": "Outputs a future incompatibility report at the end of the build"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--quiet, -q": {
+          "about": "Display one character per test instead of one line"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to run tests for"
+        },
+        "--workspace": {
+          "about": "Test all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the test"
+        },
+        "--all": {
+          "about": "Alias for --workspace (deprecated)"
+        },
+        "--lib": {
+          "about": "Test only this package's library"
+        },
+        "--bins": {
+          "about": "Test all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Test only the specified binary"
+        },
+        "--examples": {
+          "about": "Test all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Test only the specified example"
+        },
+        "--tests": {
+          "about": "Test all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Test only the specified test target"
+        },
+        "--benches": {
+          "about": "Test all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Test only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Test all targets (does not include doctests)"
+        },
+        "--doc": {
+          "about": "Test only this library's documentation"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--release, -r": {
+          "about": "Build artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "bench": {
+      "about": "Run the benchmarks",
+      "args": [
+        {
+          "name": "BENCHNAME",
+          "optional": true
+        },
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--no-run": {
+          "about": "Compile, but don't run benchmarks"
+        },
+        "--no-fail-fast": {
+          "about": "Run all benchmarks regardless of failure"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to run benchmarks for"
+        },
+        "--workspace": {
+          "about": "Benchmark all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the benchmark"
+        },
+        "--all": {
+          "about": "Alias for --workspace (deprecated)"
+        },
+        "--lib": {
+          "about": "Benchmark only this package's library"
+        },
+        "--bins": {
+          "about": "Benchmark all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Benchmark only the specified binary"
+        },
+        "--examples": {
+          "about": "Benchmark all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Benchmark only the specified example"
+        },
+        "--tests": {
+          "about": "Benchmark all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Benchmark only the specified test target"
+        },
+        "--benches": {
+          "about": "Benchmark all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Benchmark only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Benchmark all targets"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "update": {
+      "about": "Update dependencies listed in Cargo.lock",
+      "args": [
+        {
+          "name": "SPEC",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--dry-run, -n": {
+          "about": "Don't actually write the lockfile"
+        },
+        "--recursive": {
+          "about": "Force updating all dependencies of [SPEC]... as well"
+        },
+        "--precise": {
+          "args": [
+            {
+              "name": "PRECISE"
+            }
+          ],
+          "about": "Update [SPEC] to exactly PRECISE"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--workspace, -w": {
+          "about": "Only update the workspace packages"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "search": {
+      "about": "Search registry for crates",
+      "args": [
+        {
+          "name": "QUERY",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--limit": {
+          "args": [
+            {
+              "name": "LIMIT"
+            }
+          ],
+          "about": "Limit the number of results (default: 10, max: 100)"
+        },
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index URL to search packages in"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to search packages in"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "publish": {
+      "about": "Package and upload this package to the registry",
+      "options": {
+        "--dry-run, -n": {
+          "about": "Perform all checks without uploading"
+        },
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index URL to upload the package to"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to upload the package to"
+        },
+        "--no-verify": {
+          "about": "Don't verify the contents by building them"
+        },
+        "--allow-dirty": {
+          "about": "Allow dirty working directories to be packaged"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package(s) to publish"
+        },
+        "--workspace": {
+          "about": "Publish all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Don't publish specified packages"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "install": {
+      "about": "Install a Rust binary",
+      "args": [
+        {
+          "name": "CRATE@VER",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--version": {
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "about": "Specify a version to install"
+        },
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index to install from"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to use"
+        },
+        "--git": {
+          "args": [
+            {
+              "name": "URL"
+            }
+          ],
+          "about": "Git URL to install the specified crate from"
+        },
+        "--branch": {
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ],
+          "about": "Branch to use when installing from git"
+        },
+        "--tag": {
+          "args": [
+            {
+              "name": "TAG"
+            }
+          ],
+          "about": "Tag to use when installing from git"
+        },
+        "--rev": {
+          "args": [
+            {
+              "name": "SHA"
+            }
+          ],
+          "about": "Specific commit to use when installing from git"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Filesystem path to local crate to install from"
+        },
+        "--root": {
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ],
+          "about": "Directory to install packages into"
+        },
+        "--force, -f": {
+          "about": "Force overwriting existing crates or binaries"
+        },
+        "--dry-run, -n": {
+          "about": "Perform all checks without installing (unstable)"
+        },
+        "--no-track": {
+          "about": "Do not save tracking information"
+        },
+        "--list": {
+          "about": "List all installed packages and their versions"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Install only the specified binary"
+        },
+        "--bins": {
+          "about": "Install all binaries"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Install only the specified example"
+        },
+        "--examples": {
+          "about": "Install all examples"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--debug": {
+          "about": "Build in debug mode instead of release mode"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Install artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        }
+      }
+    },
+    "uninstall": {
+      "about": "Uninstall a Rust binary",
+      "args": [
+        {
+          "name": "SPEC",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--root": {
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ],
+          "about": "Directory to uninstall packages from"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to uninstall"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "about": "Only uninstall the binary NAME"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "clippy": {
+      "about": "Checks a package to catch common mistakes and improve your Rust code"
+    },
+    "config": {
+      "about": "Inspect configuration values",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      },
+      "commands": {
+        "get": {
+          "args": [
+            {
+              "name": "key",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--format": {
+              "args": [
+                {
+                  "name": "format",
+                  "choices": [
+                    "toml",
+                    "json",
+                    "json-value"
+                  ]
+                }
+              ],
+              "about": "Display format [default: toml]"
+            },
+            "--show-origin": {
+              "about": "Display where the config value is defined"
+            },
+            "--merged": {
+              "args": [
+                {
+                  "name": "merged",
+                  "choices": [
+                    "yes",
+                    "no"
+                  ]
+                }
+              ],
+              "about": "Whether or not to merge config values [default: yes]"
+            },
+            "--verbose, -v": {
+              "repeat": true,
+              "about": "Use verbose output (-vv very verbose/build.rs output)"
+            },
+            "--quiet, -q": {
+              "about": "Do not print cargo log messages"
+            },
+            "--color": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "always",
+                    "never"
+                  ]
+                }
+              ],
+              "about": "Coloring"
+            },
+            "--config": {
+              "args": [
+                {
+                  "name": "KEY=VALUE|PATH"
+                }
+              ],
+              "about": "Override a configuration value"
+            },
+            "-Z": {
+              "args": [
+                {
+                  "name": "FLAG"
+                }
+              ],
+              "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            },
+            "--locked": {
+              "about": "Assert that `Cargo.lock` will remain unchanged"
+            },
+            "--offline": {
+              "about": "Run without accessing the network"
+            },
+            "--frozen": {
+              "about": "Equivalent to specifying both --locked and --offline"
+            }
+          }
+        }
+      }
+    },
+    "fetch": {
+      "about": "Fetch dependencies of a package from the network",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Fetch dependencies for the target tuple"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "fix": {
+      "about": "Automatically fix lint warnings reported by rustc",
+      "options": {
+        "--edition": {
+          "about": "Fix in preparation for the next edition"
+        },
+        "--edition-idioms": {
+          "about": "Fix warnings to migrate to the idioms of an edition"
+        },
+        "--broken-code": {
+          "about": "Fix code even if it already has compiler errors"
+        },
+        "--allow-no-vcs": {
+          "about": "Fix code even if a VCS was not detected"
+        },
+        "--allow-dirty": {
+          "about": "Fix code even if the working directory is dirty or has staged changes"
+        },
+        "--allow-staged": {
+          "about": "Fix code even if the working directory has staged changes"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package(s) to fix"
+        },
+        "--workspace": {
+          "about": "Fix all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the fixes"
+        },
+        "--all": {
+          "about": "Alias for --workspace (deprecated)"
+        },
+        "--lib": {
+          "about": "Fix only this package's library"
+        },
+        "--bins": {
+          "about": "Fix all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Fix only the specified binary"
+        },
+        "--examples": {
+          "about": "Fix all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Fix only the specified example"
+        },
+        "--tests": {
+          "about": "Fix all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Fix only the specified test target"
+        },
+        "--benches": {
+          "about": "Fix all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Fix only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Fix all targets (default)"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--release, -r": {
+          "about": "Fix artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Fix for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "fmt": {
+      "about": "Formats all bin and lib files of the current crate using rustfmt",
+      "options": {
+        "--quiet, -q": {
+          "about": "No output printed to stdout"
+        },
+        "--verbose, -v": {
+          "about": "Use verbose output"
+        },
+        "--version": {
+          "about": "Print rustfmt version and exit"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "package"
+            }
+          ],
+          "about": "Specify package to format"
+        },
+        "--manifest-path": {
+          "args": [
+            {
+              "name": "manifest-path"
+            }
+          ],
+          "about": "Specify path to Cargo.toml"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "message-format"
+            }
+          ],
+          "about": "Specify message-format: short|human"
+        },
+        "--all": {
+          "about": "Format all packages, and also their local path-based dependencies"
+        },
+        "--check": {
+          "about": "Run rustfmt in check mode"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "generate-lockfile": {
+      "about": "Generate the lockfile for a package",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--publish-time": {
+          "args": [
+            {
+              "name": "yyyy-mm-ddThh:mm:ssZ"
+            }
+          ],
+          "about": "Latest publish time allowed for registry packages (unstable)"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "git-checkout": {
+      "about": "REMOVED: This command has been removed"
+    },
+    "help": {
+      "about": "Displays help for a cargo command"
+    },
+    "info": {
+      "about": "Display information about a package",
+      "args": [
+        {
+          "name": "SPEC"
+        }
+      ],
+      "options": {
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index URL to search packages in"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to search packages in"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "locate-project": {
+      "about": "Print a JSON representation of a Cargo.toml file's location",
+      "options": {
+        "--workspace": {
+          "about": "Locate Cargo.toml of the workspace root"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "choices": [
+                "json",
+                "plain"
+              ]
+            }
+          ],
+          "about": "Output representation"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "login": {
+      "about": "Log in to a registry",
+      "args": [
+        {
+          "name": "args",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to use"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "logout": {
+      "about": "Remove an API token from the registry locally",
+      "options": {
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to use"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "metadata": {
+      "about": "Output the resolved dependencies of a package, the concrete used versions including overrides, in machine-readable format",
+      "options": {
+        "--filter-platform": {
+          "args": [
+            {
+              "name": "TUPLE"
+            }
+          ],
+          "about": "Only include resolve dependencies matching the given target tuple"
+        },
+        "--no-deps": {
+          "about": "Output information only about the workspace members and don't fetch dependencies"
+        },
+        "--format-version": {
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "about": "Format version"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "owner": {
+      "about": "Manage the owners of a crate on the registry",
+      "args": [
+        {
+          "name": "CRATE",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--add, -a": {
+          "args": [
+            {
+              "name": "LOGIN"
+            }
+          ],
+          "about": "Name of a user or team to invite as an owner"
+        },
+        "--remove, -r": {
+          "args": [
+            {
+              "name": "LOGIN"
+            }
+          ],
+          "about": "Name of a user or team to remove as an owner"
+        },
+        "--list, -l": {
+          "about": "List owners of a crate"
+        },
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index URL to modify owners for"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to modify owners for"
+        },
+        "--token": {
+          "args": [
+            {
+              "name": "TOKEN"
+            }
+          ],
+          "about": "API token to use when authenticating"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "package": {
+      "about": "Assemble the local package into a distributable tarball",
+      "options": {
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index URL to prepare the package for"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to prepare the package for"
+        },
+        "--list, -l": {
+          "about": "Print files included in a package without making one"
+        },
+        "--no-verify": {
+          "about": "Don't verify the contents by building them"
+        },
+        "--no-metadata": {
+          "about": "Ignore warnings about a lack of human-usable metadata"
+        },
+        "--allow-dirty": {
+          "about": "Allow dirty working directories to be packaged"
+        },
+        "--exclude-lockfile": {
+          "about": "Don't include the lock file when packaging"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "choices": [
+                "human",
+                "json"
+              ]
+            }
+          ],
+          "about": "Output representation (unstable)"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package(s) to assemble"
+        },
+        "--workspace": {
+          "about": "Assemble all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Don't assemble specified packages"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "pkgid": {
+      "about": "Print a fully qualified package specification",
+      "args": [
+        {
+          "name": "SPEC",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Argument to get the package ID specifier for"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "read-manifest": {
+      "about": "DEPRECATED: Print a JSON representation of a Cargo.toml manifest",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "report": {
+      "about": "Generate and display various kinds of reports",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      },
+      "commands": {
+        "future-incompatibilities": {
+          "about": "Reports any crates which will eventually stop compiling",
+          "options": {
+            "--id": {
+              "args": [
+                {
+                  "name": "id"
+                }
+              ],
+              "about": "Identifier of the report generated by a Cargo command invocation"
+            },
+            "--verbose, -v": {
+              "repeat": true,
+              "about": "Use verbose output (-vv very verbose/build.rs output)"
+            },
+            "--quiet, -q": {
+              "about": "Do not print cargo log messages"
+            },
+            "--color": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "always",
+                    "never"
+                  ]
+                }
+              ],
+              "about": "Coloring"
+            },
+            "--config": {
+              "args": [
+                {
+                  "name": "KEY=VALUE|PATH"
+                }
+              ],
+              "about": "Override a configuration value"
+            },
+            "-Z": {
+              "args": [
+                {
+                  "name": "FLAG"
+                }
+              ],
+              "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            },
+            "--package, -p": {
+              "args": [
+                {
+                  "name": "SPEC",
+                  "optional": true
+                }
+              ],
+              "about": "Package to display a report for"
+            },
+            "--locked": {
+              "about": "Assert that `Cargo.lock` will remain unchanged"
+            },
+            "--offline": {
+              "about": "Run without accessing the network"
+            },
+            "--frozen": {
+              "about": "Equivalent to specifying both --locked and --offline"
+            }
+          }
+        },
+        "timings": {
+          "about": "Reports the build timings of previous sessions (unstable)",
+          "options": {
+            "--open": {
+              "about": "Opens the timing report in a browser"
+            },
+            "--id": {
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ],
+              "about": "Session ID to report on"
+            },
+            "--verbose, -v": {
+              "repeat": true,
+              "about": "Use verbose output (-vv very verbose/build.rs output)"
+            },
+            "--quiet, -q": {
+              "about": "Do not print cargo log messages"
+            },
+            "--color": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "always",
+                    "never"
+                  ]
+                }
+              ],
+              "about": "Coloring"
+            },
+            "--config": {
+              "args": [
+                {
+                  "name": "KEY=VALUE|PATH"
+                }
+              ],
+              "about": "Override a configuration value"
+            },
+            "-Z": {
+              "args": [
+                {
+                  "name": "FLAG"
+                }
+              ],
+              "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            },
+            "--manifest-path, -m": {
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ],
+              "about": "Path to Cargo.toml"
+            },
+            "--locked": {
+              "about": "Assert that `Cargo.lock` will remain unchanged"
+            },
+            "--offline": {
+              "about": "Run without accessing the network"
+            },
+            "--frozen": {
+              "about": "Equivalent to specifying both --locked and --offline"
+            }
+          }
+        },
+        "sessions": {
+          "about": "Reports the previous sessions (unstable)",
+          "options": {
+            "--limit": {
+              "args": [
+                {
+                  "name": "N"
+                }
+              ],
+              "about": "Limit the number of results [default: 10]"
+            },
+            "--verbose, -v": {
+              "repeat": true,
+              "about": "Use verbose output (-vv very verbose/build.rs output)"
+            },
+            "--quiet, -q": {
+              "about": "Do not print cargo log messages"
+            },
+            "--color": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "always",
+                    "never"
+                  ]
+                }
+              ],
+              "about": "Coloring"
+            },
+            "--config": {
+              "args": [
+                {
+                  "name": "KEY=VALUE|PATH"
+                }
+              ],
+              "about": "Override a configuration value"
+            },
+            "-Z": {
+              "args": [
+                {
+                  "name": "FLAG"
+                }
+              ],
+              "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            },
+            "--manifest-path, -m": {
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ],
+              "about": "Path to Cargo.toml"
+            },
+            "--locked": {
+              "about": "Assert that `Cargo.lock` will remain unchanged"
+            },
+            "--offline": {
+              "about": "Run without accessing the network"
+            },
+            "--frozen": {
+              "about": "Equivalent to specifying both --locked and --offline"
+            }
+          }
+        },
+        "rebuilds": {
+          "about": "Reports rebuild reasons from previous sessions (unstable)",
+          "options": {
+            "--id": {
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ],
+              "about": "Session ID to report on"
+            },
+            "--verbose, -v": {
+              "repeat": true,
+              "about": "Use verbose output (-vv very verbose/build.rs output)"
+            },
+            "--quiet, -q": {
+              "about": "Do not print cargo log messages"
+            },
+            "--color": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "always",
+                    "never"
+                  ]
+                }
+              ],
+              "about": "Coloring"
+            },
+            "--config": {
+              "args": [
+                {
+                  "name": "KEY=VALUE|PATH"
+                }
+              ],
+              "about": "Override a configuration value"
+            },
+            "-Z": {
+              "args": [
+                {
+                  "name": "FLAG"
+                }
+              ],
+              "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            },
+            "--manifest-path, -m": {
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ],
+              "about": "Path to Cargo.toml"
+            },
+            "--locked": {
+              "about": "Assert that `Cargo.lock` will remain unchanged"
+            },
+            "--offline": {
+              "about": "Run without accessing the network"
+            },
+            "--frozen": {
+              "about": "Equivalent to specifying both --locked and --offline"
+            }
+          }
+        }
+      }
+    },
+    "rustc": {
+      "about": "Compile a package, and pass extra options to the compiler",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--print": {
+          "args": [
+            {
+              "name": "INFO"
+            }
+          ],
+          "about": "Output compiler information without compiling"
+        },
+        "--crate-type": {
+          "args": [
+            {
+              "name": "CRATE-TYPE"
+            }
+          ],
+          "about": "Comma separated list of types of crates for the compiler to emit"
+        },
+        "--future-incompat-report": {
+          "about": "Outputs a future incompatibility report at the end of the build"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to build"
+        },
+        "--lib": {
+          "about": "Build only this package's library"
+        },
+        "--bins": {
+          "about": "Build all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified binary"
+        },
+        "--examples": {
+          "about": "Build all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified example"
+        },
+        "--tests": {
+          "about": "Build all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified test target"
+        },
+        "--benches": {
+          "about": "Build all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Build all targets"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--release, -r": {
+          "about": "Build artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Target tuple which compiles will be for"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "rustdoc": {
+      "about": "Build a package's documentation, using specified custom flags",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--open": {
+          "about": "Opens the docs in a browser after the operation"
+        },
+        "--message-format": {
+          "args": [
+            {
+              "name": "FMT",
+              "choices": [
+                "human",
+                "short",
+                "json",
+                "json-diagnostic-short",
+                "json-diagnostic-rendered-ansi",
+                "json-render-diagnostics"
+              ]
+            }
+          ],
+          "about": "Error format"
+        },
+        "--output-format": {
+          "args": [
+            {
+              "choices": [
+                "html",
+                "json"
+              ]
+            }
+          ],
+          "about": "The output type to write (unstable)"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to document"
+        },
+        "--lib": {
+          "about": "Build only this package's library"
+        },
+        "--bins": {
+          "about": "Build all binaries"
+        },
+        "--bin": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified binary"
+        },
+        "--examples": {
+          "about": "Build all examples"
+        },
+        "--example": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified example"
+        },
+        "--tests": {
+          "about": "Build all targets that have `test = true` set"
+        },
+        "--test": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified test target"
+        },
+        "--benches": {
+          "about": "Build all targets that have `bench = true` set"
+        },
+        "--bench": {
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "about": "Build only the specified bench target"
+        },
+        "--all-targets": {
+          "about": "Build all targets"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--jobs, -j": {
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "about": "Number of parallel jobs, defaults to # of CPUs"
+        },
+        "--keep-going": {
+          "about": "Do not abort the build as soon as there is an error"
+        },
+        "--release, -r": {
+          "about": "Build artifacts in release mode, with optimizations"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "PROFILE-NAME"
+            }
+          ],
+          "about": "Build artifacts with the specified profile"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Build for the target tuple"
+        },
+        "--target-dir": {
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ],
+          "about": "Directory for all generated artifacts"
+        },
+        "--unit-graph": {
+          "about": "Output build graph in JSON (unstable)"
+        },
+        "--timings": {
+          "about": "Output a build timing report at the end of the build"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--ignore-rust-version": {
+          "about": "Ignore `rust-version` specification in packages"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "tree": {
+      "about": "Display a tree visualization of a dependency graph",
+      "options": {
+        "--edges, -e": {
+          "args": [
+            {
+              "name": "KINDS",
+              "choices": [
+                "all",
+                "normal",
+                "build",
+                "dev",
+                "features",
+                "public",
+                "no-normal",
+                "no-build",
+                "no-dev",
+                "no-proc-macro"
+              ]
+            }
+          ],
+          "about": "The kinds of dependencies to display"
+        },
+        "--invert, -i": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Invert the tree direction and focus on the given package"
+        },
+        "--prune": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Prune the given package from the display of the dependency tree"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "DEPTH"
+            }
+          ],
+          "about": "Maximum display depth of the dependency tree"
+        },
+        "--prefix": {
+          "args": [
+            {
+              "name": "PREFIX",
+              "choices": [
+                "depth",
+                "indent",
+                "none"
+              ]
+            }
+          ],
+          "about": "Change the prefix (indentation) of how each entry is displayed [default: indent]"
+        },
+        "--no-dedupe": {
+          "about": "Do not de-duplicate (repeats all shared dependencies)"
+        },
+        "--duplicates, -d": {
+          "about": "Show only dependencies which come in multiple versions (implies -i)"
+        },
+        "--charset": {
+          "args": [
+            {
+              "choices": [
+                "utf8",
+                "ascii"
+              ]
+            }
+          ],
+          "about": "Character set to use in output"
+        },
+        "--format, -f": {
+          "args": [
+            {
+              "name": "FORMAT"
+            }
+          ],
+          "about": "Format string used for printing dependencies [default: {p}]"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "optional": true
+            }
+          ],
+          "about": "Package to be used as the root of the tree"
+        },
+        "--workspace": {
+          "about": "Display the tree for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude specific workspace members"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Space or comma separated list of features to activate"
+        },
+        "--all-features": {
+          "about": "Activate all available features"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "TUPLE",
+              "optional": true
+            }
+          ],
+          "about": "Filter dependencies matching the given target tuple (default host platform)"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "vendor": {
+      "about": "Vendor all dependencies for a project locally",
+      "args": [
+        {
+          "name": "path",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--no-delete": {
+          "about": "Don't delete older crates in the vendor directory"
+        },
+        "--sync, -s": {
+          "args": [
+            {
+              "name": "TOML"
+            }
+          ],
+          "about": "Additional `Cargo.toml` to sync and vendor"
+        },
+        "--respect-source-config": {
+          "about": "Respect `[source]` config in `.cargo/config`"
+        },
+        "--versioned-dirs": {
+          "about": "Always include version in subdir name"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "verify-project": {
+      "about": "DEPRECATED: Check correctness of crate manifest",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--manifest-path, -m": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "version": {
+      "about": "Show version information",
+      "options": {
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    },
+    "yank": {
+      "about": "Remove a pushed crate from the index",
+      "args": [
+        {
+          "name": "CRATE",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--version": {
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "about": "The version to yank or un-yank"
+        },
+        "--undo": {
+          "about": "Undo a yank, putting a version back into the index"
+        },
+        "--index": {
+          "args": [
+            {
+              "name": "INDEX"
+            }
+          ],
+          "about": "Registry index URL to yank from"
+        },
+        "--registry": {
+          "args": [
+            {
+              "name": "REGISTRY"
+            }
+          ],
+          "about": "Registry to yank from"
+        },
+        "--token": {
+          "args": [
+            {
+              "name": "TOKEN"
+            }
+          ],
+          "about": "API token to use when authenticating"
+        },
+        "--verbose, -v": {
+          "repeat": true,
+          "about": "Use verbose output (-vv very verbose/build.rs output)"
+        },
+        "--quiet, -q": {
+          "about": "Do not print cargo log messages"
+        },
+        "--color": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "always",
+                "never"
+              ]
+            }
+          ],
+          "about": "Coloring"
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE|PATH"
+            }
+          ],
+          "about": "Override a configuration value"
+        },
+        "-Z": {
+          "args": [
+            {
+              "name": "FLAG"
+            }
+          ],
+          "about": "Unstable (nightly-only) flags to Cargo, see 'cargo -Z help' for details"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        },
+        "--locked": {
+          "about": "Assert that `Cargo.lock` will remain unchanged"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        },
+        "--frozen": {
+          "about": "Equivalent to specifying both --locked and --offline"
+        }
+      }
+    }
+  }
+}

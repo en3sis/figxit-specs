@@ -1,0 +1,524 @@
+{
+  "values": {
+    "binaries": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "from": "packages[].targets[]",
+      "where": {
+        "kind": "bin"
+      },
+      "each": {
+        "name": "name",
+        "about": "src_path"
+      },
+      "cache": "30s"
+    },
+    "examples": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "from": "packages[].targets[]",
+      "where": {
+        "kind": "example"
+      },
+      "each": {
+        "name": "name",
+        "about": "src_path"
+      },
+      "cache": "30s"
+    },
+    "test-targets": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "from": "packages[].targets[]",
+      "where": {
+        "kind": "test"
+      },
+      "each": {
+        "name": "name",
+        "about": "src_path"
+      },
+      "cache": "30s"
+    },
+    "benches": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "from": "packages[].targets[]",
+      "where": {
+        "kind": "bench"
+      },
+      "each": {
+        "name": "name",
+        "about": "src_path"
+      },
+      "cache": "30s"
+    },
+    "workspace-packages": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "from": "packages",
+      "each": {
+        "name": "name",
+        "about": "{version} {description}"
+      },
+      "cache": "30s"
+    },
+    "all-packages": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1"
+      ],
+      "from": "packages",
+      "each": {
+        "name": "name",
+        "about": "description"
+      },
+      "cache": "1m"
+    },
+    "dependencies": {
+      "run": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "from": "packages[].dependencies",
+      "each": {
+        "name": "name",
+        "about": "req"
+      },
+      "cache": "30s"
+    },
+    "features": {
+      "run": [
+        "cargo",
+        "read-manifest"
+      ],
+      "from": "features",
+      "each": {
+        "name": "key",
+        "about": "value"
+      },
+      "cache": "30s"
+    },
+    "targets": {
+      "run": [
+        "rustc",
+        "--print",
+        "target-list"
+      ],
+      "cache": "1d"
+    },
+    "installed": {
+      "run": [
+        "cargo",
+        "install",
+        "--list"
+      ],
+      "line": "{name} v{about}:",
+      "cache": "30s"
+    },
+    "settings": {
+      "choices": [
+        {
+          "name": "build.jobs=",
+          "about": "Sets the maximum number of compiler processes to run in parallel"
+        },
+        {
+          "name": "build.rustc=",
+          "about": "Path to the rustc compiler"
+        },
+        {
+          "name": "build.rustc-wrapper=",
+          "about": "Sets a wrapper to execute instead of rustc"
+        },
+        {
+          "name": "build.target=",
+          "about": "The default target platform triples to compile to"
+        },
+        {
+          "name": "build.target-dir=",
+          "about": "The path to where all compiler output is placed"
+        },
+        {
+          "name": "build.rustflags=",
+          "about": "Extra command-line flags to pass to rustc"
+        },
+        {
+          "name": "build.rustdocflags=",
+          "about": "Extra command-line flags to pass to rustdoc"
+        },
+        {
+          "name": "build.incremental=",
+          "about": "Whether or not to perform incremental compilation"
+        },
+        {
+          "name": "build.dep-info-basedir=",
+          "about": "Strips the given path prefix from dep info file paths"
+        },
+        {
+          "name": "doc.browser=",
+          "about": "This option sets the browser to be used by cargo doc, overriding the BROWSER environment variable when opening documentation with the…"
+        },
+        {
+          "name": "cargo-new.vcs=",
+          "about": "Specifies the source control system to use for initializing a new repository"
+        },
+        {
+          "name": "future-incompat-report.frequency=",
+          "about": "Controls how often we display a notification to the terminal when a future incompat report is available"
+        },
+        {
+          "name": "http.debug=",
+          "about": "If true, enables debugging of HTTP requests"
+        },
+        {
+          "name": "http.proxy=",
+          "about": "Sets an HTTP and HTTPS proxy to use"
+        },
+        {
+          "name": "http.timeout=",
+          "about": "Sets the timeout for each HTTP request, in seconds"
+        },
+        {
+          "name": "http.cainfo=",
+          "about": "Sets the path to a CA certificate bundle"
+        },
+        {
+          "name": "http.check-revoke=",
+          "about": "This determines whether or not TLS certificate revocation checks should be performed"
+        },
+        {
+          "name": "http.ssl-version=",
+          "about": "This sets the minimum TLS version to use"
+        },
+        {
+          "name": "http.low-speed-limit=",
+          "about": "This setting controls timeout behavior for slow connections"
+        },
+        {
+          "name": "http.multiplexing=",
+          "about": "When `true`, Cargo will attempt to use the HTTP2 protocol with multiplexing"
+        },
+        {
+          "name": "http.user-agent=",
+          "about": "Specifies a custom user-agent header to use"
+        },
+        {
+          "name": "install.root=",
+          "about": "Sets the path to the root directory for installing executables for `cargo install`"
+        },
+        {
+          "name": "net.retry=",
+          "about": "Number of times to retry possibly spurious network errors"
+        },
+        {
+          "name": "net.git-fetch-with-cli=",
+          "about": "If this is `true`, then Cargo will use the git executable to fetch registry indexes and git dependencies"
+        },
+        {
+          "name": "net.offline=",
+          "about": "If this is true, then Cargo will avoid accessing the network, and attempt to proceed with locally cached data"
+        }
+      ]
+    }
+  },
+  "add": {
+    "tree": {
+      "options": {
+        "--no-dev-dependencies": {
+          "about": "Skip dev dependencies",
+          "hidden": true
+        }
+      }
+    },
+    "clippy": {
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--no-deps": {
+          "about": "Run Clippy only on the given crate, without linting the dependencies"
+        },
+        "--fix": {
+          "about": "Automatically apply lint suggestions"
+        },
+        "--help, -h": {
+          "about": "Print this message"
+        },
+        "--version, -V": {
+          "about": "Print version info and exit"
+        },
+        "--explain": {
+          "args": [
+            {
+              "name": "LINT"
+            }
+          ],
+          "about": "Print the documentation for a given lint"
+        },
+        "-W": {
+          "about": "/ --warn [LINT] Set lint warnings"
+        },
+        "-A": {
+          "about": "/ --allow [LINT] Set lint allowed"
+        },
+        "-D": {
+          "about": "/ --deny [LINT] Set lint denied"
+        },
+        "-F": {
+          "about": "/ --forbid [LINT] Set lint forbidden"
+        },
+        "--manifest-path": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to Cargo.toml"
+        },
+        "--frozen": {
+          "about": "Require Cargo.lock and cache are up to date"
+        },
+        "--locked": {
+          "about": "Require Cargo.lock is up to date"
+        },
+        "--offline": {
+          "about": "Run without accessing the network"
+        }
+      }
+    }
+  },
+  "edit": {
+    "*": {
+      "options": {
+        "--bin": {
+          "args": [
+            {
+              "values": "binaries"
+            }
+          ]
+        },
+        "--example": {
+          "args": [
+            {
+              "values": "examples"
+            }
+          ]
+        },
+        "--test": {
+          "args": [
+            {
+              "values": "test-targets"
+            }
+          ]
+        },
+        "--bench": {
+          "args": [
+            {
+              "values": "benches"
+            }
+          ]
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "values": "workspace-packages"
+            }
+          ]
+        },
+        "--exclude": {
+          "args": [
+            {
+              "values": "workspace-packages"
+            }
+          ]
+        },
+        "--features": {
+          "args": [
+            {
+              "values": "features"
+            }
+          ]
+        },
+        "--target": {
+          "args": [
+            {
+              "values": "targets"
+            }
+          ]
+        },
+        "--manifest-path": {
+          "args": [
+            {
+              "values": "files:Cargo.toml"
+            }
+          ]
+        },
+        "--config": {
+          "args": [
+            {
+              "name": "KEY=VALUE",
+              "choices": [],
+              "values": "settings"
+            }
+          ]
+        }
+      }
+    },
+    "pkgid": {
+      "args": [
+        {
+          "values": "workspace-packages"
+        }
+      ]
+    },
+    "update": {
+      "args": [
+        {
+          "values": "all-packages"
+        }
+      ]
+    },
+    "info": {
+      "args": [
+        {
+          "values": "all-packages"
+        }
+      ]
+    },
+    "remove": {
+      "args": [
+        {
+          "values": "dependencies"
+        }
+      ]
+    },
+    "uninstall": {
+      "args": [
+        {
+          "values": "installed"
+        }
+      ],
+      "options": {
+        "--bin": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "tree": {
+      "options": {
+        "--invert": {
+          "args": [
+            {
+              "values": "all-packages"
+            }
+          ]
+        },
+        "--prune": {
+          "args": [
+            {
+              "values": "all-packages"
+            }
+          ]
+        },
+        "--target": {
+          "args": [
+            {
+              "choices": [
+                "all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "metadata": {
+      "options": {
+        "--format-version": {
+          "args": [
+            {
+              "choices": [
+                "1"
+              ]
+            }
+          ]
+        },
+        "--filter-platform": {
+          "args": [
+            {
+              "values": "targets"
+            }
+          ]
+        }
+      }
+    },
+    "new, init": {
+      "options": {
+        "--edition": {
+          "args": [
+            {
+              "choices": [
+                "2015",
+                "2018",
+                "2021",
+                "2024"
+              ]
+            }
+          ]
+        },
+        "--vcs": {
+          "args": [
+            {
+              "choices": [
+                "git",
+                "hg",
+                "pijul",
+                "fossil",
+                "none"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "yank": {
+      "danger": true
+    }
+  }
+}
