@@ -1,0 +1,6224 @@
+{
+  "name": "trivy",
+  "checked": "0.77.0",
+  "about": "Scanner for vulnerabilities in container images, file systems, and Git repositories, as well as for configuration issues and hard-coded…",
+  "args": [
+    {
+      "name": "global",
+      "optional": true
+    }
+  ],
+  "options": {
+    "--cacert": {
+      "args": [
+        {}
+      ],
+      "about": "Path to PEM-encoded CA certificate file",
+      "inherited": true
+    },
+    "--cache-dir": {
+      "args": [
+        {
+          "name": "cache-dir"
+        }
+      ],
+      "about": "Cache directory (default \"~/.cache/trivy\")",
+      "inherited": true
+    },
+    "--config, -c": {
+      "args": [
+        {}
+      ],
+      "about": "Config path (empty string disables loading) (default \"trivy.yaml\")",
+      "inherited": true
+    },
+    "--debug, -d": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Debug mode",
+      "inherited": true
+    },
+    "--format, -f": {
+      "args": [
+        {}
+      ],
+      "about": "Version format (json)"
+    },
+    "--generate-default-config": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Write the default config to trivy-default.yaml",
+      "inherited": true
+    },
+    "--help, -h": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Help for trivy"
+    },
+    "--insecure": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Allow insecure server connections",
+      "inherited": true
+    },
+    "--quiet, -q": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Suppress progress bar and log output",
+      "inherited": true
+    },
+    "--timeout": {
+      "args": [
+        {
+          "name": "duration"
+        }
+      ],
+      "about": "Timeout (default 5m0s)",
+      "inherited": true
+    },
+    "--version, -v": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Show version",
+      "inherited": true
+    }
+  },
+  "commands": {
+    "config, conf": {
+      "about": "Scan config files for misconfigurations",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"memory\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--cf-params": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the CloudFormation parameters files"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--tf-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Terraform tfvars files"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--check-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Rego namespaces"
+        },
+        "--config-check": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the paths to the Rego check files or to the directories containing them, applying config files"
+        },
+        "--config-data": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded"
+        },
+        "--include-deprecated-checks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include deprecated checks"
+        },
+        "--rego-error-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of compile errors allowed during Rego policy evaluation (default 10)"
+        },
+        "--skip-check-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip fetching rego check updates"
+        },
+        "--trace-rego": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable more verbose trace output for custom queries"
+        },
+        "--k8s-version": {
+          "args": [
+            {}
+          ],
+          "about": "Specify k8s version to validate outdated APIs against (example: 1.21.0)"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--report": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a compliance report format for the output (allowed values: all,summary) (default \"all\")"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        }
+      }
+    },
+    "filesystem, fs": {
+      "about": "Scan local filesystem",
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"memory\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--ignored-licenses": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify a list of licenses to ignore"
+        },
+        "--license-confidence-level": {
+          "args": [
+            {}
+          ],
+          "about": "Specify license classifier's confidence level (default 0.9)"
+        },
+        "--license-full": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Eagerly look for licenses in source code headers and license files"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--cf-params": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the CloudFormation parameters files"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--tf-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Terraform tfvars files"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--include-dev-deps": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include development dependencies in the report (supported: npm, yarn, gradle)"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--custom-headers": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Custom headers in client mode"
+        },
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Server address in client mode"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--check-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Rego namespaces"
+        },
+        "--config-check": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the paths to the Rego check files or to the directories containing them, applying config files"
+        },
+        "--config-data": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded"
+        },
+        "--include-deprecated-checks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include deprecated checks"
+        },
+        "--rego-error-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of compile errors allowed during Rego policy evaluation (default 10)"
+        },
+        "--skip-check-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip fetching rego check updates"
+        },
+        "--trace-rego": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable more verbose trace output for custom queries"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--report": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a compliance report format for the output (allowed values: all,summary) (default \"all\")"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--distro": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] specify a distribution, <family>/<version>"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--parallel": {
+          "args": [
+            {}
+          ],
+          "about": "Number of goroutines enabled for parallel scanning, set 0 to auto-detect parallelism (default 5)"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect (allowed values: vuln,misconfig,secret,license) (default [vuln,secret])"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--secret-config": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a path to config file for secret scanning (empty string disables loading) (default \"trivy-secret.yaml\")"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        }
+      }
+    },
+    "image, i": {
+      "about": "Scan a container image",
+      "args": [
+        {
+          "name": "IMAGE_NAME",
+          "values": []
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--docker-host": {
+          "args": [
+            {}
+          ],
+          "about": "Unix domain socket path to use for docker scanning"
+        },
+        "--image-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect on container image configurations (allowed values: misconfig,secret)"
+        },
+        "--image-src": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Image source(s) to use, in priority order (allowed values: docker,containerd,podman,remote) (default [docker,containerd,podman,remote])"
+        },
+        "--input": {
+          "args": [
+            {}
+          ],
+          "about": "Input file path instead of image name"
+        },
+        "--max-image-size": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] maximum image size to process, specified in a human-readable format (e.g., '44kB', '17MB'); an error will be returned if the…"
+        },
+        "--platform": {
+          "args": [
+            {}
+          ],
+          "about": "Set platform in the form os/arch if image is multi-platform capable"
+        },
+        "--podman-host": {
+          "args": [
+            {}
+          ],
+          "about": "Unix podman socket path to use for podman scanning"
+        },
+        "--removed-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Detect vulnerabilities of removed packages (only for Alpine)"
+        },
+        "--ignored-licenses": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify a list of licenses to ignore"
+        },
+        "--license-confidence-level": {
+          "args": [
+            {}
+          ],
+          "about": "Specify license classifier's confidence level (default 0.9)"
+        },
+        "--license-full": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Eagerly look for licenses in source code headers and license files"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--custom-headers": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Custom headers in client mode"
+        },
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Server address in client mode"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--check-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Rego namespaces"
+        },
+        "--config-check": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the paths to the Rego check files or to the directories containing them, applying config files"
+        },
+        "--config-data": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded"
+        },
+        "--include-deprecated-checks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include deprecated checks"
+        },
+        "--rego-error-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of compile errors allowed during Rego policy evaluation (default 10)"
+        },
+        "--skip-check-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip fetching rego check updates"
+        },
+        "--trace-rego": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable more verbose trace output for custom queries"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate (built-in compliance's: docker-cis-1.6.0)"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--exit-on-eol": {
+          "args": [
+            {}
+          ],
+          "about": "Exit with the specified code when the OS reaches end of service/life"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--report": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a format for the compliance report"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--distro": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] specify a distribution, <family>/<version>"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--parallel": {
+          "args": [
+            {}
+          ],
+          "about": "Number of goroutines enabled for parallel scanning, set 0 to auto-detect parallelism (default 5)"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect Allowed values: - vuln - misconfig - secret - license - crypto (default…"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--secret-config": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a path to config file for secret scanning (empty string disables loading) (default \"trivy-secret.yaml\")"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        }
+      }
+    },
+    "kubernetes, k8s": {
+      "about": "[EXPERIMENTAL] Scan kubernetes cluster",
+      "args": [
+        {
+          "name": "CONTEXT",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--image-src": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Image source(s) to use, in priority order (allowed values: docker,containerd,podman,remote) (default [docker,containerd,podman,remote])"
+        },
+        "--burst": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the maximum burst for throttle (default 10)"
+        },
+        "--disable-node-collector": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "When the flag is activated, the node-collector job will not be executed, thus skipping misconfiguration findings on the node"
+        },
+        "--exclude-kinds": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Indicate the kinds excluded from scanning (example: node)"
+        },
+        "--exclude-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Indicate the namespaces excluded from scanning (example: kube-system)"
+        },
+        "--exclude-nodes": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Indicate the node labels that the node-collector job should exclude from scanning (example: kubernetes.io/arch:arm64,team:dev)"
+        },
+        "--exclude-owned": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude resources that have an owner reference"
+        },
+        "--include-kinds": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Indicate the kinds included in scanning (example: node)"
+        },
+        "--include-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Indicate the namespaces included in scanning (example: kube-system)"
+        },
+        "--k8s-version": {
+          "args": [
+            {}
+          ],
+          "about": "Specify k8s version to validate outdated APIs against (example: 1.21.0)"
+        },
+        "--kubeconfig": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the kubeconfig file path to use"
+        },
+        "--node-collector-imageref": {
+          "args": [
+            {}
+          ],
+          "about": "Indicate the image reference for the node-collector scan job (default \"ghcr.io/aquasecurity/node-collector:0.3.1\")"
+        },
+        "--node-collector-namespace": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the namespace in which the node-collector job should be deployed (default \"trivy-temp\")"
+        },
+        "--qps": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the maximum QPS to the master from this client (default 5)"
+        },
+        "--skip-images": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip the downloading and scanning of images (vulnerabilities and secrets) in the cluster resources"
+        },
+        "--tolerations": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify node-collector job tolerations (example: key1=value1:NoExecute,key2=value2:NoSchedule)"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--check-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Rego namespaces"
+        },
+        "--config-check": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the paths to the Rego check files or to the directories containing them, applying config files"
+        },
+        "--config-data": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded"
+        },
+        "--include-deprecated-checks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include deprecated checks"
+        },
+        "--rego-error-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of compile errors allowed during Rego policy evaluation (default 10)"
+        },
+        "--skip-check-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip fetching rego check updates"
+        },
+        "--trace-rego": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable more verbose trace output for custom queries"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate Built-in compliance's: - k8s-nsa-1.0 - k8s-cis-1.23 - eks-cis-1.4 - rke2-cis-1.24 - k8s-pss-baseline-0.1 -…"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format (allowed values: table,json,cyclonedx) (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--report": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a report format for the output (allowed values: all,summary) (default \"all\")"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--distro": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] specify a distribution, <family>/<version>"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--parallel": {
+          "args": [
+            {}
+          ],
+          "about": "Number of goroutines enabled for parallel scanning, set 0 to auto-detect parallelism (default 5)"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect (allowed values: vuln,misconfig,secret,rbac) (default [vuln,misconfig,secret,rbac])"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--secret-config": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a path to config file for secret scanning (empty string disables loading) (default \"trivy-secret.yaml\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        }
+      }
+    },
+    "repository, repo": {
+      "about": "Scan a repository",
+      "args": [
+        {
+          "name": "REPO_PATH | REPO_URL"
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--ignored-licenses": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify a list of licenses to ignore"
+        },
+        "--license-confidence-level": {
+          "args": [
+            {}
+          ],
+          "about": "Specify license classifier's confidence level (default 0.9)"
+        },
+        "--license-full": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Eagerly look for licenses in source code headers and license files"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--cf-params": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the CloudFormation parameters files"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--tf-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Terraform tfvars files"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--include-dev-deps": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include development dependencies in the report (supported: npm, yarn, gradle)"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--check-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Rego namespaces"
+        },
+        "--config-check": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the paths to the Rego check files or to the directories containing them, applying config files"
+        },
+        "--config-data": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded"
+        },
+        "--include-deprecated-checks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include deprecated checks"
+        },
+        "--rego-error-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of compile errors allowed during Rego policy evaluation (default 10)"
+        },
+        "--skip-check-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip fetching rego check updates"
+        },
+        "--trace-rego": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable more verbose trace output for custom queries"
+        },
+        "--custom-headers": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Custom headers in client mode"
+        },
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Server address in client mode"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--parallel": {
+          "args": [
+            {}
+          ],
+          "about": "Number of goroutines enabled for parallel scanning, set 0 to auto-detect parallelism (default 5)"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect (allowed values: vuln,misconfig,secret,license) (default [vuln,secret])"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--secret-config": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a path to config file for secret scanning (empty string disables loading) (default \"trivy-secret.yaml\")"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        },
+        "--branch": {
+          "args": [
+            {}
+          ],
+          "about": "Pass the branch name to be scanned"
+        },
+        "--commit": {
+          "args": [
+            {}
+          ],
+          "about": "Pass the commit hash to be scanned"
+        },
+        "--tag": {
+          "args": [
+            {}
+          ],
+          "about": "Pass the tag name to be scanned"
+        }
+      }
+    },
+    "rootfs": {
+      "about": "Scan rootfs",
+      "args": [
+        {
+          "name": "ROOTDIR"
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"memory\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--ignored-licenses": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify a list of licenses to ignore"
+        },
+        "--license-confidence-level": {
+          "args": [
+            {}
+          ],
+          "about": "Specify license classifier's confidence level (default 0.9)"
+        },
+        "--license-full": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Eagerly look for licenses in source code headers and license files"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--cf-params": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the CloudFormation parameters files"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--tf-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Terraform tfvars files"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--custom-headers": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Custom headers in client mode"
+        },
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Server address in client mode"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--check-namespaces": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Rego namespaces"
+        },
+        "--config-check": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the paths to the Rego check files or to the directories containing them, applying config files"
+        },
+        "--config-data": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths from which data for the Rego checks will be recursively loaded"
+        },
+        "--include-deprecated-checks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include deprecated checks"
+        },
+        "--rego-error-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of compile errors allowed during Rego policy evaluation (default 10)"
+        },
+        "--skip-check-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip fetching rego check updates"
+        },
+        "--trace-rego": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable more verbose trace output for custom queries"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--exit-on-eol": {
+          "args": [
+            {}
+          ],
+          "about": "Exit with the specified code when the OS reaches end of service/life"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--distro": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] specify a distribution, <family>/<version>"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--parallel": {
+          "args": [
+            {}
+          ],
+          "about": "Number of goroutines enabled for parallel scanning, set 0 to auto-detect parallelism (default 5)"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect (allowed values: vuln,misconfig,secret,license) (default [vuln,secret])"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--secret-config": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a path to config file for secret scanning (empty string disables loading) (default \"trivy-secret.yaml\")"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        }
+      }
+    },
+    "sbom": {
+      "about": "Scan SBOM for vulnerabilities and licenses",
+      "args": [
+        {
+          "name": "SBOM_PATH"
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"memory\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--custom-headers": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Custom headers in client mode"
+        },
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Server address in client mode"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--exit-on-eol": {
+          "args": [
+            {}
+          ],
+          "about": "Exit with the specified code when the OS reaches end of service/life"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--distro": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] specify a distribution, <family>/<version>"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect (allowed values: vuln,license) (default [vuln])"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        },
+        "--ignored-licenses": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify a list of licenses to ignore"
+        }
+      }
+    },
+    "vm": {
+      "about": "[EXPERIMENTAL] Scan a virtual machine image",
+      "args": [
+        {
+          "name": "VM_IMAGE"
+        }
+      ],
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--download-java-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update Java index database but don't run a scan"
+        },
+        "--java-db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-java-db in order of priority (default…"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--skip-java-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating Java index database"
+        },
+        "--ansible-extra-vars": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set additional variables as key=value or @file (YAML/JSON)"
+        },
+        "--ansible-inventory": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify inventory host path or a comma-separated host list"
+        },
+        "--ansible-playbook": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify playbook file path(s) to scan"
+        },
+        "--checks-bundle-repository": {
+          "args": [
+            {}
+          ],
+          "about": "OCI registry URL to retrieve checks bundle from (default \"mirror.gcr.io/aquasec/trivy-checks:2\")"
+        },
+        "--config-file-schemas": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for…"
+        },
+        "--helm-api-versions": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Available API versions used for Capabilities.APIVersions"
+        },
+        "--helm-kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Kubernetes version used for Capabilities.KubeVersion"
+        },
+        "--helm-set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-set-file": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas:…"
+        },
+        "--helm-set-string": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
+        "--helm-values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify paths to override the Helm values.yaml files"
+        },
+        "--include-non-failures": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include successes, available with '--scanners misconfig'"
+        },
+        "--misconfig-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of misconfig scanners to use for misconfiguration scanning (default…"
+        },
+        "--raw-config-scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the types of scanners that will also scan raw configurations"
+        },
+        "--render-cause": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)"
+        },
+        "--tf-exclude-downloaded-modules": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Exclude misconfigurations for downloaded terraform modules"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--pkg-relationships": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package relationships Allowed values: - unknown - root - workspace - direct - indirect (default…"
+        },
+        "--pkg-types": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of package types (allowed values: os,library) (default [os,library])"
+        },
+        "--custom-headers": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Custom headers in client mode"
+        },
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Server address in client mode"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--exit-on-eol": {
+          "args": [
+            {}
+          ],
+          "about": "Exit with the specified code when the OS reaches end of service/life"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        },
+        "--detection-priority": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the detection priority: - \"precise\": Prioritizes precise by minimizing false positives"
+        },
+        "--disable-telemetry": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disable sending anonymous usage data to Aqua"
+        },
+        "--distro": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] specify a distribution, <family>/<version>"
+        },
+        "--file-patterns": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify config file patterns"
+        },
+        "--offline-scan": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not issue API requests to identify dependencies"
+        },
+        "--parallel": {
+          "args": [
+            {}
+          ],
+          "about": "Number of goroutines enabled for parallel scanning, set 0 to auto-detect parallelism (default 5)"
+        },
+        "--rekor-url": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] address of rekor STL server (default \"https://rekor.sigstore.dev\")"
+        },
+        "--sbom-sources": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] try to retrieve SBOM from the specified sources (allowed values: oci,rekor)"
+        },
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of what security issues to detect (allowed values: vuln,misconfig,secret,license) (default [vuln,secret])"
+        },
+        "--skip-dirs": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the directories or glob patterns to skip"
+        },
+        "--skip-files": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Specify the files or glob patterns to skip"
+        },
+        "--skip-version-check": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress notices about version updates and Trivy announcements"
+        },
+        "--secret-config": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a path to config file for secret scanning (empty string disables loading) (default \"trivy-secret.yaml\")"
+        },
+        "--ignore-status": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Comma-separated list of vulnerability statuses to ignore Allowed values: - unknown - not_affected - affected - fixed - under_investigation -…"
+        },
+        "--ignore-unfixed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display only fixed vulnerabilities"
+        },
+        "--skip-vex-repo-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] skip VEX repository update"
+        },
+        "--vex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] VEX sources (\"repo\", \"oci\" or file path)"
+        },
+        "--vuln-severity-source": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Order of data sources for selecting vulnerability severity level Allowed values: - nvd - redhat - redhat-oval - debian - ubuntu - alpine -…"
+        },
+        "--aws-region": {
+          "args": [
+            {}
+          ],
+          "about": "AWS region to scan"
+        }
+      }
+    },
+    "module, m": {
+      "about": "Manage modules",
+      "options": {
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable",
+          "inherited": true
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for module"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "install, i": {
+          "about": "Install a module",
+          "args": [
+            {
+              "name": "REPOSITORY"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for install"
+            }
+          }
+        },
+        "uninstall, u": {
+          "about": "Uninstall a module",
+          "args": [
+            {
+              "name": "REPOSITORY"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for uninstall"
+            }
+          }
+        }
+      }
+    },
+    "plugin, p": {
+      "about": "Manage plugins",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for plugin"
+        }
+      },
+      "commands": {
+        "info": {
+          "about": "Show information about the specified plugin",
+          "args": [
+            {
+              "name": "PLUGIN_NAME",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for info"
+            }
+          }
+        },
+        "install, i": {
+          "about": "Install a plugin",
+          "args": [
+            {
+              "name": "NAME | URL | FILE_PATH",
+              "about": "URL | FILE_PATH",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for install"
+            }
+          }
+        },
+        "list, l": {
+          "about": "List installed plugin",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for list"
+            }
+          }
+        },
+        "run, r": {
+          "about": "Run a plugin on the fly",
+          "args": [
+            {
+              "name": "NAME | URL | FILE_PATH",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for run"
+            }
+          }
+        },
+        "search": {
+          "about": "List Trivy plugins available on the plugin index and search among them",
+          "args": [
+            {
+              "name": "KEYWORD",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for search"
+            }
+          }
+        },
+        "uninstall, u": {
+          "about": "Uninstall a plugin",
+          "args": [
+            {
+              "name": "PLUGIN_NAME",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for uninstall"
+            }
+          }
+        },
+        "update": {
+          "about": "Update the local copy of the plugin index",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for update"
+            }
+          },
+          "args": [
+            {
+              "name": "plugin",
+              "values": []
+            }
+          ]
+        },
+        "upgrade": {
+          "about": "Upgrade installed plugins to newer versions",
+          "args": [
+            {
+              "name": "PLUGIN_NAMES",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for upgrade"
+            }
+          }
+        }
+      }
+    },
+    "vex": {
+      "about": "[EXPERIMENTAL] VEX utilities",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for vex"
+        }
+      },
+      "commands": {
+        "repo": {
+          "about": "Manage VEX repositories",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for repo"
+            }
+          },
+          "commands": {
+            "download": {
+              "about": "Download the VEX repositories",
+              "args": [
+                {
+                  "name": "REPO_NAMES",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "equals": true,
+                  "args": [
+                    {
+                      "choices": [
+                        "true",
+                        "false"
+                      ],
+                      "optional": true
+                    }
+                  ],
+                  "about": "Help for download"
+                }
+              }
+            },
+            "init": {
+              "about": "Initialize a configuration file",
+              "options": {
+                "--help, -h": {
+                  "equals": true,
+                  "args": [
+                    {
+                      "choices": [
+                        "true",
+                        "false"
+                      ],
+                      "optional": true
+                    }
+                  ],
+                  "about": "Help for init"
+                }
+              }
+            },
+            "list": {
+              "about": "List VEX repositories",
+              "options": {
+                "--help, -h": {
+                  "equals": true,
+                  "args": [
+                    {
+                      "choices": [
+                        "true",
+                        "false"
+                      ],
+                      "optional": true
+                    }
+                  ],
+                  "about": "Help for list"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "clean": {
+      "about": "Remove cached files",
+      "options": {
+        "--all, -a": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove all caches"
+        },
+        "--checks-bundle": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove checks bundle"
+        },
+        "--java-db": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove Java database"
+        },
+        "--scan-cache": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove scan cache (container and VM image analysis results)"
+        },
+        "--vex-repo": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove VEX repositories"
+        },
+        "--vuln-db": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove vulnerability database"
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for completion"
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for bash"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "fish": {
+          "about": "Generate the autocompletion script for fish",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for fish"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for powershell"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for zsh"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        }
+      }
+    },
+    "convert, conv": {
+      "about": "Convert Trivy JSON report into a different format",
+      "args": [
+        {
+          "name": "RESULT_JSON"
+        }
+      ],
+      "options": {
+        "--scanners": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "List of scanners included when generating the json report"
+        },
+        "--compliance": {
+          "args": [
+            {}
+          ],
+          "about": "Compliance report to generate"
+        },
+        "--dependency-tree": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show dependency origin tree of vulnerable packages"
+        },
+        "--exit-code": {
+          "args": [
+            {}
+          ],
+          "about": "Specify exit code when any security issues are found"
+        },
+        "--exit-on-eol": {
+          "args": [
+            {}
+          ],
+          "about": "Exit with the specified code when the OS reaches end of service/life"
+        },
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Format Allowed values: - table - json - template - sarif - cyclonedx - spdx - spdx-json - github - cosign-vuln (default \"table\")"
+        },
+        "--ignore-policy": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Rego file path to evaluate each vulnerability"
+        },
+        "--ignorefile": {
+          "args": [
+            {}
+          ],
+          "about": "Specify .trivyignore file (empty string disables loading) (default \".trivyignore\")"
+        },
+        "--list-all-pkgs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Output all packages in the JSON report regardless of vulnerability (default true)"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output file name"
+        },
+        "--output-plugin-arg": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] output plugin arguments"
+        },
+        "--report": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a report format for the output (allowed values: all,summary) (default \"all\")"
+        },
+        "--severity, -s": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Severities of security issues to be displayed Allowed values: - UNKNOWN - LOW - MEDIUM - HIGH - CRITICAL (default…"
+        },
+        "--show-suppressed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "[EXPERIMENTAL] show suppressed vulnerabilities"
+        },
+        "--table-mode": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])"
+        },
+        "--template, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Output template (file path must have .tpl extension)"
+        }
+      }
+    },
+    "help": {
+      "about": "Shows a list of commands or help for one command"
+    },
+    "registry": {
+      "about": "Manage registry authentication",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for registry"
+        }
+      },
+      "commands": {
+        "login": {
+          "about": "Log in to a registry",
+          "args": [
+            {
+              "name": "SERVER"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for login"
+            },
+            "--password": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Password"
+            },
+            "--password-stdin": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Password from stdin"
+            },
+            "--username": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Username"
+            }
+          }
+        },
+        "logout": {
+          "about": "Log out of a registry",
+          "args": [
+            {
+              "name": "SERVER"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for logout"
+            }
+          }
+        }
+      }
+    },
+    "server, s": {
+      "about": "Server mode",
+      "options": {
+        "--cache-backend": {
+          "args": [
+            {}
+          ],
+          "about": "[EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default \"fs\")"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Cache TTL when using Redis as cache backend"
+        },
+        "--redis-ca": {
+          "args": [
+            {}
+          ],
+          "about": "Redis CA file location, if using Redis as cache backend"
+        },
+        "--redis-cert": {
+          "args": [
+            {}
+          ],
+          "about": "Redis certificate file location, if using Redis as cache backend"
+        },
+        "--redis-key": {
+          "args": [
+            {}
+          ],
+          "about": "Redis key file location, if using Redis as cache backend"
+        },
+        "--redis-tls": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable Redis TLS with public certificates, if using Redis as cache backend"
+        },
+        "--db-repository": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "OCI repository(ies) to retrieve trivy-db in order of priority (default [mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2])"
+        },
+        "--download-db-only": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Download/update vulnerability database but don't run a scan"
+        },
+        "--no-progress": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress progress bar"
+        },
+        "--skip-db-update": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip updating vulnerability database"
+        },
+        "--enable-modules": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "[EXPERIMENTAL] module names to enable"
+        },
+        "--module-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the directory of the WASM modules to load (default \"~/.trivy/modules\")"
+        },
+        "--listen": {
+          "args": [
+            {}
+          ],
+          "about": "Listen address in server mode (default \"localhost:4954\")"
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "For authentication in client/server mode"
+        },
+        "--token-header": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a header name for token in client/server mode (default \"Trivy-Token\")"
+        },
+        "--password": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Password"
+        },
+        "--password-stdin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Password from stdin"
+        },
+        "--registry-token": {
+          "args": [
+            {}
+          ],
+          "about": "Registry token"
+        },
+        "--username": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Username"
+        }
+      }
+    },
+    "version": {
+      "about": "Print the version",
+      "options": {
+        "--format, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Version format (json)"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for version"
+        }
+      }
+    }
+  }
+}

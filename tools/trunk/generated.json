@@ -1,0 +1,360 @@
+{
+  "name": "trunk",
+  "about": "An all-in-one tool for scalably checking, formatting, and monitoring code",
+  "commands": {
+    "init": {
+      "about": "Setup trunk in this repo",
+      "options": {
+        "--lock": {
+          "about": "Add sha256s to trunk.yaml for additional verification"
+        },
+        "--check-sample": {
+          "about": "Run `trunk check sample` without prompting"
+        },
+        "--nocheck-sample": {
+          "about": "Do not run `trunk check sample` post-init"
+        },
+        "--force": {
+          "about": "Overwrite existing trunk.yaml"
+        }
+      }
+    },
+    "check": {
+      "about": "Universal code checker",
+      "args": [
+        {
+          "name": "paths",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "commands": {
+        "upgrade": {
+          "about": "Upgrade all linters to latest versions",
+          "args": [
+            {
+              "name": "linters",
+              "about": "Linter(s) to upgrade (upgrades all if none specified)",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "download": {
+          "about": "Download all files needed for trunk to work offline",
+          "args": [
+            {
+              "name": "tools",
+              "about": "Tool(s) to download (if omitted, downloads all configured tools)",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "enable": {
+          "about": "Enable linters",
+          "args": [
+            {
+              "name": "linters",
+              "about": "Linter(s) to enable",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "disable": {
+          "about": "Disable linters",
+          "args": [
+            {
+              "name": "linters",
+              "about": "Linter(s) to disable",
+              "many": true,
+              "values": []
+            }
+          ]
+        }
+      },
+      "options": {
+        "-y, --fix": {
+          "about": "Automatically apply all fixes without prompting"
+        },
+        "-a, --all": {
+          "about": "Run on all files instead of only changed files"
+        },
+        "-n, --no-fix": {
+          "about": "Don't automatically apply fixes"
+        },
+        "--include-existing-autofixes": {
+          "about": "Show autofixes for existing issues"
+        },
+        "--force": {
+          "about": "Run on all files, even if ignored"
+        },
+        "--diff": {
+          "about": "Diff printing mode",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "none",
+                "compact",
+                "full"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Filter the set of executed linters and/or the returned codes; use a leading '-' to exclude a linter or code",
+          "args": [
+            {
+              "name": "linter or code",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--exclude": {
+          "about": "Shorthand for an inverse --filter",
+          "args": [
+            {
+              "name": "linter or code",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-j, --jobs": {
+          "about": "Number of concurrent jobs (does not affect background linting)",
+          "args": [
+            {
+              "name": "number",
+              "values": []
+            }
+          ]
+        },
+        "--sample": {
+          "about": "Run each linter on N files (implies --no-fix and --all if no paths are given)",
+          "args": [
+            {
+              "name": "N",
+              "values": []
+            },
+            {
+              "name": "paths",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "--upstream": {
+          "about": "Upstream branch used to compute changed files (autodetected by default)",
+          "args": [
+            {
+              "name": "branch",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "fmt": {
+      "about": "Universal code formatter",
+      "args": [
+        {
+          "name": "paths",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "-a, --all": {
+          "about": "Run on all files instead of only changed files"
+        },
+        "-n, --no-fix": {
+          "about": "Don't automatically apply fixes"
+        },
+        "--include-existing-autofixes": {
+          "about": "Show autofixes for existing issues"
+        },
+        "--force": {
+          "about": "Run on all files, even if ignored"
+        },
+        "--diff": {
+          "about": "Diff printing mode",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "none",
+                "compact",
+                "full"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Filter the set of executed linters and/or the returned codes; use a leading '-' to exclude a linter or code",
+          "args": [
+            {
+              "name": "linter or code",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--exclude": {
+          "about": "Shorthand for an inverse --filter",
+          "args": [
+            {
+              "name": "linter or code",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-j, --jobs": {
+          "about": "Number of concurrent jobs (does not affect background linting)",
+          "args": [
+            {
+              "name": "number",
+              "values": []
+            }
+          ]
+        },
+        "--sample": {
+          "about": "Run each linter on N files (implies --no-fix and --all if no paths are given)",
+          "args": [
+            {
+              "name": "N",
+              "values": []
+            },
+            {
+              "name": "paths",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "--upstream": {
+          "about": "Upstream branch used to compute changed files (autodetected by default)",
+          "args": [
+            {
+              "name": "branch",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Upgrade trunk to the latest release"
+    },
+    "git-hooks": {
+      "about": "Git hooks",
+      "commands": {
+        "install": {
+          "about": "Install trunk git hooks"
+        }
+      }
+    },
+    "cache": {
+      "about": "Cache management",
+      "commands": {
+        "clean": {
+          "about": "Clean the cache",
+          "options": {
+            "--all": {
+              "about": "Delete all files (including results cache)"
+            },
+            "-n, --dry-run": {
+              "about": "Print all directories that would be cleaned out without running deletion"
+            }
+          }
+        }
+      }
+    },
+    "print-config": {
+      "about": "Print the resolved trunk config"
+    },
+    "daemon": {
+      "about": "Daemon management",
+      "commands": {
+        "launch": {
+          "about": "Start the trunk daemon if its not already running"
+        },
+        "shutdown": {
+          "about": "Shutdown the trunk daemon if it is running"
+        },
+        "status": {
+          "about": "Report daemon status"
+        }
+      }
+    }
+  },
+  "options": {
+    "-h, --help": {
+      "about": "Usage information",
+      "inherited": true
+    },
+    "--version": {
+      "about": "The version",
+      "inherited": true
+    },
+    "-m, --monitor": {
+      "about": "Enable the trunk daemon to monitor file changes in your repo",
+      "args": [
+        {
+          "name": "value",
+          "choices": [
+            "true",
+            "false"
+          ],
+          "values": []
+        }
+      ],
+      "inherited": true
+    },
+    "--ci": {
+      "about": "Run in continuous integration mode",
+      "inherited": true
+    },
+    "-o, --output": {
+      "about": "Output format",
+      "args": [
+        {
+          "name": "format",
+          "choices": [
+            "text",
+            "json"
+          ],
+          "values": []
+        }
+      ],
+      "inherited": true
+    },
+    "--no-progress": {
+      "about": "Don't show progress updates",
+      "inherited": true
+    },
+    "--ci-progress": {
+      "about": "Show updates every 30 seconds without clearing terminal screen (implicit with --ci)",
+      "inherited": true
+    },
+    "--action_timeout": {
+      "about": "How long actions (downloads, lint runs, etc.) have to time out, with units (s, ms, etc)",
+      "args": [
+        {
+          "name": "timeout",
+          "values": []
+        }
+      ],
+      "inherited": true
+    },
+    "-v, --verbose": {
+      "about": "Output details about what's happening under the hood",
+      "inherited": true
+    }
+  }
+}

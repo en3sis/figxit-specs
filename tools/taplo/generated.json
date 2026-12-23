@@ -1,0 +1,288 @@
+{
+  "name": "taplo",
+  "checked": "0.10.0",
+  "options": {
+    "--colors": {
+      "args": [
+        {
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "values": []
+        }
+      ],
+      "about": "[default: auto]",
+      "inherited": true
+    },
+    "--verbose": {
+      "about": "Enable a verbose logging format",
+      "inherited": true
+    },
+    "--log-spans": {
+      "about": "Enable logging spans",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Print help (see more with '--help')",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
+  "commands": {
+    "lint, check, validate": {
+      "about": "Lint TOML documents",
+      "args": [
+        {
+          "name": "FILES",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--config, -c": {
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ],
+          "about": "Path to the Taplo configuration file [env: TAPLO_CONFIG=]"
+        },
+        "--cache-path": {
+          "args": [
+            {
+              "name": "CACHE_PATH"
+            }
+          ],
+          "about": "Set a cache path"
+        },
+        "--no-auto-config": {
+          "about": "Do not search for a configuration file"
+        },
+        "--schema": {
+          "args": [
+            {
+              "name": "SCHEMA"
+            }
+          ],
+          "about": "URL to the schema to be used for validation"
+        },
+        "--schema-catalog": {
+          "args": [
+            {
+              "name": "SCHEMA_CATALOG"
+            }
+          ],
+          "about": "URL to a schema catalog (index) that is compatible with Schema Store or Taplo catalogs"
+        },
+        "--default-schema-catalogs": {
+          "about": "Use the default online catalogs for schemas"
+        },
+        "--no-schema": {
+          "about": "Disable all schema validations"
+        }
+      }
+    },
+    "format, fmt": {
+      "about": "Format TOML documents",
+      "args": [
+        {
+          "name": "FILES",
+          "optional": true,
+          "many": true,
+          "about": "Paths or glob patterns to TOML documents"
+        }
+      ],
+      "options": {
+        "--config, -c": {
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ],
+          "about": "Path to the Taplo configuration file [env: TAPLO_CONFIG=]"
+        },
+        "--cache-path": {
+          "args": [
+            {
+              "name": "CACHE_PATH"
+            }
+          ],
+          "about": "Set a cache path"
+        },
+        "--no-auto-config": {
+          "about": "Do not search for a configuration file"
+        },
+        "--option, -o": {
+          "args": [
+            {
+              "name": "OPTIONS",
+              "choices": [
+                "indent_tables=true",
+                "indent_tables=false"
+              ],
+              "values": []
+            }
+          ],
+          "about": "A formatter option given as a \"key=value\", can be set multiple times"
+        },
+        "--force, -f": {
+          "about": "Ignore syntax errors and force formatting",
+          "args": [
+            {
+              "name": "FILES ...",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "--check": {
+          "about": "Dry-run and report any files that are not correctly formatted",
+          "args": [
+            {
+              "name": "CACHE_PATH",
+              "optional": true
+            }
+          ]
+        },
+        "--diff": {
+          "about": "Print the differences in patch formatting to `stdout`"
+        },
+        "--stdin-filepath": {
+          "args": [
+            {
+              "name": "STDIN_FILEPATH"
+            }
+          ],
+          "about": "A path to the file that the Taplo CLI will treat like stdin"
+        }
+      }
+    },
+    "lsp": {
+      "about": "Language server operations",
+      "options": {
+        "--config, -c": {
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ],
+          "about": "Path to the Taplo configuration file [env: TAPLO_CONFIG=]"
+        },
+        "--cache-path": {
+          "args": [
+            {
+              "name": "CACHE_PATH"
+            }
+          ],
+          "about": "Set a cache path"
+        },
+        "--no-auto-config": {
+          "about": "Do not search for a configuration file"
+        }
+      },
+      "commands": {
+        "tcp": {
+          "about": "Run the language server and listen on a TCP address",
+          "options": {
+            "--address": {
+              "args": [
+                {
+                  "name": "ADDRESS"
+                }
+              ],
+              "about": "The address to listen on [default: 0.0.0.0:9181]"
+            }
+          }
+        },
+        "stdio": {
+          "about": "Run the language server over the standard input and output"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "config, cfg": {
+      "about": "Operations with the Taplo config file",
+      "commands": {
+        "default": {
+          "about": "Print the default `.taplo.toml` configuration file"
+        },
+        "schema": {
+          "about": "Print the JSON schema of the `.taplo.toml` configuration file"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "get": {
+      "about": "Extract a value from the given TOML document",
+      "args": [
+        {
+          "name": "PATTERN",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--output-format, -o": {
+          "args": [
+            {
+              "choices": [
+                "value",
+                "json",
+                "toml"
+              ],
+              "name": "OUTPUT_FORMAT",
+              "values": []
+            }
+          ],
+          "about": "The format specifying how the output is printed [default: value]"
+        },
+        "--strip-newline, -s": {
+          "about": "Strip the trailing newline from the output"
+        },
+        "--file-path, -f": {
+          "args": [
+            {
+              "name": "FILE_PATH"
+            }
+          ],
+          "about": "Path to the TOML document, if omitted the standard input will be used"
+        },
+        "--separator": {
+          "args": [
+            {
+              "name": "SEPARATOR"
+            }
+          ],
+          "about": "A string that separates array values when printing to stdout"
+        }
+      }
+    },
+    "toml-test": {
+      "about": "Start a decoder for `toml-test` (https://github.com/BurntSushi/toml-test)"
+    },
+    "completions": {
+      "about": "Generate completions for Taplo CLI",
+      "args": [
+        {
+          "name": "SHELL"
+        }
+      ]
+    },
+    "help": {
+      "about": "Print help information for taplo"
+    }
+  },
+  "about": "Tool for validation, formatting, and querying TOML documents with a jq-like fashion"
+}

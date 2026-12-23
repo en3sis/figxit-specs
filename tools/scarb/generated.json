@@ -1,0 +1,956 @@
+{
+  "name": "scarb",
+  "checked": "2.22.0",
+  "about": "Software Mansion <contact@swmansion.com>",
+  "options": {
+    "--verbose, -v": {
+      "repeat": true,
+      "about": "Increase logging verbosity",
+      "inherited": true
+    },
+    "--quiet, -q": {
+      "repeat": true,
+      "about": "Decrease logging verbosity",
+      "inherited": true
+    },
+    "--no-warnings": {
+      "about": "Decrease logging verbosity, hiding warnings but still showing errors",
+      "inherited": true
+    },
+    "--verbosity": {
+      "args": [
+        {
+          "choices": [
+            "quiet",
+            "no-warnings",
+            "normal",
+            "verbose"
+          ]
+        }
+      ],
+      "about": "Set UI verbosity level by name",
+      "inherited": true
+    },
+    "--json": {
+      "about": "Print machine-readable output in NDJSON format [env: SCARB_OUTPUT_JSON=]"
+    },
+    "--no-proc-macros": {
+      "about": "Do not load any procedural macros [env: SCARB_NO_PROC_MACROS=]"
+    },
+    "--no-prebuilt-proc-macros": {
+      "about": "Do not load any prebuilt procedural macros [env: SCARB_NO_PREBUILT_PROC_MACROS=]"
+    },
+    "--profile, -P": {
+      "args": [
+        {
+          "name": "PROFILE"
+        }
+      ],
+      "about": "Specify the profile to use by name [env: SCARB_PROFILE=]"
+    },
+    "--help, -h": {
+      "about": "Print help (see more with '--help')",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
+  "commands": {
+    "add": {
+      "about": "Add dependencies to a Scarb.toml manifest file",
+      "args": [
+        {
+          "name": "DEP_ID",
+          "optional": true,
+          "many": true,
+          "about": "Reference to a package to add as a dependency",
+          "values": []
+        }
+      ],
+      "options": {
+        "--dry-run": {
+          "about": "Do not actually write the manifest"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [default: *]"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "PATH",
+              "values": []
+            }
+          ],
+          "about": "Filesystem path to local package to add"
+        },
+        "--git": {
+          "args": [
+            {
+              "name": "URI",
+              "values": []
+            }
+          ],
+          "about": "Git repository location"
+        },
+        "--branch": {
+          "args": [
+            {
+              "name": "BRANCH",
+              "values": []
+            }
+          ],
+          "about": "Git branch to download the package from"
+        },
+        "--tag": {
+          "args": [
+            {
+              "name": "TAG",
+              "values": []
+            }
+          ],
+          "about": "Git tag to download the package from"
+        },
+        "--rev": {
+          "args": [
+            {
+              "name": "REV",
+              "values": []
+            }
+          ],
+          "about": "Git reference to download the package from"
+        },
+        "--dev": {
+          "about": "Add as development dependency"
+        }
+      }
+    },
+    "remove": {
+      "about": "Remove dependencies from a manifest file",
+      "args": [
+        {
+          "name": "DEP_ID",
+          "many": true,
+          "about": "Dependencies to be removed",
+          "values": []
+        }
+      ],
+      "options": {
+        "--dry-run": {
+          "about": "Do not actually write the manifest"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [default: *]"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--dev": {
+          "about": "Remove as development dependency"
+        }
+      }
+    },
+    "list": {
+      "about": "Fetch and list available versions of a package from the registry",
+      "args": [
+        {
+          "name": "PACKAGE_NAME"
+        }
+      ],
+      "options": {
+        "--index": {
+          "args": [
+            {
+              "name": "URL"
+            }
+          ],
+          "about": "Registry index URL to query package versions from"
+        },
+        "--all": {
+          "about": "Show all available versions"
+        },
+        "--limit": {
+          "args": [
+            {
+              "name": "LIMIT"
+            }
+          ],
+          "about": "Limit the number of results [default: 10]"
+        }
+      }
+    },
+    "build": {
+      "about": "Compile current project",
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [default: *]"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--test, -t": {
+          "about": "Build tests"
+        },
+        "--target-names": {
+          "args": [
+            {
+              "name": "TARGET_NAMES"
+            }
+          ],
+          "about": "Comma separated list of target names to compile [env: SCARB_TARGET_NAMES=]"
+        },
+        "--target-kinds": {
+          "args": [
+            {
+              "name": "TARGET_KINDS"
+            }
+          ],
+          "about": "Comma separated list of target kinds to compile [env: SCARB_TARGET_KINDS=]"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        }
+      }
+    },
+    "expand": {
+      "about": "Expand macros",
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        },
+        "--target-kind": {
+          "args": [
+            {
+              "name": "TARGET_KIND"
+            }
+          ],
+          "about": "Specify the target to expand by target kind"
+        },
+        "--target-name": {
+          "args": [
+            {
+              "name": "TARGET_NAME"
+            }
+          ],
+          "about": "Specify the target to expand by target name"
+        },
+        "--ugly": {
+          "about": "Do not attempt formatting"
+        },
+        "--emit, -e": {
+          "args": [
+            {
+              "name": "EMIT"
+            }
+          ],
+          "about": "Emit the expanded file to stdout"
+        }
+      }
+    },
+    "cache": {
+      "about": "Manipulate packages cache",
+      "commands": {
+        "clean": {
+          "about": "Remove all cached dependencies"
+        },
+        "path": {
+          "about": "Print the path of the cache directory"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "check": {
+      "about": "Analyze the current package and report errors, but don't build Sierra files",
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--test, -t": {
+          "about": "Build tests"
+        },
+        "--target-names": {
+          "args": [
+            {
+              "name": "TARGET_NAMES"
+            }
+          ],
+          "about": "Comma separated list of target names to compile [env: SCARB_TARGET_NAMES=]"
+        },
+        "--target-kinds": {
+          "args": [
+            {
+              "name": "TARGET_KINDS"
+            }
+          ],
+          "about": "Comma separated list of target kinds to compile [env: SCARB_TARGET_KINDS=]"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        }
+      }
+    },
+    "clean": {
+      "about": "Remove generated artifacts"
+    },
+    "completions": {
+      "about": "Generate shell completions for Scarb",
+      "args": [
+        {
+          "name": "SHELL",
+          "optional": true,
+          "choices": [
+            "bash",
+            "elvish",
+            "fish",
+            "powershell",
+            "zsh"
+          ]
+        }
+      ],
+      "options": {
+        "--version, -V": {
+          "about": "Print version"
+        }
+      }
+    },
+    "commands": {
+      "about": "List installed commands"
+    },
+    "fetch": {
+      "about": "Fetch dependencies of packages from the network"
+    },
+    "fmt": {
+      "about": "Format project files",
+      "args": [
+        {
+          "name": "SCARB_ACTION_PATH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--check, -c": {
+          "about": "Only check if files are formatted, do not write the changes to disk"
+        },
+        "--emit, -e": {
+          "args": [
+            {
+              "name": "EMIT"
+            }
+          ],
+          "about": "Emit the formatted file to stdout"
+        },
+        "--no-color": {
+          "about": "Do not color output [env: SCARB_FMT_NO_COLOR=]"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [default: *]"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        }
+      }
+    },
+    "init": {
+      "about": "Create a new Scarb package in the existing directory",
+      "options": {
+        "--name": {
+          "args": [
+            {
+              "name": "NAME",
+              "about": "Name for the resulting package",
+              "values": []
+            }
+          ],
+          "about": "Set the resulting package name, defaults to the directory name"
+        },
+        "--no-vcs": {
+          "about": "Do not initialize a new Git repository [env: SCARB_INIT_NO_VCS=]"
+        },
+        "--test-runner": {
+          "args": [
+            {
+              "choices": [
+                "starknet-foundry",
+                "none"
+              ]
+            }
+          ],
+          "about": "Test runner to use"
+        }
+      }
+    },
+    "manifest-path": {
+      "about": "Print a path to the current Scarb.toml file to standard output"
+    },
+    "metadata": {
+      "about": "Output the resolved dependencies of a package, the concrete versions used, including overrides, in machine-readable format",
+      "args": [
+        {
+          "name": "VERSION"
+        }
+      ],
+      "options": {
+        "--format-version": {
+          "args": [
+            {
+              "name": "VERSION",
+              "values": []
+            }
+          ],
+          "about": "Format version"
+        },
+        "--no-deps": {
+          "about": "Output information only about the workspace members and don't fetch dependencies"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        }
+      }
+    },
+    "new": {
+      "about": "Create a new Scarb package at PATH",
+      "args": [
+        {
+          "name": "PATH",
+          "about": "Path where the new Scarb package should be created",
+          "values": []
+        }
+      ],
+      "options": {
+        "--name": {
+          "args": [
+            {
+              "name": "NAME",
+              "about": "Name for the resulting package",
+              "values": []
+            }
+          ],
+          "about": "Set the resulting package name, defaults to the directory name"
+        },
+        "--no-vcs": {
+          "about": "Do not initialize a new Git repository [env: SCARB_INIT_NO_VCS=]"
+        },
+        "--test-runner": {
+          "args": [
+            {
+              "choices": [
+                "starknet-foundry",
+                "none"
+              ]
+            }
+          ],
+          "about": "Test runner to use"
+        }
+      }
+    },
+    "tree": {
+      "about": "Display a tree visualisation of a dependency graph",
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--prune": {
+          "args": [
+            {
+              "name": "PRUNE"
+            }
+          ],
+          "about": "Prune the given package(s) from the display of the dependency tree"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "DEPTH"
+            }
+          ],
+          "about": "Maximum display depth of the dependency tree"
+        },
+        "--no-dedupe": {
+          "about": "Do not de-duplicate repeated dependencies"
+        },
+        "--core": {
+          "about": "Include the `core` package in the dependency tree"
+        }
+      }
+    },
+    "package": {
+      "about": "Assemble the local package into a distributable tarball",
+      "options": {
+        "--list, -l": {
+          "about": "Print files included in a package without making one"
+        },
+        "--no-metadata": {
+          "about": "Ignore warnings about a lack of human-usable metadata"
+        },
+        "--allow-dirty": {
+          "about": "Allow working directories with uncommitted VCS changes to be packaged [env: SCARB_PACKAGE_ALLOW_DIRTY=]"
+        },
+        "--no-verify": {
+          "about": "Do not verify the contents by building them [env: SCARB_PACKAGE_NO_VERIFY=]"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        }
+      }
+    },
+    "proc-macro-server": {
+      "about": "Start the proc macro server"
+    },
+    "publish": {
+      "about": "Upload a package to the registry",
+      "options": {
+        "--index": {
+          "args": [
+            {
+              "name": "URL"
+            }
+          ],
+          "about": "Registry index URL to upload the package to"
+        },
+        "--allow-dirty": {
+          "about": "Allow working directories with uncommitted VCS changes to be packaged [env: SCARB_PACKAGE_ALLOW_DIRTY=]"
+        },
+        "--no-verify": {
+          "about": "Do not verify the contents by building them [env: SCARB_PACKAGE_NO_VERIFY=]"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        },
+        "--no-docs": {
+          "about": "Do not generate and upload documentation [env: SCARB_PUBLISH_NO_DOCS=]"
+        }
+      }
+    },
+    "publish-docs": {
+      "about": "Upload a package's documentation to the registry",
+      "options": {
+        "--index": {
+          "args": [
+            {
+              "name": "URL"
+            }
+          ],
+          "about": "Registry index URL to upload the package to"
+        },
+        "--force": {
+          "about": "Force publish docs if there is already uploaded docs for the same version [env: SCARB_PUBLISH_DOCS_FORCE=]"
+        },
+        "--allow-dirty": {
+          "about": "Allow working directories with uncommitted VCS changes to be packaged [env: SCARB_PUBLISH_DOCS_ALLOW_DIRTY=]"
+        },
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        }
+      }
+    },
+    "lint": {
+      "about": "Checks a package to catch common mistakes and improve your Cairo code",
+      "args": [
+        {
+          "name": "SCARB_ACTION_PATH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--target-names": {
+          "args": [
+            {
+              "name": "TARGET_NAMES"
+            }
+          ],
+          "about": "Comma separated list of target names to compile [env: SCARB_TARGET_NAMES=]"
+        },
+        "--test, -t": {
+          "about": "Should lint the tests"
+        },
+        "--fix, -f": {
+          "about": "Should fix the lint when it can"
+        },
+        "--ignore-cairo-version": {
+          "about": "Do not error on `cairo-version` mismatch [env: SCARB_IGNORE_CAIRO_VERSION=]"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        },
+        "--deny-warnings, -d": {
+          "about": "Should fail on any warning [env: SCARB_LINT_DENY_WARNINGS=]"
+        }
+      }
+    },
+    "run": {
+      "about": "Run arbitrary package scripts",
+      "args": [
+        {
+          "name": "SCRIPT",
+          "optional": true,
+          "about": "The name of the script from manifest file to execute",
+          "values": []
+        },
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true,
+          "about": "Arguments to pass to executed script",
+          "values": []
+        }
+      ],
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [default: *]"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--workspace-root": {
+          "about": "Run the script in workspace root only"
+        }
+      }
+    },
+    "test": {
+      "about": "Execute all unit and integration tests of a local package",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--package, -p": {
+          "args": [
+            {
+              "name": "SPEC",
+              "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [default: *]"
+            }
+          ],
+          "about": "Packages to run this command on, can be a concrete package name (`foobar`) or a prefix glob (`foo*`) [env: SCARB_PACKAGES_FILTER=] [default:…"
+        },
+        "--workspace, -w": {
+          "about": "Run for all packages in the workspace"
+        },
+        "--exclude": {
+          "args": [
+            {
+              "name": "SPEC"
+            }
+          ],
+          "about": "Exclude packages from the command"
+        },
+        "--features, -F": {
+          "args": [
+            {
+              "name": "FEATURES"
+            }
+          ],
+          "about": "Comma separated list of features to activate [env: SCARB_FEATURES=]"
+        },
+        "--all-features": {
+          "about": "Activate all available features [env: SCARB_ALL_FEATURES=]"
+        },
+        "--no-default-features": {
+          "about": "Do not activate the `default` feature [env: SCARB_NO_DEFAULT_FEATURES=]"
+        }
+      }
+    },
+    "update": {
+      "about": "Update dependencies"
+    },
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
+    }
+  }
+}

@@ -1,0 +1,2364 @@
+{
+  "name": "kafkactl",
+  "checked": "5.22.0",
+  "about": "A command-line interface the simplifies interaction with Kafka",
+  "options": {
+    "--clear-keyring": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Clear stored credentials from keyring and re-prompt",
+      "inherited": true
+    },
+    "--config-file, -C": {
+      "args": [
+        {
+          "name": "config-file"
+        }
+      ],
+      "about": "Config file",
+      "inherited": true
+    },
+    "--context": {
+      "args": [
+        {}
+      ],
+      "about": "The name of the context to use",
+      "inherited": true
+    },
+    "--help, -h": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Help for kafkactl"
+    },
+    "--verbose, -V": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Verbose output",
+      "inherited": true
+    }
+  },
+  "commands": {
+    "alter, edit": {
+      "about": "Alter topics, partitions, brokers, users",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for alter"
+        }
+      },
+      "commands": {
+        "broker": {
+          "about": "Alter a broker",
+          "args": [
+            {
+              "name": "BROKER"
+            }
+          ],
+          "options": {
+            "--config, -c": {
+              "args": [
+                {
+                  "name": "key=value"
+                }
+              ],
+              "about": "Configs in format key=value"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for broker"
+            },
+            "--validate-only, -v": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Validate only"
+            }
+          }
+        },
+        "partition": {
+          "about": "Alter a partition",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "PARTITION"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for partition"
+            },
+            "--replicas, -r": {
+              "args": [
+                {
+                  "name": "int32Slice",
+                  "values": []
+                }
+              ],
+              "about": "Set replicas for a partition"
+            },
+            "--validate-only, -v": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Validate only"
+            }
+          }
+        },
+        "topic": {
+          "about": "Alter a topic",
+          "args": [
+            {
+              "name": "TOPIC"
+            }
+          ],
+          "options": {
+            "--config, -c": {
+              "args": [
+                {
+                  "name": "key=value",
+                  "values": []
+                }
+              ],
+              "about": "Configs in format key=value"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for topic"
+            },
+            "--partitions, -p": {
+              "args": [
+                {
+                  "name": "partitions",
+                  "values": []
+                }
+              ],
+              "about": "Number of partitions"
+            },
+            "--replication-factor, -r": {
+              "args": [
+                {
+                  "name": "replication-factor",
+                  "values": []
+                }
+              ],
+              "about": "Replication factor"
+            },
+            "--validate-only, -v": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Validate only"
+            }
+          }
+        },
+        "user": {
+          "about": "Alter a SCRAM user",
+          "args": [
+            {
+              "name": "USERNAME"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for user"
+            },
+            "--iterations, -i": {
+              "args": [
+                {}
+              ],
+              "about": "SCRAM iterations (default 4096)"
+            },
+            "--mechanism, -m": {
+              "args": [
+                {}
+              ],
+              "about": "SCRAM mechanism (SCRAM-SHA-256, SCRAM-SHA-512) (default \"SCRAM-SHA-256\")"
+            },
+            "--password, -p": {
+              "args": [
+                {}
+              ],
+              "about": "New user password"
+            },
+            "--salt, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Custom salt (base64 encoded, generated if not provided)"
+            }
+          }
+        }
+      }
+    },
+    "attach": {
+      "about": "Run kafkactl pod in kubernetes and attach to it",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for attach"
+        }
+      }
+    },
+    "clone": {
+      "about": "Clone topics, consumerGroups",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for clone"
+        }
+      },
+      "commands": {
+        "topic": {
+          "about": "Clone existing topic (number of partitions, replication factor, config entries) to new one",
+          "args": [
+            {
+              "name": "SOURCE_TOPIC"
+            },
+            {
+              "name": "TARGET_TOPIC"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for topic"
+            }
+          }
+        },
+        "consumer-group, cg": {
+          "about": "clone existing consumerGroup with all offsets",
+          "args": [
+            {
+              "name": "SOURCE_GROUP"
+            },
+            {
+              "name": "TARGET_GROUP"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for consumer-group"
+            }
+          }
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate shell auto-completion file",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for completion",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "bash": {},
+        "zsh": {},
+        "fish": {},
+        "powershell": {}
+      }
+    },
+    "config": {
+      "about": "Show and edit configurations",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for config"
+        }
+      },
+      "commands": {
+        "get-contexts, getContexts": {
+          "about": "List configured contexts",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for get-contexts"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            }
+          }
+        },
+        "use-context, useContext": {
+          "about": "Switch active context",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for use-context"
+            }
+          }
+        },
+        "view": {
+          "about": "Show current config",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for view"
+            }
+          }
+        },
+        "current-context, currentContext": {
+          "about": "show current context",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for current-context"
+            }
+          }
+        }
+      }
+    },
+    "consume": {
+      "about": "Consume messages from a topic",
+      "args": [
+        {
+          "name": "TOPIC"
+        }
+      ],
+      "options": {
+        "--avro-schema-file": {
+          "args": [
+            {}
+          ],
+          "about": "Static avro schema (local path, file:// or http(s) url) used to decode the message value, bypassing the schema registry"
+        },
+        "--avro-schema-header": {
+          "args": [
+            {}
+          ],
+          "about": "Message header containing the avro schema uri (http(s):// or file://, e.g. ce_dataschema), opt-in, see README"
+        },
+        "--exit, -e": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Stop consuming when latest offset is reached"
+        },
+        "--filter-header": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Filter messages headers with glob pattern"
+        },
+        "--filter-key": {
+          "args": [
+            {}
+          ],
+          "about": "Filter messages keys with glob pattern"
+        },
+        "--filter-value": {
+          "args": [
+            {}
+          ],
+          "about": "Filter messages values with glob pattern"
+        },
+        "--from-beginning, -b": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Set offset for consumer to the oldest offset"
+        },
+        "--from-timestamp": {
+          "args": [
+            {}
+          ],
+          "about": "Consume data from offset of given timestamp"
+        },
+        "--group, -g": {
+          "args": [
+            {
+              "name": "group",
+              "values": []
+            }
+          ],
+          "about": "Consumer group to join"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for consume"
+        },
+        "--ignore-errors": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Continue consuming when a message cannot be deserialized, printing a warning instead of aborting"
+        },
+        "--isolation-level, -i": {
+          "args": [
+            {}
+          ],
+          "about": "IsolationLevel to use"
+        },
+        "--key-encoding": {
+          "args": [
+            {
+              "name": "key-encoding",
+              "values": []
+            }
+          ],
+          "about": "Key encoding (auto-detected by default)"
+        },
+        "--key-proto-type": {
+          "args": [
+            {
+              "name": "key-proto-type",
+              "values": []
+            }
+          ],
+          "about": "Key protobuf message type"
+        },
+        "--max-messages": {
+          "args": [
+            {
+              "name": "max-messages",
+              "values": []
+            }
+          ],
+          "about": "Stop consuming after n messages have been read (default -1)"
+        },
+        "--offset": {
+          "about": "Partition=offset (for partitions not specified, other parameters apply) offsets in format partition=offset (for partitions not specified,…",
+          "args": [
+            {
+              "name": "offset",
+              "values": []
+            }
+          ]
+        },
+        "--output, -o": {
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ],
+          "about": "Output format"
+        },
+        "--partitions, -p": {
+          "args": [
+            {
+              "name": "ints",
+              "values": []
+            }
+          ],
+          "about": "Partitions to consume"
+        },
+        "--print-all": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print all messages details"
+        },
+        "--print-headers": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print message headers"
+        },
+        "--print-keys, -k": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print message keys"
+        },
+        "--print-partitions": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print message partitions"
+        },
+        "--print-schema, -a": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print details about schema used for decoding"
+        },
+        "--print-timestamps, -t": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print message timestamps"
+        },
+        "--proto-file": {
+          "args": [
+            {
+              "name": "proto-file"
+            }
+          ],
+          "repeat": true,
+          "about": "Additional protobuf description file for searching message description"
+        },
+        "--proto-import-path": {
+          "args": [
+            {
+              "name": "proto-import-path"
+            }
+          ],
+          "repeat": true,
+          "about": "Additional path to search files listed in proto 'import' directive"
+        },
+        "--proto-marshal-option": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Json marshall options to use for protobuf"
+        },
+        "--protoset-file": {
+          "args": [
+            {
+              "name": "protoset-file"
+            }
+          ],
+          "repeat": true,
+          "about": "Additional compiled protobuf description file for searching message description"
+        },
+        "--separator, -s": {
+          "args": [
+            {
+              "name": "separator",
+              "values": []
+            }
+          ],
+          "about": "Separator to split key and value (default \"#\")"
+        },
+        "--tail": {
+          "args": [
+            {
+              "name": "tail",
+              "values": []
+            }
+          ],
+          "about": "Show only the last n messages on the topic (default -1)"
+        },
+        "--to-timestamp": {
+          "args": [
+            {}
+          ],
+          "about": "Consume data till offset of given timestamp"
+        },
+        "--value-encoding": {
+          "args": [
+            {
+              "name": "value-encoding",
+              "values": []
+            }
+          ],
+          "about": "Value encoding (auto-detected by default)"
+        },
+        "--value-proto-type": {
+          "args": [
+            {
+              "name": "value-proto-type",
+              "values": []
+            }
+          ],
+          "about": "Value protobuf message type"
+        }
+      }
+    },
+    "create": {
+      "about": "Create topics, consumerGroups, acls, users",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for create"
+        }
+      },
+      "commands": {
+        "consumer-group, cg": {
+          "about": "Create a consumerGroup",
+          "args": [
+            {
+              "name": "GROUP"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for consumer-group"
+            },
+            "--newest": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Set the offset to newest offset (for all partitions or the specified partition)"
+            },
+            "--offset": {
+              "args": [
+                {
+                  "name": "offset",
+                  "values": []
+                }
+              ],
+              "about": "Set offset to this value"
+            },
+            "--oldest": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Set the offset to oldest offset (for all partitions or the specified partition)"
+            },
+            "--partition, -p": {
+              "args": [
+                {
+                  "name": "partition",
+                  "values": []
+                }
+              ],
+              "about": "Partition to create group for"
+            },
+            "--topic, -t": {
+              "args": [
+                {
+                  "name": "topic",
+                  "values": []
+                }
+              ],
+              "repeat": true,
+              "about": "One or more topics to create group for"
+            }
+          }
+        },
+        "topic": {
+          "about": "Create a topic",
+          "args": [
+            {
+              "name": "TOPIC"
+            }
+          ],
+          "options": {
+            "--config, -c": {
+              "args": [
+                {
+                  "name": "key=value",
+                  "values": []
+                }
+              ],
+              "about": "Configs in format key=value"
+            },
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "about": "File with topic description"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for topic"
+            },
+            "--partitions, -p": {
+              "args": [
+                {
+                  "name": "partitions",
+                  "values": []
+                }
+              ],
+              "about": "Number of partitions (default 1)"
+            },
+            "--replication-factor, -r": {
+              "args": [
+                {
+                  "name": "replication-factor",
+                  "values": []
+                }
+              ],
+              "about": "Replication factor (default -1)"
+            },
+            "--validate-only, -v": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Validate only"
+            }
+          }
+        },
+        "user": {
+          "about": "Create a SCRAM user",
+          "args": [
+            {
+              "name": "USERNAME"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for user"
+            },
+            "--iterations, -i": {
+              "args": [
+                {}
+              ],
+              "about": "SCRAM iterations (default 4096)"
+            },
+            "--mechanism, -m": {
+              "args": [
+                {}
+              ],
+              "about": "SCRAM mechanism (SCRAM-SHA-256, SCRAM-SHA-512) (default \"SCRAM-SHA-256\")"
+            },
+            "--password, -p": {
+              "args": [
+                {}
+              ],
+              "about": "User password"
+            },
+            "--salt, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Custom salt (base64 encoded, generated if not provided)"
+            }
+          }
+        },
+        "access-control-list, acl": {
+          "about": "create an acl",
+          "options": {
+            "--allow, -a": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Acl of permissionType 'allow' (choose this or 'deny')"
+            },
+            "--cluster, -c": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Create acl for the cluster"
+            },
+            "--deny, -d": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Acl of permissionType 'deny' (choose this or 'allow')"
+            },
+            "--group, -g": {
+              "args": [
+                {
+                  "name": "group",
+                  "values": []
+                }
+              ],
+              "about": "Create acl for a consumer group"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for access-control-list"
+            },
+            "--host": {
+              "args": [
+                {
+                  "name": "host",
+                  "values": []
+                }
+              ],
+              "repeat": true,
+              "about": "Hosts to allow"
+            },
+            "--operation, -o": {
+              "args": [
+                {
+                  "name": "operation",
+                  "values": []
+                }
+              ],
+              "repeat": true,
+              "about": "Operations of acl"
+            },
+            "--pattern": {
+              "args": [
+                {
+                  "name": "pattern",
+                  "values": []
+                }
+              ],
+              "about": "Pattern type"
+            },
+            "--principal, -p": {
+              "args": [
+                {
+                  "name": "principal",
+                  "values": []
+                }
+              ],
+              "about": "Principal to be authenticated"
+            },
+            "--topic, -t": {
+              "args": [
+                {
+                  "name": "topic",
+                  "values": []
+                }
+              ],
+              "about": "Create acl for a topic"
+            },
+            "--validate-only, -v": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Validate only"
+            }
+          }
+        }
+      }
+    },
+    "delete": {
+      "about": "Delete topics, consumerGroups, consumer-group-offset, acls, records, users",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for delete"
+        }
+      },
+      "commands": {
+        "access-control-list, acl": {
+          "about": "Delete an acl",
+          "options": {
+            "--allow, -a": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Acl of permissionType 'allow'"
+            },
+            "--cluster, -c": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Delete acl for the cluster"
+            },
+            "--deny, -d": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Acl of permissionType 'deny'"
+            },
+            "--groups, -g": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Delete acl for a consumer group"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for access-control-list"
+            },
+            "--host": {
+              "args": [
+                {}
+              ],
+              "about": "Host of acl"
+            },
+            "--operation, -o": {
+              "args": [
+                {
+                  "name": "operation",
+                  "values": []
+                }
+              ],
+              "about": "Operation of acl"
+            },
+            "--pattern": {
+              "args": [
+                {
+                  "name": "pattern",
+                  "values": []
+                }
+              ],
+              "about": "Pattern type"
+            },
+            "--principal, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Principal of acl"
+            },
+            "--resource-name, -r": {
+              "args": [
+                {}
+              ],
+              "about": "Resource name of acl (e.g. topic name)"
+            },
+            "--topics, -t": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Delete acl for a topic"
+            },
+            "--validate-only, -v": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Validate only"
+            }
+          }
+        },
+        "consumer-group, consumer-groups": {
+          "about": "Delete a consumer-group",
+          "args": [
+            {
+              "name": "CONSUMER-GROUP"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for consumer-group"
+            }
+          }
+        },
+        "records": {
+          "about": "Delete a records from a topic",
+          "args": [
+            {
+              "name": "TOPIC"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for records"
+            },
+            "--offset": {
+              "args": [
+                {
+                  "name": "partition=offset"
+                }
+              ],
+              "about": "Offsets in format partition=offset"
+            }
+          }
+        },
+        "topic": {
+          "about": "Delete a topic",
+          "args": [
+            {
+              "name": "TOPIC"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for topic"
+            }
+          }
+        },
+        "user": {
+          "about": "Delete SCRAM user credentials",
+          "args": [
+            {
+              "name": "USERNAME"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for user"
+            },
+            "--mechanism, -m": {
+              "args": [
+                {}
+              ],
+              "about": "SCRAM mechanism to delete (SCRAM-SHA-256, SCRAM-SHA-512) (default \"SCRAM-SHA-256\")"
+            }
+          }
+        },
+        "consumer-group-offset, cgo, offset": {
+          "about": "delete a consumer-group-offset",
+          "args": [
+            {
+              "name": "CONSUMER-GROUP"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for consumer-group-offset"
+            },
+            "--partition, -p": {
+              "args": [
+                {
+                  "name": "partition",
+                  "values": []
+                }
+              ],
+              "about": "Delete offset for this partition"
+            },
+            "--topic, -t": {
+              "args": [
+                {
+                  "name": "topic",
+                  "values": []
+                }
+              ],
+              "about": "Delete offset for this topic"
+            }
+          }
+        }
+      }
+    },
+    "describe": {
+      "about": "Describe topics, consumerGroups, brokers, users",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for describe"
+        }
+      },
+      "commands": {
+        "broker": {
+          "about": "Describe a broker",
+          "args": [
+            {
+              "name": "ID"
+            }
+          ],
+          "options": {
+            "--all-configs, -a": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print all configs including defaults"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for broker"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            }
+          }
+        },
+        "topic": {
+          "about": "Describe a topic",
+          "args": [
+            {
+              "name": "TOPIC"
+            }
+          ],
+          "options": {
+            "--all-configs, -a": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print all configs including defaults"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for topic"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            },
+            "--skip-empty, -s": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Show only partitions that have a messages"
+            }
+          }
+        },
+        "user": {
+          "about": "Describe a SCRAM user",
+          "args": [
+            {
+              "name": "USERNAME"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for user"
+            },
+            "--output, -o": {
+              "args": [
+                {}
+              ],
+              "about": "Output format"
+            }
+          }
+        },
+        "consumer-group, cg": {
+          "about": "describe a consumerGroup",
+          "args": [
+            {
+              "name": "GROUP"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for consumer-group"
+            },
+            "--only-with-lag, -l": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Show only partitions that have a lag"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            },
+            "--print-members, -m": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print group members (default true)"
+            },
+            "--print-topics, -T": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print topic details (default true)"
+            },
+            "--topic, -t": {
+              "args": [
+                {
+                  "name": "topic",
+                  "values": []
+                }
+              ],
+              "about": "Show group details for given topic only"
+            }
+          }
+        }
+      }
+    },
+    "get, list": {
+      "about": "Get info about topics, consumerGroups, acls, brokers, users",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for get"
+        }
+      },
+      "commands": {
+        "brokers": {
+          "about": "List brokers",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for brokers"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            }
+          }
+        },
+        "consumer-groups, cg": {
+          "about": "List available consumerGroups",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for consumer-groups"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            },
+            "--topic, -t": {
+              "args": [
+                {
+                  "name": "topic",
+                  "values": []
+                }
+              ],
+              "about": "Show groups for given topic only"
+            }
+          }
+        },
+        "topics": {
+          "about": "List available topics",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for topics"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            }
+          }
+        },
+        "users, user": {
+          "about": "Get SCRAM users",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for users"
+            },
+            "--output, -o": {
+              "args": [
+                {}
+              ],
+              "about": "Output format"
+            }
+          }
+        },
+        "access-control-list, acl": {
+          "about": "list available acls",
+          "options": {
+            "--allow, -a": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Acl of permissionType 'allow'"
+            },
+            "--cluster, -c": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "List acl for the cluster"
+            },
+            "--deny, -d": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Acl of permissionType 'deny'"
+            },
+            "--groups, -g": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "List acl for consumer groups"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for access-control-list"
+            },
+            "--host": {
+              "args": [
+                {}
+              ],
+              "about": "Host of acl"
+            },
+            "--operation": {
+              "args": [
+                {
+                  "name": "operation",
+                  "values": []
+                }
+              ],
+              "about": "Operation of acl (default \"any\")"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ],
+              "about": "Output format"
+            },
+            "--pattern": {
+              "args": [
+                {
+                  "name": "pattern",
+                  "values": []
+                }
+              ],
+              "about": "Pattern type"
+            },
+            "--principal, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Principal of acl"
+            },
+            "--resource-name, -r": {
+              "args": [
+                {}
+              ],
+              "about": "Resource name of acl (e.g. topic name)"
+            },
+            "--topics, -t": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "List acl for topics"
+            }
+          }
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command",
+      "commands": {
+        "alter, edit": {
+          "about": "Alter topics, partitions",
+          "commands": {
+            "partition": {
+              "about": "Alter a partition"
+            },
+            "topic": {
+              "about": "Alter a topic"
+            }
+          }
+        },
+        "attach": {
+          "about": "Run kafkactl pod in kubernetes and attach to it"
+        },
+        "clone": {
+          "about": "Clone topics, consumerGroups",
+          "commands": {
+            "consumer-group, cg": {
+              "about": "Clone existing consumerGroup with all offsets"
+            },
+            "topic": {
+              "about": "Clone existing topic (number of partitions, replication factor, config entries) to new one"
+            }
+          }
+        },
+        "completion": {
+          "about": "Generate shell auto-completion file"
+        },
+        "config": {
+          "about": "Show and edit configurations",
+          "commands": {
+            "current-context, currentContext": {
+              "about": "Show current context"
+            },
+            "get-contexts, getContexts": {
+              "about": "List configured contexts"
+            },
+            "use-context, useContext": {
+              "about": "Switch active context"
+            },
+            "view": {
+              "about": "Show contents of config file"
+            }
+          }
+        },
+        "consume": {
+          "about": "Consume messages from a topic"
+        },
+        "create": {
+          "about": "Create topics, consumerGroups, acls",
+          "commands": {
+            "access-control-list, acl": {
+              "about": "Create an acl"
+            },
+            "consumer-group, cg": {
+              "about": "Create a consumerGroup"
+            },
+            "topic": {
+              "about": "Create a topic"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete topics, consumerGroups, consumer-group-offset, acls",
+          "commands": {
+            "access-control-list, acl": {
+              "about": "Delete an acl"
+            },
+            "consumer-groups, consumer-group": {
+              "about": "Delete a consumer-group"
+            },
+            "consumer-group-offset, offset, cgo": {
+              "about": "Delete a consumer-group-offset"
+            },
+            "topic": {
+              "about": "Delete a topic"
+            }
+          }
+        },
+        "describe": {
+          "about": "Describe topics, consumerGroups, brokers",
+          "commands": {
+            "broker": {
+              "about": "Describe a broker"
+            },
+            "consumer-group, cg": {
+              "about": "Describe a consumerGroup"
+            },
+            "topic": {
+              "about": "Describe a topic"
+            }
+          }
+        },
+        "list, get": {
+          "about": "Get info about topics, consumerGroups, acls, brokers",
+          "commands": {
+            "access-control-list, acl": {
+              "about": "List available acls"
+            },
+            "brokers": {
+              "about": "List brokers"
+            },
+            "consumer-groups, cg": {
+              "about": "List available consumerGroups"
+            },
+            "topics": {
+              "about": "List available topics"
+            }
+          }
+        },
+        "produce": {
+          "about": "Produce messages to a topic"
+        },
+        "reset": {
+          "about": "Reset consumerGroupsOffset",
+          "commands": {
+            "consumer-group-offset, offset, cgo": {
+              "about": "Reset a consumer group offset"
+            }
+          }
+        },
+        "version": {
+          "about": "Print the version of kafkactl"
+        }
+      }
+    },
+    "produce": {
+      "about": "Produce messages to a topic",
+      "args": [
+        {
+          "name": "TOPIC"
+        }
+      ],
+      "options": {
+        "--avro-schema-file": {
+          "args": [
+            {}
+          ],
+          "about": "Avro schema (local path, file:// or http(s) url) used to encode the message value, bypassing the schema registry"
+        },
+        "--file, -f": {
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ],
+          "about": "File to read input from"
+        },
+        "--header, -H": {
+          "args": [
+            {
+              "name": "key:value",
+              "values": []
+            }
+          ],
+          "about": "Headers in format key:value"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for produce"
+        },
+        "--input-format": {
+          "args": [
+            {}
+          ],
+          "about": "Input format"
+        },
+        "--key, -k": {
+          "args": [
+            {
+              "name": "key",
+              "values": []
+            }
+          ],
+          "about": "Key to use for all messages"
+        },
+        "--key-encoding": {
+          "args": [
+            {
+              "name": "key-encoding",
+              "values": []
+            }
+          ],
+          "about": "Key encoding (none by default)"
+        },
+        "--key-proto-type": {
+          "args": [
+            {
+              "name": "key-proto-type",
+              "values": []
+            }
+          ],
+          "about": "Key protobuf message type"
+        },
+        "--key-schema-version, -K": {
+          "args": [
+            {
+              "name": "key-schema-version",
+              "values": []
+            }
+          ],
+          "about": "Avro schema version that should be used for key serialization (default is latest) (default -1)"
+        },
+        "--lineSeparator, -L": {
+          "args": [
+            {
+              "name": "lineSeparator",
+              "values": []
+            }
+          ],
+          "about": "Separator to split multiple messages from stdin or file (default \"\\n\")"
+        },
+        "--max-message-bytes": {
+          "args": [
+            {
+              "name": "max-message-bytes",
+              "values": []
+            }
+          ],
+          "about": "The maximum permitted size of a message (defaults to 1000000)"
+        },
+        "--null-value": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Produce a null value (can be used instead of providing a value with --value)"
+        },
+        "--partition, -p": {
+          "args": [
+            {
+              "name": "partition",
+              "values": []
+            }
+          ],
+          "about": "Partition to produce to (default -1)"
+        },
+        "--partitioner, -P": {
+          "args": [
+            {
+              "name": "murmur2",
+              "values": []
+            }
+          ],
+          "about": "The partitioning scheme to use"
+        },
+        "--proto-file": {
+          "args": [
+            {
+              "name": "proto-file"
+            }
+          ],
+          "repeat": true,
+          "about": "Additional protobuf description file for searching message description"
+        },
+        "--proto-import-path": {
+          "args": [
+            {
+              "name": "proto-import-path"
+            }
+          ],
+          "repeat": true,
+          "about": "Additional path to search files listed in proto 'import' directive"
+        },
+        "--protoset-file": {
+          "args": [
+            {
+              "name": "protoset-file"
+            }
+          ],
+          "repeat": true,
+          "about": "Additional compiled protobuf description file for searching message description"
+        },
+        "--rate, -r": {
+          "args": [
+            {
+              "name": "rate",
+              "values": []
+            }
+          ],
+          "about": "Amount of messages per second to produce on the topic (default -1)"
+        },
+        "--required-acks": {
+          "args": [
+            {
+              "name": "NoResponse",
+              "values": []
+            }
+          ],
+          "about": "Required acks"
+        },
+        "--separator, -S": {
+          "args": [
+            {
+              "name": "separator",
+              "values": []
+            }
+          ],
+          "about": "Separator to split key and value from stdin or file"
+        },
+        "--silent, -s": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not write to standard output"
+        },
+        "--value, -v": {
+          "args": [
+            {
+              "name": "value",
+              "values": []
+            }
+          ],
+          "about": "Value to produce"
+        },
+        "--value-encoding": {
+          "args": [
+            {
+              "name": "value-encoding",
+              "values": []
+            }
+          ],
+          "about": "Value encoding (none by default)"
+        },
+        "--value-proto-type": {
+          "args": [
+            {
+              "name": "value-proto-type",
+              "values": []
+            }
+          ],
+          "about": "Value protobuf message type"
+        },
+        "--value-schema-version, -i": {
+          "args": [
+            {
+              "name": "value-schema-version",
+              "values": []
+            }
+          ],
+          "about": "Avro schema version that should be used for value serialization (default is latest) (default -1)"
+        }
+      }
+    },
+    "reset": {
+      "about": "Reset consumerGroupsOffset",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for reset"
+        }
+      }
+    },
+    "version": {
+      "about": "Print the version of kafkactl",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for version"
+        }
+      }
+    }
+  }
+}

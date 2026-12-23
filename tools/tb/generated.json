@@ -1,0 +1,662 @@
+{
+  "name": "tb",
+  "about": "Tinybird CLI",
+  "commands": {
+    "check": {
+      "about": "Check file syntax",
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "options": {
+        "--debug": {
+          "about": "Print internal representation"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "dependencies": {
+      "about": "Print all data sources dependencies",
+      "options": {
+        "--no-deps": {
+          "about": "Print only data sources with no pipes using them"
+        },
+        "--match": {
+          "about": "Retrieve any resource matching the pattern",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--pipe": {
+          "about": "Retrieve any resource used by pipe",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--datasource": {
+          "about": "Retrieve resources depending on this Data Source",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--check-for-partial-replace": {
+          "about": "Retrieve dependant Data Sources that will have their data replaced if a partial replace is executed in the Data Source selected"
+        },
+        "--recursive": {
+          "about": "Calculate recursive dependencies"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "diff": {
+      "about": "Diffs local datafiles to the corresponding remote files in the workspace",
+      "args": [
+        {
+          "name": "path",
+          "many": true
+        }
+      ],
+      "options": {
+        "--fmt": {
+          "about": "Format files before doing the diff, default is True so both files match the format"
+        },
+        "--no-fmt": {
+          "about": "Format files before doing the diff, default is True so both files match the format"
+        },
+        "--no-color": {
+          "about": "Don't colorize diff"
+        },
+        "--main": {
+          "about": "Diffs local datafiles to the corresponding remote files in the main workspace. Only works when authenticated on a branch"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "drop-prefix": {
+      "about": "Drop all the resources inside a project with prefix. This command is dangerous because it removes everything, use with care",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ],
+      "options": {
+        "--yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--dry-run": {
+          "about": "Run the command without removing anything"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "fmt": {
+      "about": "Formats a .datasource, .pipe or .incl file",
+      "args": [
+        {
+          "name": "path",
+          "many": true
+        }
+      ],
+      "options": {
+        "--line-length": {
+          "about": "A number indicating the maximum characters per line in the node SQL, lines will be splitted based on the SQL syntax and the number of characters passed as a parameter",
+          "args": [
+            {
+              "name": "integer",
+              "values": []
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Don't ask to override the local file"
+        },
+        "--yes": {
+          "about": "Do not ask for confirmation to overwrite the local file"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "init": {
+      "about": "Initialize folder layout",
+      "options": {
+        "--generate-datasources": {
+          "about": "Generate datasources based on CSV, NDJSON and Parquet files in this folder"
+        },
+        "--folder": {
+          "about": "Folder where files will be placed",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--force": {
+          "about": "Overrides existing files"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "materialize": {
+      "about": "[BETA] Given a local Pipe datafile path (FILENAME) and optionally a Materialized View name (TARGET_DATASOURCE), choose one of its nodes to materialize.",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "text",
+          "values": []
+        }
+      ],
+      "options": {
+        "--prefix": {
+          "about": "Use prefix for all the resources",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--push-deps": {
+          "about": "Push dependencies, disabled by default"
+        },
+        "--workspace_map": {
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            },
+            {
+              "name": "text",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--workspace": {
+          "about": "Add a workspace path to the list of external workspaces, usage: --workspace name path/to/folder",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            },
+            {
+              "name": "text",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--no-versions": {
+          "about": "When set, resource dependency versions are not used, it pushes the dependencies as-is"
+        },
+        "--verbose": {
+          "about": "Prints more log"
+        },
+        "--force-populate": {
+          "about": "Subset or full",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--unlink-on-populate-error": {
+          "about": "If the populate job fails the Materialized View is unlinked and new data won't be ingested in the Materialized View. First time a populate job fails, the Materialized View is always unlinked"
+        },
+        "--override-pipe": {
+          "about": "Override pipe if exists or prompt"
+        },
+        "--override-datasource": {
+          "about": "Override data source if exists or prompt"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "prompt": {
+      "about": "Learn how to include info about the CLI in your shell PROMPT",
+      "options": {
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "pull": {
+      "about": "Retrieve latest versions for project files from Tinybird",
+      "options": {
+        "--folder": {
+          "about": "Folder where files will be placed",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--auto": {
+          "about": "Saves datafiles automatically into their default directories (/datasources or /pipes)"
+        },
+        "--match": {
+          "about": "Retrieve any resourcing matching the pattern. eg --match _test",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--prefix": {
+          "about": "Download only resources with this prefix",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--force": {
+          "about": "Override existing files"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "push": {
+      "about": "Push files to Tinybird",
+      "args": [
+        {
+          "name": "path",
+          "many": true
+        }
+      ],
+      "options": {
+        "--prefix": {
+          "about": "Use prefix for all the resources",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Run the command without creating resources on the Tinybird account or any side effect"
+        },
+        "--check": {
+          "about": "Enable/Disable output checking, enabled by default"
+        },
+        "--no-check": {
+          "about": "Enable/Disable output checking, enabled by default"
+        },
+        "--push-deps": {
+          "about": "Push dependencies, disabled by default"
+        },
+        "--debug": {
+          "about": "Prints internal representation, can be combined with any command to get more information"
+        },
+        "-f, --force": {
+          "about": "Override pipes when they already exist"
+        },
+        "--override-datasource": {
+          "about": "When pushing a pipe with a Materialized node if the target Data Source exists it will try to override it"
+        },
+        "--populate": {
+          "about": "Populate materialized nodes when pushing them"
+        },
+        "--subset": {
+          "about": "Populate with a subset percent of the data (limited to a maximum of 2M rows), this is useful to quickly test a materialized node with some data. The subset must be greater than 0 and lower than 0.1. A subset of 0.1 means a 10 percent of the data in the source Data Source will be used to populate the materialized view. Use it together with --populate, it has precedence over --sql-condition",
+          "args": [
+            {
+              "name": "float",
+              "values": []
+            }
+          ]
+        },
+        "--sql-condition": {
+          "about": "Populate with a SQL condition to be applied to the trigger Data Source of the Materialized View. For instance, `--sql-condition='date == toYYYYMM(now())'` it'll populate taking all the rows from the trigger Data Source which `date` is the current month. Use it together with --populate. --sql-condition is not taken into account if the --subset param is present. Including in the ``sql_condition`` any column present in the Data Source ``engine_sorting_key`` will make the populate job process less data",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--unlink-on-populate-error": {
+          "about": "If the populate job fails the Materialized View is unlinked and new data won't be ingested in the Materialized View. First time a populate job fails, the Materialized View is always unlinked"
+        },
+        "--fixtures": {
+          "about": "Append fixtures to data sources"
+        },
+        "--wait": {
+          "about": "To be used along with --populate command. Waits for populate jobs to finish, showing a progress bar. Disabled by default"
+        },
+        "--yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--only-response-times": {
+          "about": "Checks only response times, when --force push a pipe"
+        },
+        "--workspace_map": {
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            },
+            {
+              "name": "text",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--workspace": {
+          "about": "Add a workspace path to the list of external workspaces, usage: --workspace name path/to/folder",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            },
+            {
+              "name": "text",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--no-versions": {
+          "about": "When set, resource dependency versions are not used, it pushes the dependencies as-is"
+        },
+        "--timeout": {
+          "about": "Timeout you want to use for the job populate",
+          "args": [
+            {
+              "name": "float",
+              "values": []
+            }
+          ]
+        },
+        "-l, --limit": {
+          "about": "Number of requests to validate",
+          "args": [
+            {
+              "name": "integer range",
+              "values": []
+            }
+          ]
+        },
+        "--sample-by-params": {
+          "about": "When set, we will aggregate the pipe_stats_rt requests by extractURLParameterNames(assumeNotNull(url)) and for each combination we will take a sample of N requests",
+          "args": [
+            {
+              "name": "integer range",
+              "values": []
+            }
+          ]
+        },
+        "-ff, --failfast": {
+          "about": "When set, the checker will exit as soon one test fails"
+        },
+        "--ignore-order": {
+          "about": "When set, the checker will ignore the order of list properties"
+        },
+        "--validate-processed-bytes": {
+          "about": "When set, the checker will validate that the new version doesn't process more than 25% than the current version"
+        },
+        "--last-requests-from-main": {
+          "about": "When set, the checker will get top requests requests from main"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "sql": {
+      "about": "Run SQL query over data sources and pipes",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rows_limit": {
+          "about": "Max number of rows retrieved",
+          "args": [
+            {
+              "name": "integer",
+              "values": []
+            }
+          ]
+        },
+        "--pipeline": {
+          "about": "The name of the Pipe to run the SQL Query",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--pipe": {
+          "about": "The path to the .pipe file to run the SQL Query of a specific NODE",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--node": {
+          "about": "The NODE name",
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ]
+        },
+        "--format": {
+          "about": "Output format",
+          "args": [
+            {
+              "name": "choice",
+              "choices": [
+                "json",
+                "csv",
+                "human"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--stats": {
+          "about": "Show query stats"
+        },
+        "--no-stats": {
+          "about": "Show query stats"
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    }
+  },
+  "options": {
+    "--debug": {
+      "about": "Prints internal representation, can be combined with any command to get more information"
+    },
+    "--no-debug": {
+      "about": "Prints internal representation, can be combined with any command to get more information"
+    },
+    "--token": {
+      "about": "Use auth token, defaults to TB_TOKEN envvar, then to the .tinyb file",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--host": {
+      "about": "Use custom host, defaults to TB_HOST envvar, then to https://api.tinybird.co",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--gcp-project-id": {
+      "about": "The Google Cloud project ID",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--gcs-bucket": {
+      "about": "The Google Cloud Storage bucket to write temp files when using the connectors",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--google-application-credentials": {
+      "about": "Set GOOGLE_APPLICATION_CREDENTIALS",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-account": {
+      "about": "The Snowflake Account (e.g. your-domain.west-europe.azure)",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-warehouse": {
+      "about": "The Snowflake warehouse name",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-database": {
+      "about": "The Snowflake database name",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-schema": {
+      "about": "The Snowflake schema name",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-role": {
+      "about": "The Snowflake role name",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-user": {
+      "about": "The Snowflake user name",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-password": {
+      "about": "The Snowflake password",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-storage-integration": {
+      "about": "The Snowflake GCS storage integration name (leave empty to auto-generate one)",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--sf-stage": {
+      "about": "The Snowflake GCS stage name (leave empty to auto-generate one)",
+      "args": [
+        {
+          "name": "text",
+          "values": []
+        }
+      ]
+    },
+    "--with-headers": {
+      "about": "Flag to enable connector to export with headers"
+    },
+    "--version-warning": {
+      "about": "Don't print version warning message if there's a new available version. You can use TB_VERSION_WARNING envar"
+    },
+    "--no-version-warning": {
+      "about": "Don't print version warning message if there's a new available version. You can use TB_VERSION_WARNING envar"
+    },
+    "--hide-tokens": {
+      "about": "Disable the output of tokens"
+    },
+    "--version": {
+      "about": "Show the version and exit"
+    },
+    "--help": {
+      "about": "Show this message and exit"
+    }
+  }
+}

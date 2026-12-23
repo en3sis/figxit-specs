@@ -1,0 +1,824 @@
+{
+  "name": "fin",
+  "about": "Docksal command line utility",
+  "commands": {
+    "help": {
+      "about": "Shows help"
+    },
+    "addon": {
+      "about": "Addons management commands: install, remove (fin help addon)",
+      "commands": {
+        "install": {
+          "about": "Install addon",
+          "args": [
+            {
+              "name": "Name",
+              "about": "See available addons in the Addons Repository https://github.com/docksal/addons",
+              "values": []
+            }
+          ]
+        },
+        "remove": {
+          "about": "Remove addon",
+          "args": [
+            {
+              "name": "Name",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "alias": {
+      "about": "Manage aliases that allow fin @alias execution (fin help alias). Create/update alias with <alias_name> that links to <path>",
+      "args": [
+        {
+          "name": "path",
+          "values": []
+        },
+        {
+          "name": "alias_name",
+          "values": []
+        }
+      ],
+      "commands": {
+        "list": {
+          "about": "Show aliases list"
+        },
+        "remove": {
+          "about": "Remove alias",
+          "args": [
+            {
+              "name": "alias_name"
+            }
+          ]
+        }
+      }
+    },
+    "db": {
+      "about": "Manage databases (fin help db)",
+      "commands": {
+        "import": {
+          "about": "Truncate the database and import from SQL dump file or stdin",
+          "args": [
+            {
+              "name": "file"
+            }
+          ],
+          "options": {
+            "--progress": {
+              "about": "Show import progess (requires pv)"
+            },
+            "--no-truncate": {
+              "about": "Do no truncate database before import"
+            }
+          }
+        },
+        "dump": {
+          "about": "Dump a database into an SQL dump file or stdout",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "list, ls": {
+          "about": "Show list of existing databases"
+        },
+        "cli": {
+          "about": "Open command line interface to the DB server (and execute query if provided)",
+          "args": [
+            {
+              "name": "query",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "create": {
+          "about": "Create a database",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "drop": {
+          "about": "Delete a database",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "truncate": {
+          "about": "Truncate a database (defaults to the `default`)",
+          "args": [
+            {
+              "name": "name",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      },
+      "options": {
+        "--db": {
+          "about": "Use another database (default is the one set with 'MYSQL_DATABASE')",
+          "args": [
+            {
+              "name": "database",
+              "values": []
+            }
+          ]
+        },
+        "--db-user": {
+          "about": "Use another mysql username (default is 'root')",
+          "args": [
+            {
+              "name": "user",
+              "values": []
+            }
+          ]
+        },
+        "--db-password": {
+          "about": "Use another database password (default is the one set with 'MYSQL_ROOT_PASSWORD', see fin config)",
+          "args": [
+            {
+              "name": "password",
+              "values": []
+            }
+          ]
+        },
+        "--db-charset": {
+          "about": "Override charset when creating a database (default is utf8)",
+          "args": [
+            {
+              "name": "charset",
+              "values": []
+            }
+          ]
+        },
+        "--db-collation": {
+          "about": "Override collation when creating a database (default is utf8_general_ci)",
+          "args": [
+            {
+              "name": "collation",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "hosts": {
+      "about": "Hosts file commands: add, remove, list (fin help hosts)",
+      "commands": {
+        "add": {
+          "about": "Add hostname to hosts file. If none provided uses VIRTUAL_HOST",
+          "args": [
+            {
+              "name": "hostname",
+              "values": []
+            }
+          ]
+        },
+        "remove": {
+          "about": "Remove lines containing hostname from hosts file. If none provided uses VIRTUAL_HOST",
+          "args": [
+            {
+              "name": "hostname"
+            }
+          ]
+        },
+        "list": {
+          "about": "Output hosts file"
+        }
+      }
+    },
+    "project": {
+      "about": "Manage project(s) (fin help project)",
+      "commands": {
+        "start": {
+          "about": "Start project services (alias: fin start)"
+        },
+        "up": {
+          "about": "Configuration re-read and start project services (alias: fin up)"
+        },
+        "stop": {
+          "about": "Stop all or specified project services (alias: fin stop)",
+          "args": [
+            {
+              "name": "service",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--all, -a": {
+              "about": "Stop all services on all Docksal projects"
+            }
+          }
+        },
+        "status": {
+          "about": "List project services (alias: fin ps)"
+        },
+        "restart": {
+          "about": "Restart project services (alias: fin restart)"
+        },
+        "reset": {
+          "about": "Recreate all or specified project services, their containers and volumes",
+          "args": [
+            {
+              "name": "service"
+            }
+          ]
+        },
+        "remove, rm": {
+          "about": "Remove all project services, networks and all their volumes, or specified services only",
+          "args": [
+            {
+              "name": "service"
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Do not ask for confirmation when deleting all project services"
+            }
+          }
+        },
+        "list": {
+          "about": "List running Docksal projects (alias: fin pl)",
+          "options": {
+            "--all, -a": {
+              "about": "List all Docksal projects (stopped as well)"
+            }
+          }
+        },
+        "create": {
+          "about": "Create a new project with a pre-configured boilerplate: Drupal, Wordpress, Magento, Laravel, Backdrop, Hugo, Gatsby, and others",
+          "options": {
+            "--name": {
+              "about": "Provide project name upfront",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--choice": {
+              "about": "Provide software choice number upfront",
+              "args": [
+                {
+                  "name": "#",
+                  "values": []
+                }
+              ]
+            },
+            "--repo": {
+              "about": "Clone from a custom repo: name (--choice is set to '0' automatically)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--branch": {
+              "about": "Clone from a custom repo: branch name (optional)",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes, -y": {
+              "about": "Avoid confirmation"
+            }
+          }
+        },
+        "config": {
+          "about": "Show project configuration"
+        },
+        "build": {
+          "about": "Build or rebuild services (alias for 'docker-compose build')"
+        }
+      }
+    },
+    "ssh-key": {
+      "about": "Manage SSH keys (fin help ssh-key)",
+      "commands": {
+        "add": {
+          "about": "Add a private SSH key from $HOME/.ssh by file name. Adds all default keys (id_rsa/id_dsa/id_ecdsa/id_ed25519) if no file name is given",
+          "args": [
+            {
+              "name": "key-name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--quiet": {
+              "about": "Suppress key already loaded notifications"
+            }
+          }
+        },
+        "ls": {
+          "about": "List SSH keys loaded in the docksal-ssh-agent"
+        },
+        "rm": {
+          "about": "Remove all keys from the docksal-ssh-agent"
+        },
+        "new": {
+          "about": "Generate a new SSH key pair",
+          "args": [
+            {
+              "name": "key-name",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "system": {
+      "about": "Manage Docksal state (fin help system)",
+      "commands": {
+        "reset": {
+          "about": "Reset Docksal"
+        },
+        "start": {
+          "about": "Start Docksal"
+        },
+        "stop": {
+          "about": "Stop Docksal"
+        },
+        "status": {
+          "about": "Check Docksal status"
+        }
+      }
+    },
+    "vm": {
+      "about": "Manage Docksal VM (fin help vm)",
+      "commands": {
+        "start": {
+          "about": "Start the machine (create if needed)"
+        },
+        "stop": {
+          "about": "Stop the machine"
+        },
+        "kill": {
+          "about": "Forcibly stop the machine"
+        },
+        "restart": {
+          "about": "Restart the machine"
+        },
+        "status": {
+          "about": "Get the status"
+        },
+        "ssh": {
+          "about": "Log into ssh or run a command via ssh",
+          "args": [
+            {
+              "name": "command",
+              "values": []
+            }
+          ]
+        },
+        "remove": {
+          "about": "Remove Docksal machine and cleanup after it"
+        },
+        "ip": {
+          "about": "Show the machine IP address"
+        },
+        "ls": {
+          "about": "List all docker machines"
+        },
+        "env": {
+          "about": "Display the commands to set up the shell for direct use of Docker client"
+        },
+        "mount": {
+          "about": "Try remounting host filesystem (NFS on macOS, SMB on Windows)"
+        },
+        "ram": {
+          "about": "Show memory size",
+          "args": [
+            {
+              "name": "megabyte",
+              "about": "Set memory size. Default is 1024 (requires vm restart)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "hdd": {
+          "about": "Show disk size and usage"
+        },
+        "stats": {
+          "about": "Show CPU and network usage"
+        },
+        "regenerate-certs": {
+          "about": "Regenerate TLS certificates and restart the VM"
+        }
+      }
+    },
+    "bash": {
+      "about": "Open shell into service's container. Defaults to cli",
+      "args": [
+        {
+          "name": "service"
+        }
+      ]
+    },
+    "config": {
+      "about": "Show or change configuration (fin help config)",
+      "commands": {
+        "show": {
+          "about": "Display configuration for the current project",
+          "options": {
+            "--show-secrets": {
+              "about": "Do not truncate value of SECRET_* environment vars"
+            }
+          }
+        },
+        "env": {
+          "about": "Display only environment variables section"
+        },
+        "yml": {
+          "about": "Display static YML project config suitable for export (NOTE: SECRET_* values will not be hidden)"
+        },
+        "generate": {
+          "about": "Generate empty Docksal configuration for the project",
+          "options": {
+            "--stack": {
+              "about": "Set non-default DOCKSAL_STACK during config generate",
+              "args": [
+                {
+                  "name": "stack",
+                  "values": []
+                }
+              ]
+            },
+            "--docroot": {
+              "about": "Set non-default DOCROOT during config generate",
+              "args": [
+                {
+                  "name": "directory",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "set": {
+          "about": "Set value(s) for the variable(s) in project ENV file",
+          "args": [
+            {
+              "name": "VAR=VAL",
+              "many": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--global": {
+              "about": "Set for global ENV file"
+            },
+            "--env": {
+              "about": "Set in environment specific project ENV file",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            }
+          }
+        },
+        "remove, rm": {
+          "about": "Remove variable(s) from project ENV file",
+          "args": [
+            {
+              "name": "VAR",
+              "many": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--global": {
+              "about": "Remove from global ENV file"
+            },
+            "--env": {
+              "about": "Remove from environment specific project ENV file",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get the value of the single variable from project ENV file",
+          "args": [
+            {
+              "name": "VAR",
+              "values": []
+            }
+          ],
+          "options": {
+            "--global": {
+              "about": "Get value from global ENV file"
+            },
+            "--env": {
+              "about": "Get value from environment specific project ENV file",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "exec": {
+      "about": "Execute a command or a script in cli",
+      "args": [
+        {
+          "name": "command|file",
+          "values": []
+        }
+      ]
+    },
+    "exec-url": {
+      "about": "Download script from URL and run it on host (URL should be public)",
+      "args": [
+        {
+          "name": "url",
+          "values": []
+        }
+      ]
+    },
+    "init": {
+      "about": "Initialize a project (override it with your own automation, see fin help init)"
+    },
+    "image": {
+      "about": "Image management commands: registry, save, load (fin help image)",
+      "commands": {
+        "registry": {
+          "about": "Show all Docksal images on Docker Hub",
+          "args": [
+            {
+              "name": "image name",
+              "about": "Show all tags for a certain image",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "save": {
+          "about": "Save docker images into a tar archive",
+          "options": {
+            "--system": {
+              "about": "Save Docksal system images"
+            },
+            "--project": {
+              "about": "Save current project's images"
+            },
+            "--all": {
+              "about": "Save all images available on the host"
+            }
+          }
+        },
+        "load": {
+          "about": "Load docker images from a tar archive",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
+    },
+    "logs": {
+      "about": "Show service logs (e.g., Apache logs, MySQL logs) and Unison logs (fin help logs)",
+      "args": [
+        {
+          "name": "service"
+        }
+      ],
+      "options": {
+        "-f, --follow": {
+          "about": "Follow log output"
+        },
+        "--no-color": {
+          "about": "Produce monochrome output"
+        },
+        "--no-log-prefix": {
+          "about": "Don't print prefix in logs"
+        },
+        "--since": {
+          "about": "Show logs since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        },
+        "--tail": {
+          "about": "Number of lines to show from the end of the logs for each container. (default \"all\")",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        },
+        "-t, --timestamps": {
+          "about": "Show timestamps"
+        },
+        "--until": {
+          "about": "Show logs before a timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "run-cli, rc": {
+      "about": "Run a command in a standalone cli container in the current directory (fin help run-cli)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ],
+      "options": {
+        "--clean": {
+          "about": "Run command with a non-persistent $HOME directory"
+        },
+        "--clenup": {
+          "about": "Clean the persistent $HOME directory and run command"
+        },
+        "--debug": {
+          "about": "Print container debug output"
+        },
+        "--image": {
+          "about": "Override default container image",
+          "args": [
+            {
+              "name": "IMAGE",
+              "values": []
+            }
+          ]
+        },
+        "-e": {
+          "about": "Pass environment variable(s) to the container",
+          "args": [
+            {
+              "name": "VAR=VALUE",
+              "values": []
+            }
+          ]
+        },
+        "-T": {
+          "about": "Disable pseudo-tty allocation (useful to get clean stdout)"
+        }
+      }
+    },
+    "share": {
+      "about": "Create temporary public url for current project using ngrok",
+      "options": {
+        "--host": {
+          "about": "Override a hostname for ngrok to route to (default is $VIRTUAL_HOST)",
+          "args": [
+            {
+              "name": "host",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "share-v2": {
+      "about": "Create a temporary public URL for the project using Cloudflare Tunnel",
+      "commands": {
+        "start": {
+          "about": "Start tunnel and print public URL"
+        },
+        "stop": {
+          "about": "Stop tunnel"
+        },
+        "status": {
+          "about": "Prints tunnel status and public URL (if Active)"
+        },
+        "url": {
+          "about": "Prints tunnel public URL"
+        },
+        "logs": {
+          "about": "Prints tunnel container logs"
+        }
+      }
+    },
+    "vhosts": {
+      "about": "List all virtual *.docksal hosts registered in Docksal proxy"
+    },
+    "docker, d": {
+      "about": "Run Docker commands directly",
+      "like": "docker"
+    },
+    "docker-compose, dc": {
+      "about": "Run Docker Compose commands directly",
+      "like": "docker-compose"
+    },
+    "docker-machine, dm": {
+      "about": "Run Docker Machine commands directly",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "composer": {
+      "about": "Run Composer commands",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "drush": {
+      "about": "Drush command (requires Drupal)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "drupal": {
+      "about": "Drupal Console command (requires Drupal 8)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "platform": {
+      "about": "Platform.sh's CLI (requires docksal/cli 2.3+)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "terminus": {
+      "about": "Pantheon's Terminus (requires docksal/cli 2.1+)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "wp": {
+      "about": "WordPress CLI command (requires WordPress)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "cleanup": {
+      "about": "Remove all unused Docker images, unused Docksal volumes and containers",
+      "options": {
+        "--images": {
+          "about": "Docker images cleanup Wizard"
+        },
+        "--hard": {
+          "about": "Remove ALL stopped containers even unrelated to Docksal (potentially destructive operation)"
+        }
+      }
+    },
+    "diagnose": {
+      "about": "Show diagnostic information for troubleshooting and bug reporting"
+    },
+    "sysinfo": {
+      "about": "Show system information"
+    },
+    "update": {
+      "about": "Update Docksal"
+    },
+    "--version, version, -v, v": {
+      "about": "Print fin version. [v, -v] prints short version"
+    }
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "name": "northflank",
+  "checked": "0.17.0",
+  "about": "Manage your Northflank resources from the command line",
+  "options": {
+    "--version, -v": {
+      "about": "Print the current version of the Northflank cli"
+    },
+    "--help, -h": {
+      "about": "Display help for command"
+    }
+  },
+  "commands": {
+    "forward, fwd": {
+      "about": "Port-forwarding for Northflank services and addons",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      },
+      "commands": {
+        "all": {
+          "about": "Port-forwarding for all services and addons in the given project"
+        },
+        "service": {
+          "about": "Port-forwarding for the specified service"
+        },
+        "addon": {
+          "about": "Port-forwarding for the specified addon"
+        },
+        "cleanup-hosts": {
+          "about": "Remove explicitly marked Northflank hosts sections; leave unmarked legacy sections unchanged"
+        }
+      }
+    },
+    "command-exec, exec": {
+      "about": "Command execution (exec) for Northflank services and jobs"
+    },
+    "ssh": {
+      "about": "SSH for Northflank services and harnesses"
+    },
+    "link": {
+      "about": "Link external accounts to Northflank",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      },
+      "commands": {
+        "vcs": {
+          "about": "Link a version control account (GitHub or GitLab) from the browser"
+        }
+      }
+    },
+    "dev": {
+      "about": "Start a coding harness from a local folder, Git repository, or empty workspace and SSH in"
+    },
+    "agent": {
+      "about": "Set up coding agents to use Northflank",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "setup": {
+          "about": "Set up Northflank skills and connect your coding agent to your account",
+          "options": {
+            "--agent": {
+              "args": [
+                {
+                  "name": "agent..."
+                }
+              ],
+              "about": "Target agents (choices: \"claude\", \"codex\", \"cursor\", \"opencode\")"
+            },
+            "--scope": {
+              "args": [
+                {
+                  "name": "scope"
+                }
+              ],
+              "about": "Project = current directory; user = all projects (required for Codex plugins and MCP) (choices: \"project\", \"user\")"
+            },
+            "--no-mcp": {
+              "about": "Manage skills and plugins only, without MCP"
+            },
+            "--yes, -y": {
+              "about": "Apply without prompting (requires --agent; --no-mcp also requires --scope)"
+            },
+            "--dry-run": {
+              "about": "Show changes without installing or checking authentication"
+            }
+          }
+        },
+        "status": {
+          "about": "Show Northflank skills, plugins, and MCP connections",
+          "options": {
+            "--agent": {
+              "args": [
+                {
+                  "name": "agent..."
+                }
+              ],
+              "about": "Target agents (choices: \"claude\", \"codex\", \"cursor\", \"opencode\")"
+            },
+            "--scope": {
+              "args": [
+                {
+                  "name": "scope"
+                }
+              ],
+              "about": "Project = current directory; user = all projects (required for Codex plugins and MCP) (choices: \"project\", \"user\")"
+            },
+            "--no-mcp": {
+              "about": "Manage skills and plugins only, without MCP"
+            },
+            "--check": {
+              "about": "Check live MCP connections"
+            }
+          }
+        },
+        "update": {
+          "about": "Update Northflank skills, plugins, and managed MCP connections",
+          "options": {
+            "--agent": {
+              "args": [
+                {
+                  "name": "agent..."
+                }
+              ],
+              "about": "Target agents (choices: \"claude\", \"codex\", \"cursor\", \"opencode\")"
+            },
+            "--scope": {
+              "args": [
+                {
+                  "name": "scope"
+                }
+              ],
+              "about": "Project = current directory; user = all projects (required for Codex plugins and MCP) (choices: \"project\", \"user\")"
+            },
+            "--no-mcp": {
+              "about": "Manage skills and plugins only, without MCP"
+            },
+            "--yes, -y": {
+              "about": "Apply without prompting (requires --agent; --no-mcp also requires --scope)"
+            },
+            "--dry-run": {
+              "about": "Show changes without installing or checking authentication"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove Northflank skills, plugins, and MCP connections managed by this CLI",
+          "options": {
+            "--agent": {
+              "args": [
+                {
+                  "name": "agent..."
+                }
+              ],
+              "about": "Target agents (choices: \"claude\", \"codex\", \"cursor\", \"opencode\")"
+            },
+            "--scope": {
+              "args": [
+                {
+                  "name": "scope"
+                }
+              ],
+              "about": "Project = current directory; user = all projects (required for Codex plugins and MCP) (choices: \"project\", \"user\")"
+            },
+            "--no-mcp": {
+              "about": "Manage skills and plugins only, without MCP"
+            },
+            "--yes, -y": {
+              "about": "Apply without prompting (requires --agent; --no-mcp also requires --scope)"
+            },
+            "--dry-run": {
+              "about": "Show changes without installing or checking authentication"
+            }
+          }
+        },
+        "mcp": {
+          "about": "Connect agents to hosted Northflank MCP",
+          "commands": {
+            "serve": {
+              "about": "Serve stdio MCP using a bound CLI context; configured by agent setup for Cursor and workloads",
+              "options": {
+                "--context": {
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ],
+                  "about": "Required saved CLI context name"
+                },
+                "--api-host": {
+                  "args": [
+                    {
+                      "name": "url"
+                    }
+                  ],
+                  "about": "Required trusted Northflank API environment"
+                },
+                "--team-uid": {
+                  "args": [
+                    {
+                      "name": "uid"
+                    }
+                  ],
+                  "about": "Required verified team UID"
+                },
+                "--token-file": {
+                  "args": [
+                    {
+                      "name": "path"
+                    }
+                  ],
+                  "about": "Bound rotating workload token file"
+                },
+                "--workload-id": {
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ],
+                  "about": "Verified workload ID"
+                },
+                "--workload-project-id": {
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ],
+                  "about": "Verified workload project ID"
+                },
+                "--workload-type": {
+                  "args": [
+                    {
+                      "name": "type"
+                    }
+                  ],
+                  "about": "Verified workload type"
+                },
+                "--workload-identity-id": {
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ],
+                  "about": "Verified workload identity ID"
+                }
+              }
+            },
+            "setup-workload": {
+              "about": "Configure MCP for the current harness workload identity without installing skills",
+              "options": {
+                "--agent": {
+                  "args": [
+                    {
+                      "name": "agent"
+                    }
+                  ],
+                  "about": "Target agent (choices: \"claude\", \"codex\", \"cursor\", \"opencode\")"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "download, dl": {
+      "about": "File and directory download for Northflank services and jobs"
+    },
+    "upload, ul": {
+      "about": "File and directory upload for Northflank services and jobs"
+    },
+    "login": {
+      "about": "Connect the CLI to your Northflank account"
+    },
+    "context, contexts, ctx": {
+      "about": "Retrieve and update local context settings"
+    },
+    "get": {
+      "about": "Get information about Northflank resources"
+    },
+    "list": {
+      "about": "List Northflank resources"
+    },
+    "add": {
+      "about": "Add Northflank resources"
+    },
+    "patch": {
+      "about": "Patch Northflank resources"
+    },
+    "delete": {
+      "about": "Delete Northflank resources"
+    },
+    "create": {
+      "about": "Create Northflank resources"
+    },
+    "update": {
+      "about": "Update Northflank resource properties"
+    },
+    "import": {
+      "about": "Import Northflank resources"
+    },
+    "unassign": {
+      "about": "Unassign Northflank resources"
+    },
+    "verify": {
+      "about": "Verify Northflank resources"
+    },
+    "put": {
+      "about": "Put Northflank resources"
+    },
+    "pause": {
+      "about": "Pause Northflank resources"
+    },
+    "resume": {
+      "about": "Resume Northflank resources"
+    },
+    "backup": {
+      "about": "Backup Northflank resources"
+    },
+    "reset": {
+      "about": "Reset Northflank resources",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      },
+      "commands": {
+        "addon, addons": {
+          "about": "Reset the given addon"
+        },
+        "blueprint-template-preview": {
+          "about": "Reset the expiry of a preview environment generated by a preview blueprint"
+        },
+        "service, services": {
+          "about": "Service Northflank resources",
+          "options": {
+            "--help, -h": {
+              "about": "Display help for command"
+            }
+          },
+          "commands": {
+            "build-cache": {
+              "about": "Clears the build cache of a given combined or build service",
+              "options": {
+                "--verbose": {
+                  "about": "Verbose output"
+                },
+                "--quiet": {
+                  "about": "Only print the command result (suppress progress and context messages)"
+                },
+                "--skipValidation": {
+                  "about": "Do not validate input fields on client side"
+                },
+                "--service": {
+                  "about": "--serviceId <SERVICEID> ID of the service, example: example-service"
+                },
+                "--project": {
+                  "about": "--projectId <PROJECTID> ID of the project, example: default-project"
+                },
+                "--noDefaults": {
+                  "about": "OPTIONAL: Don't use context default values, explicitly use options or ask"
+                },
+                "--output, -o": {
+                  "args": [
+                    {
+                      "name": "OUTPUT"
+                    }
+                  ],
+                  "about": "OPTIONAL: Output formatting, options: '--output json|yaml'"
+                },
+                "--help, -h": {
+                  "about": "Display help for command"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "restart": {
+      "about": "Restart Northflank resources"
+    },
+    "scale": {
+      "about": "Scale Northflank resources"
+    },
+    "initialize": {
+      "about": "Initialize Northflank resources"
+    },
+    "suspend": {
+      "about": "Suspend Northflank resources"
+    },
+    "run": {
+      "about": "Run Northflank resources"
+    },
+    "abort": {
+      "about": "Abort Northflank resources"
+    },
+    "attach": {
+      "about": "Attach Northflank resources"
+    },
+    "detach": {
+      "about": "Detach Northflank resources"
+    },
+    "preview": {
+      "about": "Preview Northflank resources"
+    },
+    "rotate": {
+      "about": "Rotate Northflank resources",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      },
+      "commands": {
+        "api-token-key": {
+          "about": "Creates a new key for an API token and sets all other keys to expire",
+          "options": {
+            "--verbose": {
+              "about": "Verbose output"
+            },
+            "--quiet": {
+              "about": "Only print the command result (suppress progress and context messages)"
+            },
+            "--skipValidation": {
+              "about": "Do not validate input fields on client side"
+            },
+            "--file, -f": {
+              "args": [
+                {
+                  "name": "file-path"
+                }
+              ],
+              "about": "File to load resource json from"
+            },
+            "--input, -i": {
+              "args": [
+                {
+                  "name": "resource-def"
+                }
+              ],
+              "about": "JSON-formatted resource definition, takes precedence over \"--file\""
+            },
+            "--token": {
+              "about": "--tokenId <TOKENID> ID of the API token, example: my-api-token"
+            },
+            "--noDefaults": {
+              "about": "OPTIONAL: Don't use context default values, explicitly use options or ask"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ],
+              "about": "OPTIONAL: Output formatting, options: '--output json|yaml'"
+            },
+            "--help, -h": {
+              "about": "Display help for command"
+            }
+          }
+        }
+      }
+    },
+    "assign": {
+      "about": "Assign Northflank resources"
+    },
+    "disable": {
+      "about": "Disable Northflank resources"
+    },
+    "enable": {
+      "about": "Enable Northflank resources"
+    },
+    "purge": {
+      "about": "Purge Northflank resources"
+    },
+    "activate": {
+      "about": "Activate Northflank resources"
+    },
+    "deactivate": {
+      "about": "Deactivate Northflank resources",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      },
+      "commands": {
+        "encryption": {
+          "about": "Encryption Northflank resources",
+          "options": {
+            "--help, -h": {
+              "about": "Display help for command"
+            }
+          },
+          "commands": {
+            "configuration": {
+              "about": "Switches new encryption to Northflank-managed envelope encryption",
+              "options": {
+                "--verbose": {
+                  "about": "Verbose output"
+                },
+                "--quiet": {
+                  "about": "Only print the command result (suppress progress and context messages)"
+                },
+                "--skipValidation": {
+                  "about": "Do not validate input fields on client side"
+                },
+                "--encryptionConfiguration": {
+                  "about": "--encryptionConfigurationId <ENCRYPTIONCONFIGURATIONID> Name-derived ID of the encryption configuration., example: production-kms"
+                },
+                "--noDefaults": {
+                  "about": "OPTIONAL: Don't use context default values, explicitly use options or ask"
+                },
+                "--output, -o": {
+                  "args": [
+                    {
+                      "name": "OUTPUT"
+                    }
+                  ],
+                  "about": "OPTIONAL: Output formatting, options: '--output json|yaml'"
+                },
+                "--help, -h": {
+                  "about": "Display help for command"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "restore": {
+      "about": "Restore Northflank resources"
+    },
+    "retain": {
+      "about": "Retain Northflank resources",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      },
+      "commands": {
+        "addon, addons, adn": {
+          "about": "Addon Northflank resources",
+          "options": {
+            "--help, -h": {
+              "about": "Display help for command"
+            }
+          },
+          "commands": {
+            "backup": {
+              "about": "Flags a temporary backup generated by a backup schedule to be retained indefinitely rather than being deleted after the expiry date",
+              "options": {
+                "--verbose": {
+                  "about": "Verbose output"
+                },
+                "--quiet": {
+                  "about": "Only print the command result (suppress progress and context messages)"
+                },
+                "--skipValidation": {
+                  "about": "Do not validate input fields on client side"
+                },
+                "--backup, --backupId": {
+                  "about": "--backupId <BACKUPID> ID of the backup, example: example-backup",
+                  "args": [
+                    {
+                      "name": "BACKUPID",
+                      "values": []
+                    }
+                  ]
+                },
+                "--addon, --addonId": {
+                  "about": "--addonId <ADDONID> ID of the addon, example: example-addon",
+                  "args": [
+                    {
+                      "name": "ADDONID",
+                      "values": []
+                    }
+                  ]
+                },
+                "--project, --projectId": {
+                  "about": "--projectId <PROJECTID> ID of the project, example: default-project",
+                  "args": [
+                    {
+                      "name": "PROJECTID",
+                      "values": []
+                    }
+                  ]
+                },
+                "--noDefaults": {
+                  "about": "OPTIONAL: Don't use context default values, explicitly use options or ask"
+                },
+                "--output, -o": {
+                  "args": [
+                    {
+                      "name": "OUTPUT",
+                      "values": []
+                    }
+                  ],
+                  "about": "OPTIONAL: Output formatting, options: '--output json|yaml'"
+                },
+                "--help, -h": {
+                  "about": "Display help for command"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "start": {
+      "about": "Start Northflank resources"
+    },
+    "finalise": {
+      "about": "Finalise Northflank resources"
+    },
+    "promote": {
+      "about": "Promote Northflank resources"
+    },
+    "rollback": {
+      "about": "Rollback Northflank resources"
+    },
+    "trigger": {
+      "about": "Trigger Northflank resources"
+    },
+    "cordon": {
+      "about": "Cordon Northflank resources"
+    },
+    "drain": {
+      "about": "Drain Northflank resources"
+    },
+    "uncordon": {
+      "about": "Uncordon Northflank resources"
+    },
+    "command-overview": {
+      "about": "Prints a tree view of all available commands"
+    },
+    "help": {
+      "about": "Display help for command",
+      "args": [
+        {
+          "name": "command",
+          "optional": true,
+          "values": []
+        }
+      ]
+    }
+  }
+}

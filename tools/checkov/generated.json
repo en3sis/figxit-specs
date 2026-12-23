@@ -1,0 +1,537 @@
+{
+  "name": "checkov",
+  "checked": "3.4.15",
+  "about": "Infrastructure as code static analysis",
+  "options": {
+    "--help, -h": {
+      "about": "Show this help message and exit"
+    },
+    "--version, -v": {
+      "about": "Version"
+    },
+    "--support": {
+      "about": "Enable debug logs and upload the logs to the server",
+      "args": [
+        {
+          "name": "SUPPORT",
+          "values": []
+        }
+      ]
+    },
+    "--directory, -d": {
+      "args": [
+        {
+          "name": "DIRECTORY"
+        }
+      ],
+      "about": "IaC root directory (can not be used together with"
+    },
+    "--file": {
+      "about": ")",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ]
+    },
+    "--add-check": {
+      "about": "Generate a new check via CLI prompt"
+    },
+    "-f": {
+      "about": "FILE [FILE ...] File to scan (can not be used together with --directory)",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ]
+    },
+    "--skip-path": {
+      "args": [
+        {
+          "name": "SKIP_PATH"
+        }
+      ],
+      "about": "Path (file or directory) to skip, using regular expression logic, relative to current working directory"
+    },
+    "--external-checks-dir": {
+      "args": [
+        {
+          "name": "EXTERNAL_CHECKS_DIR",
+          "values": []
+        }
+      ],
+      "about": "Directory for custom checks to be loaded"
+    },
+    "--external-checks-git": {
+      "args": [
+        {
+          "name": "EXTERNAL_CHECKS_GIT",
+          "values": []
+        }
+      ],
+      "about": "GitHub url of external checks to be added"
+    },
+    "--external-checks-public-key": {
+      "args": [
+        {
+          "name": "EXTERNAL_CHECKS_PUBLIC_KEY"
+        }
+      ],
+      "about": "Path to a PEM-encoded ECDSA P-256 public key used to verify every .py file under --external-checks-dir /"
+    },
+    "--list, -l": {
+      "about": "List checks"
+    },
+    "--output, -o": {
+      "about": "{cli,csv,cyclonedx,cyclonedx_json,json,junitxml,github_failed_only,gitlab_sast,sarif,spdx} Report output format",
+      "args": [
+        {
+          "name": "FORMAT",
+          "choices": [
+            "cli",
+            "cyclonedx",
+            "json",
+            "junitxml",
+            "github_failed_only",
+            "sarif"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--output-file-path": {
+      "args": [
+        {
+          "name": "OUTPUT_FILE_PATH",
+          "values": []
+        }
+      ],
+      "about": "Name of the output folder to save the chosen output formats"
+    },
+    "--output-bc-ids": {
+      "about": "Print Bridgecrew platform IDs (BC...) instead of Checkov IDs (CKV...), if the check exists in the platform"
+    },
+    "--include-all-checkov-policies": {
+      "about": "When running with an API key, Checkov will omit any policies that do not exist in Prisma Cloud platform, except for local custom policies…",
+      "args": [
+        {
+          "name": "INCLUDE_ALL_CHECKOV_POLICIES",
+          "values": []
+        }
+      ]
+    },
+    "--external-check": {
+      "about": "Flags"
+    },
+    "--check": {
+      "about": "Option to explicitly include checks by ID even",
+      "args": [
+        {
+          "name": "CHECKS",
+          "values": []
+        }
+      ]
+    },
+    "--quiet": {
+      "about": "In case of CLI output, display only failed checks"
+    },
+    "--compact": {
+      "about": "In case of CLI output, do not display code blocks"
+    },
+    "--framework": {
+      "about": "FRAMEWORK [FRAMEWORK ...] Filter scan to run only on specific infrastructure as code frameworks",
+      "args": [
+        {
+          "name": "FRAMEWORKS",
+          "many": true,
+          "choices": [
+            "arm",
+            "cloudformation",
+            "dockerfile",
+            "github_configuration",
+            "gitlab_configuration",
+            "helm",
+            "json",
+            "kubernetes",
+            "kustomize",
+            "sca_package",
+            "secrets",
+            "serverless",
+            "terraform",
+            "terraform_plan",
+            "all"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--skip-framework": {
+      "about": "SKIP_FRAMEWORK [SKIP_FRAMEWORK ...] Filter scan to skip specific infrastructure as code frameworks",
+      "args": [
+        {
+          "name": "FRAMEWORKS",
+          "many": true,
+          "choices": [
+            "arm",
+            "cloudformation",
+            "dockerfile",
+            "github_configuration",
+            "gitlab_configuration",
+            "helm",
+            "json",
+            "kubernetes",
+            "kustomize",
+            "sca_package",
+            "secrets",
+            "serverless",
+            "terraform",
+            "terraform_plan",
+            "all"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "-c": {
+      "args": [
+        {
+          "name": "CHECK",
+          "values": []
+        }
+      ],
+      "about": "Checks to run; any other checks will be skipped"
+    },
+    "--skip-check": {
+      "args": [
+        {
+          "name": "SKIP_CHECK",
+          "values": []
+        }
+      ],
+      "about": "Checks to skip; any other checks will not be run"
+    },
+    "--run-all-external-checks": {
+      "about": "Run all external checks (loaded via --external-checks options) even if the checks are not present in the"
+    },
+    "--soft-fail, -s": {
+      "about": "Runs checks but always returns a 0 exit code"
+    },
+    "--soft-fail-on": {
+      "args": [
+        {
+          "name": "SOFT_FAIL_ON",
+          "values": []
+        }
+      ],
+      "about": "Exits with a 0 exit code if only the specified items fail"
+    },
+    "--hard-fail-on": {
+      "args": [
+        {
+          "name": "HARD_FAIL_ON",
+          "values": []
+        }
+      ],
+      "about": "Exits with a non-zero exit code for specified checks"
+    },
+    "--bc-api-key": {
+      "args": [
+        {
+          "name": "BC_API_KEY",
+          "values": []
+        }
+      ],
+      "about": "Bridgecrew API key or Prisma Cloud Access Key (see"
+    },
+    "--prisma-api-url": {
+      "about": ") [env var: BC_API_KEY]",
+      "args": [
+        {
+          "name": "PRISMA_API_URL",
+          "values": []
+        }
+      ]
+    },
+    "--skip-results-upload": {
+      "about": "Do not upload scan results to the platform to view in the console"
+    },
+    "--docker-image, --image": {
+      "args": [
+        {
+          "name": "DOCKER_IMAGE",
+          "values": []
+        }
+      ],
+      "about": "Scan docker images by name or ID"
+    },
+    "--dockerfile-path": {
+      "args": [
+        {
+          "name": "DOCKERFILE_PATH",
+          "values": []
+        }
+      ],
+      "about": "Path to the Dockerfile of the scanned docker image"
+    },
+    "--repo-id": {
+      "args": [
+        {
+          "name": "REPO_ID",
+          "values": []
+        }
+      ],
+      "about": "Identity string of the repository, with form <repo_owner>/<repo_name>"
+    },
+    "--branch, -b": {
+      "args": [
+        {
+          "name": "BRANCH"
+        }
+      ],
+      "about": "Selected branch of the persisted repository"
+    },
+    "--skip-download": {
+      "about": "Do not download any data from Prisma Cloud",
+      "args": [
+        {
+          "name": "SKIP_DOWNLOAD",
+          "values": []
+        }
+      ]
+    },
+    "--use-enforcement-rules": {
+      "about": "Use the Enforcement rules configured in the platform for hard / soft fail logic",
+      "args": [
+        {
+          "name": "USE_ENFORCEMENT_RULES",
+          "values": []
+        }
+      ]
+    },
+    "--download-external-modules": {
+      "args": [
+        {
+          "name": "DOWNLOAD_EXTERNAL_MODULES",
+          "values": []
+        }
+      ],
+      "about": "Download external terraform modules from public git repositories and terraform registry [env var: DOWNLOAD_EXTERNAL_MODULES]"
+    },
+    "--var-file": {
+      "args": [
+        {
+          "name": "VAR_FILE",
+          "values": []
+        }
+      ],
+      "about": "Variable files to load in addition to the default files (see https://www.terraform.io/docs/language/valu…"
+    },
+    "--external-modules-download-path": {
+      "args": [
+        {
+          "name": "EXTERNAL_MODULES_DOWNLOAD_PATH",
+          "values": []
+        }
+      ],
+      "about": "Set the path for the download external terraform modules [env var: EXTERNAL_MODULES_DIR]"
+    },
+    "--evaluate-variables": {
+      "args": [
+        {
+          "name": "EVALUATE_VARIABLES",
+          "values": []
+        }
+      ],
+      "about": "Evaluate the values of variables and locals [env var: CKV_EVAL_VARS]"
+    },
+    "--ca-certificate, -ca": {
+      "args": [
+        {
+          "name": "CA_CERTIFICATE",
+          "values": []
+        }
+      ],
+      "about": "Custom CA certificate (bundle) file [env var: BC_CA_BUNDLE]"
+    },
+    "--no-cert-verify": {
+      "about": "Skip SSL certificate verification"
+    },
+    "--repo-root-for-plan-enrichment": {
+      "args": [
+        {
+          "name": "REPO_ROOT_FOR_PLAN_ENRICHMENT",
+          "values": []
+        }
+      ],
+      "about": "Directory containing the hcl code used to generate a given plan file"
+    },
+    "--config-file": {
+      "args": [
+        {
+          "name": "CONFIG_FILE"
+        }
+      ],
+      "about": "Path to the Checkov configuration YAML file"
+    },
+    "--create-config": {
+      "args": [
+        {
+          "name": "CREATE_CONFIG",
+          "values": []
+        }
+      ],
+      "about": "Takes the current command line args and writes them out to a config file at the given path"
+    },
+    "--show-config": {
+      "about": "Prints all args and config settings and where they came from (eg"
+    },
+    "--create-baseline": {
+      "about": "Alongside outputting the findings, save all results to .checkov.baseline file so future runs will not re-flag the same noise"
+    },
+    "--baseline": {
+      "args": [
+        {
+          "name": "BASELINE",
+          "values": []
+        }
+      ],
+      "about": "Use a .checkov.baseline file to compare current results with a known baseline"
+    },
+    "--output-baseline-as-skipped": {
+      "about": "Output checks that are skipped due to baseline file presence",
+      "args": [
+        {
+          "name": "OUTPUT_BASELINE_AS_SKIPPED",
+          "values": []
+        }
+      ]
+    },
+    "--skip-cve-package": {
+      "args": [
+        {
+          "name": "SKIP_CVE_PACKAGE",
+          "values": []
+        }
+      ],
+      "about": "Filter scan to run on all packages but a specific package identifier (denylist), You can specify this argument multiple times to skip…"
+    },
+    "--policy-metadata-filter": {
+      "args": [
+        {
+          "name": "POLICY_METADATA_FILTER",
+          "values": []
+        }
+      ],
+      "about": "Comma separated key:value string to filter policies based on Prisma Cloud policy metadata"
+    },
+    "--policy-metadata-filter-exception": {
+      "args": [
+        {
+          "name": "POLICY_METADATA_FILTER_EXCEPTION"
+        }
+      ],
+      "about": "Comma separated key:value string to exclude filtered policies based on Prisma Cloud policy metadata"
+    },
+    "--secrets-scan-file-type": {
+      "args": [
+        {
+          "name": "SECRETS_SCAN_FILE_TYPE"
+        }
+      ],
+      "about": "Not in use [env var: CKV_SECRETS_SCAN_FILE_TYPE]"
+    },
+    "--enable-secret-scan-all-files": {
+      "about": "Enable secret scan for all files [env var: CKV_SECRETS_SCAN_ENABLE_ALL]",
+      "args": [
+        {
+          "name": "ENABLE_SECRET_SCAN_ALL_FILES",
+          "values": []
+        }
+      ]
+    },
+    "--block-list-secret-scan": {
+      "args": [
+        {
+          "name": "BLOCK_LIST_SECRET_SCAN",
+          "values": []
+        }
+      ],
+      "about": "List of files to filter out from the secret scanner [env var: CKV_SECRETS_SCAN_BLOCK_LIST]"
+    },
+    "--summary-position": {
+      "about": "{bottom,top} Chose whether the summary will be appended on top (before the checks results) or on bottom (after check results), default is on…",
+      "args": [
+        {
+          "name": "SUMMARY_POSITION",
+          "choices": [
+            "top",
+            "bottom"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--skip-resources-without-violations": {
+      "about": "Exclude extra resources (resources without violations) from report output [env var: CKV_SKIP_RESOURCES_WITHOUT_VIOLATIONS]",
+      "args": [
+        {
+          "name": "SKIP_RESOURCES_WITHOUT_VIOLATIONS",
+          "values": []
+        }
+      ]
+    },
+    "--deep-analysis": {
+      "about": "Combine the TF Plan and TF graphs to make connections not available in either",
+      "args": [
+        {
+          "name": "DEEP_ANALYSIS",
+          "values": []
+        }
+      ]
+    },
+    "--no-fail-on-crash": {
+      "about": "Return exit code 0 instead of 2 [env var: CKV_NO_FAIL_ON_CRASH]",
+      "args": [
+        {
+          "name": "NO_FAIL_ON_CRASH",
+          "values": []
+        }
+      ]
+    },
+    "--mask": {
+      "args": [
+        {
+          "name": "MASK",
+          "values": []
+        }
+      ],
+      "about": "List of <resource_type>:<variable> OR <variable> only"
+    },
+    "--scan-secrets-history": {
+      "about": "Will scan the history of commits for secrets",
+      "args": [
+        {
+          "name": "SCAN_SECRETS_HISTORY",
+          "values": []
+        }
+      ]
+    },
+    "--secrets-history-timeout": {
+      "args": [
+        {
+          "name": "SECRETS_HISTORY_TIMEOUT",
+          "values": []
+        }
+      ],
+      "about": "Maximum time to stop the scan"
+    },
+    "--custom-tool-name": {
+      "args": [
+        {
+          "name": "CUSTOM_TOOL_NAME"
+        }
+      ],
+      "about": "Add a tool name if you want your output to be tagged with a specific tool name,this is useful when integrating with other tools such as…"
+    }
+  }
+}

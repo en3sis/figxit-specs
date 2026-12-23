@@ -1,0 +1,621 @@
+{
+  "name": "snaplet",
+  "about": "Create and share PostgreSQL snapshots with schema, data transformation, and preview databases for collaborative development (see: https://docs.snaplet.dev)",
+  "commands": {
+    "auth": {
+      "about": "Manage auth state",
+      "commands": {
+        "login, setup": {
+          "about": "Login with an access token",
+          "args": [
+            {
+              "name": "access-token",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "config": {
+      "about": "Manage configuration",
+      "commands": {
+        "generate": {
+          "about": "Generate transform files",
+          "options": {
+            "--dry-run": {},
+            "--type, -t": {
+              "args": [
+                {
+                  "choices": [
+                    "typedefs",
+                    "transform",
+                    "keys",
+                    "seed"
+                  ],
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List config variables"
+        },
+        "pull": {
+          "about": "Pull cloud project config to local",
+          "options": {
+            "--type, -t": {
+              "args": [
+                {
+                  "choices": [
+                    "typedefs",
+                    "transform",
+                    "keys",
+                    "seed"
+                  ],
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "push": {
+          "about": "Push local project config to cloud",
+          "options": {
+            "--type, -t": {
+              "args": [
+                {
+                  "choices": [
+                    "typedefs",
+                    "transform",
+                    "keys",
+                    "seed"
+                  ],
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "setup": {
+          "about": "Setup local project configuration",
+          "args": [
+            {
+              "name": "targetDatabaseUrl",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--generate": {},
+            "--no-generate": {},
+            "--yes": {
+              "about": "Automatically accept any prompt, useful for scripts"
+            }
+          }
+        }
+      }
+    },
+    "database, db": {
+      "about": "Manage preview database",
+      "commands": {
+        "cache, ca": {
+          "about": "Cache a snapshot into the preview database server",
+          "args": [
+            {
+              "name": "snapshot",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--tags": {
+              "about": "Filter snapshots by tags",
+              "args": [
+                {
+                  "name": "tags-list",
+                  "about": "Tag1,tag2,tag3",
+                  "values": []
+                }
+              ]
+            },
+            "--latest": {
+              "about": "Select the latest snapshot captured to cache in the preview database server"
+            },
+            "--clear": {
+              "about": "Remove the snapshot from the preview database server cache"
+            }
+          }
+        },
+        "create, c": {
+          "about": "Create a preview database from a snapshot",
+          "args": [
+            {
+              "name": "database-name",
+              "values": []
+            },
+            {
+              "name": "snapshot",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--tags": {
+              "about": "Filter snapshots by tags",
+              "args": [
+                {
+                  "name": "tags-list",
+                  "about": "Tag1,tag2,tag3",
+                  "values": []
+                }
+              ]
+            },
+            "--latest": {
+              "about": "Restore the latest snapshot"
+            },
+            "--git": {
+              "about": "Infer the database name from the current git branch"
+            },
+            "--no-snapshot": {
+              "about": "Create an empty database not based on a snapshot"
+            },
+            "--force": {
+              "about": "Force the database creation, it will drop and recreate the existing database if present"
+            }
+          }
+        },
+        "delete, drop, d": {
+          "about": "Drop a preview database",
+          "args": [
+            {
+              "name": "database-name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--git": {
+              "about": "Infer the database name from the current git branch"
+            }
+          }
+        },
+        "url, u": {
+          "about": "Show a preview database url",
+          "args": [
+            {
+              "name": "database-name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--git": {
+              "about": "Infer the database name from the current git branch"
+            }
+          }
+        },
+        "destroy, ds": {
+          "about": "Destroy the database server",
+          "options": {
+            "--yes": {
+              "about": "Automatically accept any prompt, useful for scripts"
+            }
+          }
+        },
+        "setup, s": {
+          "about": "Create a preview database server",
+          "options": {
+            "--region": {
+              "about": "Fly.io region where the preview database server should be created",
+              "args": [
+                {
+                  "choices": [
+                    {
+                      "name": "ams",
+                      "about": "Amsterdam, Netherlands"
+                    },
+                    {
+                      "name": "cdg",
+                      "about": "Paris, France"
+                    },
+                    {
+                      "name": "den",
+                      "about": "Denver, Colorado (US)"
+                    },
+                    {
+                      "name": "dfw",
+                      "about": "Dallas, Texas (US)"
+                    },
+                    {
+                      "name": "ewr",
+                      "about": "Secaucus, NJ (US)"
+                    },
+                    {
+                      "name": "fra",
+                      "about": "Frankfurt, Germany"
+                    },
+                    {
+                      "name": "gru",
+                      "about": "São Paulo"
+                    },
+                    {
+                      "name": "hkg",
+                      "about": "Hong Kong, Hong Kong"
+                    },
+                    {
+                      "name": "iad",
+                      "about": "Ashburn, Virginia (US)"
+                    },
+                    {
+                      "name": "jnb",
+                      "about": "Johannesburg, South Africa"
+                    },
+                    {
+                      "name": "lax",
+                      "about": "Los Angeles, California (US)"
+                    },
+                    {
+                      "name": "lhr",
+                      "about": "London, United Kingdom"
+                    },
+                    {
+                      "name": "maa",
+                      "about": "Chennai (Madras), India"
+                    },
+                    {
+                      "name": "mad",
+                      "about": "Madrid, Spain"
+                    },
+                    {
+                      "name": "mia",
+                      "about": "Miami, Florida (US)"
+                    },
+                    {
+                      "name": "nrt",
+                      "about": "Tokyo, Japan"
+                    },
+                    {
+                      "name": "ord",
+                      "about": "Chicago, Illinois (US)"
+                    },
+                    {
+                      "name": "otp",
+                      "about": "Bucharest, Romania"
+                    },
+                    {
+                      "name": "scl",
+                      "about": "Santiago, Chile"
+                    },
+                    {
+                      "name": "sea",
+                      "about": "Seattle, Washington (US)"
+                    },
+                    {
+                      "name": "sin",
+                      "about": "Singapore"
+                    },
+                    {
+                      "name": "sjc",
+                      "about": "Sunnyvale, California (US)"
+                    },
+                    {
+                      "name": "syd",
+                      "about": "Sydney, Australia"
+                    },
+                    {
+                      "name": "waw",
+                      "about": "Warsaw, Poland"
+                    },
+                    {
+                      "name": "yul",
+                      "about": "Montreal, Canada"
+                    },
+                    {
+                      "name": "yyz",
+                      "about": "Toronto, Canada"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List preview databases"
+        }
+      }
+    },
+    "discord, chat": {
+      "about": "Open the Snaplet Discord chat window in your browser"
+    },
+    "documentation, docs": {
+      "about": "Opens the Snaplet Documentation in your browser"
+    },
+    "project": {
+      "about": "Manage project configuration",
+      "commands": {
+        "create": {
+          "about": "Create a new project",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ],
+          "options": {
+            "--team, -t": {
+              "args": [
+                {
+                  "name": "team-name",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "invite": {
+          "about": "Create an invite URL for this project"
+        },
+        "setup": {
+          "about": "Set up a project",
+          "args": [
+            {
+              "name": "project-id",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "proxy, dev": {
+      "about": "Start a database proxy"
+    },
+    "generate, seed, gen": {
+      "about": "Populates an empty database with generated data",
+      "options": {
+        "-i, --interactive": {
+          "about": "Show interactive prompts to customise seeding"
+        },
+        "-n, --entriesPerTable": {
+          "args": [
+            {
+              "name": "number",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "snapshot, ss": {
+      "about": "Manage snapshots",
+      "commands": {
+        "capture, c": {
+          "about": "Capture a new snapshot",
+          "args": [
+            {
+              "name": "destination-path",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--env, --environment": {
+              "about": "Environment to use when capturing the snapshot",
+              "args": [
+                {
+                  "name": "environment-name",
+                  "choices": [
+                    "cloud",
+                    "local"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "-m, --message": {
+              "about": "Attach a message to the snapshot",
+              "args": [
+                {
+                  "name": "message",
+                  "values": []
+                }
+              ]
+            },
+            "--subset-path, --subset": {
+              "about": "Path to a subset config file",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "--tags": {
+              "about": "Attach tags to the snapshot",
+              "args": [
+                {
+                  "name": "tags-list",
+                  "about": "Tag1,tag2,tag3",
+                  "values": []
+                }
+              ]
+            },
+            "-t, --transform-mode": {
+              "about": "Transformation mode to apply to the snapshot",
+              "args": [
+                {
+                  "name": "transformation-mode",
+                  "choices": [
+                    "strict",
+                    "unsafe",
+                    "auto"
+                  ],
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "create": {
+          "about": "Create a snapshot in cloud",
+          "options": {
+            "--json": {}
+          }
+        },
+        "list, ls": {
+          "about": "List all snapshots",
+          "options": {
+            "--tags": {
+              "about": "Filter snapshots by tags",
+              "args": [
+                {
+                  "name": "tags-list",
+                  "about": "Tag1,tag2,tag3",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "restore, r": {
+          "about": "Restore a snapshot",
+          "args": [
+            {
+              "name": "snapshot-name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--no-data": {
+              "about": "Restore data on the database (skip with --no-data)"
+            },
+            "--no-schema": {
+              "about": "Restore schema on the database (skip with --no-schema)"
+            },
+            "--no-reset": {
+              "about": "Drop destination database before restoring schemas (skip with --no-reset)"
+            },
+            "--tags": {
+              "about": "Filter snapshots by tags",
+              "args": [
+                {
+                  "name": "tags-list",
+                  "about": "Tag1,tag2,tag3",
+                  "values": []
+                }
+              ]
+            },
+            "--latest": {
+              "about": "Restore the latest snapshot"
+            },
+            "-y, --yes": {
+              "about": "Performs a restore without a confirmation message"
+            },
+            "--schema-only": {
+              "about": "Skip data, only restore schema"
+            },
+            "--data-only": {
+              "about": "Restore data only (keep the current schema and indexes)"
+            }
+          }
+        },
+        "upload, share": {
+          "about": "Share a snapshot",
+          "args": [
+            {
+              "name": "snapshot-name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--no-encrypt": {
+              "about": "Disable encryption"
+            },
+            "--tags": {
+              "about": "Filter snapshots by tags",
+              "args": [
+                {
+                  "name": "tags-list",
+                  "about": "Tag1,tag2,tag3",
+                  "values": []
+                }
+              ]
+            },
+            "--latest": {
+              "about": "Share the latest snapshot"
+            }
+          }
+        },
+        "sample, s": {
+          "about": "Create a sample of a database",
+          "args": [
+            {
+              "name": "destination-path",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--env, --environment": {
+              "about": "Environment to use when slicing the snapshot",
+              "args": [
+                {
+                  "name": "environment-name",
+                  "choices": [
+                    "cloud",
+                    "local"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--sample-config-path, --subset-path": {
+              "about": "Path to a sample config file",
+              "args": [
+                {}
+              ]
+            },
+            "-f, --force": {
+              "about": "Force overwrite existing sample file"
+            }
+          }
+        }
+      }
+    },
+    "subsetting, subset": {
+      "about": "Manage subsetting",
+      "commands": {
+        "configure, config, setup": {
+          "about": "Configure subsetting"
+        }
+      }
+    },
+    "team": {
+      "about": "Manage team configuration",
+      "commands": {
+        "create": {
+          "about": "Create a new team",
+          "args": [
+            {
+              "name": "team-name",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Upgrade this binary"
+    },
+    "completion": {
+      "about": "Generate completion script"
+    }
+  },
+  "options": {
+    "--help, -h": {
+      "about": "Show help for snaplet",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Show version number",
+      "inherited": true
+    }
+  }
+}

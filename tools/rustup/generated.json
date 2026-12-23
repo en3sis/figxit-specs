@@ -1,0 +1,752 @@
+{
+  "name": "rustup",
+  "checked": "1.29.4",
+  "about": "The Rust toolchain installer",
+  "args": [
+    {
+      "name": "+toolchain",
+      "optional": true,
+      "about": "Release channel (e.g. +stable) or custom toolchain to set override",
+      "values": []
+    }
+  ],
+  "options": {
+    "--verbose, -v": {
+      "about": "Set log level to 'DEBUG' if 'RUSTUP_LOG' is unset"
+    },
+    "--quiet, -q": {
+      "about": "Disable progress output, set log level to 'WARN' if 'RUSTUP_LOG' is unset"
+    },
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
+  "commands": {
+    "install": {
+      "about": "Install or update the given toolchains, or by default the active toolchain",
+      "args": [
+        {
+          "name": "TOOLCHAIN",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--profile": {
+          "args": [
+            {
+              "choices": [
+                "minimal",
+                "default",
+                "complete"
+              ]
+            }
+          ]
+        },
+        "--component, -c": {
+          "args": [
+            {
+              "name": "COMPONENT"
+            }
+          ],
+          "about": "Comma-separated list of components to be added on installation"
+        },
+        "--target, -t": {
+          "args": [
+            {
+              "name": "TARGET"
+            }
+          ],
+          "about": "Comma-separated list of targets to be added on installation"
+        },
+        "--no-self-update": {
+          "about": "Don't perform self update when running the `rustup toolchain install` command"
+        },
+        "--no-update": {
+          "about": "Don't try to update the installed toolchain"
+        },
+        "--force": {
+          "about": "Force an update, even if some components are missing"
+        },
+        "--allow-downgrade": {
+          "about": "Allow rustup to downgrade the toolchain to satisfy your component choice"
+        },
+        "--force-non-host": {
+          "about": "Install toolchains that require an emulator"
+        },
+        "--override": {
+          "about": "Set the installed toolchain as the override for the current directory"
+        },
+        "--default": {
+          "about": "Set the installed toolchain as the default toolchain"
+        }
+      }
+    },
+    "uninstall": {
+      "about": "Uninstall the given toolchains",
+      "args": [
+        {
+          "name": "TOOLCHAIN",
+          "many": true
+        }
+      ]
+    },
+    "toolchain": {
+      "about": "Install, uninstall, or list toolchains",
+      "commands": {
+        "list": {
+          "about": "List installed toolchains",
+          "options": {
+            "--verbose, -v": {
+              "about": "Enable verbose output with toolchain information"
+            },
+            "--quiet, -q": {
+              "about": "Force the output to be a single column"
+            }
+          }
+        },
+        "install": {
+          "about": "Install or update the given toolchains, or by default the active toolchain",
+          "args": [
+            {
+              "name": "TOOLCHAIN",
+              "optional": true,
+              "many": true,
+              "about": "Toolchain name"
+            }
+          ],
+          "options": {
+            "--profile": {
+              "args": [
+                {
+                  "choices": [
+                    "minimal",
+                    "default",
+                    "complete"
+                  ],
+                  "name": "profile",
+                  "values": []
+                }
+              ]
+            },
+            "--component, -c": {
+              "args": [
+                {
+                  "name": "COMPONENT",
+                  "values": []
+                }
+              ],
+              "about": "Comma-separated list of components to be added on installation"
+            },
+            "--target, -t": {
+              "args": [
+                {
+                  "name": "TARGET"
+                }
+              ],
+              "about": "Comma-separated list of targets to be added on installation"
+            },
+            "--no-self-update": {
+              "about": "Don't perform self update when running the `rustup toolchain install` command"
+            },
+            "--no-update": {
+              "about": "Don't try to update the installed toolchain"
+            },
+            "--force": {
+              "about": "Force an update, even if some components are missing"
+            },
+            "--allow-downgrade": {
+              "about": "Allow rustup to downgrade the toolchain to satisfy your component choice"
+            },
+            "--force-non-host": {
+              "about": "Install toolchains that require an emulator"
+            },
+            "--override": {
+              "about": "Set the installed toolchain as the override for the current directory"
+            },
+            "--default": {
+              "about": "Set the installed toolchain as the default toolchain"
+            }
+          }
+        },
+        "uninstall": {
+          "about": "Uninstall the given toolchains",
+          "args": [
+            {
+              "name": "TOOLCHAIN",
+              "many": true,
+              "about": "Toolchain name"
+            }
+          ]
+        },
+        "link": {
+          "about": "Create a custom toolchain by symlinking to a directory",
+          "args": [
+            {
+              "name": "TOOLCHAIN",
+              "about": "Custom toolchain name",
+              "values": []
+            },
+            {
+              "name": "PATH",
+              "about": "Path to the directory",
+              "values": []
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "default": {
+      "about": "Set the default toolchain",
+      "args": [
+        {
+          "name": "TOOLCHAIN",
+          "optional": true,
+          "about": "Toolchain name"
+        }
+      ],
+      "options": {
+        "--force-non-host": {
+          "about": "Install toolchains that require an emulator"
+        }
+      }
+    },
+    "show": {
+      "about": "Show the active and installed toolchains or profiles",
+      "options": {
+        "--verbose, -v": {
+          "about": "Enable verbose output with rustc information for all installed toolchains"
+        }
+      },
+      "commands": {
+        "active-toolchain": {
+          "about": "Show the active toolchain",
+          "options": {
+            "--verbose, -v": {
+              "about": "Enable verbose output with rustc information"
+            }
+          }
+        },
+        "home": {
+          "about": "Display the computed value of RUSTUP_HOME"
+        },
+        "profile": {
+          "about": "Show the default profile used for the `rustup install` command"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "update": {
+      "about": "Update Rust toolchains and rustup",
+      "args": [
+        {
+          "name": "TOOLCHAIN",
+          "optional": true,
+          "many": true,
+          "about": "Toolchain name. For more information see `rustup help toolchain`"
+        }
+      ],
+      "options": {
+        "--no-self-update": {
+          "about": "Don't perform self update when running the `rustup update` command"
+        },
+        "--force": {
+          "about": "Force an update, even if some components are missing"
+        },
+        "--force-non-host": {
+          "about": "Install toolchains that require an emulator"
+        }
+      }
+    },
+    "check": {
+      "about": "Check for updates to Rust toolchains and rustup",
+      "options": {
+        "--no-self-update": {
+          "about": "Don't check for self update when running the `rustup check` command"
+        }
+      },
+      "args": [
+        {
+          "name": "toolchain",
+          "about": "Toolchain name. For more information see `rustup help toolchain`",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "target": {
+      "about": "Modify a toolchain's supported targets",
+      "commands": {
+        "list": {
+          "about": "List installed and available targets",
+          "options": {
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "TOOLCHAIN"
+                }
+              ],
+              "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+            },
+            "--installed": {
+              "about": "List only installed targets"
+            },
+            "--quiet, -q": {
+              "about": "Force the output to be a single column"
+            }
+          }
+        },
+        "add": {
+          "about": "Add a target to a Rust toolchain",
+          "args": [
+            {
+              "name": "TARGET",
+              "many": true,
+              "about": "Target triple"
+            }
+          ],
+          "options": {
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "TOOLCHAIN",
+                  "about": "Toolchain name"
+                }
+              ],
+              "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove a target from a Rust toolchain",
+          "args": [
+            {
+              "name": "TARGET",
+              "many": true,
+              "about": "Target triple"
+            }
+          ],
+          "options": {
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "TOOLCHAIN",
+                  "about": "Toolchain name"
+                }
+              ],
+              "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "component": {
+      "about": "Modify a toolchain's installed components",
+      "commands": {
+        "list": {
+          "about": "List installed and available components",
+          "options": {
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "TOOLCHAIN"
+                }
+              ],
+              "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+            },
+            "--installed": {
+              "about": "List only installed components"
+            },
+            "--quiet, -q": {
+              "about": "Force the output to be a single column"
+            }
+          }
+        },
+        "add": {
+          "about": "Add a component to a Rust toolchain",
+          "args": [
+            {
+              "name": "COMPONENT",
+              "many": true
+            }
+          ],
+          "options": {
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "TOOLCHAIN"
+                }
+              ],
+              "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+            },
+            "--target": {
+              "args": [
+                {
+                  "name": "TARGET"
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove a component from a Rust toolchain",
+          "args": [
+            {
+              "name": "COMPONENT",
+              "many": true
+            }
+          ],
+          "options": {
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "TOOLCHAIN"
+                }
+              ],
+              "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+            },
+            "--target": {
+              "args": [
+                {
+                  "name": "TARGET"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand(s)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "override": {
+      "about": "Modify toolchain overrides for directories",
+      "commands": {
+        "list": {
+          "about": "List directory toolchain overrides"
+        },
+        "set": {
+          "about": "Set the override toolchain for a directory",
+          "args": [
+            {
+              "name": "TOOLCHAIN",
+              "about": "Toolchain name"
+            }
+          ],
+          "options": {
+            "--path": {
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ],
+              "about": "Path to the directory"
+            }
+          }
+        },
+        "unset": {
+          "about": "Remove the override toolchain for a directory",
+          "options": {
+            "--path": {
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ],
+              "about": "Path to the directory"
+            },
+            "--nonexistent": {
+              "about": "Remove override toolchain for all nonexistent directories"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand(s)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "run": {
+      "about": "Run a command with an environment configured for a given toolchain",
+      "args": [
+        {
+          "name": "TOOLCHAIN",
+          "about": "Toolchain name"
+        }
+      ],
+      "options": {
+        "--install": {
+          "about": "Install the requested toolchain if needed"
+        }
+      }
+    },
+    "which": {
+      "about": "Display which binary will be run for a given command",
+      "options": {
+        "--toolchain": {
+          "args": [
+            {
+              "name": "TOOLCHAIN"
+            }
+          ],
+          "about": "Toolchain name, such as 'stable', 'nightly', '1.8.0', or a custom toolchain name"
+        }
+      }
+    },
+    "doc": {
+      "about": "Open the documentation for the current toolchain",
+      "args": [
+        {
+          "name": "TOPIC",
+          "optional": true,
+          "about": "Topic such as 'core', 'fn', 'usize', 'eprintln!', 'core::arch', 'alloc::format!', 'std::fs', 'std::fs::read_dir', 'std::io::Bytes', 'std::iter::Sum', 'std::io::error::Result' etc"
+        }
+      ],
+      "options": {
+        "--path": {
+          "about": "Only print the path to the documentation"
+        },
+        "--serve": {
+          "about": "Serve the documentation over a local HTTP server instead of opening it directly as a `file://` URL"
+        },
+        "--toolchain": {
+          "args": [
+            {
+              "name": "TOOLCHAIN"
+            }
+          ],
+          "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+        },
+        "--alloc": {
+          "about": "The Rust core allocation and collections library"
+        },
+        "--book": {
+          "about": "The Rust Programming Language book"
+        },
+        "--cargo": {
+          "about": "The Cargo Book"
+        },
+        "--clippy": {
+          "about": "The Clippy Documentation"
+        },
+        "--core": {
+          "about": "The Rust Core Library"
+        },
+        "--edition-guide": {
+          "about": "The Rust Edition Guide"
+        },
+        "--embedded-book": {
+          "about": "The Embedded Rust Book"
+        },
+        "--error-codes": {
+          "about": "The Rust Error Codes Index"
+        },
+        "--nomicon": {
+          "about": "The Dark Arts of Advanced and Unsafe Rust Programming"
+        },
+        "--proc_macro": {
+          "about": "A support library for macro authors when defining new macros"
+        },
+        "--reference": {
+          "about": "The Rust Reference"
+        },
+        "--releases": {
+          "about": "Rust Release Notes"
+        },
+        "--rust-by-example": {
+          "about": "A collection of runnable examples that illustrate various Rust concepts and standard libraries"
+        },
+        "--rustc": {
+          "about": "The compiler for the Rust programming language"
+        },
+        "--rustc-docs": {
+          "about": "The API documentation for the Rust compiler and other toolchain components"
+        },
+        "--rustdoc": {
+          "about": "Documentation generator for Rust projects"
+        },
+        "--std": {
+          "about": "Standard library API documentation"
+        },
+        "--style-guide": {
+          "about": "The Rust Style Guide"
+        },
+        "--test": {
+          "about": "Support code for rustc's built in unit-test and micro-benchmarking framework"
+        },
+        "--unstable-book": {
+          "about": "The Unstable Book"
+        }
+      }
+    },
+    "man": {
+      "about": "View the man page for a given command",
+      "options": {
+        "--toolchain": {
+          "args": [
+            {
+              "name": "TOOLCHAIN"
+            }
+          ],
+          "about": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'"
+        }
+      }
+    },
+    "self": {
+      "about": "Modify the rustup installation",
+      "commands": {
+        "update": {
+          "about": "Download and install updates to rustup"
+        },
+        "uninstall": {
+          "about": "Uninstall rustup",
+          "options": {
+            "--yes, -y": {
+              "about": "Disable confirmation prompt"
+            },
+            "--no-modify-path": {
+              "about": "Do not clean up the `PATH` environment variable"
+            }
+          }
+        },
+        "upgrade-data": {
+          "about": "Upgrade the internal data format"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand(s)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "set": {
+      "about": "Alter rustup settings",
+      "commands": {
+        "default-host": {
+          "about": "The tuple used to identify toolchains when not specified",
+          "args": [
+            {
+              "name": "HOST_TUPLE"
+            }
+          ]
+        },
+        "profile": {
+          "about": "The default components installed with a toolchain",
+          "args": [
+            {
+              "name": "PROFILE_NAME",
+              "optional": true,
+              "choices": [
+                "minimal",
+                "default",
+                "complete"
+              ]
+            }
+          ]
+        },
+        "auto-self-update": {
+          "about": "The rustup auto self update mode",
+          "args": [
+            {
+              "name": "AUTO_SELF_UPDATE_MODE",
+              "optional": true,
+              "choices": [
+                "enable",
+                "disable",
+                "check-only"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "auto-install": {
+          "about": "The auto toolchain install mode",
+          "args": [
+            {
+              "name": "AUTO_INSTALL_MODE",
+              "optional": true,
+              "choices": [
+                "enable",
+                "disable"
+              ]
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "completions": {
+      "about": "Generate tab-completion scripts for your shell",
+      "args": [
+        {
+          "name": "SHELL",
+          "choices": [
+            "bash",
+            "elvish",
+            "fish",
+            "powershell",
+            "zsh"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "help": {
+      "about": "Prints this message or the help of the given subcommand(s)",
+      "args": [
+        {
+          "name": "subcommand",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ]
+    }
+  }
+}

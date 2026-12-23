@@ -2,7 +2,7 @@
 
 `generated.json` holds names and short descriptions from each tool's own help. They belong to the authors of that tool.
 
-Some edits started from the specs in [withfig/autocomplete](https://github.com/withfig/autocomplete), under this license:
+The specs without `checked`, and some edits in the others, come from [withfig/autocomplete](https://github.com/withfig/autocomplete), under this license:
 
 ```
 MIT License

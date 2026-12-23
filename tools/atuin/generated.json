@@ -1,0 +1,1822 @@
+{
+  "name": "atuin",
+  "checked": "18.29.0",
+  "about": "Magical shell history",
+  "options": {
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
+  "commands": {
+    "search": {
+      "about": "Interactive history search",
+      "args": [
+        {
+          "name": "QUERY",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--cwd, -c": {
+          "args": [
+            {
+              "name": "CWD",
+              "values": []
+            }
+          ],
+          "about": "Filter search result by directory"
+        },
+        "--exclude-cwd": {
+          "args": [
+            {
+              "name": "EXCLUDE_CWD",
+              "values": []
+            }
+          ],
+          "about": "Exclude directory from results"
+        },
+        "--exit, -e": {
+          "args": [
+            {
+              "name": "EXIT",
+              "values": []
+            }
+          ],
+          "about": "Filter by exit code; repeat to include any of the given codes"
+        },
+        "--exclude-exit": {
+          "args": [
+            {
+              "name": "EXCLUDE_EXIT",
+              "values": []
+            }
+          ],
+          "about": "Exclude results with this exit code; repeat to exclude multiple codes"
+        },
+        "--before, -b": {
+          "args": [
+            {
+              "name": "BEFORE",
+              "values": []
+            }
+          ],
+          "about": "Only include results added before this date"
+        },
+        "--after": {
+          "args": [
+            {
+              "name": "AFTER",
+              "values": []
+            }
+          ],
+          "about": "Only include results after this date; see --before for how it is interpreted"
+        },
+        "--limit": {
+          "args": [
+            {
+              "name": "LIMIT",
+              "values": []
+            }
+          ],
+          "about": "How many entries to return at most"
+        },
+        "--offset": {
+          "args": [
+            {
+              "name": "OFFSET",
+              "values": []
+            }
+          ],
+          "about": "Offset from the start of the results"
+        },
+        "--interactive, -i": {
+          "about": "Open interactive search UI"
+        },
+        "--filter-mode": {
+          "args": [
+            {
+              "choices": [
+                "global",
+                "host",
+                "session",
+                "directory",
+                "workspace",
+                "session-preload"
+              ],
+              "name": "FILTER_MODE",
+              "values": []
+            }
+          ],
+          "about": "Allow overriding filter mode over config"
+        },
+        "--search-mode": {
+          "args": [
+            {
+              "choices": [
+                "prefix",
+                "fulltext",
+                "fuzzy",
+                "daemon-fuzzy"
+              ],
+              "name": "SEARCH_MODE",
+              "values": []
+            }
+          ],
+          "about": "Allow overriding search mode over config"
+        },
+        "--keymap-mode": {
+          "args": [
+            {
+              "choices": [
+                "emacs",
+                "vim-normal",
+                "vim-insert",
+                "auto"
+              ]
+            }
+          ],
+          "about": "Notify the keymap at the shell's side [default: auto]"
+        },
+        "--human": {
+          "about": "Use human-readable formatting for time"
+        },
+        "--cmd-only": {
+          "about": "Show only the text of the command"
+        },
+        "--print0": {
+          "about": "Terminate the output with a null, for better multiline support"
+        },
+        "--delete": {
+          "about": "Delete anything matching this query"
+        },
+        "--delete-it-all": {
+          "about": "Delete EVERYTHING!"
+        },
+        "--reverse, -r": {
+          "about": "Reverse the order of results, oldest first"
+        },
+        "--timezone": {
+          "args": [
+            {
+              "name": "TIMEZONE",
+              "optional": true
+            }
+          ],
+          "about": "Timezone to display command times in and to interpret --before/--after in, instead of the configured default"
+        },
+        "--format, -f": {
+          "args": [
+            {
+              "name": "FORMAT",
+              "about": "Available variables: {command}, {directory}, {duration}, {user}, {host} and {time}. Example: --format \"{time} - [{duration}] - {directory}$\\t{command}\"",
+              "values": []
+            }
+          ],
+          "about": "Available variables: {command}, {directory}, {duration}, {user}, {host}, {time}, {exit} and {relativetime}"
+        },
+        "--style": {
+          "args": [
+            {
+              "choices": [
+                "json",
+                "ndjson"
+              ]
+            }
+          ],
+          "about": "Print each entry as JSON, with all of its fields"
+        },
+        "--inline-height": {
+          "args": [
+            {
+              "name": "INLINE_HEIGHT",
+              "values": []
+            }
+          ],
+          "about": "Set the maximum number of lines Atuin's interface should take up"
+        },
+        "--author": {
+          "args": [
+            {
+              "name": "AUTHOR"
+            }
+          ],
+          "about": "Filter by author"
+        },
+        "--include-duplicates": {
+          "about": "Include duplicate commands in the output (non-interactive only)"
+        },
+        "--shell": {
+          "args": [
+            {
+              "name": "SHELL"
+            }
+          ],
+          "about": "Filter by the shell that was used to run the command"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "output": {
+      "about": "Work with captured command output",
+      "commands": {
+        "search": {
+          "about": "Full-text search over captured command output",
+          "args": [
+            {
+              "name": "QUERY",
+              "many": true
+            }
+          ],
+          "options": {
+            "--limit": {
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ],
+              "about": "Maximum number of matches to return [default: 5]"
+            },
+            "--context, -C": {
+              "args": [
+                {
+                  "name": "CONTEXT"
+                }
+              ],
+              "about": "Show only the matching lines, with this many lines of context on either side; without it, each match's whole output"
+            },
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How matches are rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "stats": {
+      "about": "Calculate statistics for your history",
+      "args": [
+        {
+          "name": "PERIOD",
+          "optional": true,
+          "many": true,
+          "about": "Compute statistics for the specified period, leave blank for statistics since the beginning",
+          "values": []
+        }
+      ],
+      "options": {
+        "--count, -c": {
+          "args": [
+            {
+              "name": "COUNT",
+              "values": []
+            }
+          ],
+          "about": "How many top commands to list [default: 10]"
+        },
+        "--ngram-size, -n": {
+          "args": [
+            {
+              "name": "NGRAM_SIZE"
+            }
+          ],
+          "about": "The number of consecutive commands to consider [default: 1]"
+        },
+        "--filter-mode": {
+          "args": [
+            {
+              "choices": [
+                "global",
+                "host",
+                "session",
+                "directory",
+                "workspace",
+                "session-preload"
+              ]
+            }
+          ],
+          "about": "Filter commands by scope [global, host, session, directory, workspace]"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "history": {
+      "about": "Manipulate shell history",
+      "commands": {
+        "start": {
+          "about": "Begins a new command in the history",
+          "options": {
+            "--author": {
+              "args": [
+                {
+                  "name": "AUTHOR"
+                }
+              ],
+              "about": "Author of this command, eg ellie, claude, or copilot"
+            },
+            "--author-kind": {
+              "args": [
+                {
+                  "choices": [
+                    "user",
+                    "agent"
+                  ]
+                }
+              ],
+              "about": "Whether a human or an AI agent ran this command"
+            },
+            "--intent": {
+              "args": [
+                {
+                  "name": "INTENT"
+                }
+              ],
+              "about": "Optional intent/rationale for running this command"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          },
+          "args": [
+            {
+              "name": "COMMAND",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "end": {
+          "about": "Finishes a new command in the history (adds time, exit code)",
+          "args": [
+            {
+              "name": "ID",
+              "values": []
+            }
+          ],
+          "options": {
+            "--exit, -e": {
+              "args": [
+                {
+                  "name": "EXIT",
+                  "values": []
+                }
+              ]
+            },
+            "--duration, -d": {
+              "args": [
+                {
+                  "name": "DURATION"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "tail": {
+          "about": "Stream history events from the daemon as they are received",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "list": {
+          "about": "List all items in history",
+          "options": {
+            "--cwd, -c": {},
+            "--session, -s": {},
+            "--human": {},
+            "--cmd-only": {
+              "about": "Show only the text of the command"
+            },
+            "--print0": {
+              "about": "Terminate the output with a null, for better multiline support"
+            },
+            "--reverse, -r": {
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "[default: true]"
+            },
+            "--timezone": {
+              "args": [
+                {
+                  "name": "TIMEZONE"
+                }
+              ],
+              "about": "Display the command time in another timezone other than the configured default"
+            },
+            "--format, -f": {
+              "args": [
+                {
+                  "name": "FORMAT",
+                  "about": "Available variables: {command}, {directory}, {duration}, {user}, {host} and {time}. Example: --format \"{time} - [{duration}] - {directory}$\\t{command}\"",
+                  "values": []
+                }
+              ],
+              "about": "Available variables: {command}, {directory}, {duration}, {user}, {host}, {author}, {intent}, {exit}, {time}, {session}, and {uuid}"
+            },
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "Print each entry as JSON, with all of its fields"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "last": {
+          "about": "Get the last command that was run",
+          "options": {
+            "--human": {},
+            "--cmd-only": {
+              "about": "Show only the text of the command"
+            },
+            "--timezone": {
+              "args": [
+                {
+                  "name": "TIMEZONE"
+                }
+              ],
+              "about": "Display the command time in another timezone other than the configured default"
+            },
+            "--format, -f": {
+              "args": [
+                {
+                  "name": "FORMAT",
+                  "about": "Available variables: {command}, {directory}, {duration}, {user}, {host} and {time}. Example: --format \"{time} - [{duration}] - {directory}$\\t{command}\"",
+                  "values": []
+                }
+              ],
+              "about": "Available variables: {command}, {directory}, {duration}, {user}, {host}, {author}, {intent}, {time}, {session}, {uuid} and {relativetime}"
+            },
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "Print each entry as JSON, with all of its fields"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "init-store": {
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "prune": {
+          "about": "Delete history entries matching the configured exclusion filters",
+          "options": {
+            "--dry-run, -n": {
+              "about": "List matching history lines without performing the actual deletion"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "dedup": {
+          "about": "Delete duplicate history entries (that have the same command, cwd and hostname)",
+          "args": [
+            {
+              "name": "BEFORE"
+            },
+            {
+              "name": "DUPKEEP"
+            }
+          ],
+          "options": {
+            "--dry-run, -n": {
+              "about": "List matching history lines without performing the actual deletion"
+            },
+            "--before, -b": {
+              "args": [
+                {
+                  "name": "BEFORE"
+                }
+              ],
+              "about": "Only delete results added before this date, read in the configured timezone unless it carries an explicit offset"
+            },
+            "--dupkeep": {
+              "args": [
+                {
+                  "name": "DUPKEEP"
+                }
+              ],
+              "about": "How many recent duplicates to keep"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "wrapped": {
+      "about": "Watch a fun, year-in-review film of your commands and agent threads, or pipe it for a text card",
+      "args": [
+        {
+          "name": "YEAR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--mode": {
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "gfx",
+                "tui"
+              ]
+            }
+          ],
+          "about": "Which version of the film to play [default: auto]"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "threads": {
+      "about": "Search, read and resume your coding agents' captured threads",
+      "commands": {
+        "setup": {
+          "about": "Enable capture for all supported agents, connect local MCP and offer to import conversations",
+          "args": [
+            {
+              "name": "AGENT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--yes": {
+              "about": "Import local conversations without prompting"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "list": {
+          "about": "List captured threads, newest first",
+          "options": {
+            "--workspace": {
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ],
+              "about": "Only threads whose working directory is at or under this one"
+            },
+            "--since": {
+              "args": [
+                {
+                  "name": "TIME"
+                }
+              ],
+              "about": "Only threads active at or after this time, as RFC 3339 (2026-11-27T18:00:00Z)"
+            },
+            "--limit": {
+              "args": [
+                {
+                  "name": "N"
+                }
+              ],
+              "about": "At most this many threads, the most recently active"
+            },
+            "--exclude-subagents": {
+              "about": "Leave out the threads of subagents"
+            },
+            "--this-host": {
+              "about": "Only threads captured on this machine, with those from before atuin recorded where each was, which can only be this machine's"
+            },
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "show": {
+          "about": "Show a thread and its messages",
+          "args": [
+            {
+              "name": "ID|latest"
+            }
+          ],
+          "options": {
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "status": {
+          "about": "Show whether a thread is captured, and who can open it on Atuin Hub",
+          "args": [
+            {
+              "name": "ID|latest"
+            }
+          ],
+          "options": {
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "search": {
+          "about": "Full-text search across captured threads, most relevant first",
+          "args": [
+            {
+              "name": "QUERY",
+              "many": true
+            }
+          ],
+          "options": {
+            "--harness": {
+              "args": [
+                {
+                  "choices": [
+                    "claude-code",
+                    "codex",
+                    "copilot",
+                    "grok",
+                    "hermes",
+                    "kiro",
+                    "opencode",
+                    "pi",
+                    "omp",
+                    "amp",
+                    "vibe",
+                    "antigravity"
+                  ]
+                }
+              ],
+              "about": "Only search threads from this harness"
+            },
+            "--limit": {
+              "args": [
+                {
+                  "name": "N"
+                }
+              ],
+              "about": "Maximum threads to return; 0 for unbounded [default: 10]"
+            },
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "tail": {
+          "about": "Follow threads and messages as they are recorded (until interrupted)",
+          "options": {
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "import": {
+          "about": "Import every thread the agents have on this machine, including those capture leaves alone: the ones nobody has gone on with since it was…",
+          "options": {
+            "--harness": {
+              "args": [
+                {
+                  "choices": [
+                    "claude-code",
+                    "codex",
+                    "copilot",
+                    "grok",
+                    "hermes",
+                    "kiro",
+                    "opencode",
+                    "pi",
+                    "omp",
+                    "amp",
+                    "vibe",
+                    "antigravity"
+                  ]
+                }
+              ],
+              "about": "Only import threads from this harness"
+            },
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "push": {
+          "about": "Capture messages an agent hands over, one JSON object per line on stdin, as capture does its transcript's",
+          "args": [
+            {
+              "name": "HARNESS"
+            },
+            {
+              "name": "SESSION"
+            }
+          ],
+          "options": {
+            "--harness": {
+              "args": [
+                {
+                  "choices": [
+                    "claude-code",
+                    "codex",
+                    "copilot",
+                    "grok",
+                    "hermes",
+                    "kiro",
+                    "opencode",
+                    "pi",
+                    "omp",
+                    "amp",
+                    "vibe",
+                    "antigravity"
+                  ]
+                }
+              ],
+              "about": "The harness the thread is from"
+            },
+            "--session": {
+              "args": [
+                {
+                  "name": "SESSION"
+                }
+              ],
+              "about": "The thread's id, as its harness names it"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "resume": {
+          "about": "Pick a captured thread and resume it",
+          "args": [
+            {
+              "name": "QUERY",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--print": {
+              "about": "Print the resume command instead of running it"
+            },
+            "--in": {
+              "args": [
+                {
+                  "choices": [
+                    "claude-code",
+                    "codex",
+                    "copilot",
+                    "grok",
+                    "hermes",
+                    "kiro",
+                    "opencode",
+                    "pi",
+                    "omp",
+                    "vibe",
+                    "antigravity"
+                  ]
+                }
+              ],
+              "about": "Continue the thread QUERY names (by id, or a unique id prefix) in another agent: it is written out as a new session there, tool calls…"
+            },
+            "--fork": {
+              "about": "Fork the thread QUERY names (by id, or a unique id prefix): it is written out as a new session of the same agent, with the same history, and…"
+            },
+            "--as-is": {
+              "about": "Resume this machine's copy of the thread QUERY names as it is, without catching it up with sync"
+            },
+            "--switch": {
+              "about": "Switch this machine's copy of the thread QUERY names to another branch (the one --branch names, else the only one it can be switched to), in…"
+            },
+            "--branch": {
+              "args": [
+                {
+                  "name": "BRANCH"
+                }
+              ],
+              "about": "The branch of the thread QUERY names to catch up to, to switch to with --switch, to fork from with --fork, or to continue with --in: this,…"
+            },
+            "--filter-mode": {
+              "args": [
+                {
+                  "choices": [
+                    "global",
+                    "host",
+                    "workspace",
+                    "directory",
+                    "branch"
+                  ]
+                }
+              ],
+              "about": "The filter the picker opens in (default: global)"
+            },
+            "--inline-height": {
+              "args": [
+                {
+                  "name": "INLINE_HEIGHT"
+                }
+              ],
+              "about": "Height of the inline picker; 0 for fullscreen"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "hub": {
+      "about": "Manage who can open your threads on Atuin Hub",
+      "commands": {
+        "unshare": {
+          "about": "Stop sharing a thread: close it to every organization, revoke its links, and keep it from being shared again",
+          "args": [
+            {
+              "name": "ID|latest"
+            }
+          ],
+          "options": {
+            "--style": {
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "plain",
+                    "pretty",
+                    "json",
+                    "ndjson"
+                  ]
+                }
+              ],
+              "about": "How output is rendered [default: auto]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "share": {
+          "about": "Share a thread by link: print a link that opens it on Atuin Hub to whoever has it, making one if it has none",
+          "args": [
+            {
+              "name": "ID|latest"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "label": {
+          "about": "Put labels on a thread on Atuin Hub, by name, making each you have none of",
+          "args": [
+            {
+              "name": "ID|latest"
+            },
+            {
+              "name": "LABEL",
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "resume": {
+      "about": "Pick a captured coding-agent thread and resume it (short for atuin threads resume)",
+      "args": [
+        {
+          "name": "QUERY",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--print": {
+          "about": "Print the resume command instead of running it"
+        },
+        "--in": {
+          "args": [
+            {
+              "choices": [
+                "claude-code",
+                "codex",
+                "copilot",
+                "grok",
+                "hermes",
+                "kiro",
+                "opencode",
+                "pi",
+                "omp",
+                "vibe",
+                "antigravity"
+              ]
+            }
+          ],
+          "about": "Continue the thread QUERY names (by id, or a unique id prefix) in another agent: it is written out as a new session there, tool calls…"
+        },
+        "--fork": {
+          "about": "Fork the thread QUERY names (by id, or a unique id prefix): it is written out as a new session of the same agent, with the same history, and…"
+        },
+        "--as-is": {
+          "about": "Resume this machine's copy of the thread QUERY names as it is, without catching it up with sync"
+        },
+        "--switch": {
+          "about": "Switch this machine's copy of the thread QUERY names to another branch (the one --branch names, else the only one it can be switched to), in…"
+        },
+        "--branch": {
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ],
+          "about": "The branch of the thread QUERY names to catch up to, to switch to with --switch, to fork from with --fork, or to continue with --in: this,…"
+        },
+        "--filter-mode": {
+          "args": [
+            {
+              "choices": [
+                "global",
+                "host",
+                "workspace",
+                "directory",
+                "branch"
+              ]
+            }
+          ],
+          "about": "The filter the picker opens in (default: global)"
+        },
+        "--inline-height": {
+          "args": [
+            {
+              "name": "INLINE_HEIGHT"
+            }
+          ],
+          "about": "Height of the inline picker; 0 for fullscreen"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "mcp": {
+      "about": "Start an MCP server exposing history search to AI tools (stdio)"
+    },
+    "interrupt": {
+      "about": "Control daemon-native background interrupts across AI coding agents",
+      "commands": {
+        "status": {
+          "about": "Show Atuin Interrupt status, active sessions, and evaluation counters",
+          "options": {
+            "--session": {
+              "args": [
+                {
+                  "name": "SESSION"
+                }
+              ],
+              "about": "Inspect a single session ID instead of all sessions"
+            },
+            "--json": {
+              "about": "Output status as JSON"
+            }
+          }
+        },
+        "on": {
+          "about": "Turn background interrupts ON at runtime (globally or for one session)",
+          "options": {
+            "--session": {
+              "args": [
+                {
+                  "name": "SESSION"
+                }
+              ],
+              "about": "Restrict to a single session ID"
+            }
+          }
+        },
+        "off": {
+          "about": "Instant kill switch: turn background interrupts OFF and clear pending deliveries",
+          "options": {
+            "--session": {
+              "args": [
+                {
+                  "name": "SESSION"
+                }
+              ],
+              "about": "Restrict to a single session ID"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "sync": {
+      "about": "Sync with the configured server",
+      "options": {
+        "--force, -f": {
+          "about": "Force re-download everything"
+        }
+      }
+    },
+    "login": {
+      "about": "Login to the configured server",
+      "options": {
+        "--username, -u": {
+          "args": [
+            {
+              "name": "USERNAME",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p": {
+          "args": [
+            {
+              "name": "PASSWORD",
+              "values": []
+            }
+          ],
+          "about": "Your password, or - to read it from stdin"
+        },
+        "--key, -k": {
+          "args": [
+            {
+              "name": "KEY",
+              "values": []
+            }
+          ],
+          "about": "The encryption key for your account"
+        },
+        "--totp-code, -t": {
+          "args": [
+            {
+              "name": "TOTP_CODE"
+            }
+          ],
+          "about": "The two-factor authentication code for your account, if any"
+        },
+        "--reset-store": {
+          "about": "Delete all of your synced data and start over with this machine's key"
+        }
+      }
+    },
+    "logout": {
+      "about": "Log out"
+    },
+    "register": {
+      "about": "Register with the configured server",
+      "options": {
+        "--username, -u": {
+          "args": [
+            {
+              "name": "USERNAME",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p": {
+          "args": [
+            {
+              "name": "PASSWORD",
+              "values": []
+            }
+          ],
+          "about": "Your password, or - to read it from stdin"
+        },
+        "--email, -e": {
+          "args": [
+            {
+              "name": "EMAIL",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "about": "Display the sync status"
+    },
+    "account": {
+      "about": "Manage your sync account",
+      "commands": {
+        "login": {
+          "about": "Login to the configured server",
+          "options": {
+            "--username, -u": {
+              "args": [
+                {
+                  "name": "USERNAME",
+                  "values": []
+                }
+              ]
+            },
+            "--password, -p": {
+              "args": [
+                {
+                  "name": "PASSWORD",
+                  "values": []
+                }
+              ],
+              "about": "Your password, or - to read it from stdin"
+            },
+            "--key, -k": {
+              "args": [
+                {
+                  "name": "KEY",
+                  "values": []
+                }
+              ],
+              "about": "The encryption key for your account"
+            },
+            "--totp-code, -t": {
+              "args": [
+                {
+                  "name": "TOTP_CODE"
+                }
+              ],
+              "about": "The two-factor authentication code for your account, if any"
+            },
+            "--reset-store": {
+              "about": "Delete all of your synced data and start over with this machine's key"
+            }
+          }
+        },
+        "register": {
+          "about": "Register a new account",
+          "options": {
+            "--username, -u": {
+              "args": [
+                {
+                  "name": "USERNAME",
+                  "values": []
+                }
+              ]
+            },
+            "--password, -p": {
+              "args": [
+                {
+                  "name": "PASSWORD",
+                  "values": []
+                }
+              ],
+              "about": "Your password, or - to read it from stdin"
+            },
+            "--email, -e": {
+              "args": [
+                {
+                  "name": "EMAIL",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "logout": {
+          "about": "Log out"
+        },
+        "delete": {
+          "about": "Delete your account, and all synced data",
+          "options": {
+            "--password, -p": {
+              "args": [
+                {
+                  "name": "PASSWORD"
+                }
+              ]
+            },
+            "--totp-code, -t": {
+              "args": [
+                {
+                  "name": "TOTP_CODE"
+                }
+              ],
+              "about": "The two-factor authentication code for your account, if any"
+            }
+          }
+        },
+        "change-password": {
+          "about": "Change your password",
+          "options": {
+            "--current-password, -c": {
+              "args": [
+                {
+                  "name": "CURRENT_PASSWORD"
+                }
+              ]
+            },
+            "--new-password, -n": {
+              "args": [
+                {
+                  "name": "NEW_PASSWORD"
+                }
+              ]
+            },
+            "--totp-code, -t": {
+              "args": [
+                {
+                  "name": "TOTP_CODE"
+                }
+              ],
+              "about": "The two-factor authentication code for your account, if any"
+            }
+          }
+        },
+        "link": {
+          "about": "Link your CLI sync account to your Hub account"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "kv": {
+      "about": "Get or set small key-value pairs",
+      "commands": {
+        "set": {
+          "about": "Set a key-value pair",
+          "args": [
+            {
+              "name": "VALUE",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--key, -k": {
+              "args": [
+                {
+                  "name": "KEY",
+                  "values": []
+                }
+              ],
+              "about": "Key to set"
+            },
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "NAMESPACE",
+                  "values": []
+                }
+              ],
+              "about": "Namespace for the key-value pair [default: default]"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete one or more key-value pairs",
+          "args": [
+            {
+              "name": "KEYS",
+              "many": true
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ],
+              "about": "Namespace for the key-value pair [default: default]"
+            }
+          }
+        },
+        "get": {
+          "about": "Retrieve a saved value",
+          "args": [
+            {
+              "name": "KEY",
+              "values": []
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "NAMESPACE",
+                  "values": []
+                }
+              ],
+              "about": "Namespace for the key-value pair [default: default]"
+            }
+          }
+        },
+        "list": {
+          "about": "List all keys in a namespace, or in all namespaces",
+          "options": {
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ],
+              "about": "Namespace to list keys from [default: default]"
+            },
+            "--all-namespaces, -a": {
+              "about": "List all keys in all namespaces"
+            }
+          }
+        },
+        "rebuild": {
+          "about": "Rebuild the KV store"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "store": {
+      "about": "Manage the atuin data store",
+      "commands": {
+        "status": {
+          "about": "Print the current status of the record store",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "rebuild": {
+          "about": "Rebuild a store (eg atuin store rebuild history)",
+          "args": [
+            {
+              "name": "TAG"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "rekey": {
+          "about": "Re-encrypt the store with a new key (potential for data loss!)",
+          "args": [
+            {
+              "name": "KEY",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "compact": {
+          "about": "Rewrite every record in the compact on-disk encoding and reclaim space",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "purge": {
+          "about": "Delete all records in the store that cannot be decrypted with the current key",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "verify": {
+          "about": "Verify that all records in the store can be decrypted with the current key",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "push": {
+          "about": "Push all records to the remote sync server (one way sync)",
+          "options": {
+            "--tag, -t": {
+              "args": [
+                {
+                  "name": "TAG"
+                }
+              ],
+              "about": "The tag to push (eg, 'history')"
+            },
+            "--host": {
+              "args": [
+                {
+                  "name": "HOST"
+                }
+              ],
+              "about": "The host to push, in the form of a UUID host ID"
+            },
+            "--force": {
+              "about": "Force push records"
+            },
+            "--page": {
+              "args": [
+                {
+                  "name": "PAGE"
+                }
+              ],
+              "about": "Page Size [default: 100]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "pull": {
+          "about": "Pull records from the remote sync server (one way sync)",
+          "options": {
+            "--tag, -t": {
+              "args": [
+                {
+                  "name": "TAG"
+                }
+              ],
+              "about": "The tag to push (eg, 'history')"
+            },
+            "--force": {
+              "about": "Force pull records"
+            },
+            "--page": {
+              "args": [
+                {
+                  "name": "PAGE"
+                }
+              ],
+              "about": "Page Size [default: 100]"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "dotfiles": {
+      "about": "List legacy synced dotfiles data",
+      "commands": {
+        "alias": {
+          "about": "List legacy shell aliases synced with Atuin",
+          "commands": {
+            "list": {
+              "about": "List all aliases",
+              "options": {
+                "--sort-by": {
+                  "args": [
+                    {
+                      "choices": [
+                        "name",
+                        "value"
+                      ]
+                    }
+                  ],
+                  "about": "Sort results by field [default: name]"
+                },
+                "--reverse, -r": {
+                  "about": "Sort in reverse (descending) order"
+                },
+                "--name, -n": {
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ],
+                  "about": "Filter aliases by name (substring match)"
+                },
+                "--value, -v": {
+                  "args": [
+                    {
+                      "name": "VALUE"
+                    }
+                  ],
+                  "about": "Filter aliases by value (substring match)"
+                },
+                "--help, -h": {
+                  "about": "Print help (see more with '--help')"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "var": {
+          "about": "List legacy shell and environment variables synced with Atuin",
+          "commands": {
+            "list": {
+              "about": "List all variables",
+              "options": {
+                "--sort-by": {
+                  "args": [
+                    {
+                      "choices": [
+                        "name",
+                        "value"
+                      ]
+                    }
+                  ],
+                  "about": "Sort results by field [default: name]"
+                },
+                "--reverse, -r": {
+                  "about": "Sort in reverse (descending) order"
+                },
+                "--name, -n": {
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ],
+                  "about": "Filter variables by name (substring match)"
+                },
+                "--value, -v": {
+                  "args": [
+                    {
+                      "name": "VALUE"
+                    }
+                  ],
+                  "about": "Filter variables by value (substring match)"
+                },
+                "--exports-only": {
+                  "about": "Show only exported variables"
+                },
+                "--shell-only": {
+                  "about": "Show only non-exported (shell) variables"
+                },
+                "--help, -h": {
+                  "about": "Print help (see more with '--help')"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "scripts": {
+      "about": "Manage your scripts with Atuin"
+    },
+    "key": {
+      "about": "Print the encryption key for transfer to another machine",
+      "options": {
+        "--base64": {
+          "about": "Switch to base64 output of the key"
+        }
+      }
+    },
+    "hook": {
+      "about": "Record the commands an AI agent runs, from its hooks",
+      "args": [
+        {
+          "name": "AGENT"
+        }
+      ]
+    },
+    "default-config": {
+      "about": "Print the default atuin configuration (config.toml)"
+    },
+    "info": {
+      "about": "Information about Atuin data locations and ENV vars"
+    },
+    "daemon": {
+      "about": "Manage the background daemon",
+      "options": {
+        "--show-logs": {
+          "about": "Also write daemon logs to the console (useful for debugging)"
+        }
+      },
+      "commands": {
+        "start": {
+          "about": "Start the daemon server",
+          "options": {
+            "--show-logs": {
+              "about": "Also write daemon logs to the console (useful for debugging)"
+            },
+            "--force": {
+              "about": "Force start: kill existing daemon process and reset the socket"
+            }
+          }
+        },
+        "status": {
+          "about": "Show the daemon's current status"
+        },
+        "stop": {
+          "about": "Stop the daemon gracefully"
+        },
+        "restart": {
+          "about": "Restart the daemon (stop, then start in background)"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "pty-proxy": {
+      "about": "PTY proxy for atuin",
+      "options": {
+        "--debug-markers": {
+          "about": "Highlight OSC 18188735 escape sequences used to mark the start and end of command output"
+        },
+        "--shell": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "Path to the shell binary that atuin pty-proxy should spawn"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      },
+      "commands": {
+        "init": {
+          "about": "Print shell code to initialize atuin pty-proxy on shell startup",
+          "args": [
+            {
+              "name": "SHELL",
+              "optional": true,
+              "choices": [
+                "zsh",
+                "bash",
+                "fish",
+                "nu"
+              ]
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "contributors": {
+      "about": "List the people who have contributed to Atuin"
+    },
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
+    }
+  }
+}

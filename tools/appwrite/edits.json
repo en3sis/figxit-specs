@@ -1,0 +1,1409 @@
+{
+  "edit": {
+    ".": {
+      "options": {
+        "-h": {
+          "priority": 49
+        }
+      }
+    }
+  },
+  "add": {
+    "init collection": {
+      "options": {
+        "--all": {
+          "about": "Flag to initialize all databases"
+        }
+      }
+    },
+    "account": {
+      "commands": {
+        "updateEmail": {
+          "about": "Update currently logged in user account email address. After changing user address, the user confirmation status will get reset. A new confirmation email is not sent automatically however you can use the send confirmation email endpoint again to send the confirmation email. For security measures, user password is required to complete this request. This endpoint can also be used to convert an anonymous account to a normal one, by passing an email address and a new password",
+          "options": {
+            "--email": {
+              "about": "User email",
+              "args": [
+                {
+                  "name": "email",
+                  "values": []
+                }
+              ]
+            },
+            "--password": {
+              "about": "User password. Must be at least 8 chars",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "updatePhone": {
+          "about": "Update the currently logged in user's phone number. After updating the phone number, the phone verification status will be reset. A confirmation SMS is not sent automatically, however you can use the [POST /account/verification/phone](/docs/client/account#accountCreatePhoneVerification) endpoint to send a confirmation SMS",
+          "options": {
+            "--number": {
+              "about": "Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212",
+              "args": [
+                {
+                  "name": "number",
+                  "values": []
+                }
+              ]
+            },
+            "--password": {
+              "about": "User password. Must be at least 8 chars",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "createRecovery": {
+          "about": "Sends the user an email with a temporary secret key for password reset. When the user clicks the confirmation link he is redirected back to your app password reset URL with the secret key and email address values attached to the URL query string. Use the query string params to submit a request to the [PUT /account/recovery](/docs/client/account#accountUpdateRecovery) endpoint to complete the process. The verification link sent to the user's email address is valid for 1 hour",
+          "options": {
+            "--email": {
+              "about": "User email",
+              "args": [
+                {
+                  "name": "email",
+                  "values": []
+                }
+              ]
+            },
+            "--url": {
+              "about": "URL to redirect the user back to your app from the recovery email. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API",
+              "args": [
+                {
+                  "name": "url",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "updateRecovery": {
+          "about": "Use this endpoint to complete the user account password reset. Both the **userId** and **secret** arguments will be passed as query parameters to the redirect URL you have provided when sending your request to the [POST /account/recovery](/docs/client/account#accountCreateRecovery) endpoint.  Please note that in order to avoid a [Redirect Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md) the only valid redirect URLs are the ones from domains you have set when adding your platforms in the console interface",
+          "options": {
+            "--userId": {
+              "about": "User ID",
+              "args": [
+                {
+                  "name": "userId",
+                  "values": []
+                }
+              ]
+            },
+            "--secret": {
+              "about": "Valid reset token",
+              "args": [
+                {
+                  "name": "secret",
+                  "values": []
+                }
+              ]
+            },
+            "--password": {
+              "about": "New user password. Must be at least 8 chars",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            },
+            "--passwordAgain": {
+              "about": "Repeat new user password. Must be at least 8 chars",
+              "args": [
+                {
+                  "name": "passwordAgain",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "deleteSessions": {
+          "about": "Delete all sessions from the user account and remove any sessions cookies from the end client"
+        },
+        "createEmailSession": {
+          "about": "Allow the user to login into their account by providing a valid email and password combination. This route will create a new session for the user",
+          "options": {
+            "--email": {
+              "about": "User email",
+              "args": [
+                {
+                  "name": "email",
+                  "values": []
+                }
+              ]
+            },
+            "--password": {
+              "about": "User password. Must be at least 8 chars",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "createVerification": {
+          "about": "Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](/docs/client/account#accountUpdateEmailVerification). The verification link sent to the user's email address is valid for 7 days.  Please note that in order to avoid a [Redirect Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md), the only valid redirect URLs are the ones from domains you have set when adding your platforms in the console interface",
+          "options": {
+            "--url": {
+              "about": "URL to redirect the user back to your app from the verification email. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API",
+              "args": [
+                {
+                  "name": "url",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "updateVerification": {
+          "about": "Use this endpoint to complete the user email verification process. Use both the **userId** and **secret** parameters that were attached to your app URL to verify the user email ownership. If confirmed this route will return a 200 status code",
+          "options": {
+            "--userId": {
+              "about": "User ID",
+              "args": [
+                {
+                  "name": "userId",
+                  "values": []
+                }
+              ]
+            },
+            "--secret": {
+              "about": "Valid verification token",
+              "args": [
+                {
+                  "name": "secret",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "createPhoneVerification": {
+          "about": "Use this endpoint to send a verification SMS to the currently logged in user. This endpoint is meant for use after updating a user's phone number using the [accountUpdatePhone](/docs/client/account#accountUpdatePhone) endpoint. Learn more about how to [complete the verification process](/docs/client/account#accountUpdatePhoneVerification). The verification code sent to the user's phone number is valid for 15 minutes"
+        },
+        "updatePhoneVerification": {
+          "about": "Use this endpoint to complete the user phone verification process. Use the **userId** and **secret** that were sent to your user's phone number to verify the user email ownership. If confirmed this route will return a 200 status code",
+          "options": {
+            "--secret": {
+              "about": "Valid verification token",
+              "args": [
+                {
+                  "name": "secret",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "users": {
+      "commands": {
+        "updateStatus": {
+          "about": "Update the user status by its unique ID. Use this endpoint as an alternative to deleting a user if you want to keep user's ID reserved",
+          "options": {
+            "--userId": {
+              "about": "User ID",
+              "args": [
+                {
+                  "name": "userId",
+                  "values": []
+                }
+              ]
+            },
+            "--status": {
+              "about": "User Status. To activate the user pass 'true' and to block the user pass 'false'",
+              "args": [
+                {
+                  "name": "status",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "teams": {
+      "commands": {
+        "update": {
+          "about": "Update a team using its ID. Only members with the owner role can update the team",
+          "options": {
+            "--teamId": {
+              "about": "Team ID",
+              "args": [
+                {
+                  "name": "teamId",
+                  "values": []
+                }
+              ]
+            },
+            "--name": {
+              "about": "New team name. Max length: 128 chars",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "updateMembershipStatus": {
+          "about": "Use this endpoint to allow a user to accept an invitation to join a team after being redirected back to your app from the invitation email received by the user.  If the request is successful, a session for the user is automatically created",
+          "options": {
+            "--teamId": {
+              "about": "Team ID",
+              "args": [
+                {
+                  "name": "teamId",
+                  "values": []
+                }
+              ]
+            },
+            "--membershipId": {
+              "about": "Membership ID",
+              "args": [
+                {
+                  "name": "membershipId",
+                  "values": []
+                }
+              ]
+            },
+            "--secret": {
+              "about": "Secret key",
+              "args": [
+                {
+                  "name": "secret",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    ".": {
+      "commands": {
+        "projects": {
+          "about": "The projects command allows you to view, create and manage your Appwrite projects",
+          "commands": {
+            "list": {
+              "options": {
+                "--search": {
+                  "about": "Search term to filter your list results. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "search",
+                      "values": []
+                    }
+                  ]
+                },
+                "--limit": {
+                  "about": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+                  "args": [
+                    {
+                      "name": "limit",
+                      "values": []
+                    }
+                  ]
+                },
+                "--offset": {
+                  "about": "Results offset. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+                  "args": [
+                    {
+                      "name": "offset",
+                      "values": []
+                    }
+                  ]
+                },
+                "--cursor": {
+                  "about": "ID of the project used as the starting point for the query, excluding the project itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagination](https://appwrite.io/docs/pagination)",
+                  "args": [
+                    {
+                      "name": "cursor",
+                      "values": []
+                    }
+                  ]
+                },
+                "--cursorDirection": {
+                  "about": "Direction of the cursor, can be either 'before' or 'after'",
+                  "args": [
+                    {
+                      "name": "cursorDirection",
+                      "values": []
+                    }
+                  ]
+                },
+                "--orderType": {
+                  "about": "Order result by ASC or DESC order",
+                  "args": [
+                    {
+                      "name": "orderType",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "create": {
+              "options": {
+                "--projectId": {
+                  "about": "Unique Id. Choose your own unique ID or pass the string \"unique()\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Project name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--teamId": {
+                  "about": "Team unique ID",
+                  "args": [
+                    {
+                      "name": "teamId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--description": {
+                  "about": "Project description. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "description",
+                      "values": []
+                    }
+                  ]
+                },
+                "--logo": {
+                  "about": "Project logo",
+                  "args": [
+                    {
+                      "name": "logo",
+                      "values": []
+                    }
+                  ]
+                },
+                "--url": {
+                  "about": "Project URL",
+                  "args": [
+                    {
+                      "name": "url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalName": {
+                  "about": "Project legal Name. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalName",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalCountry": {
+                  "about": "Project legal Country. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalCountry",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalState": {
+                  "about": "Project legal State. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalState",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalCity": {
+                  "about": "Project legal City. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalCity",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalAddress": {
+                  "about": "Project legal Address. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalAddress",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalTaxId": {
+                  "about": "Project legal Tax ID. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalTaxId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "get": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "update": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Project name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--description": {
+                  "about": "Project description. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "description",
+                      "values": []
+                    }
+                  ]
+                },
+                "--logo": {
+                  "about": "Project logo",
+                  "args": [
+                    {
+                      "name": "logo",
+                      "values": []
+                    }
+                  ]
+                },
+                "--url": {
+                  "about": "Project URL",
+                  "args": [
+                    {
+                      "name": "url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalName": {
+                  "about": "Project legal name. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalName",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalCountry": {
+                  "about": "Project legal country. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalCountry",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalState": {
+                  "about": "Project legal state. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalState",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalCity": {
+                  "about": "Project legal city. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalCity",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalAddress": {
+                  "about": "Project legal address. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalAddress",
+                      "values": []
+                    }
+                  ]
+                },
+                "--legalTaxId": {
+                  "about": "Project legal tax ID. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "legalTaxId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--password": {
+                  "about": "Your user password for confirmation. Must be at least 8 chars",
+                  "args": [
+                    {
+                      "name": "password",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateAuthLimit": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--limit": {
+                  "about": "Set the max number of users allowed in this project. Use 0 for unlimited",
+                  "args": [
+                    {
+                      "name": "limit",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateAuthStatus": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--method": {
+                  "about": "Auth Method. Possible values: email-password,magic-url,anonymous,invites,jwt,phone",
+                  "args": [
+                    {
+                      "name": "method",
+                      "values": []
+                    }
+                  ]
+                },
+                "--status": {
+                  "about": "Set the status of this auth method",
+                  "args": [
+                    {
+                      "name": "status",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "listDomains": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "createDomain": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--domain": {
+                  "about": "Domain name",
+                  "args": [
+                    {
+                      "name": "domain",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "getDomain": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--domainId": {
+                  "about": "Domain unique ID",
+                  "args": [
+                    {
+                      "name": "domainId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "deleteDomain": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--domainId": {
+                  "about": "Domain unique ID",
+                  "args": [
+                    {
+                      "name": "domainId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateDomainVerification": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--domainId": {
+                  "about": "Domain unique ID",
+                  "args": [
+                    {
+                      "name": "domainId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "listKeys": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "createKey": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Key name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--scopes": {
+                  "about": "Key scopes list. Maximum of 100 scopes are allowed",
+                  "args": [
+                    {
+                      "name": "scopes",
+                      "many": true,
+                      "values": []
+                    }
+                  ]
+                },
+                "--expire": {
+                  "about": "Key expiration time in Unix timestamp. Use 0 for unlimited expiration",
+                  "args": [
+                    {
+                      "name": "expire",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "getKey": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--keyId": {
+                  "about": "Key unique ID",
+                  "args": [
+                    {
+                      "name": "keyId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateKey": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--keyId": {
+                  "about": "Key unique ID",
+                  "args": [
+                    {
+                      "name": "keyId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Key name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--scopes": {
+                  "about": "Key scopes list. Maximum of 100 events are allowed",
+                  "args": [
+                    {
+                      "name": "scopes",
+                      "many": true,
+                      "values": []
+                    }
+                  ]
+                },
+                "--expire": {
+                  "about": "Key expiration time in Unix timestamp. Use 0 for unlimited expiration",
+                  "args": [
+                    {
+                      "name": "expire",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "deleteKey": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--keyId": {
+                  "about": "Key unique ID",
+                  "args": [
+                    {
+                      "name": "keyId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateOAuth2": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--provider": {
+                  "about": "Provider Name",
+                  "args": [
+                    {
+                      "name": "provider",
+                      "values": []
+                    }
+                  ]
+                },
+                "--appId": {
+                  "about": "Provider app ID. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "appId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--secret": {
+                  "about": "Provider secret key. Max length: 512 chars",
+                  "args": [
+                    {
+                      "name": "secret",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "listPlatforms": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "createPlatform": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--type": {
+                  "about": "Platform type",
+                  "args": [
+                    {
+                      "name": "type",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Platform name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--key": {
+                  "about": "Package name for Android or bundle ID for iOS or macOS. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "key",
+                      "values": []
+                    }
+                  ]
+                },
+                "--store": {
+                  "about": "App store or Google Play store ID. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "store",
+                      "values": []
+                    }
+                  ]
+                },
+                "--hostname": {
+                  "about": "Platform client hostname. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "hostname",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "getPlatform": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--platformId": {
+                  "about": "Platform unique ID",
+                  "args": [
+                    {
+                      "name": "platformId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updatePlatform": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--platformId": {
+                  "about": "Platform unique ID",
+                  "args": [
+                    {
+                      "name": "platformId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Platform name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--key": {
+                  "about": "Package name for android or bundle ID for iOS. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "key",
+                      "values": []
+                    }
+                  ]
+                },
+                "--store": {
+                  "about": "App store or Google Play store ID. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "store",
+                      "values": []
+                    }
+                  ]
+                },
+                "--hostname": {
+                  "about": "Platform client URL. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "hostname",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "deletePlatform": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--platformId": {
+                  "about": "Platform unique ID",
+                  "args": [
+                    {
+                      "name": "platformId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateServiceStatus": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--service": {
+                  "about": "Service name",
+                  "args": [
+                    {
+                      "name": "service",
+                      "values": []
+                    }
+                  ]
+                },
+                "--status": {
+                  "about": "Service status",
+                  "args": [
+                    {
+                      "name": "status",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "getUsage": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--range": {
+                  "about": "Date range",
+                  "args": [
+                    {
+                      "name": "range",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "listWebhooks": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "createWebhook": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Webhook name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--events": {
+                  "about": "Events list. Maximum of 100 events are allowed",
+                  "args": [
+                    {
+                      "name": "events",
+                      "many": true,
+                      "values": []
+                    }
+                  ]
+                },
+                "--url": {
+                  "about": "Webhook URL",
+                  "args": [
+                    {
+                      "name": "url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--security": {
+                  "about": "Certificate verification, false for disabled or true for enabled",
+                  "args": [
+                    {
+                      "name": "security",
+                      "values": []
+                    }
+                  ]
+                },
+                "--httpUser": {
+                  "about": "Webhook HTTP user. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "httpUser",
+                      "values": []
+                    }
+                  ]
+                },
+                "--httpPass": {
+                  "about": "Webhook HTTP password. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "httpPass",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "getWebhook": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--webhookId": {
+                  "about": "Webhook unique ID",
+                  "args": [
+                    {
+                      "name": "webhookId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateWebhook": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--webhookId": {
+                  "about": "Webhook unique ID",
+                  "args": [
+                    {
+                      "name": "webhookId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "Webhook name. Max length: 128 chars",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--events": {
+                  "about": "Events list. Maximum of 100 events are allowed",
+                  "args": [
+                    {
+                      "name": "events",
+                      "many": true,
+                      "values": []
+                    }
+                  ]
+                },
+                "--url": {
+                  "about": "Webhook URL",
+                  "args": [
+                    {
+                      "name": "url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--security": {
+                  "about": "Certificate verification, false for disabled or true for enabled",
+                  "args": [
+                    {
+                      "name": "security",
+                      "values": []
+                    }
+                  ]
+                },
+                "--httpUser": {
+                  "about": "Webhook HTTP user. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "httpUser",
+                      "values": []
+                    }
+                  ]
+                },
+                "--httpPass": {
+                  "about": "Webhook HTTP password. Max length: 256 chars",
+                  "args": [
+                    {
+                      "name": "httpPass",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "deleteWebhook": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--webhookId": {
+                  "about": "Webhook unique ID",
+                  "args": [
+                    {
+                      "name": "webhookId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "updateWebhookSignature": {
+              "options": {
+                "--projectId": {
+                  "about": "Project unique ID",
+                  "args": [
+                    {
+                      "name": "projectId",
+                      "values": []
+                    }
+                  ]
+                },
+                "--webhookId": {
+                  "about": "Webhook unique ID",
+                  "args": [
+                    {
+                      "name": "webhookId",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "name": "tmutil",
+  "about": "Time Machine utility",
+  "commands": {
+    "version": {
+      "about": "Print the current version"
+    },
+    "enable": {
+      "about": "Turn on automatic backups (required root + full disk access)"
+    },
+    "disable": {
+      "about": "Turn off automatic backups (required root + full disk access)"
+    },
+    "startbackup": {
+      "about": "Begin a backup if one is not already running",
+      "options": {
+        "-a, --auto": {
+          "about": "Run the backup in a mode similar to system-scheduled backups"
+        },
+        "-b, --block": {
+          "about": "Wait (block) until the backup is finished before exiting"
+        },
+        "-r, --rotation": {
+          "about": "Allow automatic destination rotation during backup"
+        },
+        "-d, --destination": {
+          "about": "Perform the backup to the destination corresponding to the specified ID",
+          "args": [
+            {
+              "name": "destination id",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "stopbackup": {
+      "about": "Cancel a backup currently in progress"
+    },
+    "delete": {
+      "about": "Deletes backups with the specified timestamp from the backup volume mounted at the given mountpoint",
+      "options": {
+        "-d": {
+          "about": "Delete from the given mount point",
+          "args": [
+            {
+              "name": "backup mount point",
+              "values": []
+            }
+          ]
+        },
+        "-t": {
+          "about": "Delete backups with this timestamp",
+          "args": [
+            {
+              "name": "timestamp",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "-p": {
+          "about": "A specific path to delete (HFS backup disk)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        }
+      }
+    },
+    "deleteinprogress": {
+      "about": "Delete all in-progress backups for a machine directory",
+      "args": [
+        {
+          "name": "machine directory",
+          "values": []
+        }
+      ]
+    },
+    "restore": {
+      "about": "Restore the item `source`, which is inside a backup, to the location `destination`. Same semantics as `cp`",
+      "args": [
+        {
+          "name": "source",
+          "many": true,
+          "values": []
+        },
+        {
+          "name": "destination",
+          "values": []
+        }
+      ],
+      "options": {
+        "-v": {
+          "about": "Be verbose, showing files as they are copied"
+        }
+      }
+    },
+    "compare": {
+      "about": "Perform a backup diff",
+      "args": [
+        {
+          "name": "backup or path",
+          "values": []
+        },
+        {
+          "name": "path (if not backup)",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-@": {
+          "about": "Compare extended attributes"
+        },
+        "-a": {
+          "about": "Compare all supported metadata"
+        },
+        "-c": {
+          "about": "Compare creation times"
+        },
+        "-d": {
+          "about": "Compare file data forks"
+        },
+        "-e": {
+          "about": "Compare ACLs"
+        },
+        "-f": {
+          "about": "Compare file flags"
+        },
+        "-g": {
+          "about": "Compare GIDs"
+        },
+        "-h": {
+          "about": "Unknown"
+        },
+        "-l": {
+          "about": "Unknown"
+        },
+        "-m": {
+          "about": "Compare file modes"
+        },
+        "-n": {
+          "about": "No metadata comparison"
+        },
+        "-s": {
+          "about": "Compare sizes"
+        },
+        "-t": {
+          "about": "Compare modification times"
+        },
+        "-u": {
+          "about": "Compare UIDs"
+        },
+        "-E": {
+          "about": "Don't take exclusions into account when comparing items inside volumes"
+        },
+        "-U": {
+          "about": "Ignore logical volume identity (volume UUIDs) when directly comparing a local volume or volume store to a volume store"
+        },
+        "-X": {
+          "about": "Print output in XML property list format"
+        },
+        "-D": {
+          "about": "Limit traversal depth to depth levels from the beginning of iteration",
+          "args": [
+            {
+              "name": "depth",
+              "values": []
+            }
+          ]
+        },
+        "-I": {
+          "about": "Ignore paths with a path component equal to name during iteration",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ],
+          "repeat": true
+        }
+      }
+    },
+    "setdestination": {
+      "about": "Configure a local HFS+ or APFS volume, AFP share, or SMB share as a backup destination (requires root + Full Disk Access)",
+      "args": [
+        {
+          "name": "destination",
+          "values": []
+        }
+      ],
+      "options": {
+        "-a": {
+          "about": "Add the arg to the list of destinations, instead of replacing the list"
+        },
+        "-p": {
+          "about": "Enter a password in a non-echoing interactive prompt"
+        }
+      }
+    },
+    "removedestination": {
+      "about": "Remove the destination with the specified unique identifier from the Time Machine configuration (requires root + Full Disk Access)",
+      "args": [
+        {
+          "name": "destination id",
+          "values": []
+        }
+      ]
+    },
+    "destinationinfo": {
+      "about": "Print information about destinations currently configured for use with Time Machine",
+      "options": {
+        "-X": {
+          "about": "Print output in XML plist format"
+        }
+      }
+    },
+    "addexclusion": {
+      "about": "Configure an exclusion that tells Time Machine not to backup a file, directory, or volume during future backups",
+      "args": [
+        {
+          "name": "item",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-p": {
+          "about": "Configure fixed-path exclusions"
+        },
+        "-v": {
+          "about": "Configure volume exclusions"
+        }
+      }
+    },
+    "removeexclusion": {
+      "about": "Configure  Time Machine to backup a file, directory, or volume during future backups",
+      "args": [
+        {
+          "name": "item",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-p": {
+          "about": "Configure fixed-path exclusions"
+        },
+        "-v": {
+          "about": "Configure volume exclusions"
+        }
+      }
+    },
+    "isexcluded": {
+      "about": "Determine if a file, directory, or volume are excluded from Time Machine backups",
+      "args": [
+        {
+          "name": "item",
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "inheritbackup": {
+      "about": "Claim a machine directory or sparsebundle for use by the current machine",
+      "args": [
+        {
+          "name": "machine directory or sparsebundle",
+          "values": []
+        }
+      ]
+    },
+    "associatedisk": {
+      "about": "Bind a volume store directory to the specified local disk, thereby reconfiguring the backup history (requires root + Full Disk Access)",
+      "args": [
+        {
+          "name": "mount point",
+          "values": []
+        },
+        {
+          "name": "volume backup directory",
+          "values": []
+        }
+      ],
+      "options": {
+        "-a": {
+          "about": "Find all volume stores in the same machine directory that match the identity of the volume backup directory"
+        }
+      }
+    },
+    "latestbackup": {
+      "about": "List this computer's latest completed backup",
+      "options": {
+        "-d": {
+          "about": "Specify a destination volume to list backups from"
+        },
+        "-m": {
+          "about": "Attempt to mount the backups and list their mounted paths"
+        },
+        "-t": {
+          "about": "Only show the backup timestampt rather than the full name or path"
+        }
+      }
+    },
+    "listbackups": {
+      "about": "List all of this computer's completed backups",
+      "options": {
+        "-d": {
+          "about": "Specify a destination volume to list backups from"
+        },
+        "-m": {
+          "about": "Attempt to mount the backups and list their mounted paths"
+        },
+        "-t": {
+          "about": "Only show the backup timestampt rather than the full name or path"
+        }
+      }
+    },
+    "machinedirectory": {
+      "about": "Print the path to the current machine directory for this computer"
+    },
+    "calculatedrift": {
+      "about": "Analyze the backups in an HFS machine directory and determine the amount of change between each",
+      "args": [
+        {
+          "name": "machine directory",
+          "values": []
+        }
+      ]
+    },
+    "uniquesize": {
+      "about": "Analyze the specified path in an HFS+ backup or path to an APFS backup and determine its unique size",
+      "args": [
+        {
+          "name": "path",
+          "many": true
+        }
+      ]
+    },
+    "verifychecksums": {
+      "about": "Compute a checksum of data contained within a backup and verify the results against checksum information computed at the time of backup",
+      "args": [
+        {
+          "name": "path",
+          "many": true
+        }
+      ]
+    },
+    "localsnapshot": {
+      "about": "Create new local Time Machine snapshots of all APFS volumes included in the Time Machine backup"
+    },
+    "listlocalsnapshots": {
+      "about": "List local Time Machine snapshots of the specified volume",
+      "args": [
+        {
+          "name": "mount point",
+          "values": []
+        }
+      ]
+    },
+    "listlocalsnapshotdates": {
+      "about": "List the creation dates of all local Time Machine snapshots",
+      "args": [
+        {
+          "name": "mount point",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "deletelocalsnapshots": {
+      "about": "Delete all local Time Machine snapshots on all mounted disks for the specified date or on the given disk",
+      "args": [
+        {
+          "name": "mount point or snapshot date",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "thinlocalsnapshots": {
+      "about": "Think local Time Machine snapshots for the specified volume",
+      "args": [
+        {
+          "name": "mount point",
+          "values": []
+        },
+        {
+          "name": "purge amount (bytes)",
+          "optional": true,
+          "values": []
+        },
+        {
+          "name": "urgency",
+          "optional": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "values": []
+        }
+      ]
+    }
+  }
+}

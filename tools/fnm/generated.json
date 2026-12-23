@@ -1,0 +1,373 @@
+{
+  "name": "fnm",
+  "checked": "1.39.0",
+  "about": "A fast and simple Node.js manager",
+  "options": {
+    "--node-dist-mirror": {
+      "args": [
+        {
+          "name": "NODE_DIST_MIRROR",
+          "values": []
+        }
+      ],
+      "about": "<https://nodejs.org/dist/> mirror [env: FNM_NODE_DIST_MIRROR] [default: https://nodejs.org/dist]",
+      "inherited": true
+    },
+    "--fnm-dir": {
+      "args": [
+        {
+          "name": "BASE_DIR"
+        }
+      ],
+      "about": "The root directory of fnm installations [env: FNM_DIR]",
+      "inherited": true
+    },
+    "--log-level": {
+      "args": [
+        {
+          "name": "LOG_LEVEL",
+          "choices": [
+            "quiet",
+            "error",
+            "info"
+          ],
+          "values": []
+        }
+      ],
+      "about": "The log level of fnm commands [env: FNM_LOGLEVEL] [default: info]",
+      "inherited": true
+    },
+    "--arch": {
+      "args": [
+        {
+          "name": "ARCH",
+          "choices": [
+            "x86",
+            "x64",
+            "arm64",
+            "armv7l",
+            "ppc64le",
+            "ppc64",
+            "s390x"
+          ],
+          "values": []
+        }
+      ],
+      "about": "Override the architecture of the installed Node binary",
+      "inherited": true
+    },
+    "--version-file-strategy": {
+      "args": [
+        {
+          "name": "VERSION_FILE_STRATEGY",
+          "choices": [
+            "local",
+            "recursive"
+          ],
+          "values": []
+        }
+      ],
+      "about": "A strategy for how to resolve the Node version",
+      "inherited": true
+    },
+    "--corepack-enabled": {
+      "about": "Enable corepack support for each new installation",
+      "inherited": true
+    },
+    "--resolve-engines": {
+      "args": [
+        {
+          "name": "RESOLVE_ENGINES",
+          "optional": true,
+          "choices": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "about": "Resolve `engines.node` field in `package.json` whenever a `.node-version` or `.nvmrc` file is not present",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Print help (see more with '--help')",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
+  "commands": {
+    "list-remote, ls-remote": {
+      "about": "List all remote Node.js versions",
+      "options": {
+        "--filter": {
+          "args": [
+            {
+              "name": "FILTER"
+            }
+          ],
+          "about": "Filter versions by a user-defined version or a semver range"
+        },
+        "--lts": {
+          "args": [
+            {
+              "name": "LTS",
+              "optional": true
+            }
+          ],
+          "about": "Show only LTS versions (optionally filter by LTS codename)"
+        },
+        "--sort": {
+          "args": [
+            {
+              "name": "SORT",
+              "choices": [
+                "desc",
+                "asc"
+              ]
+            }
+          ],
+          "about": "Version sorting order [default: asc]"
+        },
+        "--latest": {
+          "about": "Only show the latest matching version"
+        }
+      }
+    },
+    "list, ls": {
+      "about": "List all locally installed Node.js versions"
+    },
+    "install, i": {
+      "about": "Install a new Node.js version",
+      "args": [
+        {
+          "name": "VERSION",
+          "optional": true,
+          "about": "A version string. Can be a partial semver or a LTS version name by the format lts/NAME"
+        }
+      ],
+      "options": {
+        "--lts": {
+          "about": "Install latest LTS"
+        },
+        "--latest": {
+          "about": "Install latest version"
+        },
+        "--progress": {
+          "args": [
+            {
+              "name": "PROGRESS",
+              "choices": [
+                "auto",
+                "never",
+                "always"
+              ]
+            }
+          ],
+          "about": "Show an interactive progress bar for the download status [default: auto]"
+        },
+        "--use": {
+          "about": "Use the installed version immediately after installation"
+        }
+      }
+    },
+    "use": {
+      "about": "Change Node.js version",
+      "args": [
+        {
+          "name": "VERSION",
+          "optional": true,
+          "about": "A version string. Can be a partial semver or a LTS version name by the format lts/NAME"
+        }
+      ],
+      "options": {
+        "--install-if-missing": {
+          "about": "Install the version if it isn't installed yet"
+        },
+        "--silent-if-unchanged": {
+          "about": "Don't output a message identifying the version being used if it will not change due to execution of this command"
+        }
+      }
+    },
+    "env": {
+      "about": "Print and set up required environment variables for fnm",
+      "options": {
+        "--shell": {
+          "args": [
+            {
+              "name": "SHELL",
+              "choices": [
+                "bash",
+                "zsh",
+                "fish",
+                "powershell"
+              ]
+            }
+          ],
+          "about": "The shell syntax to use"
+        },
+        "--json": {
+          "about": "Print JSON instead of shell commands"
+        },
+        "--use-on-cd": {
+          "about": "Print the script to change Node versions every directory change"
+        }
+      }
+    },
+    "completions": {
+      "about": "Print shell completions to stdout",
+      "options": {
+        "--shell": {
+          "args": [
+            {
+              "name": "SHELL",
+              "choices": [
+                "bash",
+                "zsh",
+                "fish",
+                "powershell"
+              ]
+            }
+          ],
+          "about": "The shell syntax to use"
+        }
+      }
+    },
+    "unalias": {
+      "about": "Remove an alias definition",
+      "args": [
+        {
+          "name": "REQUESTED_ALIAS",
+          "about": "Alias name",
+          "values": []
+        }
+      ]
+    },
+    "default": {
+      "about": "Set a version as the default version or get the current default version",
+      "args": [
+        {
+          "name": "VERSION",
+          "optional": true,
+          "about": "A version string. Can be a partial semver or a LTS version name by the format lts/NAME"
+        }
+      ]
+    },
+    "current": {
+      "about": "Print the current Node.js version"
+    },
+    "exec": {
+      "about": "Run a command within fnm context",
+      "args": [
+        {
+          "name": "ARGUMENTS",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--using": {
+          "args": [
+            {
+              "name": "VERSION",
+              "about": "A version string. Can be a partial semver or a LTS version name by the format lts/NAME",
+              "values": []
+            }
+          ],
+          "about": "Either an explicit version, or a filename with the version written in it"
+        }
+      }
+    },
+    "uninstall, uni": {
+      "about": "Uninstall a Node.js version",
+      "args": [
+        {
+          "name": "VERSION",
+          "optional": true,
+          "about": "A version string. Can be a partial semver or a LTS version name by the format lts/NAME"
+        }
+      ]
+    },
+    "help": {
+      "about": "Prints the help page or the help of the given subcommand(s)",
+      "args": [
+        {
+          "name": "command",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Prints help information"
+        },
+        "--version, -V": {
+          "about": "Prints version information"
+        },
+        "--arch": {
+          "about": "Override the architecture of the installed Node binary. Defaults to arch of fnm binary",
+          "args": [
+            {
+              "name": "arch",
+              "choices": [
+                "x86",
+                "x64",
+                "arm64",
+                "armv7l",
+                "ppc64le",
+                "ppc64",
+                "s390x"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--fnm-dir": {
+          "about": "The root directory of fnm installations",
+          "args": [
+            {
+              "name": "dir"
+            }
+          ]
+        },
+        "--log-level": {
+          "about": "The log level of fnm commands",
+          "args": [
+            {
+              "name": "logLevel",
+              "choices": [
+                "quiet",
+                "info",
+                "error"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--node-dist-mirror": {
+          "about": "Mirror of https://nodejs.org/dist",
+          "args": [
+            {
+              "name": "nodeDistMirror",
+              "values": []
+            }
+          ]
+        },
+        "--version-file-strategy": {
+          "about": "Strategy for how to resolve the Node version",
+          "args": [
+            {
+              "name": "strategy",
+              "choices": [
+                "local",
+                "recursive"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,863 @@
+{
+  "name": "pijul",
+  "about": "A distributed version control system that is at the same time theoretically sound, fast and easy to learn and use",
+  "commands": {
+    "add": {
+      "about": "Adds a path to the tree",
+      "args": [
+        {
+          "name": "PATHS",
+          "about": "Paths to add to the internal tree",
+          "values": []
+        }
+      ],
+      "options": {
+        "-f, --force": {},
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "-r, --recursive": {}
+      }
+    },
+    "apply": {
+      "about": "Applies changes to a channel",
+      "args": [
+        {
+          "name": "CHANGE",
+          "about": "The change that need to be applied. If this value is missing, read the change in text format on the standard input",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Apply change to this channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "--deps-only": {
+          "about": "Only apply the dependencies of the change, not the change itself. Only applicable for a single change"
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "archive": {
+      "about": "Creates an archive of the repository",
+      "options": {
+        "--change": {
+          "about": "Apply these changes after switching to the channel",
+          "args": [
+            {
+              "name": "CHANGE",
+              "values": []
+            }
+          ]
+        },
+        "--channel": {
+          "about": "Use this channel, instead of the current channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "-k": {
+          "about": "Do not check certificates (HTTPS remotes only, this option might be dangerous)"
+        },
+        "-o": {
+          "about": "Name of the output file",
+          "args": [
+            {
+              "name": "NAME",
+              "values": []
+            }
+          ]
+        },
+        "--prefix": {
+          "about": "Append this path in front of each path inside the archive",
+          "args": [
+            {
+              "name": "PREFIX",
+              "values": []
+            }
+          ]
+        },
+        "--remote": {
+          "about": "Ask the remote to send an archive",
+          "args": [
+            {
+              "name": "REMOTE",
+              "values": []
+            }
+          ]
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "--state": {
+          "about": "Archive in this state",
+          "args": [
+            {
+              "name": "STATE",
+              "values": []
+            }
+          ]
+        },
+        "--umask": {
+          "about": "Append this path in front of each path inside the archive",
+          "args": [
+            {
+              "name": "UMASK",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "change": {
+      "about": "Shows information about a particular change",
+      "args": [
+        {
+          "name": "HASH",
+          "about": "The hash of the change to show, or an unambiguous prefix thereof",
+          "values": []
+        }
+      ],
+      "options": {
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Use the repository at PATH instead of the current directory",
+          "args": [
+            {
+              "name": "PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "channel": {
+      "about": "Manages different channels",
+      "commands": {
+        "delete": {
+          "about": "Delete a channel. The channel must not be the current channel",
+          "args": [
+            {
+              "name": "DELETE",
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Print help information"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        },
+        "new": {
+          "about": "Create a new, empty channel"
+        },
+        "rename": {
+          "about": "Rename a channel",
+          "args": [
+            {
+              "name": "FROM",
+              "values": []
+            },
+            {
+              "name": "TO",
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Print help information"
+            }
+          }
+        },
+        "switch": {
+          "about": "Switch to a channel. There must not be unrecorded changes in the working copy"
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "clone": {
+      "about": "Clones an existing pijul repository",
+      "args": [
+        {
+          "name": "REMOTE",
+          "about": "Clone this remote",
+          "values": []
+        },
+        {
+          "name": "PATH",
+          "about": "Path where to clone the repository. If missing, the inferred name of the remote repository is used",
+          "values": []
+        },
+        {
+          "name": "SALT",
+          "values": []
+        }
+      ],
+      "options": {
+        "--change": {
+          "about": "Clone this change and its dependencies",
+          "args": [
+            {
+              "name": "CHANGE",
+              "values": []
+            }
+          ]
+        },
+        "--channel": {
+          "about": "Set the remote channel [default: main]",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "-k": {
+          "about": "Do not check certificates (HTTPS remotes only, this option might be dangerous)"
+        },
+        "--path": {
+          "about": "Clone this path only",
+          "args": [
+            {
+              "name": "PARTIAL_PATHS",
+              "values": []
+            }
+          ]
+        },
+        "--state": {
+          "about": "Clone this state",
+          "args": [
+            {
+              "name": "STATE",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "credit": {
+      "about": "Shows which change last affected each line of the given file(s)",
+      "args": [
+        {
+          "name": "FILE",
+          "about": "The file to annotate",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Use this channel instead of the current channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "diff": {
+      "about": "Shows difference between two channels/changes",
+      "args": [
+        {
+          "name": "PREFIXES",
+          "about": "Only diff those paths (files or directories). If missing, diff the entire repository",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Compare with this channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--json": {
+          "about": "Output the diff in JSON format instead of the default change text format"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "-s, --short": {
+          "about": "Show a short version of the diff"
+        },
+        "--tag": {
+          "about": "Add all the changes of this channel as dependencies (except changes implied transitively), instead of the minimal dependencies"
+        },
+        "-u, --untracked": {
+          "about": "Include the untracked files"
+        }
+      }
+    },
+    "fork": {
+      "about": "Create a new channel",
+      "args": [
+        {
+          "name": "TO",
+          "about": "The name of the new channel",
+          "values": []
+        }
+      ],
+      "options": {
+        "--change": {
+          "about": "Apply this change after creating the channel",
+          "args": [
+            {
+              "name": "CHANGE",
+              "values": []
+            }
+          ]
+        },
+        "--channel": {
+          "about": "Make the new channel from this channel instead of the current channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "init": {
+      "about": "Initializes an empty pijul repository",
+      "args": [
+        {
+          "name": "PATH",
+          "about": "Path where the repository should be initialized",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Set the name of the current channel (defaults to “main”)",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "-k, --kind": {
+          "about": "Project kind; if Pijul knows about your project kind, the .ignore file will be populated with a conservative list of commonly ignored entries. Example: pijul init --kind=rust",
+          "args": [
+            {
+              "name": "KIND",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "log": {
+      "about": "Show the entire log of changes",
+      "args": [
+        {
+          "name": "FILTERS",
+          "about": "Filter log output, showing only log entries that touched the specified files. Accepted as a list of paths relative to your current directory. Currently, filters can only be applied when logging the channel that’s in use",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Show logs for this channel instead of the current channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "--description": {
+          "about": "Include full change description in the output"
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--hash-only": {
+          "about": "Only show the change hashes"
+        },
+        "--limit": {
+          "about": "Output at most this many changes",
+          "args": [
+            {
+              "name": "LIMIT",
+              "values": []
+            }
+          ]
+        },
+        "--offset": {
+          "about": "Start after this many changes",
+          "args": [
+            {
+              "name": "OFFSET",
+              "values": []
+            }
+          ]
+        },
+        "--output-format": {
+          "args": [
+            {
+              "name": "OUTPUT_FORMAT",
+              "values": []
+            }
+          ]
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "--state": {
+          "about": "Include state identifiers in the output"
+        }
+      }
+    },
+    "ls": {},
+    "mv": {},
+    "pull": {
+      "about": "Pulls changes from a remote upstream",
+      "args": [
+        {
+          "name": "FROM",
+          "about": "Pulls from this remote",
+          "values": []
+        },
+        {
+          "name": "CHANGES",
+          "about": "Pull changes from the local repository, not necessarily from a channel",
+          "values": []
+        }
+      ],
+      "options": {
+        "-a, --all": {
+          "about": "Pull all changes"
+        },
+        "-f, --force-cache": {
+          "about": "Force an update of the local remote cache. May effect some reporting of unrecords/concurrent changes in the remote"
+        },
+        "--from-channel": {
+          "about": "Pull from this remote channel",
+          "args": [
+            {
+              "name": "FROM_CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "--full": {
+          "about": "Download full changes, even when not necessary"
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "-k": {
+          "about": "Do not check certificates (HTTPS remotes only, this option might be dangerous)"
+        },
+        "--path": {
+          "about": "Only pull to these paths",
+          "args": [
+            {
+              "name": "PATH",
+              "values": []
+            }
+          ]
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "--to-channel": {
+          "about": "Pull into this channel instead of the current channel",
+          "args": [
+            {
+              "name": "TO_CHANNEL",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "push": {
+      "about": "Pushes changes to a remote upstream",
+      "args": [
+        {
+          "name": "TO",
+          "about": "Push to this remote",
+          "values": []
+        },
+        {
+          "name": "CHANGES",
+          "about": "Push only these changes",
+          "values": []
+        }
+      ],
+      "options": {
+        "-a, --all": {
+          "about": "Push all changes"
+        },
+        "-f, --force-cache": {
+          "about": "Force an update of the local remote cache. May effect some reporting of unrecords/concurrent changes in the remote"
+        },
+        "--from-channel": {
+          "about": "Push from this channel instead of the default channel",
+          "args": [
+            {
+              "name": "FROM_CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "-k": {
+          "about": "Do not check certificates (HTTPS remotes only, this option might be dangerous)"
+        },
+        "--path": {
+          "about": "Push changes only relating to these paths",
+          "args": [
+            {
+              "name": "PATH",
+              "values": []
+            }
+          ]
+        },
+        "--repository": {
+          "about": "Path to the repository. Uses the current repository if the argument is omitted",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "--to-channel": {
+          "about": "Push to this remote channel instead of the remote’s default channel",
+          "args": [
+            {
+              "name": "TO_CHANNEL",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "record": {
+      "about": "Creates a new change",
+      "args": [
+        {
+          "name": "PREFIXES",
+          "about": "Paths in which to record the changes",
+          "values": []
+        }
+      ],
+      "options": {
+        "-a, --all": {
+          "about": "Record all paths that have changed"
+        },
+        "--amend": {
+          "about": "Amend this change instead of creating a new change",
+          "args": [
+            {
+              "name": "AMEND",
+              "values": []
+            }
+          ]
+        },
+        "--author": {
+          "about": "Set the author field",
+          "args": [
+            {
+              "name": "AUTHOR",
+              "values": []
+            }
+          ]
+        },
+        "--channel": {
+          "about": "Record the change in this channel instead of the current channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--ignore-missing": {
+          "about": "Ignore missing (deleted) files"
+        },
+        "-m, --message": {
+          "about": "Set the change message",
+          "args": [
+            {
+              "name": "MESSAGE",
+              "values": []
+            }
+          ]
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "--timestamp": {
+          "about": "Set the timestamp field",
+          "args": [
+            {
+              "name": "TIMESTAMP",
+              "values": []
+            }
+          ]
+        },
+        "--working-copy": {
+          "args": [
+            {
+              "name": "WORKING_COPY",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "remote": {
+      "about": "Manages remote repositories",
+      "commands": {
+        "delete": {
+          "about": "Deletes the remote",
+          "args": [
+            {
+              "name": "REMOTE",
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Print help information"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "remove": {
+      "about": "Removes a file from the tree of tracked files (pijul record will then record this as a deletion)",
+      "args": [
+        {
+          "name": "PATHS",
+          "about": "The paths need to be removed",
+          "values": []
+        }
+      ],
+      "options": {
+        "-h, --help": {
+          "about": "Print help information"
+        }
+      }
+    },
+    "reset": {
+      "about": "Resets the working copy to the last recorded change.",
+      "args": [
+        {
+          "name": "FILES",
+          "about": "Only reset these files",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Reset the working copy to this channel, and change the current channel to this channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Print this file to the standard output, without modifying the repository (works for a single file only)"
+        },
+        "-f, --force": {
+          "about": "Reset even if there are unrecorded changes"
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "unrecord": {
+      "about": "Unrecords a list of changes",
+      "args": [
+        {
+          "name": "CHANGE_ID",
+          "about": "The hash of a change (unambiguous prefixes are accepted)",
+          "values": []
+        }
+      ],
+      "options": {
+        "--channel": {
+          "about": "Unrecord changes from this channel instead of the current channel",
+          "args": [
+            {
+              "name": "CHANNEL",
+              "values": []
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Print help information"
+        },
+        "--repository": {
+          "about": "Set the repository where this command should run. Defaults to the first ancestor of the current directory that contains a .pijul directory",
+          "args": [
+            {
+              "name": "REPO_PATH",
+              "values": []
+            }
+          ]
+        },
+        "--reset": {
+          "about": "Also undo the changes in the working copy (preserving unrecorded changes if there are any)"
+        },
+        "--show-changes": {
+          "about": "Show N changes in a text editor if no s were given. Defaults to the value of unrecord_changes in your global configuration",
+          "args": [
+            {
+              "name": "N",
+              "values": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

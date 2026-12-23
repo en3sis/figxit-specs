@@ -1,0 +1,691 @@
+{
+  "name": "kool",
+  "checked": "3.12.0",
+  "about": "From development to production, a robust and easy-to-use developer tool",
+  "options": {
+    "--output": {
+      "args": [
+        {}
+      ],
+      "about": "Output format: json (machine-readable)",
+      "inherited": true
+    },
+    "--verbose": {
+      "about": "Increases output verbosity",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Version for kool"
+    },
+    "--working_dir, -w": {
+      "args": [
+        {}
+      ],
+      "about": "Changes the working directory for the command",
+      "inherited": true
+    }
+  },
+  "commands": {
+    "create": {
+      "about": "Create a new project using the specified PRESET in a directory named FOLDER",
+      "args": [
+        {
+          "name": "PRESET",
+          "about": "Preset that will be used to create the project",
+          "values": []
+        },
+        {
+          "name": "FOLDER",
+          "about": "Folder where the project will be created"
+        }
+      ],
+      "options": {
+        "--answer, -a": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Answer to a preset question as REF=value (repeatable; comma separate multiple choices)"
+        },
+        "--no-agents-md": {
+          "about": "Don't write the Kool rules for coding agents (a section in AGENTS.md, and an @AGENTS.md import in an existing CLAUDE.md)"
+        },
+        "--no-interaction, -n": {
+          "about": "Fail on any preset question without an answer instead of prompting"
+        },
+        "--yes, -y": {
+          "about": "Don't ask: take each question's default answer (a question without a default still needs --answer)"
+        }
+      }
+    },
+    "preset": {
+      "about": "Add the Kool config files of a preset to this folder",
+      "args": [
+        {
+          "name": "PRESET",
+          "optional": true,
+          "about": "Preset that will be used to configure the project",
+          "values": []
+        }
+      ],
+      "options": {
+        "--answer, -a": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Answer to a preset question as REF=value (repeatable; comma separate multiple choices)"
+        },
+        "--no-interaction, -n": {
+          "about": "Fail on any preset question without an answer instead of prompting"
+        },
+        "--yes, -y": {
+          "about": "Don't ask: take each question's default answer (a question without a default still needs --answer)"
+        }
+      }
+    },
+    "recipe": {
+      "about": "Add the configuration of a recipe to this folder",
+      "args": [
+        {
+          "name": "RECIPE",
+          "optional": true,
+          "about": "Recipe that will be used to add configuration",
+          "values": []
+        }
+      ]
+    },
+    "agents": {
+      "about": "Set up coding agents to use Kool",
+      "commands": {
+        "install": {
+          "about": "Install the Kool skills and rules for your coding agents",
+          "options": {
+            "--agent": {
+              "args": [
+                {
+                  "choices": [
+                    "claude",
+                    "cursor",
+                    "codex",
+                    "copilot",
+                    "agents"
+                  ]
+                }
+              ],
+              "repeat": true,
+              "about": "Agents to install for, comma-separated: claude, cursor, codex, copilot, agents"
+            },
+            "--all": {
+              "about": "Install for every supported agent"
+            },
+            "--dry-run": {
+              "about": "Show which files would be written, and write nothing"
+            },
+            "--global": {
+              "about": "Install for your user (under your home directory) instead of this project"
+            },
+            "--no-mcp": {
+              "about": "Don't register the Kool MCP server"
+            },
+            "--yes, -y": {
+              "about": "Don't ask: install for the agents found here (or for \"agents\" when none is)"
+            }
+          }
+        },
+        "prompt": {
+          "about": "Print a prompt for your coding agent to merge the Kool rules and skills into your agent files",
+          "options": {
+            "--agent": {
+              "args": [
+                {
+                  "choices": [
+                    "claude",
+                    "cursor",
+                    "codex",
+                    "copilot",
+                    "agents"
+                  ]
+                }
+              ],
+              "repeat": true,
+              "about": "Agents whose skill folders the prompt names, comma-separated: claude, cursor, codex, copilot, agents"
+            }
+          }
+        }
+      }
+    },
+    "start": {
+      "about": "Start the containers of docker-compose.yml",
+      "args": [
+        {
+          "name": "SERVICE",
+          "optional": true,
+          "many": true,
+          "about": "Service you want to start"
+        }
+      ],
+      "options": {
+        "--foreground, -f": {
+          "about": "Start containers in foreground mode"
+        },
+        "--profile": {
+          "args": [
+            {
+              "name": "profile",
+              "values": []
+            }
+          ],
+          "about": "Specify a profile to enable"
+        },
+        "--rebuild, -b": {
+          "about": "Updates and builds service's images"
+        }
+      }
+    },
+    "stop": {
+      "about": "Stop and destroy running service containers",
+      "args": [
+        {
+          "name": "SERVICE",
+          "optional": true,
+          "many": true,
+          "about": "Service you want to stop"
+        }
+      ],
+      "options": {
+        "--purge": {
+          "about": "Remove all persistent data from volume mounts on containers"
+        }
+      }
+    },
+    "restart": {
+      "about": "Restart running service containers",
+      "options": {
+        "--purge": {
+          "about": "Remove all persistent data from volume mounts on containers"
+        },
+        "--rebuild": {
+          "about": "Updates and builds service's images"
+        }
+      },
+      "args": [
+        {
+          "name": "service",
+          "about": "Service you want to restart",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "status": {
+      "about": "Show the status of all service containers"
+    },
+    "logs": {
+      "about": "Show the logs of running service containers",
+      "args": [
+        {
+          "name": "SERVICE",
+          "optional": true,
+          "many": true,
+          "about": "Service to get logs from",
+          "values": []
+        }
+      ],
+      "options": {
+        "--follow, -f": {
+          "about": "Follow log output"
+        },
+        "--tail, -t": {
+          "args": [
+            {
+              "name": "tail",
+              "values": []
+            }
+          ],
+          "about": "Number of lines to show from the end of the logs for each container"
+        }
+      }
+    },
+    "exec": {
+      "about": "Execute a COMMAND inside the specified SERVICE container (similar to an SSH session)",
+      "args": [
+        {
+          "name": "SERVICE",
+          "about": "Service you want to execute a command",
+          "values": []
+        },
+        {
+          "name": "ARG",
+          "optional": true,
+          "many": true,
+          "about": "Command to execute inside the container",
+          "values": []
+        }
+      ],
+      "options": {
+        "--detach, -d": {
+          "about": "Detached mode: Run command in the background"
+        },
+        "--env, -e": {
+          "args": [
+            {
+              "name": "env",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Environment variables"
+        }
+      }
+    },
+    "run": {
+      "about": "Execute the specified SCRIPT, as defined in the kool.yml file",
+      "args": [
+        {
+          "name": "SCRIPT",
+          "about": "Script to be executed"
+        },
+        {
+          "name": "ARG",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--env, -e": {
+          "args": [
+            {
+              "name": "env",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Environment variables"
+        }
+      }
+    },
+    "docker": {
+      "about": "A helper for 'docker run'",
+      "args": [
+        {
+          "name": "IMAGE",
+          "about": "Docker image",
+          "values": []
+        },
+        {
+          "name": "ARG",
+          "optional": true,
+          "many": true,
+          "about": "Command to execute inside the container",
+          "values": []
+        }
+      ],
+      "options": {
+        "--env, -e": {
+          "args": [
+            {
+              "name": "env",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Environment variables"
+        },
+        "--network, -n": {
+          "args": [
+            {
+              "name": "network",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Connect a container to a network"
+        },
+        "--publish, -p": {
+          "args": [
+            {
+              "name": "publish",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Publish a container's port(s) to the host"
+        },
+        "--user, -u": {
+          "args": [
+            {}
+          ],
+          "about": "Username or UID (format: <name|uid>[:<group|gid>]) to run the container as"
+        },
+        "--volume, -v": {
+          "args": [
+            {
+              "name": "volume",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Bind mount a volume"
+        }
+      }
+    },
+    "share": {
+      "about": "Share your local environment on the Internet",
+      "options": {
+        "--port": {
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ],
+          "about": "The port from the target service that should be shared"
+        },
+        "--service": {
+          "args": [
+            {
+              "name": "service",
+              "values": []
+            }
+          ],
+          "about": "The name of the local service container you want to share"
+        },
+        "--subdomain": {
+          "args": [
+            {
+              "name": "subdomain",
+              "values": []
+            }
+          ],
+          "about": "The subdomain used to generate your public https://subdomain.kool.live URL"
+        }
+      }
+    },
+    "proxy": {
+      "about": "Manage Kool's local proxy",
+      "commands": {
+        "trust": {
+          "about": "Trust the local proxy certificate authority"
+        },
+        "aliases": {
+          "about": "List configured internal proxy aliases for the current project"
+        }
+      }
+    },
+    "cloud": {
+      "about": "Deploy the app in this folder to Kool.dev Cloud, then reach what you",
+      "options": {
+        "--domain": {
+          "args": [
+            {}
+          ],
+          "about": "Domain of the environment to act on (or KOOL_DEPLOY_DOMAIN)",
+          "inherited": true
+        },
+        "--json": {
+          "about": "Machine-readable output, the same as --output json: the result as JSON on stdout, progress on stderr",
+          "inherited": true
+        },
+        "--project": {
+          "args": [
+            {}
+          ],
+          "about": "With a kool cloud login: the id or name of the project a new environment belongs to (env: KOOL_CLOUD_PROJECT)",
+          "inherited": true
+        },
+        "--team": {
+          "args": [
+            {}
+          ],
+          "about": "With a kool cloud login: the id of the team to act on, when the domain or database does not say (env: KOOL_CLOUD_TEAM)",
+          "inherited": true
+        },
+        "--token": {
+          "args": [
+            {}
+          ],
+          "about": "Kool.dev Cloud API token, ahead of your login and KOOL_API_TOKEN; prefer the environment variable, as a --token value shows up in the…",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "setup": {
+          "about": "Create kool.cloud.yml from docker-compose.yml",
+          "options": {
+            "--create-dockerfile": {
+              "about": "Write a basic Dockerfile, copying in the bind-mounted folders, for the service that mounts the project root (else the public one, else app)"
+            },
+            "--dry-run": {
+              "about": "Print the kool.cloud.yml instead of writing any file"
+            },
+            "--no-agents-md": {
+              "about": "Don't write the Kool rules for coding agents (a section in AGENTS.md, and an @AGENTS.md import in an existing CLAUDE.md)"
+            },
+            "--port": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The port a service exposes, as SERVICE=PORT (repeatable; default: the first port it maps)"
+            },
+            "--public": {
+              "args": [
+                {}
+              ],
+              "about": "The service the domain routes to (default without a terminal: app, else the first service that exposes a port)"
+            },
+            "--service": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "A docker-compose service to deploy (repeatable, or comma separated; default: every service that builds or names an image)"
+            },
+            "--yes, -y": {
+              "about": "Don't ask: take the flags, and the default for every other question"
+            }
+          }
+        },
+        "build": {
+          "about": "Build images now, to deploy later with --use-build",
+          "options": {
+            "--no-cache": {
+              "about": "Build every image layer again, without importing the build cache (the cache is still saved for the next build)"
+            },
+            "--platform": {
+              "args": [
+                {}
+              ],
+              "about": "Platform to build images for, such as linux/arm64, or a comma-separated list for a multi-platform image (default: the cluster's…"
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploy this app to a Kool.dev Cloud environment",
+          "options": {
+            "--domain-extra": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "List of extra domain aliases"
+            },
+            "--no-cache": {
+              "about": "Build every image layer again, without importing the build cache (the cache is still saved for the next build)"
+            },
+            "--platform": {
+              "args": [
+                {}
+              ],
+              "about": "Platform to build images for, such as linux/arm64, or a comma-separated list for a multi-platform image (default: the cluster's…"
+            },
+            "--timeout": {
+              "args": [
+                {}
+              ],
+              "about": "Timeout in minutes for waiting the deployment to finish (default: 15 minutes, or longer when Kool.dev Cloud reports a later deadline for the…"
+            },
+            "--use-build": {
+              "args": [
+                {}
+              ],
+              "about": "Deploy the images of an earlier 'kool cloud build' (its build id) instead of building them now"
+            },
+            "--www-redirect": {
+              "about": "Redirect www to non-www domain"
+            }
+          }
+        },
+        "destroy": {
+          "about": "Delete an environment from Kool.dev Cloud",
+          "options": {
+            "--yes, -y": {
+              "about": "Destroy without asking to confirm (required without a terminal, and with --json)"
+            }
+          }
+        },
+        "logs": {
+          "about": "After deploying an application to Kool.dev Cloud using 'kool cloud deploy'",
+          "args": [
+            {
+              "name": "SERVICE"
+            }
+          ],
+          "options": {
+            "--container, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Container target"
+            },
+            "--follow, -f": {
+              "about": "Follow log output"
+            },
+            "--tail, -t": {
+              "args": [
+                {}
+              ],
+              "about": "Number of lines to show from the end of the logs for each container"
+            }
+          }
+        },
+        "exec": {
+          "about": "After deploying an application to Kool.dev Cloud using 'kool cloud deploy'",
+          "args": [
+            {
+              "name": "SERVICE"
+            },
+            {
+              "name": "ARG",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--container, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Container target"
+            }
+          }
+        },
+        "tunnel": {
+          "about": "Open a local port to a deployed service or a database",
+          "args": [
+            {
+              "name": "SERVICE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--database": {
+              "args": [
+                {}
+              ],
+              "about": "ID or NAME of the database to open a tunnel to, instead of a SERVICE (kool cloud db list shows them)"
+            },
+            "--json": {
+              "about": "Print the connection details as one JSON object on stdout once open; everything else goes to stderr"
+            },
+            "--local-port": {
+              "args": [
+                {}
+              ],
+              "about": "Local port to listen on (127.0.0.1); a free one by default"
+            },
+            "--port": {
+              "args": [
+                {}
+              ],
+              "about": "Port of the SERVICE to reach, when it listens on several"
+            },
+            "--show-password": {
+              "about": "Print the database password instead of masking it"
+            }
+          }
+        },
+        "db": {
+          "about": "Commands for the databases of your team on Kool.dev Cloud: the managed",
+          "commands": {
+            "list": {
+              "about": "List the databases your API token reaches"
+            },
+            "secret": {
+              "about": "Print the credentials of a database",
+              "args": [
+                {
+                  "name": "ID|NAME"
+                }
+              ],
+              "options": {
+                "--field": {
+                  "args": [
+                    {
+                      "choices": [
+                        "host",
+                        "port",
+                        "database",
+                        "username",
+                        "password",
+                        "url"
+                      ]
+                    }
+                  ],
+                  "about": "Print only this value: host, port, database, username, password, url"
+                }
+              }
+            }
+          }
+        },
+        "login": {
+          "about": "Log in as yourself, across all your teams",
+          "options": {
+            "--no-browser": {
+              "about": "Do not open a browser: print the link and the code to open on any device"
+            },
+            "--with-token": {
+              "about": "Read an API token from stdin and store it as your login, instead of the browser flow (CI should use KOOL_API_TOKEN instead)"
+            }
+          }
+        },
+        "whoami": {
+          "about": "Show who kool cloud acts as, and how"
+        },
+        "logout": {
+          "about": "Revoke your login on this computer"
+        }
+      }
+    },
+    "info": {
+      "about": "Print information about the local environment"
+    },
+    "self-update": {
+      "about": "Update kool to the latest version"
+    },
+    "help": {
+      "about": "Help about any command"
+    }
+  }
+}

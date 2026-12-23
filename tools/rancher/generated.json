@@ -1,0 +1,1065 @@
+{
+  "name": "rancher",
+  "checked": "2.16.1",
+  "about": "Rancher CLI, managing containers one UTF-8 character at a time",
+  "args": [
+    {
+      "name": "arg",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--debug": {
+      "about": "Debug logging"
+    },
+    "--config, -c": {
+      "args": [
+        {
+          "name": "RANCHER_CONFIG_PATH",
+          "about": "The path to the rancher config"
+        }
+      ],
+      "about": "Path to rancher config (default: \"~/.rancher\")"
+    },
+    "--help, -h": {
+      "about": "Show help",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Print the version"
+    }
+  },
+  "commands": {
+    "auth": {
+      "about": "Authentication commands for kubectl",
+      "commands": {
+        "get-token": {
+          "about": "Authenticate and print a kubectl exec credential",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--server": {
+              "args": [
+                {}
+              ],
+              "about": "Name of rancher server"
+            },
+            "--user-id": {
+              "args": [
+                {}
+              ],
+              "about": "Rancher user id the kubeconfig was generated for, used to keep cached credentials apart; not verified by this command"
+            },
+            "--cluster": {
+              "args": [
+                {}
+              ],
+              "about": "Cluster-id"
+            },
+            "--auth-provider": {
+              "args": [
+                {}
+              ],
+              "about": "Name or type of Auth Provider to use for authentication"
+            },
+            "--auth-flow": {
+              "args": [
+                {}
+              ],
+              "about": "Auth flow to use for OAuth providers: 'devicecode' (default) or 'authcode'"
+            },
+            "--cacerts": {
+              "args": [
+                {}
+              ],
+              "about": "Location of CaCerts to use"
+            },
+            "--skip-verify": {
+              "about": "Skip verification of the CACerts presented by the Server"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:30Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "clusters, cluster": {
+      "about": "Operations on clusters",
+      "commands": {
+        "ls": {
+          "about": "List clusters",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.Cluster.ID}} {{.Cluster.Name}}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "create": {
+          "about": "Creates a new empty cluster",
+          "args": [
+            {
+              "name": "NEWCLUSTERNAME",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--description": {
+              "args": [
+                {}
+              ],
+              "about": "Description to apply to the cluster"
+            }
+          }
+        },
+        "import": {
+          "about": "Import an existing Kubernetes cluster into a Rancher cluster",
+          "args": [
+            {
+              "name": "CLUSTERID",
+              "optional": true
+            },
+            {
+              "name": "CLUSTERNAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "add-node": {
+          "about": "Outputs the docker command needed to add a node to an existing Rancher custom cluster",
+          "args": [
+            {
+              "name": "CLUSTERID",
+              "optional": true
+            },
+            {
+              "name": "CLUSTERNAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--label": {
+              "about": "String [ --label string ] Label to apply to a node in the format [name]=[value]"
+            },
+            "--etcd": {
+              "about": "Use node for etcd"
+            },
+            "--management": {
+              "about": "Use node for management (DEPRECATED, use controlplane instead)"
+            },
+            "--controlplane": {
+              "about": "Use node for controlplane"
+            },
+            "--worker": {
+              "about": "Use node as a worker"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "delete, rm": {
+          "about": "Delete a cluster",
+          "args": [
+            {
+              "name": "CLUSTERID/CLUSTERNAME",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "export": {
+          "about": "Export a cluster",
+          "args": [
+            {
+              "name": "CLUSTERID/CLUSTERNAME",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "kubeconfig, kf": {
+          "about": "Return the kube config used to access the cluster",
+          "args": [
+            {
+              "name": "CLUSTERID",
+              "optional": true
+            },
+            {
+              "name": "CLUSTERNAME",
+              "optional": true
+            }
+          ]
+        },
+        "add-member-role": {
+          "about": "Add a member to the cluster",
+          "args": [
+            {
+              "name": "USERNAME,",
+              "optional": true
+            },
+            {
+              "name": "ROLE",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--cluster-id": {
+              "args": [
+                {}
+              ],
+              "about": "Optional cluster ID to add member role to, defaults to the current context"
+            }
+          }
+        },
+        "delete-member-role": {
+          "about": "Delete a member from the cluster",
+          "args": [
+            {
+              "name": "USERNAME,",
+              "optional": true
+            },
+            {
+              "name": "ROLE",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--cluster-id": {
+              "args": [
+                {}
+              ],
+              "about": "Optional cluster ID to remove member role from, defaults to the current context"
+            }
+          }
+        },
+        "list-roles": {
+          "about": "List all available roles for a cluster",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "list-members": {
+          "about": "List current members of the cluster",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--cluster-id": {
+              "args": [
+                {}
+              ],
+              "about": "Optional cluster ID to list members for, defaults to the current context"
+            },
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.ID }} {{.Member }}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:31Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "context": {
+      "about": "Operations for the context",
+      "commands": {
+        "switch": {
+          "about": "Switch to a new context",
+          "args": [
+            {
+              "name": "PROJECT_ID/PROJECT_NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "current": {
+          "about": "Display the current context",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:30Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "inspect": {
+      "about": "View details of resources",
+      "args": [
+        {
+          "name": "RESOURCEID",
+          "optional": true
+        },
+        {
+          "name": "RESOURCENAME",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--links": {
+          "about": "Include URLs to actions and links in resource output"
+        },
+        "--type": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the type of resource to inspect"
+        },
+        "--format": {
+          "args": [
+            {}
+          ],
+          "about": "'json', 'yaml' or Custom format: '{{.kind}}' (default: \"json\")"
+        }
+      }
+    },
+    "kubectl": {
+      "about": "Run kubectl commands"
+    },
+    "login, l, -l": {
+      "about": "Login to a Rancher server",
+      "args": [
+        {
+          "name": "SERVERURL",
+          "optional": true,
+          "about": "The server url you want to login to",
+          "values": []
+        }
+      ],
+      "options": {
+        "--context": {
+          "args": [
+            {}
+          ],
+          "about": "Set the context during login"
+        },
+        "--token, -t": {
+          "args": [
+            {
+              "name": "BEARER_TOKEN",
+              "about": "The bearer token you want to use",
+              "values": []
+            }
+          ],
+          "about": "Token from the Rancher UI"
+        },
+        "--cacert": {
+          "args": [
+            {}
+          ],
+          "about": "Location of the CACerts to use"
+        },
+        "--name": {
+          "args": [
+            {}
+          ],
+          "about": "Name of the Server"
+        }
+      }
+    },
+    "machines, machine": {
+      "about": "Operations on machines",
+      "commands": {
+        "ls": {
+          "about": "List machines",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.Machine.ID}} {{.Machine.Name}}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:31Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "namespaces, namespace": {
+      "about": "Operations on namespaces",
+      "options": {
+        "--quiet, -q": {
+          "about": "Only display IDs or suppress help text"
+        }
+      },
+      "commands": {
+        "ls": {
+          "about": "List namespaces",
+          "options": {
+            "--all-namespaces": {
+              "about": "List all namespaces in the current cluster"
+            },
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.Namespace.ID}} {{.Namespace.Name}}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "create": {
+          "about": "Create a namespace",
+          "args": [
+            {
+              "name": "NEWNAMESPACENAME",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--description": {
+              "args": [
+                {}
+              ],
+              "about": "Description to apply to the namespace"
+            }
+          }
+        },
+        "delete, rm": {
+          "about": "Delete a namespace by name or ID",
+          "args": [
+            {
+              "name": "NAMESPACEID",
+              "optional": true
+            },
+            {
+              "name": "NAMESPACENAME",
+              "optional": true
+            }
+          ]
+        },
+        "move": {
+          "about": "Move a namespace to a different project",
+          "args": [
+            {
+              "name": "NAMESPACEID/NAMESPACENAME",
+              "optional": true
+            },
+            {
+              "name": "PROJECTID",
+              "optional": true
+            }
+          ]
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:29Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "nodes, node": {
+      "about": "Operations on nodes",
+      "commands": {
+        "ls": {
+          "about": "List nodes",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.Node.ID}} {{.Node.Name}}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "delete, rm": {
+          "about": "Delete a node by ID",
+          "args": [
+            {
+              "name": "NODEID",
+              "optional": true
+            },
+            {
+              "name": "NODENAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:32Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "projects, project": {
+      "about": "Operations on projects",
+      "commands": {
+        "ls": {
+          "about": "List projects",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.Project.ID}} {{.Project.Name}}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "create": {
+          "about": "Create a project",
+          "args": [
+            {
+              "name": "NEWPROJECTNAME",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--cluster": {
+              "args": [
+                {}
+              ],
+              "about": "Cluster ID to create the project in"
+            },
+            "--description": {
+              "args": [
+                {}
+              ],
+              "about": "Description to apply to the project"
+            }
+          }
+        },
+        "delete, rm": {
+          "about": "Delete a project by ID",
+          "args": [
+            {
+              "name": "PROJECTID",
+              "optional": true
+            },
+            {
+              "name": "PROJECTNAME",
+              "optional": true
+            }
+          ]
+        },
+        "add-member-role": {
+          "about": "Add a member to the project",
+          "args": [
+            {
+              "name": "USERNAME,",
+              "optional": true
+            },
+            {
+              "name": "ROLE",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--project-id": {
+              "args": [
+                {}
+              ],
+              "about": "Optional project ID to apply this change to, defaults to the current context"
+            }
+          }
+        },
+        "delete-member-role": {
+          "about": "Delete a member from the project",
+          "args": [
+            {
+              "name": "USERNAME,",
+              "optional": true
+            },
+            {
+              "name": "ROLE",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--project-id": {
+              "args": [
+                {}
+              ],
+              "about": "Optional project ID to apply this change to, defaults to the current context"
+            }
+          }
+        },
+        "list-roles": {
+          "about": "List all available roles for a project",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "list-members": {
+          "about": "List current members of the project",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--project-id": {
+              "args": [
+                {}
+              ],
+              "about": "Optional project ID to list members for, defaults to the current context"
+            },
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.ID }} {{.Member }}'"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:31Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "ps": {
+      "about": "Show workloads in a project",
+      "args": [
+        {
+          "name": "arg",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--project": {
+          "args": [
+            {}
+          ],
+          "about": "Optional project to show workloads for"
+        },
+        "--format": {
+          "args": [
+            {}
+          ],
+          "about": "'json', 'yaml' or Custom format: '{{.Name}} {{.Image}}'"
+        }
+      }
+    },
+    "server": {
+      "about": "Operations for the server",
+      "commands": {
+        "current": {
+          "about": "Display the current server",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "delete": {
+          "about": "Delete a server from the local config",
+          "args": [
+            {
+              "name": "SERVER_NAME",
+              "optional": true,
+              "about": "The name of server you want to delete"
+            }
+          ]
+        },
+        "ls": {
+          "about": "List all servers",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or Custom format: '{{.Name}} {{.URL}}'"
+            }
+          }
+        },
+        "switch": {
+          "about": "Switch to a new server",
+          "args": [
+            {
+              "name": "SERVER_NAME",
+              "optional": true,
+              "about": "The name of server you want to switch to"
+            }
+          ]
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:32Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "settings, setting": {
+      "about": "Show settings for the current server",
+      "options": {
+        "--format, -o": {
+          "args": [
+            {}
+          ],
+          "about": "'json', 'yaml' or custom format"
+        }
+      },
+      "commands": {
+        "ls": {
+          "about": "List settings",
+          "args": [
+            {
+              "name": "SETTINGNAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--format, -o": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or custom format"
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "get": {
+          "about": "Print a setting",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true,
+              "about": "The name of setting you want to get",
+              "values": []
+            }
+          ],
+          "options": {
+            "--format, -o": {
+              "args": [
+                {}
+              ],
+              "about": "'json', 'yaml' or custom format"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "set": {
+          "about": "Set the value for a setting",
+          "args": [
+            {
+              "name": "SETTINGNAME",
+              "optional": true,
+              "about": "The name of setting you want to set",
+              "values": []
+            },
+            {
+              "name": "VALUE",
+              "optional": true,
+              "about": "The value of setting you want to set",
+              "values": []
+            }
+          ],
+          "options": {
+            "--format, -o": {
+              "args": [
+                {
+                  "name": "format",
+                  "choices": [
+                    "json",
+                    "yaml"
+                  ],
+                  "values": []
+                }
+              ],
+              "about": "'json', 'yaml' or custom format"
+            },
+            "--default": {
+              "about": "Reset the setting back to it's default value"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:32Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "ssh": {
+      "about": "SSH into a node",
+      "args": [
+        {
+          "name": "NODE_ID/NODE_NAME",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--external, -e": {
+          "about": "Use the external ip address of the node"
+        },
+        "--login, -l": {
+          "args": [
+            {}
+          ],
+          "about": "The login name"
+        }
+      }
+    },
+    "up": {
+      "about": "Apply compose config",
+      "args": [
+        {
+          "name": "arg",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--file, -f": {
+          "args": [
+            {}
+          ],
+          "about": "The location of compose config file"
+        }
+      }
+    },
+    "wait": {
+      "about": "Wait for resources cluster, project",
+      "args": [
+        {
+          "name": "ID/NAME",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Time in seconds to wait for a resource (default: 120)"
+        }
+      }
+    },
+    "token": {
+      "about": "Authenticate and generate new kubeconfig token",
+      "options": {
+        "--server": {
+          "args": [
+            {}
+          ],
+          "about": "Name of rancher server"
+        },
+        "--user": {
+          "args": [
+            {}
+          ],
+          "about": "User-id"
+        },
+        "--cluster": {
+          "args": [
+            {}
+          ],
+          "about": "Cluster-id"
+        },
+        "--auth-provider": {
+          "args": [
+            {}
+          ],
+          "about": "Name or type of Auth Provider to use for authentication"
+        },
+        "--auth-flow": {
+          "args": [
+            {}
+          ],
+          "about": "Auth flow to use for OAuth providers: 'devicecode' (default) or 'authcode'"
+        },
+        "--cacerts": {
+          "args": [
+            {}
+          ],
+          "about": "Location of CaCerts to use"
+        },
+        "--skip-verify": {
+          "about": "Skip verification of the CACerts presented by the Server"
+        }
+      },
+      "commands": {
+        "delete": {
+          "about": "Delete cached token used for kubectl login at [~/.rancher]",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:32Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    },
+    "completion": {
+      "about": "Output shell completion script for bash, zsh, fish, or Powershell",
+      "commands": {
+        "bash": {
+          "about": "Output bash completion script",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "zsh": {
+          "about": "Output zsh completion script",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "fish": {
+          "about": "Output fish completion script",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "pwsh": {
+          "about": "Output pwsh completion script",
+          "args": [
+            {
+              "name": "arg",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "help, h": {
+          "about": "Shows a list of commands or help for one command"
+        },
+        "command": {
+          "about": "Time=\"2026-12-23T13:50:33Z\" level=fatal msg=\"No help topic for 'command'\""
+        }
+      }
+    }
+  }
+}

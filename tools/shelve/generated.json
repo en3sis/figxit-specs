@@ -1,0 +1,254 @@
+{
+  "name": "shelve",
+  "checked": "5.3.1",
+  "about": "Shelve CLI — manage team secrets from the terminal",
+  "args": [
+    {
+      "choices": [
+        "run",
+        "push",
+        "pull",
+        "diff",
+        "sync",
+        "login",
+        "logout",
+        "me",
+        "init",
+        "doctor",
+        "create",
+        "config",
+        "generate",
+        "upgrade"
+      ]
+    }
+  ],
+  "options": {
+    "--debug": {
+      "about": "Enable verbose debug logging (or set SHELVE_DEBUG=1) (Default: false) --json Output machine-readable JSON on stdout; errors on stderr as…"
+    },
+    "--quiet, -q": {
+      "about": "Suppress intro/outro/spinners; minimal text output (Default: false) -y, --yes Skip confirmation prompts (Default: false)"
+    },
+    "--non-interactive": {
+      "about": "Fail instead of prompting when required input is missing (Default: false)"
+    }
+  },
+  "commands": {
+    "run": {
+      "about": "Inject secrets from Shelve into your application process (no .env on disk)",
+      "options": {
+        "--env": {
+          "args": [
+            {
+              "name": "env"
+            }
+          ],
+          "about": "Environment to use"
+        },
+        "--template": {
+          "args": [
+            {
+              "name": "template"
+            }
+          ],
+          "about": "Path to a `.env.template` file containing `shelve://` references and literals to merge --offline use only the encrypted offline cache; never…"
+        },
+        "--cache-ttl": {
+          "args": [
+            {
+              "name": "cache_ttl"
+            }
+          ],
+          "about": "Override cache freshness (e.g. `15m`, `2h`, `1d`)"
+        },
+        "--restart-on-change": {
+          "about": "In --watch mode, kill the child and respawn instead of sending SIGHUP"
+        }
+      }
+    },
+    "push, ps": {
+      "about": "Push variables for specified environment to Shelve",
+      "options": {
+        "--env": {
+          "args": [
+            {
+              "name": "env",
+              "values": []
+            }
+          ],
+          "about": "Specify the environment to which you want to push the variables"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Push a single monorepo package instead of every one --yes Skip confirmation prompts"
+        }
+      }
+    },
+    "pull, pl": {
+      "about": "Pull variables for specified environment to Shelve",
+      "options": {
+        "--env": {
+          "args": [
+            {
+              "name": "env",
+              "values": []
+            }
+          ],
+          "about": "Specify the environment to which you want to pull the variables"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Pull a single monorepo package instead of every one --yes Skip the AI-agent disk-write confirmation prompt"
+        }
+      }
+    },
+    "diff": {
+      "about": "Compare local env file with Shelve (no writes)",
+      "options": {
+        "--env": {
+          "args": [
+            {
+              "name": "env"
+            }
+          ],
+          "about": "Environment to compare against"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Diff a single monorepo package instead of every one"
+        },
+        "--show-values": {
+          "about": "Include secret values in human output (never in JSON)"
+        }
+      }
+    },
+    "sync": {
+      "about": "Apply sync policy (push or pull based on sourceOfTruth)",
+      "options": {
+        "--env": {
+          "args": [
+            {
+              "name": "env"
+            }
+          ],
+          "about": "Environment to sync"
+        },
+        "--path": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Sync a single monorepo package instead of every one"
+        },
+        "--dry-run": {
+          "about": "Show what would happen without writing --yes Skip confirmation prompts"
+        }
+      }
+    },
+    "login": {
+      "about": "Login to Shelve",
+      "options": {
+        "--token": {
+          "args": [
+            {
+              "name": "token"
+            }
+          ],
+          "about": "API key (or set SHELVE_TOKEN)"
+        },
+        "--withToken": {
+          "about": "Paste an API key instead of browser device login (Default: false)"
+        },
+        "--noBrowser": {
+          "about": "Do not open a browser; show the authorization URL and code only (Default: false)"
+        }
+      }
+    },
+    "logout": {
+      "about": "Logout from Shelve locally"
+    },
+    "me": {
+      "about": "Show the currently logged-in user"
+    },
+    "init, c": {
+      "about": "Add agent-aware ignore files (.cursorignore, .aiderignore, …) and update .gitignore so secrets stay out of model contexts",
+      "options": {
+        "--cwd": {
+          "args": [
+            {
+              "name": "cwd"
+            }
+          ],
+          "about": "Directory to initialize (defaults to current working directory)"
+        }
+      }
+    },
+    "doctor": {
+      "about": "Validate Shelve CLI setup (config, auth, API, cache) — ideal first step for agents and CI",
+      "options": {
+        "--env": {
+          "args": [
+            {
+              "name": "env"
+            }
+          ],
+          "about": "Environment to test (defaults to defaultEnv from config)"
+        }
+      }
+    },
+    "create, c": {
+      "about": "Create a new project and its config",
+      "options": {
+        "--name": {
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ],
+          "about": "The name of the project you want to create"
+        },
+        "--slug": {
+          "args": [
+            {
+              "name": "slug"
+            }
+          ],
+          "about": "The slug of the team to which you want the project to belong"
+        }
+      }
+    },
+    "config, cf": {
+      "about": "Show the current configuration"
+    },
+    "generate, g": {
+      "about": "Generate resources for a project",
+      "options": {
+        "--type": {
+          "args": [
+            {
+              "name": "type"
+            }
+          ],
+          "about": "Resource to generate: env-example | eslint"
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Upgrade the Shelve CLI to the latest version"
+    }
+  }
+}

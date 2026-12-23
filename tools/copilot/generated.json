@@ -1,0 +1,3637 @@
+{
+  "name": "copilot",
+  "about": "👩‍✈️ Launch and manage containerized applications on AWS",
+  "commands": {
+    "init": {
+      "about": "Create a new ECS or App Runner application",
+      "options": {
+        "--app, -a": {
+          "about": "Name of the application",
+          "args": [
+            {
+              "name": "app",
+              "values": []
+            }
+          ]
+        },
+        "--deploy": {
+          "about": "Deploy your service or job to a \"test\" environment"
+        },
+        "--dockerfile, -d": {
+          "about": "Path to the Dockerfile",
+          "args": [
+            {
+              "name": "dockerfile",
+              "values": []
+            }
+          ]
+        },
+        "--image, -i": {
+          "about": "The location of an existing Docker image",
+          "args": [
+            {
+              "name": "image",
+              "values": []
+            }
+          ]
+        },
+        "--name, -n": {
+          "about": "Name of the service or job",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "--port": {
+          "about": "The port on which your service listens",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        },
+        "--retries": {
+          "about": "Optional. The number of times to try restarting the job on a failure",
+          "args": [
+            {
+              "name": "retries",
+              "values": []
+            }
+          ]
+        },
+        "--schedule": {
+          "about": "The schedule on which to run this job.  Accepts cron expressions of the format (M H DoM M DoW) and schedule definition strings.  For example: \"0 * * * *\", \"@daily\", \"@weekly\", \"@every 1h30m\". AWS Schedule Expressions of the form \"rate(10 minutes)\" or \"cron(0 12 L * ? 2021)\" are also accepted",
+          "args": [
+            {
+              "name": "schedule",
+              "values": []
+            }
+          ]
+        },
+        "--tag": {
+          "about": "Optional. The container image tag",
+          "args": [
+            {
+              "name": "tag",
+              "values": []
+            }
+          ]
+        },
+        "--timeout": {
+          "about": "Optional. The total execution time for the task, including retries. Accepts valid Go duration strings. For example: \"2h\", \"1h30m\", \"900s\"",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--type, -t": {
+          "about": "Type of job or svc to create",
+          "args": [
+            {
+              "name": "type",
+              "choices": [
+                "Request-Driven Web Service",
+                "Load Balanced Web Service",
+                "Backend Service",
+                "Worker Service",
+                "Scheduled Job"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "docs": {
+      "about": "Open the copilot docs",
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "app": {
+      "about": "Commands for applications. Applications are a collection of services and environments",
+      "commands": {
+        "init": {
+          "about": "Creates a new empty application",
+          "options": {
+            "--domain": {
+              "about": "Optional. Your existing custom domain name",
+              "args": [
+                {
+                  "name": "domain",
+                  "values": []
+                }
+              ]
+            },
+            "--resource-tags": {
+              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "args": [
+                {
+                  "name": "resource-tags",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "ls": {
+          "about": "Lists all the applications in your account",
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "show": {
+          "about": "Shows info about an application",
+          "options": {
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--name, -n": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete all resources associated with the application",
+          "options": {
+            "--name, -n": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "upgrade": {
+          "about": "Upgrades the template of an application to the latest version",
+          "options": {
+            "--name, -n": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "env": {
+      "about": "Commands for environments. Environments are deployment stages shared between services",
+      "commands": {
+        "init": {
+          "about": "Creates a new environment in your application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--aws-access-key-id": {
+              "about": "Optional. An AWS access key",
+              "args": [
+                {
+                  "name": "aws-access-key-id",
+                  "values": []
+                }
+              ]
+            },
+            "--aws-secret-access-key": {
+              "about": "Optional. An AWS secret access key",
+              "args": [
+                {
+                  "name": "aws-secret-access-key",
+                  "values": []
+                }
+              ]
+            },
+            "--aws-session-token": {
+              "about": "Optional. An AWS session token for temporary credentials",
+              "args": [
+                {
+                  "name": "aws-session-token",
+                  "values": []
+                }
+              ]
+            },
+            "--default-config": {
+              "about": "Optional. Skip prompting and use default environment configuration"
+            },
+            "--import-private-subnets": {
+              "about": "Optional. Use existing private subnet IDs",
+              "args": [
+                {
+                  "name": "import-private-subnets",
+                  "values": []
+                }
+              ]
+            },
+            "--import-public-subnets": {
+              "about": "Optional. Use existing public subnet IDs",
+              "args": [
+                {
+                  "name": "import-public-subnets",
+                  "values": []
+                }
+              ]
+            },
+            "--import-vpc-id": {
+              "about": "Optional. Use an existing VPC ID",
+              "args": [
+                {
+                  "name": "import-vpc-id",
+                  "values": []
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--override-az-names": {
+              "about": "Optional. Availability Zone names. (default 2 random AZs)",
+              "args": [
+                {
+                  "name": "override-az-names",
+                  "values": []
+                }
+              ]
+            },
+            "--override-private-cidrs": {
+              "about": "Optional. CIDR to use for private subnets. (default 10.0.2.0/24,10.0.3.0/24)",
+              "args": [
+                {
+                  "name": "override-private-cidrs",
+                  "values": []
+                }
+              ]
+            },
+            "--override-public-cidrs": {
+              "about": "Optional. CIDR to use for public subnets.  (default 10.0.0.0/24,10.0.1.0/24)",
+              "args": [
+                {
+                  "name": "override-public-cidrs",
+                  "values": []
+                }
+              ]
+            },
+            "--override-vpc-cidr": {
+              "about": "Optional. Global CIDR to use for VPC. (default 10.0.0.0/16)",
+              "args": [
+                {
+                  "name": "override-vpc-cidr",
+                  "values": []
+                }
+              ]
+            },
+            "--prod": {
+              "about": "If the environment contains production services"
+            },
+            "--profile": {
+              "about": "Name of the profile",
+              "args": [
+                {
+                  "name": "profile",
+                  "values": []
+                }
+              ]
+            },
+            "--region": {
+              "about": "Optional. An AWS region where the environment will be created",
+              "args": [
+                {
+                  "name": "region",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "ls": {
+          "about": "Lists all the environments in an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes an environment from your application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "show": {
+          "about": "Shows info about a deployed environment",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--resources": {
+              "about": "Optional. Show the resources in your environment"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "svc": {
+      "about": "Commands for services. Services are long-running ECS or App Runner services",
+      "commands": {
+        "init": {
+          "about": "Creates a new service in an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--dockerfile, -d": {
+              "about": "Path to the Dockerfile",
+              "args": [
+                {
+                  "name": "dockerfile",
+                  "values": []
+                }
+              ]
+            },
+            "--image, -i": {
+              "about": "The location of an existing Docker image",
+              "args": [
+                {
+                  "name": "image",
+                  "values": []
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the service",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--no-subscribe": {
+              "about": "Optional. Turn off selection for adding subscriptions for worker services"
+            },
+            "--port": {
+              "about": "The port on which your service listens",
+              "args": [
+                {
+                  "name": "port",
+                  "values": []
+                }
+              ]
+            },
+            "--subscribe-topics": {
+              "about": "Optional. SNS Topics to subscribe to from other services in your application. Must be of format '<svcName>:<topicName>'",
+              "args": [
+                {
+                  "name": "subscribe-topics",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--svc-type, -t": {
+              "about": "Type of service to create",
+              "args": [
+                {
+                  "name": "svc-type",
+                  "choices": [
+                    "Request-Driven Web Service",
+                    "Load Balanced Web Service",
+                    "Backend Service",
+                    "Worker Service"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "ls": {
+          "about": "Lists all the services in an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--local": {
+              "about": "Only show services in the workspace"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "package": {
+          "about": "Prints the AWS CloudFormation template of a service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--output-dir": {
+              "about": "Optional. Writes the stack template and template configuration to a directory",
+              "args": [
+                {
+                  "name": "output-dir",
+                  "values": []
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Optional. The container image tag",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploys a service to an environment",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--force": {
+              "about": "Optional. Force a new service deployment using the existing image"
+            },
+            "--resource-tags": {
+              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "args": [
+                {
+                  "name": "resource-tags",
+                  "values": []
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Optional. The container image tag",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes a service from an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "show": {
+          "about": "Shows info about a deployed service per environment",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--resources": {
+              "about": "Optional. Show the resources in your service"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "status": {
+          "about": "Shows status of a deployed service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "logs": {
+          "about": "Displays logs of a deployed service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--end-time": {
+              "about": "Optional. Only return logs before a specific date (RFC3339). Defaults to all logs",
+              "args": [
+                {
+                  "name": "end-time",
+                  "values": []
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--follow": {
+              "about": "Optional. Specifies if the logs should be streamed"
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--limit": {
+              "about": "Optional. The maximum number of log events returned. Default is 10 unless any time filtering flags are set",
+              "args": [
+                {
+                  "name": "limit",
+                  "values": []
+                }
+              ]
+            },
+            "--log-group": {
+              "about": "Optional. Only return logs from specific log group",
+              "args": [
+                {
+                  "name": "log-group",
+                  "values": []
+                }
+              ]
+            },
+            "--since": {
+              "about": "Optional. Only return logs newer than a relative duration like 5s, 2m, or 3h. Defaults to all logs",
+              "args": [
+                {
+                  "name": "since",
+                  "values": []
+                }
+              ]
+            },
+            "--start-time": {
+              "about": "Optional. Only return logs after a specific date (RFC3339). Defaults to all logs",
+              "args": [
+                {
+                  "name": "start-time",
+                  "values": []
+                }
+              ]
+            },
+            "--tasks": {
+              "about": "Optional. Only return logs from specific task IDs",
+              "args": [
+                {
+                  "name": "tasks",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "exec": {
+          "about": "Execute a command in a running container part of a service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--command, -c": {
+              "about": "Optional. The command that is passed to a running container",
+              "args": [
+                {
+                  "name": "command",
+                  "values": []
+                }
+              ]
+            },
+            "--container": {
+              "about": "Optional. The specific container you want to exec in. By default the first essential container will be used",
+              "args": [
+                {
+                  "name": "container",
+                  "values": []
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--task-id": {
+              "about": "Optional. ID of the task you want to exec in",
+              "args": [
+                {
+                  "name": "task-id",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Optional. Whether to update the Session Manager Plugin"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "pause": {
+          "about": "Pause running App Runner service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "resume": {
+          "about": "Resumes a paused service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "job": {
+      "about": "Commands for jobs. Jobs are tasks that are triggered by events",
+      "commands": {
+        "init": {
+          "about": "Creates a new scheduled job in an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--dockerfile, -d": {
+              "about": "Path to the Dockerfile",
+              "args": [
+                {
+                  "name": "dockerfile",
+                  "values": []
+                }
+              ]
+            },
+            "--image, -i": {
+              "about": "The location of an existing Docker image",
+              "args": [
+                {
+                  "name": "image",
+                  "values": []
+                }
+              ]
+            },
+            "--job-type, -t": {
+              "about": "Type of job to create",
+              "args": [
+                {
+                  "name": "job-type",
+                  "choices": [
+                    "Scheduled Job"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the job",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--retries": {
+              "about": "Optional. The number of times to try restarting the job on a failure",
+              "args": [
+                {
+                  "name": "retries",
+                  "values": []
+                }
+              ]
+            },
+            "--schedule, -s": {
+              "about": "The schedule on which to run this job.  Accepts cron expressions of the format (M H DoM M DoW) and schedule definition strings.  For example: \"0 * * * *\", \"@daily\", \"@weekly\", \"@every 1h30m\". AWS Schedule Expressions of the form \"rate(10 minutes)\" or \"cron(0 12 L * ? 2021)\" are also accepted",
+              "args": [
+                {
+                  "name": "schedule",
+                  "values": []
+                }
+              ]
+            },
+            "--timeout": {
+              "about": "Optional. The total execution time for the task, including retries. Accepts valid Go duration strings. For example: \"2h\", \"1h30m\", \"900s\"",
+              "args": [
+                {
+                  "name": "timeout",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "ls": {
+          "about": "Lists all the jobs in an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--local": {
+              "about": "Only show jobs in the workspace"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "package": {
+          "about": "Prints the AWS CloudFormation template of a job",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--output-dir": {
+              "about": "Optional. Writes the stack template and template configuration to a directory",
+              "args": [
+                {
+                  "name": "output-dir",
+                  "values": []
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Optional. The container image tag",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploys a job to an environment",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--resource-tags": {
+              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "args": [
+                {
+                  "name": "resource-tags",
+                  "values": []
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Optional. The container image tag",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes a job from an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "task": {
+      "about": "Commands for tasks. One-off Amazon ECS tasks that terminate once their work is done",
+      "commands": {
+        "run": {
+          "about": "Run a one-off task on Amazon ECS",
+          "options": {
+            "--app": {
+              "about": "Optional. Name of the application",
+              "args": [
+                {
+                  "name": "app"
+                }
+              ]
+            },
+            "--build-context": {
+              "about": "Path to the Docker build context",
+              "args": [
+                {
+                  "name": "build-context",
+                  "values": []
+                }
+              ]
+            },
+            "--cluster": {
+              "about": "Optional. The short name or full ARN of the cluster to run the task in",
+              "args": [
+                {
+                  "name": "cluster",
+                  "values": []
+                }
+              ]
+            },
+            "--command": {
+              "about": "Optional. The command that is passed to \"docker run\" to override the default command",
+              "args": [
+                {
+                  "name": "command",
+                  "values": []
+                }
+              ]
+            },
+            "--count": {
+              "about": "Optional. The number of tasks to set up",
+              "args": [
+                {
+                  "name": "count",
+                  "values": []
+                }
+              ]
+            },
+            "--cpu": {
+              "about": "Optional. The number of CPU units to reserve for each task",
+              "args": [
+                {
+                  "name": "cpu",
+                  "values": []
+                }
+              ]
+            },
+            "--default": {
+              "about": "Optional. Run tasks in default cluster and default subnets"
+            },
+            "--dockerfile": {
+              "about": "Path to the Dockerfile",
+              "args": [
+                {
+                  "name": "dockerfile",
+                  "values": []
+                }
+              ]
+            },
+            "--entrypoint": {
+              "about": "Optional. The entrypoint that is passed to \"docker run\" to override the default entrypoint",
+              "args": [
+                {
+                  "name": "entrypoint",
+                  "values": []
+                }
+              ]
+            },
+            "--env": {
+              "about": "Optional. Name of the environment",
+              "args": [
+                {
+                  "name": "env",
+                  "values": []
+                }
+              ]
+            },
+            "--env-vars": {
+              "about": "Optional. Environment variables specified by key=value separated by commas",
+              "args": [
+                {
+                  "name": "env-vars",
+                  "values": []
+                }
+              ]
+            },
+            "--execution-role": {
+              "about": "Optional. The ARN of the role that grants the container agent permission to make AWS API calls",
+              "args": [
+                {
+                  "name": "execution-role",
+                  "values": []
+                }
+              ]
+            },
+            "--follow": {
+              "about": "Optional. Specifies if the logs should be streamed"
+            },
+            "--generate-cmd": {
+              "about": "Optional. Generate a command with a pre-filled value for each flag. To use it for an ECS service, specify --generate-cmd <cluster name>/<service name>. Alternatively, if the service or job is created with Copilot, specify --generate-cmd <application>/<environment>/<service or job name>. Cannot be specified with any other flags",
+              "args": [
+                {
+                  "name": "generate-cmd",
+                  "values": []
+                }
+              ]
+            },
+            "--image, -i": {
+              "about": "The location of an existing Docker image",
+              "args": [
+                {
+                  "name": "image",
+                  "values": []
+                }
+              ]
+            },
+            "--memory": {
+              "about": "Optional. The amount of memory to reserve in MiB for each task",
+              "args": [
+                {
+                  "name": "memory",
+                  "values": []
+                }
+              ]
+            },
+            "--platform-arch": {
+              "about": "Optional. Architecture of the task. Must be specified along with 'platform-os'",
+              "args": [
+                {
+                  "name": "platform-arch",
+                  "values": []
+                }
+              ]
+            },
+            "--platform-os": {
+              "about": "Optional. Operating system of the task. Must be specified along with 'platform-arch'",
+              "args": [
+                {
+                  "name": "platform-os",
+                  "values": []
+                }
+              ]
+            },
+            "--resource-tags": {
+              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "args": [
+                {
+                  "name": "resource-tags",
+                  "values": []
+                }
+              ]
+            },
+            "--secrets": {
+              "about": "Optional. Secrets to inject into the container. Specified by key=value separated by commas",
+              "args": [
+                {
+                  "name": "secrets",
+                  "values": []
+                }
+              ]
+            },
+            "--security-groups": {
+              "about": "Optional. The security group IDs for the task to use. Can be specified multiple times",
+              "args": [
+                {
+                  "name": "security-groups",
+                  "values": []
+                }
+              ]
+            },
+            "--subnets": {
+              "about": "Optional. The subnet IDs for the task to use. Can be specified multiple times",
+              "args": [
+                {
+                  "name": "subnets",
+                  "values": []
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Optional. The container image tag in addition to \"latest\"",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--task-group-name, -n": {
+              "about": "Optional. The group name of the task.  Tasks with the same group name share the same set of resources.  (default directory name)",
+              "args": [
+                {
+                  "name": "task-group-name",
+                  "values": []
+                }
+              ]
+            },
+            "--task-role": {
+              "about": "Optional. The ARN of the role for the task to use",
+              "args": [
+                {
+                  "name": "task-role",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "exec": {
+          "about": "Execute a command in a running container part of a task",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--command, -c": {
+              "about": "Optional. The command that is passed to a running container",
+              "args": [
+                {
+                  "name": "command",
+                  "values": []
+                }
+              ]
+            },
+            "--default": {
+              "about": "Optional. Execute commands in running tasks in default cluster and default subnets"
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--task-id": {
+              "about": "Optional. ID of the task you want to exec in",
+              "args": [
+                {
+                  "name": "task-id",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Optional. Whether to update the Session Manager Plugin"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes a one-off task from an application or default cluster",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--default": {
+              "about": "Optional. Delete a task which was launched in the default cluster and subnets"
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "storage": {
+      "about": "Commands for working with storage and databases",
+      "commands": {
+        "init": {
+          "about": "Creates a new AWS CloudFormation template for a storage resource",
+          "options": {
+            "--engine": {
+              "about": "The database engine used in the cluster. Must be either \"MySQL\" or \"PostgreSQL\"",
+              "args": [
+                {
+                  "name": "engine",
+                  "values": []
+                }
+              ]
+            },
+            "--initial-db": {
+              "about": "The initial database to create in the cluster",
+              "args": [
+                {
+                  "name": "initial-db",
+                  "values": []
+                }
+              ]
+            },
+            "--lsi": {
+              "about": "Optional. Attribute to use as an alternate sort key. May be specified up to 5 times. Must be of the format '<keyName>:<dataType>'",
+              "args": [
+                {
+                  "name": "lsi",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--name, -n": {
+              "about": "Name of the storage resource to create",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--no-lsi": {
+              "about": "Optional. Don't ask about configuring alternate sort keys"
+            },
+            "--no-sort": {
+              "about": "Optional. Skip configuring sort keys"
+            },
+            "--parameter-group": {
+              "about": "Optional. The name of the parameter group to associate with the cluster",
+              "args": [
+                {
+                  "name": "parameter-group",
+                  "values": []
+                }
+              ]
+            },
+            "--partition-key": {
+              "about": "Partition key for the DDB table. Must be of the format '<keyName>:<dataType>'",
+              "args": [
+                {
+                  "name": "partition-key",
+                  "values": []
+                }
+              ]
+            },
+            "--sort-key": {
+              "about": "Optional. Sort key for the DDB table. Must be of the format '<keyName>:<dataType>'",
+              "args": [
+                {
+                  "name": "sort-key",
+                  "values": []
+                }
+              ]
+            },
+            "--storage-type, -t": {
+              "about": "Type of storage to add. Must be one of: \"DynamoDB\", \"S3\", \"Aurora\"",
+              "args": [
+                {
+                  "name": "storage-type",
+                  "values": []
+                }
+              ]
+            },
+            "--workload, -w": {
+              "about": "Name of the service or job to associate with storage",
+              "args": [
+                {
+                  "name": "workload",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "secret": {
+      "about": "Commands for secrets. Secrets are sensitive information that you need in your application",
+      "commands": {
+        "init": {
+          "about": "Create or update secrets in SSM Parameter Store",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--cli-input-yaml": {
+              "about": "Optional. A YAML file in which the secret values are specified",
+              "args": [
+                {
+                  "name": "cli-input-yaml",
+                  "values": []
+                }
+              ]
+            },
+            "--name, -n": {
+              "about": "The name of the secret",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--overwrite": {
+              "about": "Optional. Whether to overwrite an existing secret"
+            },
+            "--values": {
+              "about": "Values of the secret in each environment. Specified as <environment>=<value> separated by commas",
+              "args": [
+                {
+                  "name": "values",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "version": {
+      "about": "Print the version number",
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "completion": {
+      "about": "Output shell completion code",
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "pipeline": {
+      "about": "Commands for pipelines. Continuous delivery pipelines to release services",
+      "commands": {
+        "init": {
+          "about": "Creates a pipeline for the services in your workspace",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--environments, -e": {
+              "about": "Environments to add to the pipeline",
+              "args": [
+                {
+                  "name": "environments",
+                  "values": []
+                }
+              ]
+            },
+            "--git-branch, -b": {
+              "about": "Branch used to trigger your pipeline",
+              "args": [
+                {
+                  "name": "git-branch",
+                  "values": []
+                }
+              ]
+            },
+            "--github-access-token, -t": {
+              "about": "GitHub personal access token for your repository",
+              "args": [
+                {
+                  "name": "github-access-token",
+                  "values": []
+                }
+              ]
+            },
+            "--github-url": {
+              "about": "(Deprecated.) Use --url instead. Repository URL to trigger your pipeline",
+              "args": [
+                {
+                  "name": "github-url",
+                  "values": []
+                }
+              ]
+            },
+            "--url, -u": {
+              "about": "The repository URL to trigger your pipeline. Supported providers are: GitHub, CodeCommit, Bitbucket",
+              "args": [
+                {
+                  "name": "url",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "update": {
+          "about": "Deploys a pipeline for the services in your workspace",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes the pipeline associated with your workspace",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--delete-secret": {
+              "about": "Deletes AWS Secrets Manager secret associated with a pipeline source repository"
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "show": {
+          "about": "Shows info about a deployed pipeline for an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--name, -n": {
+              "about": "Name of the pipeline",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--resources": {
+              "about": "Optional. Show the resources in your pipeline"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "status": {
+          "about": "Shows the status of a pipeline",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--name, -n": {
+              "about": "Name of the pipeline",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "ls": {
+          "about": "Lists all the deployed pipelines in an application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Outputs in JSON format"
+            },
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "deploy": {
+      "about": "Deploy a Copilot job or service",
+      "options": {
+        "--app, -a": {
+          "about": "Name of the application",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "--name, -n": {
+          "about": "Name of the environment",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "--force": {
+          "about": "Optional. Force a new service deployment using the existing image"
+        },
+        "--resource-tags": {
+          "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+          "args": [
+            {
+              "name": "resource-tags",
+              "values": []
+            }
+          ]
+        },
+        "--tag": {
+          "about": "Optional. The container image tag",
+          "args": [
+            {
+              "name": "tag",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command",
+      "commands": {
+        "init": {
+          "about": "Create a new ECS or App Runner application",
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "docs": {
+          "about": "Open the copilot docs",
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "app": {
+          "about": "Commands for applications. Applications are a collection of services and environments",
+          "commands": {
+            "init": {
+              "about": "Creates a new empty application",
+              "options": {
+                "--domain": {
+                  "about": "Optional. Your existing custom domain name",
+                  "args": [
+                    {
+                      "name": "domain",
+                      "values": []
+                    }
+                  ]
+                },
+                "--resource-tags": {
+                  "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+                  "args": [
+                    {
+                      "name": "resource-tags",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "ls": {
+              "about": "Lists all the applications in your account",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "show": {
+              "about": "Shows info about an application",
+              "options": {
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--name, -n": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete all resources associated with the application",
+              "options": {
+                "--name, -n": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "upgrade": {
+              "about": "Upgrades the template of an application to the latest version",
+              "options": {
+                "--name, -n": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "env": {
+          "about": "Commands for environments. Environments are deployment stages shared between services",
+          "commands": {
+            "init": {
+              "about": "Creates a new environment in your application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--aws-access-key-id": {
+                  "about": "Optional. An AWS access key",
+                  "args": [
+                    {
+                      "name": "aws-access-key-id",
+                      "values": []
+                    }
+                  ]
+                },
+                "--aws-secret-access-key": {
+                  "about": "Optional. An AWS secret access key",
+                  "args": [
+                    {
+                      "name": "aws-secret-access-key",
+                      "values": []
+                    }
+                  ]
+                },
+                "--aws-session-token": {
+                  "about": "Optional. An AWS session token for temporary credentials",
+                  "args": [
+                    {
+                      "name": "aws-session-token",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default-config": {
+                  "about": "Optional. Skip prompting and use default environment configuration"
+                },
+                "--import-private-subnets": {
+                  "about": "Optional. Use existing private subnet IDs",
+                  "args": [
+                    {
+                      "name": "import-private-subnets",
+                      "values": []
+                    }
+                  ]
+                },
+                "--import-public-subnets": {
+                  "about": "Optional. Use existing public subnet IDs",
+                  "args": [
+                    {
+                      "name": "import-public-subnets",
+                      "values": []
+                    }
+                  ]
+                },
+                "--import-vpc-id": {
+                  "about": "Optional. Use an existing VPC ID",
+                  "args": [
+                    {
+                      "name": "import-vpc-id",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--override-az-names": {
+                  "about": "Optional. Availability Zone names. (default 2 random AZs)",
+                  "args": [
+                    {
+                      "name": "override-az-names",
+                      "values": []
+                    }
+                  ]
+                },
+                "--override-private-cidrs": {
+                  "about": "Optional. CIDR to use for private subnets. (default 10.0.2.0/24,10.0.3.0/24)",
+                  "args": [
+                    {
+                      "name": "override-private-cidrs",
+                      "values": []
+                    }
+                  ]
+                },
+                "--override-public-cidrs": {
+                  "about": "Optional. CIDR to use for public subnets.  (default 10.0.0.0/24,10.0.1.0/24)",
+                  "args": [
+                    {
+                      "name": "override-public-cidrs",
+                      "values": []
+                    }
+                  ]
+                },
+                "--override-vpc-cidr": {
+                  "about": "Optional. Global CIDR to use for VPC. (default 10.0.0.0/16)",
+                  "args": [
+                    {
+                      "name": "override-vpc-cidr",
+                      "values": []
+                    }
+                  ]
+                },
+                "--prod": {
+                  "about": "If the environment contains production services"
+                },
+                "--profile": {
+                  "about": "Name of the profile",
+                  "args": [
+                    {
+                      "name": "profile",
+                      "values": []
+                    }
+                  ]
+                },
+                "--region": {
+                  "about": "Optional. An AWS region where the environment will be created",
+                  "args": [
+                    {
+                      "name": "region",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "ls": {
+              "about": "Lists all the environments in an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "delete": {
+              "about": "Deletes an environment from your application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "show": {
+              "about": "Shows info about a deployed environment",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--resources": {
+                  "about": "Optional. Show the resources in your environment"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "svc": {
+          "about": "Commands for services. Services are long-running ECS or App Runner services",
+          "commands": {
+            "init": {
+              "about": "Creates a new service in an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--dockerfile, -d": {
+                  "about": "Path to the Dockerfile",
+                  "args": [
+                    {
+                      "name": "dockerfile",
+                      "values": []
+                    }
+                  ]
+                },
+                "--image, -i": {
+                  "about": "The location of an existing Docker image",
+                  "args": [
+                    {
+                      "name": "image",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the service",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--no-subscribe": {
+                  "about": "Optional. Turn off selection for adding subscriptions for worker services"
+                },
+                "--port": {
+                  "about": "The port on which your service listens",
+                  "args": [
+                    {
+                      "name": "port",
+                      "values": []
+                    }
+                  ]
+                },
+                "--subscribe-topics": {
+                  "about": "Optional. SNS Topics to subscribe to from other services in your application. Must be of format '<svcName>:<topicName>'",
+                  "args": [
+                    {
+                      "name": "subscribe-topics",
+                      "values": []
+                    }
+                  ],
+                  "repeat": true
+                },
+                "--svc-type, -t": {
+                  "about": "Type of service to create",
+                  "args": [
+                    {
+                      "name": "svc-type",
+                      "choices": [
+                        "Request-Driven Web Service",
+                        "Load Balanced Web Service",
+                        "Backend Service",
+                        "Worker Service"
+                      ],
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "ls": {
+              "about": "Lists all the services in an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--local": {
+                  "about": "Only show services in the workspace"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "package": {
+              "about": "Prints the AWS CloudFormation template of a service",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--output-dir": {
+                  "about": "Optional. Writes the stack template and template configuration to a directory",
+                  "args": [
+                    {
+                      "name": "output-dir",
+                      "values": []
+                    }
+                  ]
+                },
+                "--tag": {
+                  "about": "Optional. The container image tag",
+                  "args": [
+                    {
+                      "name": "tag",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "deploy": {
+              "about": "Deploys a service to an environment",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--force": {
+                  "about": "Optional. Force a new service deployment using the existing image"
+                },
+                "--resource-tags": {
+                  "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+                  "args": [
+                    {
+                      "name": "resource-tags",
+                      "values": []
+                    }
+                  ]
+                },
+                "--tag": {
+                  "about": "Optional. The container image tag",
+                  "args": [
+                    {
+                      "name": "tag",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "delete": {
+              "about": "Deletes a service from an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "show": {
+              "about": "Shows info about a deployed service per environment",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--name, -n": {
+                  "about": "Name of the service",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--resources": {
+                  "about": "Optional. Show the resources in your service"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "status": {
+              "about": "Shows status of a deployed service",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "logs": {
+              "about": "Displays logs of a deployed service",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--end-time": {
+                  "about": "Optional. Only return logs before a specific date (RFC3339). Defaults to all logs",
+                  "args": [
+                    {
+                      "name": "end-time",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--follow": {
+                  "about": "Optional. Specifies if the logs should be streamed"
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--limit": {
+                  "about": "Optional. The maximum number of log events returned. Default is 10 unless any time filtering flags are set",
+                  "args": [
+                    {
+                      "name": "limit",
+                      "values": []
+                    }
+                  ]
+                },
+                "--log-group": {
+                  "about": "Optional. Only return logs from specific log group",
+                  "args": [
+                    {
+                      "name": "log-group",
+                      "values": []
+                    }
+                  ]
+                },
+                "--since": {
+                  "about": "Optional. Only return logs newer than a relative duration like 5s, 2m, or 3h. Defaults to all logs",
+                  "args": [
+                    {
+                      "name": "since",
+                      "values": []
+                    }
+                  ]
+                },
+                "--start-time": {
+                  "about": "Optional. Only return logs after a specific date (RFC3339). Defaults to all logs",
+                  "args": [
+                    {
+                      "name": "start-time",
+                      "values": []
+                    }
+                  ]
+                },
+                "--tasks": {
+                  "about": "Optional. Only return logs from specific task IDs",
+                  "args": [
+                    {
+                      "name": "tasks",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "exec": {
+              "about": "Execute a command in a running container part of a service",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--command, -c": {
+                  "about": "Optional. The command that is passed to a running container",
+                  "args": [
+                    {
+                      "name": "command",
+                      "values": []
+                    }
+                  ]
+                },
+                "--container": {
+                  "about": "Optional. The specific container you want to exec in. By default the first essential container will be used",
+                  "args": [
+                    {
+                      "name": "container",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--task-id": {
+                  "about": "Optional. ID of the task you want to exec in",
+                  "args": [
+                    {
+                      "name": "task-id",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Optional. Whether to update the Session Manager Plugin"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "pause": {
+              "about": "Pause running App Runner service",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "resume": {
+              "about": "Resumes a paused service",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "job": {
+          "about": "Commands for jobs. Jobs are tasks that are triggered by events",
+          "commands": {
+            "init": {
+              "about": "Creates a new scheduled job in an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--dockerfile, -d": {
+                  "about": "Path to the Dockerfile",
+                  "args": [
+                    {
+                      "name": "dockerfile",
+                      "values": []
+                    }
+                  ]
+                },
+                "--image, -i": {
+                  "about": "The location of an existing Docker image",
+                  "args": [
+                    {
+                      "name": "image",
+                      "values": []
+                    }
+                  ]
+                },
+                "--job-type, -t": {
+                  "about": "Type of job to create",
+                  "args": [
+                    {
+                      "name": "job-type",
+                      "choices": [
+                        "Scheduled Job"
+                      ],
+                      "values": []
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the job",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--retries": {
+                  "about": "Optional. The number of times to try restarting the job on a failure",
+                  "args": [
+                    {
+                      "name": "retries",
+                      "values": []
+                    }
+                  ]
+                },
+                "--schedule, -s": {
+                  "about": "The schedule on which to run this job.  Accepts cron expressions of the format (M H DoM M DoW) and schedule definition strings.  For example: \"0 * * * *\", \"@daily\", \"@weekly\", \"@every 1h30m\". AWS Schedule Expressions of the form \"rate(10 minutes)\" or \"cron(0 12 L * ? 2021)\" are also accepted",
+                  "args": [
+                    {
+                      "name": "schedule",
+                      "values": []
+                    }
+                  ]
+                },
+                "--timeout": {
+                  "about": "Optional. The total execution time for the task, including retries. Accepts valid Go duration strings. For example: \"2h\", \"1h30m\", \"900s\"",
+                  "args": [
+                    {
+                      "name": "timeout",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "ls": {
+              "about": "Lists all the jobs in an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--local": {
+                  "about": "Only show jobs in the workspace"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "package": {
+              "about": "Prints the AWS CloudFormation template of a job",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--output-dir": {
+                  "about": "Optional. Writes the stack template and template configuration to a directory",
+                  "args": [
+                    {
+                      "name": "output-dir",
+                      "values": []
+                    }
+                  ]
+                },
+                "--tag": {
+                  "about": "Optional. The container image tag",
+                  "args": [
+                    {
+                      "name": "tag",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "deploy": {
+              "about": "Deploys a job to an environment",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--resource-tags": {
+                  "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+                  "args": [
+                    {
+                      "name": "resource-tags",
+                      "values": []
+                    }
+                  ]
+                },
+                "--tag": {
+                  "about": "Optional. The container image tag",
+                  "args": [
+                    {
+                      "name": "tag",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "delete": {
+              "about": "Deletes a job from an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "task": {
+          "about": "Commands for tasks. One-off Amazon ECS tasks that terminate once their work is done",
+          "commands": {
+            "run": {
+              "about": "Run a one-off task on Amazon ECS",
+              "options": {
+                "--app": {
+                  "about": "Optional. Name of the application",
+                  "args": [
+                    {
+                      "name": "app"
+                    }
+                  ]
+                },
+                "--build-context": {
+                  "about": "Path to the Docker build context",
+                  "args": [
+                    {
+                      "name": "build-context",
+                      "values": []
+                    }
+                  ]
+                },
+                "--cluster": {
+                  "about": "Optional. The short name or full ARN of the cluster to run the task in",
+                  "args": [
+                    {
+                      "name": "cluster",
+                      "values": []
+                    }
+                  ]
+                },
+                "--command": {
+                  "about": "Optional. The command that is passed to \"docker run\" to override the default command",
+                  "args": [
+                    {
+                      "name": "command",
+                      "values": []
+                    }
+                  ]
+                },
+                "--count": {
+                  "about": "Optional. The number of tasks to set up",
+                  "args": [
+                    {
+                      "name": "count",
+                      "values": []
+                    }
+                  ]
+                },
+                "--cpu": {
+                  "about": "Optional. The number of CPU units to reserve for each task",
+                  "args": [
+                    {
+                      "name": "cpu",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Optional. Run tasks in default cluster and default subnets"
+                },
+                "--dockerfile": {
+                  "about": "Path to the Dockerfile",
+                  "args": [
+                    {
+                      "name": "dockerfile",
+                      "values": []
+                    }
+                  ]
+                },
+                "--entrypoint": {
+                  "about": "Optional. The entrypoint that is passed to \"docker run\" to override the default entrypoint",
+                  "args": [
+                    {
+                      "name": "entrypoint",
+                      "values": []
+                    }
+                  ]
+                },
+                "--env": {
+                  "about": "Optional. Name of the environment",
+                  "args": [
+                    {
+                      "name": "env",
+                      "values": []
+                    }
+                  ]
+                },
+                "--env-vars": {
+                  "about": "Optional. Environment variables specified by key=value separated by commas",
+                  "args": [
+                    {
+                      "name": "env-vars",
+                      "values": []
+                    }
+                  ]
+                },
+                "--execution-role": {
+                  "about": "Optional. The ARN of the role that grants the container agent permission to make AWS API calls",
+                  "args": [
+                    {
+                      "name": "execution-role",
+                      "values": []
+                    }
+                  ]
+                },
+                "--follow": {
+                  "about": "Optional. Specifies if the logs should be streamed"
+                },
+                "--generate-cmd": {
+                  "about": "Optional. Generate a command with a pre-filled value for each flag. To use it for an ECS service, specify --generate-cmd <cluster name>/<service name>. Alternatively, if the service or job is created with Copilot, specify --generate-cmd <application>/<environment>/<service or job name>. Cannot be specified with any other flags",
+                  "args": [
+                    {
+                      "name": "generate-cmd",
+                      "values": []
+                    }
+                  ]
+                },
+                "--image, -i": {
+                  "about": "The location of an existing Docker image",
+                  "args": [
+                    {
+                      "name": "image",
+                      "values": []
+                    }
+                  ]
+                },
+                "--memory": {
+                  "about": "Optional. The amount of memory to reserve in MiB for each task",
+                  "args": [
+                    {
+                      "name": "memory",
+                      "values": []
+                    }
+                  ]
+                },
+                "--platform-arch": {
+                  "about": "Optional. Architecture of the task. Must be specified along with 'platform-os'",
+                  "args": [
+                    {
+                      "name": "platform-arch",
+                      "values": []
+                    }
+                  ]
+                },
+                "--platform-os": {
+                  "about": "Optional. Operating system of the task. Must be specified along with 'platform-arch'",
+                  "args": [
+                    {
+                      "name": "platform-os",
+                      "values": []
+                    }
+                  ]
+                },
+                "--resource-tags": {
+                  "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+                  "args": [
+                    {
+                      "name": "resource-tags",
+                      "values": []
+                    }
+                  ]
+                },
+                "--secrets": {
+                  "about": "Optional. Secrets to inject into the container. Specified by key=value separated by commas",
+                  "args": [
+                    {
+                      "name": "secrets",
+                      "values": []
+                    }
+                  ]
+                },
+                "--security-groups": {
+                  "about": "Optional. The security group IDs for the task to use. Can be specified multiple times",
+                  "args": [
+                    {
+                      "name": "security-groups",
+                      "values": []
+                    }
+                  ]
+                },
+                "--subnets": {
+                  "about": "Optional. The subnet IDs for the task to use. Can be specified multiple times",
+                  "args": [
+                    {
+                      "name": "subnets",
+                      "values": []
+                    }
+                  ]
+                },
+                "--tag": {
+                  "about": "Optional. The container image tag in addition to \"latest\"",
+                  "args": [
+                    {
+                      "name": "tag",
+                      "values": []
+                    }
+                  ]
+                },
+                "--task-group-name, -n": {
+                  "about": "Optional. The group name of the task.  Tasks with the same group name share the same set of resources.  (default directory name)",
+                  "args": [
+                    {
+                      "name": "task-group-name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--task-role": {
+                  "about": "Optional. The ARN of the role for the task to use",
+                  "args": [
+                    {
+                      "name": "task-role",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "exec": {
+              "about": "Execute a command in a running container part of a task",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--command, -c": {
+                  "about": "Optional. The command that is passed to a running container",
+                  "args": [
+                    {
+                      "name": "command",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Optional. Execute commands in running tasks in default cluster and default subnets"
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--task-id": {
+                  "about": "Optional. ID of the task you want to exec in",
+                  "args": [
+                    {
+                      "name": "task-id",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Optional. Whether to update the Session Manager Plugin"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "delete": {
+              "about": "Deletes a one-off task from an application or default cluster",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Optional. Delete a task which was launched in the default cluster and subnets"
+                },
+                "--name, -n": {
+                  "about": "Name of the environment",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "storage": {
+          "about": "Commands for working with storage and databases",
+          "commands": {
+            "init": {
+              "about": "Creates a new AWS CloudFormation template for a storage resource",
+              "options": {
+                "--engine": {
+                  "about": "The database engine used in the cluster. Must be either \"MySQL\" or \"PostgreSQL\"",
+                  "args": [
+                    {
+                      "name": "engine",
+                      "values": []
+                    }
+                  ]
+                },
+                "--initial-db": {
+                  "about": "The initial database to create in the cluster",
+                  "args": [
+                    {
+                      "name": "initial-db",
+                      "values": []
+                    }
+                  ]
+                },
+                "--lsi": {
+                  "about": "Optional. Attribute to use as an alternate sort key. May be specified up to 5 times. Must be of the format '<keyName>:<dataType>'",
+                  "args": [
+                    {
+                      "name": "lsi",
+                      "values": []
+                    }
+                  ],
+                  "repeat": true
+                },
+                "--name, -n": {
+                  "about": "Name of the storage resource to create",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--no-lsi": {
+                  "about": "Optional. Don't ask about configuring alternate sort keys"
+                },
+                "--no-sort": {
+                  "about": "Optional. Skip configuring sort keys"
+                },
+                "--parameter-group": {
+                  "about": "Optional. The name of the parameter group to associate with the cluster",
+                  "args": [
+                    {
+                      "name": "parameter-group",
+                      "values": []
+                    }
+                  ]
+                },
+                "--partition-key": {
+                  "about": "Partition key for the DDB table. Must be of the format '<keyName>:<dataType>'",
+                  "args": [
+                    {
+                      "name": "partition-key",
+                      "values": []
+                    }
+                  ]
+                },
+                "--sort-key": {
+                  "about": "Optional. Sort key for the DDB table. Must be of the format '<keyName>:<dataType>'",
+                  "args": [
+                    {
+                      "name": "sort-key",
+                      "values": []
+                    }
+                  ]
+                },
+                "--storage-type, -t": {
+                  "about": "Type of storage to add. Must be one of: \"DynamoDB\", \"S3\", \"Aurora\"",
+                  "args": [
+                    {
+                      "name": "storage-type",
+                      "values": []
+                    }
+                  ]
+                },
+                "--workload, -w": {
+                  "about": "Name of the service or job to associate with storage",
+                  "args": [
+                    {
+                      "name": "workload",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "secret": {
+          "about": "Commands for secrets. Secrets are sensitive information that you need in your application",
+          "commands": {
+            "init": {
+              "about": "Create or update secrets in SSM Parameter Store",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--cli-input-yaml": {
+                  "about": "Optional. A YAML file in which the secret values are specified",
+                  "args": [
+                    {
+                      "name": "cli-input-yaml",
+                      "values": []
+                    }
+                  ]
+                },
+                "--name, -n": {
+                  "about": "The name of the secret",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--overwrite": {
+                  "about": "Optional. Whether to overwrite an existing secret"
+                },
+                "--values": {
+                  "about": "Values of the secret in each environment. Specified as <environment>=<value> separated by commas",
+                  "args": [
+                    {
+                      "name": "values",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "version": {
+          "about": "Print the version number",
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "completion": {
+          "about": "Output shell completion code",
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "pipeline": {
+          "about": "Commands for pipelines. Continuous delivery pipelines to release services",
+          "commands": {
+            "init": {
+              "about": "Creates a pipeline for the services in your workspace",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--environments, -e": {
+                  "about": "Environments to add to the pipeline",
+                  "args": [
+                    {
+                      "name": "environments",
+                      "values": []
+                    }
+                  ]
+                },
+                "--git-branch, -b": {
+                  "about": "Branch used to trigger your pipeline",
+                  "args": [
+                    {
+                      "name": "git-branch",
+                      "values": []
+                    }
+                  ]
+                },
+                "--github-access-token, -t": {
+                  "about": "GitHub personal access token for your repository",
+                  "args": [
+                    {
+                      "name": "github-access-token",
+                      "values": []
+                    }
+                  ]
+                },
+                "--github-url": {
+                  "about": "(Deprecated.) Use --url instead. Repository URL to trigger your pipeline",
+                  "args": [
+                    {
+                      "name": "github-url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--url, -u": {
+                  "about": "The repository URL to trigger your pipeline. Supported providers are: GitHub, CodeCommit, Bitbucket",
+                  "args": [
+                    {
+                      "name": "url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "update": {
+              "about": "Deploys a pipeline for the services in your workspace",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "delete": {
+              "about": "Deletes the pipeline associated with your workspace",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--delete-secret": {
+                  "about": "Deletes AWS Secrets Manager secret associated with a pipeline source repository"
+                },
+                "--yes": {
+                  "about": "Skips confirmation prompt"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "show": {
+              "about": "Shows info about a deployed pipeline for an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--name, -n": {
+                  "about": "Name of the pipeline",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--resources": {
+                  "about": "Optional. Show the resources in your pipeline"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "status": {
+              "about": "Shows the status of a pipeline",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--name, -n": {
+                  "about": "Name of the pipeline",
+                  "args": [
+                    {
+                      "name": "name",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            },
+            "ls": {
+              "about": "Lists all the deployed pipelines in an application",
+              "options": {
+                "--app, -a": {
+                  "about": "Name of the application",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Outputs in JSON format"
+                },
+                "--help, -h": {
+                  "about": "Help for command"
+                }
+              }
+            }
+          },
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploy a Copilot job or service",
+          "options": {
+            "--help, -h": {
+              "about": "Help for command"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Help for command"
+        }
+      }
+    }
+  },
+  "options": {
+    "--help, -h": {
+      "about": "Help for command"
+    }
+  }
+}

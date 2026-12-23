@@ -1,0 +1,534 @@
+{
+  "name": "croc",
+  "checked": "11.7.5",
+  "args": [
+    {
+      "name": "GLOBAL",
+      "optional": true,
+      "about": "Receive a file using code",
+      "values": []
+    },
+    {
+      "name": "filename(s)",
+      "optional": true
+    },
+    {
+      "name": "or",
+      "optional": true
+    },
+    {
+      "name": "folder",
+      "optional": true
+    }
+  ],
+  "options": {
+    "-git": {
+      "about": "To respect your .gitignore"
+    },
+    "--internal-dns": {
+      "about": "Use a built-in DNS stub resolver rather than the host operating system"
+    },
+    "--classic": {
+      "about": "Toggle between the classic mode (insecure due to local attack vector) and new mode (secure)"
+    },
+    "--remember": {
+      "about": "Save these settings to reuse next time"
+    },
+    "--debug": {
+      "about": "Toggle debug mode"
+    },
+    "--yes": {
+      "about": "Automatically agree to file prompts; SAS comparison still requires approval"
+    },
+    "--stdout": {
+      "about": "Redirect file to stdout"
+    },
+    "--no-compress": {
+      "about": "Disable compression"
+    },
+    "--ask": {
+      "about": "Make sure sender and recipient are prompted"
+    },
+    "--confirm": {
+      "about": "Require both users to compare two verification words before transfer"
+    },
+    "--local": {
+      "about": "Use only local connections for transfers (startup banner lookup still applies)"
+    },
+    "--ignore-stdin": {
+      "about": "Ignore piped stdin"
+    },
+    "--overwrite": {
+      "about": "Do not prompt to overwrite or resume"
+    },
+    "--rename": {
+      "about": "Receive files that already exist under a new name instead of prompting"
+    },
+    "--testing": {
+      "about": "Flag for testing purposes"
+    },
+    "--quiet": {
+      "about": "Disable output except the startup banner and required SAS verification"
+    },
+    "--disable-clipboard": {
+      "about": "Disable copy to clipboard"
+    },
+    "--extended-clipboard": {
+      "about": "Copy full command with secret as env variable to clipboard"
+    },
+    "--no-update-check": {
+      "about": "Skip the update check on send and receive"
+    },
+    "--revoke": {
+      "args": [
+        {}
+      ],
+      "about": "Revoke a stored transfer using its local sender receipt"
+    },
+    "--multicast": {
+      "args": [
+        {}
+      ],
+      "about": "Multicast address to use for local discovery (default: \"239.255.255.250\")"
+    },
+    "--pake": {
+      "args": [
+        {}
+      ],
+      "about": "Peer key exchange (auto prefers PQ with SPAKE2 compatibility; pq requires P-384/ML-KEM-1024; spake2 requires SPAKE2) (default: \"auto\")"
+    },
+    "--curve": {
+      "args": [
+        {
+          "name": "value",
+          "choices": [
+            "p521",
+            "p256",
+            "p384",
+            "siec"
+          ],
+          "values": []
+        }
+      ],
+      "about": "Choose a peer key-exchange curve and select SPAKE2 (p521, p256, p384, siec, ed25519) (default: \"p384\")"
+    },
+    "--ip": {
+      "args": [
+        {
+          "name": "value",
+          "values": []
+        }
+      ],
+      "about": "Set sender ip if known e.g. 10.0.0.1:9009, [::1]:9009"
+    },
+    "--relay": {
+      "args": [
+        {
+          "name": "ipv4 address",
+          "values": []
+        }
+      ],
+      "about": "Relay address (a custom address skips the startup banner lookup) (default: \"croc.schollz.com:9009\")"
+    },
+    "--relay6": {
+      "args": [
+        {
+          "name": "ipv6 address",
+          "values": []
+        }
+      ],
+      "about": "IPv6 relay address (a custom address skips the startup banner lookup) (default: \"croc6.schollz.com:9009\")"
+    },
+    "--out": {
+      "args": [
+        {
+          "name": "output folder",
+          "values": []
+        }
+      ],
+      "about": "Specify an output folder to receive the file (default: \".\")"
+    },
+    "--pass": {
+      "args": [
+        {
+          "name": "password",
+          "values": []
+        }
+      ],
+      "about": "Password for the relay (default: \"pass123\")"
+    },
+    "--web-url": {
+      "args": [
+        {}
+      ],
+      "about": "Web client origin for the receive link and QR code (default: \"https://getcroc.com\")"
+    },
+    "--socks5": {
+      "args": [
+        {
+          "name": "value",
+          "values": []
+        }
+      ],
+      "about": "SOCKS5 proxy address (relay DNS is resolved by the proxy)"
+    },
+    "--connect": {
+      "args": [
+        {}
+      ],
+      "about": "Add a http proxy"
+    },
+    "--throttleUpload": {
+      "args": [
+        {
+          "name": "value",
+          "values": []
+        }
+      ],
+      "about": "Throttle the upload speed e.g. 500k"
+    },
+    "--help, -h": {
+      "about": "Show help",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Print the version"
+    }
+  },
+  "commands": {
+    "send": {
+      "args": [
+        {
+          "name": "filename(s)",
+          "optional": true
+        },
+        {
+          "name": "or",
+          "optional": true
+        },
+        {
+          "name": "folder",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--zip": {
+          "about": "Zip folder before sending"
+        },
+        "--code, -c": {
+          "args": [
+            {
+              "name": "codephrase",
+              "values": []
+            }
+          ],
+          "about": "Codephrase used to connect to relay (at least 6 characters)"
+        },
+        "--letters": {
+          "about": "Generate three groups of eight random lowercase letters when no code is supplied"
+        },
+        "--transport": {
+          "args": [
+            {}
+          ],
+          "about": "Sender file data transport (auto, derp, relay) (default: \"auto\")"
+        },
+        "--hash": {
+          "args": [
+            {
+              "choices": [
+                "xxhash",
+                "imohash",
+                "md5"
+              ],
+              "values": []
+            }
+          ],
+          "about": "Hash algorithm (xxhash, imohash, md5, highway) (default: \"xxhash\")"
+        },
+        "--text, -t": {
+          "args": [
+            {
+              "name": "text",
+              "values": []
+            }
+          ],
+          "about": "Send some text"
+        },
+        "--no-local": {
+          "about": "Disable local relay when sending"
+        },
+        "--no-multi": {
+          "about": "Disable multiplexing"
+        },
+        "--git": {
+          "about": "Enable .gitignore respect / don't send ignored files"
+        },
+        "--port": {
+          "args": [
+            {}
+          ],
+          "about": "Base port for the relay (default: 9009)"
+        },
+        "--transfers": {
+          "args": [
+            {}
+          ],
+          "about": "Number of ports to use for transfers (default: 4)"
+        },
+        "--qrcode, --qr": {
+          "about": "Show the web receive URL as a qrcode"
+        },
+        "--exclude": {
+          "args": [
+            {}
+          ],
+          "about": "Exclude files if they contain any of the comma separated strings"
+        },
+        "--exclude-file": {
+          "args": [
+            {}
+          ],
+          "about": "Exclude files matching any of the comma separated relative paths exactly"
+        },
+        "--socks5": {
+          "args": [
+            {}
+          ],
+          "about": "SOCKS5 proxy address (relay DNS is resolved by the proxy)"
+        },
+        "--connect": {
+          "args": [
+            {}
+          ],
+          "about": "Add a http proxy"
+        },
+        "--store": {
+          "about": "Upload encrypted files for a finite lifetime or a limited number of verified downloads"
+        },
+        "--store-downloads": {
+          "args": [
+            {}
+          ],
+          "about": "Number of verified downloads allowed in stored mode (default: 1)"
+        },
+        "--store-expiration": {
+          "args": [
+            {}
+          ],
+          "about": "Stored lifetime after upload (for example 90m, 12h, 3d, or 2w) (default: \"1d\")"
+        },
+        "--store-url": {
+          "args": [
+            {}
+          ],
+          "about": "Stored-transfer service origin (default: \"https://getcroc.com\")"
+        }
+      },
+      "about": "Send file(s), or folder (see options with croc send -h)"
+    },
+    "store": {
+      "args": [
+        {
+          "name": "filename(s)",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--downloads": {
+          "args": [
+            {}
+          ],
+          "about": "Number of verified downloads allowed in stored mode (default: 1)"
+        },
+        "--expiration": {
+          "args": [
+            {}
+          ],
+          "about": "Stored lifetime after upload (for example 90m, 12h, 3d, or 2w) (default: \"1d\")"
+        },
+        "--url": {
+          "args": [
+            {}
+          ],
+          "about": "Stored-transfer service origin (default: \"https://getcroc.com\")"
+        },
+        "--socks5": {
+          "args": [
+            {}
+          ],
+          "about": "SOCKS5 proxy address (relay DNS is resolved by the proxy)"
+        },
+        "--connect": {
+          "args": [
+            {}
+          ],
+          "about": "Add a http proxy"
+        },
+        "--qrcode, --qr": {
+          "about": "Show the web receive URL as a qrcode"
+        }
+      },
+      "about": "Upload encrypted files for later download"
+    },
+    "ssh": {
+      "args": [
+        {
+          "name": "six-word-code",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--headless": {
+          "about": "Host without attaching the local terminal"
+        },
+        "--duration": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum hosted session lifetime (default: 12h0m0s)"
+        },
+        "--reconnect-window": {
+          "args": [
+            {}
+          ],
+          "about": "How long a guest retries after a connection loss (default: 2m0s)"
+        },
+        "--no-reconnect": {
+          "about": "Disable automatic guest reconnection"
+        },
+        "--transport": {
+          "args": [
+            {}
+          ],
+          "about": "Guest transport (auto, tailcat, relay) (default: \"auto\")"
+        },
+        "--dir": {
+          "args": [
+            {}
+          ],
+          "about": "Working directory for a hosted shell (default: \".\")"
+        }
+      },
+      "about": "Share or join a secure, collaborative terminal"
+    },
+    "update, upgrade": {
+      "args": [
+        {
+          "name": "arguments",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--check": {
+          "about": "Check for a newer release without installing it"
+        },
+        "--yes": {
+          "about": "Install the updater without confirmation (OS authentication may still be required)"
+        }
+      },
+      "about": "Prepare croc-update to install the latest croc release"
+    },
+    "relay": {
+      "args": [
+        {
+          "name": "arguments",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--host": {
+          "args": [
+            {
+              "name": "value",
+              "values": []
+            }
+          ],
+          "about": "Host of the relay"
+        },
+        "--ports": {
+          "args": [
+            {
+              "name": "ports",
+              "values": []
+            }
+          ],
+          "about": "Ports of the relay (default: \"9009,9010,9011,9012,9013\")"
+        },
+        "--port": {
+          "args": [
+            {}
+          ],
+          "about": "Base port for the relay (default: 9009)"
+        },
+        "--transfers": {
+          "args": [
+            {}
+          ],
+          "about": "Number of ports to use for relay (default: 5)"
+        },
+        "--max-rooms-open": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum waiting rooms per relay port (default: 128)"
+        },
+        "--max-pending-handshakes": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum incomplete handshakes per relay port (default: 64)"
+        },
+        "--max-pending-handshakes-per-source": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum incomplete handshakes per source IP per relay port (default: 32)"
+        },
+        "--first-message-timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum time from accepting a connection to its first complete protocol message (default: 1m0s)"
+        },
+        "--handshake-timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum time for an initial relay handshake (default: 5m0s)"
+        },
+        "--source-join-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum room joins per source IP in the admission window (default: 30)"
+        },
+        "--room-join-limit": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum joins per room in the admission window (default: 30)"
+        },
+        "--join-limit-window": {
+          "args": [
+            {}
+          ],
+          "about": "Sliding window for relay admission limits (default: 1m0s)"
+        }
+      },
+      "about": "Start your own relay (optional)"
+    },
+    "help, h": {
+      "about": "Shows a list of commands or help for one command",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    }
+  },
+  "about": "Croc is a tool that allows any two computers to simply and securely transfer files and folders"
+}
