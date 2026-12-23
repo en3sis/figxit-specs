@@ -1,0 +1,994 @@
+{
+  "name": "docker-compose",
+  "about": "Define and run multi-container applications with Docker",
+  "commands": {
+    "build": {
+      "about": "Build or rebuild services",
+      "args": [
+        {
+          "name": "services",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--build-arg": {
+          "about": "Set build-time variables for services",
+          "args": [
+            {
+              "name": "key=value"
+            }
+          ],
+          "repeat": true
+        },
+        "--compress": {
+          "about": "Compress the build context using gzip. DEPRECATED"
+        },
+        "--force-rm": {
+          "about": "Always remove intermediate containers. DEPRECATED"
+        },
+        "--memory, -m": {
+          "about": "Set memory limit for the build container. Not supported on buildkit yet",
+          "args": [
+            {
+              "name": "memory",
+              "values": []
+            }
+          ]
+        },
+        "--no-cache": {
+          "about": "Do not use cache when building the image"
+        },
+        "--no-rm": {
+          "about": "Do not remove intermediate containers after a successful build. DEPRECATED"
+        },
+        "--parallel": {
+          "about": "Build images in parallel. DEPRECATED"
+        },
+        "--progress": {
+          "about": "Set type of progress output (auto, tty, plain, quiet)",
+          "args": [
+            {
+              "name": "progress",
+              "choices": [
+                "auto",
+                "tty",
+                "plain",
+                "quiet"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--pull": {
+          "about": "Always attempt to pull a newer version of the image"
+        },
+        "--quiet, -q": {
+          "about": "Don't print anything to STDOUT"
+        },
+        "--ssh": {
+          "about": "Set SSH authentications used when building service images. (use 'default' for using your default SSH Agent)",
+          "args": [
+            {
+              "name": "ssh",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "convert, config": {
+      "about": "Converts the compose file to platform's canonical format",
+      "args": [
+        {
+          "name": "services",
+          "many": true
+        }
+      ],
+      "options": {
+        "--format": {
+          "about": "Format the output. Values: [yaml | json]",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "yaml",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--hash": {
+          "about": "Print the service config hash, one per line",
+          "args": [
+            {
+              "name": "hash",
+              "values": []
+            }
+          ]
+        },
+        "--images": {
+          "about": "Print the image names, one per line"
+        },
+        "--no-interpolate": {
+          "about": "Don't interpolate environment variables"
+        },
+        "--no-normalize": {
+          "about": "Don't normalize compose model"
+        },
+        "--output, -o": {
+          "about": "Save to file (default to stdout)",
+          "args": [
+            {
+              "name": "output"
+            }
+          ]
+        },
+        "--profiles": {
+          "about": "Print the profile names, one per line"
+        },
+        "--quiet, -q": {
+          "about": "Only validate the configuration, don't print anything"
+        },
+        "--resolve-image-digests": {
+          "about": "Pin image tags to digests"
+        },
+        "--services": {
+          "about": "Print the service names, one per line"
+        },
+        "--volumes": {
+          "about": "Print the volume names, one per line"
+        }
+      }
+    },
+    "cp": {
+      "about": "Copy files/folders between a service container and the local filesystem",
+      "args": [
+        {
+          "name": "source path",
+          "values": []
+        },
+        {
+          "name": "dest path",
+          "values": []
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Copy to all the containers of the service"
+        },
+        "--archive, -a": {
+          "about": "Archive mode (copy all uid/gid information)"
+        },
+        "--follow-link, -L": {
+          "about": "Always follow symbol link in SRC_PATH"
+        },
+        "--index": {
+          "about": "Index of the container if there are multiple instances of a service",
+          "args": [
+            {
+              "name": "index",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "create": {
+      "about": "Creates containers for a service",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--build": {
+          "about": "Build images before starting containers"
+        },
+        "--force-recreate": {
+          "about": "Recreate containers even if their configuration and image haven't changed"
+        },
+        "--no-build": {
+          "about": "Don't build an image, even if it's missing"
+        },
+        "--no-recreate": {
+          "about": "If containers already exist, don't recreate them. Incompatible with --force-recreate"
+        }
+      }
+    },
+    "down": {
+      "about": "Stop and remove containers, networks",
+      "options": {
+        "--remove-orphans": {
+          "about": "Remove containers for services not defined in the Compose file"
+        },
+        "--rmi": {
+          "about": "Remove images used by services. \"local\" remove only images that don't have a custom tag (\"local\"|\"all\")",
+          "args": [
+            {
+              "name": "rmi",
+              "values": []
+            }
+          ]
+        },
+        "--timeout, -t": {
+          "about": "Specify a shutdown timeout in seconds",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--volumes, -v": {
+          "about": "Remove named volumes declared in the `volumes` section of the Compose file and anonymous volumes attached to containers"
+        }
+      }
+    },
+    "events": {
+      "about": "Receive real time events from containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--json": {
+          "about": "Output events as a stream of json objects"
+        }
+      }
+    },
+    "exec": {
+      "about": "Execute a command in a running container",
+      "args": [
+        {
+          "name": "service"
+        },
+        {
+          "name": "command",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--detach, -d": {
+          "about": "Detached mode: Run command in the background"
+        },
+        "--env, -e": {
+          "about": "Set environment variables",
+          "args": [
+            {
+              "name": "key=value",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--index": {
+          "about": "Index of the container if there are multiple instances of a service [default: 1]",
+          "args": [
+            {
+              "name": "index",
+              "values": []
+            }
+          ]
+        },
+        "--interactive, -i": {
+          "about": "Keep STDIN open even if not attached"
+        },
+        "--no-TTY, -T": {
+          "about": "Disable pseudo-TTY allocation. By default `docker compose exec` allocates a TTY"
+        },
+        "--privileged": {
+          "about": "Give extended privileges to the process"
+        },
+        "--tty, -t": {
+          "about": "Allocate a pseudo-TTY"
+        },
+        "--user, -u": {
+          "about": "Run the command as this user",
+          "args": [
+            {
+              "name": "user",
+              "values": []
+            }
+          ]
+        },
+        "--workdir, -w": {
+          "about": "Path to workdir directory for this command",
+          "args": [
+            {
+              "name": "workdir"
+            }
+          ]
+        }
+      }
+    },
+    "images": {
+      "about": "List images used by the created containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--quiet, -q": {
+          "about": "Only display IDs"
+        }
+      }
+    },
+    "kill": {
+      "about": "Force stop service containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--signal, -s": {
+          "about": "SIGNAL to send to the container",
+          "args": [
+            {
+              "name": "signal",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "logs": {
+      "about": "View output from containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--follow, -f": {
+          "about": "Follow log output"
+        },
+        "--no-color": {
+          "about": "Produce monochrome output"
+        },
+        "--no-log-prefix": {
+          "about": "Don't print prefix in logs"
+        },
+        "--since": {
+          "about": "Show logs since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+          "args": [
+            {
+              "name": "since",
+              "values": []
+            }
+          ]
+        },
+        "--tail": {
+          "about": "Number of lines to show from the end of the logs for each container",
+          "args": [
+            {
+              "name": "lines",
+              "choices": [
+                "all"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--timestamps, -t": {
+          "about": "Show timestamps"
+        },
+        "--until": {
+          "about": "Show logs before a timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+          "args": [
+            {
+              "name": "timestamp",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "ls": {
+      "about": "List running compose projects",
+      "options": {
+        "--all, -a": {
+          "about": "Show all stopped Compose projects"
+        },
+        "--filter": {
+          "about": "Filter output based on conditions provided",
+          "args": [
+            {
+              "name": "filter",
+              "values": []
+            }
+          ]
+        },
+        "--format": {
+          "about": "Format the output. Values: [pretty | json]",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "pretty",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Only display IDs"
+        }
+      }
+    },
+    "pause": {
+      "about": "Pause services",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "port": {
+      "about": "Print the public port for a port binding",
+      "args": [
+        {
+          "name": "service"
+        },
+        {
+          "name": "private_port",
+          "values": []
+        }
+      ],
+      "options": {
+        "--index": {
+          "about": "Index of the container if service has multiple replicas",
+          "args": [
+            {
+              "name": "index",
+              "values": []
+            }
+          ]
+        },
+        "--protocol": {
+          "about": "Tcp or udp",
+          "args": [
+            {
+              "name": "protocol",
+              "choices": [
+                "tcp",
+                "udp"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "ps": {
+      "about": "List containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--all, -a": {
+          "about": "Show all stopped containers (including those created by the run command)"
+        },
+        "--filter": {
+          "about": "Filter services by a property (supported filters: status)",
+          "args": [
+            {
+              "name": "filter",
+              "values": []
+            }
+          ]
+        },
+        "--format": {
+          "about": "Format the output. Values: [pretty | json]",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "pretty",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Only display IDs"
+        },
+        "--services": {
+          "about": "Display services"
+        },
+        "--status": {
+          "about": "Filter services by status. Values: [paused | restarting | removing | running | dead | created | exited]",
+          "args": [
+            {
+              "name": "status",
+              "choices": [
+                "paused",
+                "restarting",
+                "removing",
+                "running",
+                "dead",
+                "created",
+                "exited"
+              ],
+              "values": []
+            }
+          ],
+          "repeat": true
+        }
+      }
+    },
+    "pull": {
+      "about": "Pull service images",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--ignore-pull-failures": {
+          "about": "Pull what it can and ignores images with pull failures"
+        },
+        "--include-deps": {
+          "about": "Also pull services declared as dependencies"
+        },
+        "--no-parallel": {
+          "about": "DEPRECATED disable parallel pulling"
+        },
+        "--parallel": {
+          "about": "DEPRECATED pull multiple images in parallel"
+        },
+        "--quiet, -q": {
+          "about": "Pull without printing progress information"
+        }
+      }
+    },
+    "push": {
+      "about": "Push service images",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--ignore-push-failures": {
+          "about": "Push what it can and ignores images with push failures"
+        }
+      }
+    },
+    "restart": {
+      "about": "Restart containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--timeout, -t": {
+          "about": "Specify a shutdown timeout in seconds",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "rm": {
+      "about": "Removes stopped service containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--all, -a": {
+          "about": "Deprecated - no effect"
+        },
+        "--force, -f": {
+          "about": "Don't ask to confirm removal"
+        },
+        "--stop, -s": {
+          "about": "Stop the containers, if required, before removing"
+        },
+        "--volumes, -v": {
+          "about": "Remove any anonymous volumes attached to containers"
+        }
+      }
+    },
+    "run": {
+      "about": "Run a one-off command on a service",
+      "args": [
+        {
+          "name": "service"
+        },
+        {
+          "name": "command",
+          "values": []
+        }
+      ],
+      "options": {
+        "--detach, -d": {
+          "about": "Run container in background and print container ID"
+        },
+        "--entrypoint": {
+          "about": "Override the entrypoint of the image",
+          "args": [
+            {
+              "name": "entrypoint",
+              "values": []
+            }
+          ]
+        },
+        "--env, -e": {
+          "about": "Set environment variables",
+          "args": [
+            {
+              "name": "env",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--interactive, -i": {
+          "about": "Keep STDIN open even if not attached"
+        },
+        "--label, -l": {
+          "about": "Add or override a label",
+          "args": [
+            {
+              "name": "label",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--name": {
+          "about": "Assign a name to the container",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "--no-TTY, -T": {
+          "about": "Disable pseudo-TTY allocation (default: auto-detected)"
+        },
+        "--no-deps": {
+          "about": "Don't start linked services"
+        },
+        "--publish, -p": {
+          "about": "Publish a container's port(s) to the host",
+          "args": [
+            {
+              "name": "publish",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--quiet-pull": {
+          "about": "Pull without printing progress information"
+        },
+        "--rm": {
+          "about": "Automatically remove the container when it exits"
+        },
+        "--service-ports": {
+          "about": "Run command with the service's ports enabled and mapped to the host"
+        },
+        "--tty, -t": {
+          "about": "Allocate a pseudo-TTY"
+        },
+        "--use-aliases": {
+          "about": "Use the service's network useAliases in the network(s) the container connects to"
+        },
+        "--user, -u": {
+          "about": "Run as specified username or uid",
+          "args": [
+            {
+              "name": "user",
+              "values": []
+            }
+          ]
+        },
+        "--volume, -v": {
+          "about": "Bind mount a volume",
+          "args": [
+            {
+              "name": "volume",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--workdir, -w": {
+          "about": "Working directory inside the container",
+          "args": [
+            {
+              "name": "workdir"
+            }
+          ]
+        }
+      }
+    },
+    "start": {
+      "about": "Start services",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "stop": {
+      "about": "Stop services",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--timeout, -t": {
+          "about": "Specify a shutdown timeout in seconds",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "top": {
+      "about": "Display the running processes",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "unpause": {
+      "about": "Unpause services",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "up": {
+      "about": "Create and start containers",
+      "args": [
+        {
+          "name": "service",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--abort-on-container-exit": {
+          "about": "Stops all containers if any container was stopped. Incompatible with -d"
+        },
+        "--always-recreate-deps": {
+          "about": "Recreate dependent containers. Incompatible with --no-recreate"
+        },
+        "--attach": {
+          "about": "Attach to service output",
+          "args": [
+            {
+              "name": "attach",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--attach-dependencies": {
+          "about": "Attach to dependent containers"
+        },
+        "--build": {
+          "about": "Build images before starting containers"
+        },
+        "--detach, -d": {
+          "about": "Detached mode: Run containers in the background"
+        },
+        "--exit-code-from": {
+          "about": "Return the exit code of the selected service container. Implies --abort-on-container-exit",
+          "args": [
+            {
+              "name": "exit-code-from",
+              "values": []
+            }
+          ]
+        },
+        "--force-recreate": {
+          "about": "Recreate containers even if their configuration and image haven't changed"
+        },
+        "--no-build": {
+          "about": "Don't build an image, even if it's missing"
+        },
+        "--no-color": {
+          "about": "Produce monochrome output"
+        },
+        "--no-deps": {
+          "about": "Don't start linked services"
+        },
+        "--no-log-prefix": {
+          "about": "Don't print prefix in logs"
+        },
+        "--no-recreate": {
+          "about": "If containers already exist, don't recreate them. Incompatible with --force-recreate"
+        },
+        "--no-start": {
+          "about": "Don't start the services after creating them"
+        },
+        "--quiet-pull": {
+          "about": "Pull without printing progress information"
+        },
+        "--remove-orphans": {
+          "about": "Remove containers for services not defined in the Compose file"
+        },
+        "--renew-anon-volumes, -V": {
+          "about": "Recreate anonymous volumes instead of retrieving data from the previous containers"
+        },
+        "--scale": {
+          "about": "Scale SERVICE to NUM instances. Overrides the `scale` setting in the Compose file if present",
+          "args": [
+            {
+              "name": "scale",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--timeout, -t": {
+          "about": "Use this timeout in seconds for container shutdown when attached or when containers are already running",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--wait": {
+          "about": "Wait for services to be running|healthy. Implies detached mode"
+        }
+      }
+    },
+    "version": {
+      "about": "Show the Docker Compose version information",
+      "options": {
+        "--format, -f": {
+          "about": "Format the output. Values: [pretty | json]. (Default: pretty)",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "pretty",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--short": {
+          "about": "Shows only Compose's version number"
+        }
+      }
+    }
+  },
+  "options": {
+    "--ansi": {
+      "about": "Control when to print ANSI control characters (\"never\"|\"always\"|\"auto\")",
+      "args": [
+        {
+          "name": "ansi",
+          "choices": [
+            "never",
+            "always",
+            "auto"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--compatibility": {
+      "about": "Run compose in backward compatibility mode"
+    },
+    "--env-file": {
+      "about": "Specify an alternate environment file",
+      "args": [
+        {
+          "name": "env-file"
+        }
+      ]
+    },
+    "--file, -f": {
+      "about": "Compose configuration files",
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "repeat": true
+    },
+    "--no-ansi": {
+      "about": "Do not print ANSI control characters (DEPRECATED)"
+    },
+    "--profile": {
+      "about": "Specify a profile to enable",
+      "args": [
+        {
+          "name": "profile"
+        }
+      ],
+      "repeat": true
+    },
+    "--project-directory": {
+      "about": "Specify an alternate working directory (default: the path of the, first specified, Compose file)",
+      "args": [
+        {
+          "name": "project-directory"
+        }
+      ]
+    },
+    "--project-name, -p": {
+      "about": "Project name",
+      "args": [
+        {
+          "name": "project-name",
+          "values": []
+        }
+      ]
+    },
+    "--verbose": {
+      "about": "Show more output"
+    },
+    "--workdir": {
+      "about": "DEPRECATED! USE --project-directory INSTEAD. Specify an alternate working directory (default: the path of the, first specified, Compose file)",
+      "args": [
+        {
+          "name": "workdir",
+          "values": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1328 @@
+{
+  "name": "mamba",
+  "about": "Mamba is a reimplementation of the conda package manager in C++",
+  "commands": {
+    "activate": {
+      "about": "Activate an environment",
+      "args": [
+        {
+          "name": "environment"
+        }
+      ],
+      "options": {
+        "--stack": {
+          "about": "Stack the environment being activated on top of the previous active environment"
+        },
+        "--no-stack": {
+          "about": "Do not stack the environment. Overrides 'auto_stack' setting"
+        }
+      }
+    },
+    "deactivate": {
+      "about": "Deactivate an environment"
+    },
+    "clean": {
+      "about": "Remove unused packages and caches",
+      "options": {
+        "-a, --all": {
+          "about": "Remove index cache, lock files, unused cache packages, and tarballs"
+        },
+        "-i, --index-cache": {
+          "about": "Remove index cache"
+        },
+        "-p, --packages": {
+          "about": "Remove unused packages from writable package caches"
+        },
+        "-t, --tarballs": {
+          "about": "Remove cached package tarballs"
+        },
+        "-f, --force-pkgs-dirs": {
+          "about": "Remove all writable package caches"
+        },
+        "-l, --logfiles": {
+          "about": "Remove log files"
+        },
+        "--locks": {
+          "about": "Remove lock files"
+        },
+        "-c, --tempfiles": {
+          "about": "Remove temporary files that could not be deleted earlier due to being in-use. Argument is path(s) to prefix(es) where files should be found and removed",
+          "args": [
+            {
+              "name": "file",
+              "many": true
+            }
+          ]
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        }
+      }
+    },
+    "compare": {
+      "about": "Compare packages between conda environments",
+      "args": [
+        {
+          "name": "file",
+          "about": "Path to the environment file that is to be compared against"
+        }
+      ],
+      "options": {
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-h, --help": {
+          "about": "Show this help message and exit"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "create": {
+      "about": "Create a new conda environment from a list of specified packages",
+      "args": [
+        {
+          "name": "package_spec",
+          "about": "Packages to install or update in the conda environment",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--clone": {
+          "about": "Path to (or name of) existing local environment",
+          "args": [
+            {
+              "name": "env"
+            }
+          ]
+        },
+        "--file": {
+          "about": "Read package versions from the given file. Repeated file specifications can be passed (e.g. --file=file1 --file=file2)",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--dev": {
+          "about": "Use sys.executable -m conda in wrapper scripts instead of CONDA_EXE. This is mainly for use during tests where we test new conda source against old Python versions"
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-deps": {
+          "about": "Do not install, update, remove, or change dependencies. This WILL lead to broken environments and inconsistent behavior. Use at your own risk"
+        },
+        "--only-deps": {
+          "about": "Only install dependencies"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--no-default-packages": {
+          "about": "Ignore create_default_packages in the .condarc file"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        },
+        "--show-channel-urls": {
+          "about": "Show channel urls. Overrides the value given by conda config --show show_channel_urls"
+        }
+      }
+    },
+    "info": {
+      "about": "Display information about current conda install",
+      "options": {
+        "-a, --all": {
+          "about": "Show all information"
+        },
+        "--base": {
+          "about": "Display base environment path"
+        },
+        "-e, --envs": {
+          "about": "List all known conda environments"
+        },
+        "-s, --system": {
+          "about": "List environment variables"
+        },
+        "--unsafe-channels": {
+          "about": "Display list of channels with tokens exposed"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "init": {
+      "about": "Initialize conda for shell interaction. [Experimental]"
+    },
+    "install": {
+      "about": "Installs a list of packages into a specified conda environment",
+      "args": [
+        {
+          "name": "package spec",
+          "about": "Packages to install or update in the conda environment",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--revision": {
+          "about": "Revert to the specified REVISION",
+          "args": [
+            {
+              "name": "revision",
+              "values": []
+            }
+          ]
+        },
+        "--file": {
+          "about": "Read package versions from the given file. Repeated file specifications can be passed (e.g. --file=file1 --file=file2)",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--dev": {
+          "about": "Use sys.executable -m conda in wrapper scripts instead of CONDA_EXE. This is mainly for use during tests where we test new conda source against old Python versions"
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ]
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-deps": {
+          "about": "Do not install, update, remove, or change dependencies. This WILL lead to broken environments and inconsistent behavior. Use at your own risk"
+        },
+        "--only-deps": {
+          "about": "Only install dependencies"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--force-reinstall": {
+          "about": "Ensure that any user-requested package for the current operation is uninstalled and reinstalled, even if that package already exists in the environment"
+        },
+        "--freeze-installed, --no-update-deps": {
+          "about": "Do not update or change already-installed dependencies"
+        },
+        "--update-deps": {
+          "about": "Update dependencies"
+        },
+        "-S, --satisfied-skip-solve": {
+          "about": "Exit early and do not run the solver if the requested specs are satisfied. Also skips aggressive updates as configured by 'aggressive_update_packages'. Similar to the default behavior of 'pip install'"
+        },
+        "--update-all, --all": {
+          "about": "Update all installed packages in the environment"
+        },
+        "--update-specs": {
+          "about": "Update based on provided specifications"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "-m, --mkdir": {
+          "about": "Create the environment directory if necessary"
+        },
+        "--clobber": {
+          "about": "Allow clobbering of overlapping file paths within packages, and suppress related warnings"
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        },
+        "--show-channel-urls": {
+          "about": "Show channel urls. Overrides the value given by conda config --show show_channel_urls"
+        }
+      }
+    },
+    "list": {
+      "about": "List linked packages in a conda environment",
+      "args": [
+        {
+          "name": "regex",
+          "about": "List only packages matching this regular expression",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--show-channel-urls": {
+          "about": "Show channel urls. Overrides the value given by conda config --show show_channel_urls"
+        },
+        "-c, --canonical": {
+          "about": "Output canonical names of packages only. Implies --no-pip"
+        },
+        "-f, --full-name": {
+          "about": "Only search for full names, i.e., ^<regex>$"
+        },
+        "--explicit": {
+          "about": "List explicitly all installed conda packaged with URL (output may be used by conda create --file)"
+        },
+        "--md5": {
+          "about": "Add MD5 hashsum when using --explicit"
+        },
+        "-e, --export": {
+          "about": "Output requirement string only (output may be used by conda create --file)"
+        },
+        "-r, --revisions": {
+          "about": "List the revision history and exit"
+        },
+        "--no-pip": {
+          "about": "Do not include pip-only installed packages"
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "package": {
+      "about": "Low-level conda package utility. (EXPERIMENTAL)",
+      "options": {
+        "-w, --which": {
+          "about": "Given some PATH print which conda package the file came from",
+          "args": [
+            {
+              "name": "Path",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-r, --reset": {
+          "about": "Remove all untracked files and exit"
+        },
+        "-u, --untracked": {
+          "about": "Display all untracked files and exit"
+        },
+        "--pkg-name": {
+          "about": "Package name of the created package",
+          "args": [
+            {
+              "name": "package_name",
+              "values": []
+            }
+          ]
+        },
+        "--pkg-version": {
+          "about": "Package version of the created package",
+          "args": [
+            {
+              "name": "package_version",
+              "values": []
+            }
+          ]
+        },
+        "--pkg-build": {
+          "about": "Package build number of the created package",
+          "args": [
+            {
+              "name": "package_build",
+              "values": []
+            }
+          ]
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        }
+      }
+    },
+    "remove": {
+      "about": "Remove a list of packages from a specified conda environment",
+      "args": [
+        {
+          "name": "package",
+          "many": true
+        }
+      ],
+      "options": {
+        "--dev": {
+          "about": "Use sys.executable -m conda in wrapper scripts instead of CONDA_EXE. This is mainly for use during tests where we test new conda source against old Python versions"
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ]
+        },
+        "--all": {
+          "about": "Remove all packages, i.e., the entire environment"
+        },
+        "--features": {
+          "about": "Remove features (instead of packages)"
+        },
+        "--force-remove, --force": {
+          "about": "Forces removal of a package without removing packages that depend on it. Using this option will usually leave your environment in a broken and inconsistent state"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        }
+      }
+    },
+    "uninstall": {
+      "about": "Alias for remove",
+      "args": [
+        {
+          "name": "package",
+          "many": true
+        }
+      ],
+      "options": {
+        "--dev": {
+          "about": "Use sys.executable -m conda in wrapper scripts instead of CONDA_EXE. This is mainly for use during tests where we test new conda source against old Python versions"
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ]
+        },
+        "--all": {
+          "about": "Remove all packages, i.e., the entire environment"
+        },
+        "--features": {
+          "about": "Remove features (instead of packages)"
+        },
+        "--force-remove, --force": {
+          "about": "Forces removal of a package without removing packages that depend on it. Using this option will usually leave your environment in a broken and inconsistent state"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        }
+      }
+    },
+    "run": {
+      "about": "Run an executable in a conda environment",
+      "args": [
+        {
+          "name": "executable"
+        }
+      ],
+      "options": {
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "--dev": {
+          "about": "Sets `CONDA_EXE` to `python -m conda`, assuming the CWD contains the root of conda development sources"
+        },
+        "--debug-wrapper-scripts": {
+          "about": "When this is set, where implemented, the shell wrapper scripts will echo to stderr a lot of debugging information"
+        },
+        "--cwd": {
+          "about": "Current working directory for command to run in. Defaults to cwd",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--no-capture-output": {
+          "about": "Don't capture stdout/stderr"
+        },
+        "--live-stream": {
+          "about": "Display the output for the subprocess stdout and stderr on real time"
+        }
+      }
+    },
+    "search": {
+      "about": "Search for packages and display associated information. The input is a MatchSpec, a query language for conda packages",
+      "args": [
+        {
+          "name": "query",
+          "values": []
+        }
+      ],
+      "options": {
+        "--envs": {
+          "about": "Search all of the current user's environments. If run as Administrator (on Windows) or UID 0 (on unix), search all known environments on the system"
+        },
+        "-i, --info": {
+          "about": "Provide detailed information about each package"
+        },
+        "--subdir, --platform": {
+          "about": "Search the given subdir. Should be formatted like 'osx-64', 'linux-32', 'win-64', and so on. The default is to search the current platform",
+          "args": [
+            {
+              "name": "platform",
+              "values": []
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ]
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "update": {
+      "about": "Updates conda packages to the latest compatible version",
+      "args": [
+        {
+          "name": "package",
+          "many": true,
+          "choices": [
+            {
+              "name": "mamba",
+              "about": "Update mamba"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "--file": {
+          "about": "Read package versions from the given file. Repeated file specifications can be passed (e.g. --file=file1 --file=file2)",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ]
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-deps": {
+          "about": "Do not install, update, remove, or change dependencies. This WILL lead to broken environments and inconsistent behavior. Use at your own risk"
+        },
+        "--only-deps": {
+          "about": "Only install dependencies"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--force-reinstall": {
+          "about": "Ensure that any user-requested package for the current operation is uninstalled and reinstalled, even if that package already exists in the environment"
+        },
+        "--freeze-installed, --no-update-deps": {
+          "about": "Do not update or change already-installed dependencies"
+        },
+        "--update-deps": {
+          "about": "Update dependencies"
+        },
+        "-S, --satisfied-skip-solve": {
+          "about": "Exit early and do not run the solver if the requested specs are satisfied. Also skips aggressive updates as configured by 'aggressive_update_packages'. Similar to the default behavior of 'pip install'"
+        },
+        "--update-all, --all": {
+          "about": "Update all installed packages in the environment"
+        },
+        "--update-specs": {
+          "about": "Update based on provided specifications"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "--clobber": {
+          "about": "Allow clobbering of overlapping file paths within packages, and suppress related warnings"
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        },
+        "--show-channel-urls": {
+          "about": "Show channel urls. Overrides the value given by conda config --show show_channel_urls"
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Alias for update",
+      "args": [
+        {
+          "name": "package",
+          "many": true,
+          "choices": [
+            {
+              "name": "mamba",
+              "about": "Update mamba"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "--file": {
+          "about": "Read package versions from the given file. Repeated file specifications can be passed (e.g. --file=file1 --file=file2)",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--use-local": {
+          "about": "Use locally built packages. Identical to '-c local'"
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--repodata-fn": {
+          "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+          "args": [
+            {
+              "name": "repodata",
+              "values": []
+            }
+          ]
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-deps": {
+          "about": "Do not install, update, remove, or change dependencies. This WILL lead to broken environments and inconsistent behavior. Use at your own risk"
+        },
+        "--only-deps": {
+          "about": "Only install dependencies"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--force-reinstall": {
+          "about": "Ensure that any user-requested package for the current operation is uninstalled and reinstalled, even if that package already exists in the environment"
+        },
+        "--freeze-installed, --no-update-deps": {
+          "about": "Do not update or change already-installed dependencies"
+        },
+        "--update-deps": {
+          "about": "Update dependencies"
+        },
+        "-S, --satisfied-skip-solve": {
+          "about": "Exit early and do not run the solver if the requested specs are satisfied. Also skips aggressive updates as configured by 'aggressive_update_packages'. Similar to the default behavior of 'pip install'"
+        },
+        "--update-all, --all": {
+          "about": "Update all installed packages in the environment"
+        },
+        "--update-specs": {
+          "about": "Update based on provided specifications"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "--clobber": {
+          "about": "Allow clobbering of overlapping file paths within packages, and suppress related warnings"
+        },
+        "-C, --use-index-cache": {
+          "about": "Use cache of channel index files, even if it has expired"
+        },
+        "-k, --insecure": {
+          "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "-d, --dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        },
+        "--show-channel-urls": {
+          "about": "Show channel urls. Overrides the value given by conda config --show show_channel_urls"
+        }
+      }
+    },
+    "repoquery": {
+      "about": "Query repositories using mamba",
+      "commands": {
+        "search": {
+          "about": "Search for packages and display associated information. The input is a MatchSpec, a query language for conda packages",
+          "args": [
+            {
+              "name": "package",
+              "choices": [
+                {
+                  "name": "xtensor>=0.18",
+                  "about": "Search for xtensor version which is more than 0.18"
+                }
+              ]
+            }
+          ],
+          "options": {
+            "-c, --channel": {
+              "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+              "args": [
+                {
+                  "name": "channel",
+                  "values": []
+                }
+              ]
+            },
+            "--use-local": {
+              "about": "Use locally built packages. Identical to '-c local'"
+            },
+            "--override-channels": {
+              "about": "Do not search default or .condarc channels. Requires --channel"
+            },
+            "--repodata-fn": {
+              "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+              "args": [
+                {
+                  "name": "repodata",
+                  "values": []
+                }
+              ]
+            },
+            "-C, --use-index-cache": {
+              "about": "Use cache of channel index files, even if it has expired"
+            },
+            "-k, --insecure": {
+              "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+            },
+            "--offline": {
+              "about": "Offline mode. Don't connect to the Internet"
+            },
+            "--json": {
+              "about": "Report all output as json. Suitable for using conda programmatically"
+            },
+            "-v, --verbose": {
+              "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+              "repeat": true
+            },
+            "-q, --quiet": {
+              "about": "Do not display progress bar"
+            }
+          }
+        },
+        "depends": {
+          "about": "List dependencies for a package",
+          "args": [
+            {
+              "name": "package",
+              "choices": [
+                {
+                  "name": "xtensor",
+                  "about": "List dependencies for xtensor package"
+                }
+              ]
+            }
+          ],
+          "options": {
+            "-c, --channel": {
+              "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+              "args": [
+                {
+                  "name": "channel",
+                  "values": []
+                }
+              ]
+            },
+            "--use-local": {
+              "about": "Use locally built packages. Identical to '-c local'"
+            },
+            "--override-channels": {
+              "about": "Do not search default or .condarc channels. Requires --channel"
+            },
+            "--repodata-fn": {
+              "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+              "args": [
+                {
+                  "name": "repodata",
+                  "values": []
+                }
+              ]
+            },
+            "-C, --use-index-cache": {
+              "about": "Use cache of channel index files, even if it has expired"
+            },
+            "-k, --insecure": {
+              "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+            },
+            "--offline": {
+              "about": "Offline mode. Don't connect to the Internet"
+            },
+            "--json": {
+              "about": "Report all output as json. Suitable for using conda programmatically"
+            },
+            "-v, --verbose": {
+              "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+              "repeat": true
+            },
+            "-q, --quiet": {
+              "about": "Do not display progress bar"
+            }
+          }
+        },
+        "whoneeds": {
+          "about": "List packages that require a given package",
+          "args": [
+            {
+              "name": "package",
+              "choices": [
+                {
+                  "name": "xtl",
+                  "about": "List packages that require xtl package"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "options": {
+            "-c, --channel": {
+              "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+              "args": [
+                {
+                  "name": "channel",
+                  "values": []
+                }
+              ]
+            },
+            "--use-local": {
+              "about": "Use locally built packages. Identical to '-c local'"
+            },
+            "--override-channels": {
+              "about": "Do not search default or .condarc channels. Requires --channel"
+            },
+            "--repodata-fn": {
+              "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+              "args": [
+                {
+                  "name": "repodata",
+                  "values": []
+                }
+              ]
+            },
+            "-C, --use-index-cache": {
+              "about": "Use cache of channel index files, even if it has expired"
+            },
+            "-k, --insecure": {
+              "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+            },
+            "--offline": {
+              "about": "Offline mode. Don't connect to the Internet"
+            },
+            "--json": {
+              "about": "Report all output as json. Suitable for using conda programmatically"
+            },
+            "-v, --verbose": {
+              "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+              "repeat": true
+            },
+            "-q, --quiet": {
+              "about": "Do not display progress bar"
+            }
+          }
+        }
+      }
+    },
+    "env": {
+      "about": "Manage environments",
+      "commands": {
+        "list": {
+          "about": "List environments",
+          "args": [
+            {
+              "name": "environment"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "options": {
+    "--help, -h": {
+      "about": "Show help for mamba and exit"
+    },
+    "--version, -V": {
+      "about": "Show the conda version number and exit"
+    }
+  }
+}

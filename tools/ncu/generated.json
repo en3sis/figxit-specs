@@ -1,0 +1,359 @@
+{
+  "name": "ncu",
+  "about": "Upgrade your npm package.json dependencies to the latest versions, ignoring specified versions",
+  "wholeFlags": true,
+  "args": [
+    {
+      "name": "filter",
+      "about": "A list or regex of package names to check (all others will be ignored)",
+      "optional": true,
+      "many": true,
+      "values": []
+    }
+  ],
+  "options": {
+    "--cache": {
+      "about": "Cache versions to a local cache file. Default --cacheFile is ~/.ncu-cache.json and default --cacheExpiration is 10 minutes"
+    },
+    "--cacheClear": {
+      "about": "Clear the default cache, or the cache file specified by --cacheFile"
+    },
+    "--cacheExpiration": {
+      "about": "Cache expiration in minutes. Only works with --cache. (default: 10)",
+      "args": [
+        {
+          "name": "min",
+          "values": []
+        }
+      ]
+    },
+    "--cacheFile": {
+      "about": "Filepath for the cache file. Only works with --cache. (default: \"~/.ncu-cache.json\")",
+      "args": [
+        {
+          "name": "path"
+        }
+      ]
+    },
+    "--color": {
+      "about": "Force color in terminal"
+    },
+    "--concurrency": {
+      "about": "Max number of concurrent HTTP requests to registry. (default: 8)",
+      "args": [
+        {
+          "name": "n",
+          "values": []
+        }
+      ]
+    },
+    "--configFileName": {
+      "about": "Config file name. (default: .ncurc.{json,yml,js,cjs})",
+      "args": [
+        {
+          "name": "s"
+        }
+      ]
+    },
+    "--configFilePath": {
+      "about": "Directory of .ncurc config file. (default: directory of packageFile)",
+      "args": [
+        {
+          "name": "path"
+        }
+      ]
+    },
+    "--cwd": {
+      "about": "Working directory in which npm will be executed",
+      "args": [
+        {
+          "name": "path"
+        }
+      ]
+    },
+    "--deep": {
+      "about": "Run recursively in current working directory. Alias of (--packageFile '**/package.json')"
+    },
+    "--dep": {
+      "about": "Check one or more sections of dependencies only: dev, optional, peer, prod, or packageManager (comma-delimited). (default: [\"prod\",\"dev\",\"optional\"])",
+      "args": [
+        {
+          "name": "value",
+          "choices": [
+            "dev",
+            "optional",
+            "peer",
+            "prod",
+            "packageManager"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--deprecated": {
+      "about": "Include deprecated packages"
+    },
+    "--doctor, -d": {
+      "about": "Iteratively installs upgrades and runs tests to identify breaking upgrades. Requires -u to execute. Run \"ncu --help --doctor\" for details"
+    },
+    "--doctorInstall": {
+      "about": "Specifies the install script to use in doctor mode. (default: npm install/yarn)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "--doctorTest": {
+      "about": "Specifies the test script to use in doctor mode. (default: npm test)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "--enginesNode": {
+      "about": "Include only packages that satisfy engines.node as specified in the package file"
+    },
+    "--errorLevel, -e": {
+      "about": "Set the error level. 1: exits with error code 0 if no errors occur. 2: exits with error code 0 if no packages need updating (useful for continuous integration). (default: 1)",
+      "args": [
+        {
+          "name": "n",
+          "values": []
+        }
+      ]
+    },
+    "--filter, -f": {
+      "about": "Include only package names matching the given string, wildcard, glob, comma-or-space-delimited list, /regex/, or predicate function",
+      "args": [
+        {
+          "name": "p",
+          "values": []
+        }
+      ]
+    },
+    "--filterResults": {
+      "about": "Filters out upgrades based on a user provided function. Run \"ncu --help --filterResults\" for details"
+    },
+    "--filterVersion": {
+      "about": "Filter on package version using comma-or-space-delimited list, /regex/, or predicate function",
+      "args": [
+        {
+          "name": "p",
+          "values": []
+        }
+      ]
+    },
+    "--format": {
+      "about": "Modify the output formatting or show additional information. Specify one or more comma-delimited values: group, ownerChanged, repo, time, lines. Run \"ncu --help --format\" for details. (default: [])",
+      "args": [
+        {
+          "name": "value",
+          "choices": [
+            "group",
+            "ownerChanged",
+            "repo",
+            "time",
+            "lines"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--global, -g": {
+      "about": "Check global packages instead of in the current project"
+    },
+    "--groupFunction": {
+      "about": "Customize how packages are divided into groups when using --format group. Run \"ncu --help --groupFunction\" for details"
+    },
+    "--help, -h": {
+      "about": "Show help"
+    },
+    "--interactive, -i": {
+      "about": "Enable interactive prompts for each dependency; implies -u unless one of the json options are set"
+    },
+    "--jsonAll, -j": {
+      "about": "Output new package file instead of human-readable message"
+    },
+    "--jsonDeps": {
+      "about": "Like jsonAll but only lists dependencies, devDependencies, optionalDependencies, etc of the new package data"
+    },
+    "--jsonUpgraded": {
+      "about": "Output upgraded dependencies in json"
+    },
+    "--loglevel, -l": {
+      "about": "Amount to log: silent, error, minimal, warn, info, verbose, silly. (default: \"warn\")",
+      "args": [
+        {
+          "name": "n",
+          "choices": [
+            "silent",
+            "error",
+            "minimal",
+            "warn",
+            "info",
+            "verbose",
+            "silly"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--mergeConfig": {
+      "about": "Merges nested configs with the root config file for --deep or --packageFile options. (default: false)"
+    },
+    "--minimal, -m": {
+      "about": "Do not upgrade newer versions that are already satisfied by the version range according to semver"
+    },
+    "--packageData": {
+      "about": "Package file data (you can also use stdin)",
+      "args": [
+        {
+          "name": "value",
+          "values": []
+        }
+      ]
+    },
+    "--packageFile": {
+      "about": "Package file(s) location. (default: ./package.json)",
+      "args": [
+        {
+          "name": "path|glob"
+        }
+      ]
+    },
+    "--packageManager, -p": {
+      "about": "Npm, yarn, pnpm, deno, staticRegistry (default: npm). Run \"ncu --help --packageManager\" for details",
+      "args": [
+        {
+          "name": "s",
+          "choices": [
+            "npm",
+            "yarn",
+            "pnpm",
+            "deno",
+            "staticRegistry"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--peer": {
+      "about": "Check peer dependencies of installed packages and filter updates to compatible versions. Run \"ncu --help --peer\" for details"
+    },
+    "--pre": {
+      "about": "Include prerelease versions, e.g. -alpha.0, -beta.5, -rc.2. Automatically set to 1 when --target is newest or greatest, or when the current version is a prerelease. (default: 0)",
+      "args": [
+        {
+          "name": "n",
+          "values": []
+        }
+      ]
+    },
+    "--prefix": {
+      "about": "Current working directory of npm",
+      "args": [
+        {
+          "name": "path"
+        }
+      ]
+    },
+    "--registry, -r": {
+      "about": "Third-party npm registry. Run \"ncu --help --registry\" for details",
+      "args": [
+        {
+          "name": "uri",
+          "values": []
+        }
+      ]
+    },
+    "--reject, -x": {
+      "about": "Exclude packages matching the given string, wildcard, glob, comma-or-space-delimited list, /regex/, or predicate function",
+      "args": [
+        {
+          "name": "p",
+          "values": []
+        }
+      ]
+    },
+    "--rejectVersion": {
+      "about": "Exclude package.json versions using comma-or-space-delimited list, /regex/, or predicate function",
+      "args": [
+        {
+          "name": "p",
+          "values": []
+        }
+      ]
+    },
+    "--removeRange": {
+      "about": "Remove version ranges from the final package version"
+    },
+    "--retry": {
+      "about": "Number of times to retry failed requests for package info. (default: 3)",
+      "args": [
+        {
+          "name": "n",
+          "values": []
+        }
+      ]
+    },
+    "--root": {
+      "about": "Runs updates on the root project in addition to specified workspaces. Only allowed with --workspace or --workspaces. (default: false)"
+    },
+    "--silent, -s": {
+      "about": "Don't output anything. Alias for --loglevel silent"
+    },
+    "--stdin": {
+      "about": "Read package.json from stdin"
+    },
+    "--target, -t": {
+      "about": "Determines the version to upgrade to: latest, newest, greatest, minor, patch, @[tag], or [function]. (default: latest) Run \"ncu --help --target\" for details",
+      "args": [
+        {
+          "name": "value",
+          "choices": [
+            "latest",
+            "newest",
+            "greatest",
+            "minor",
+            "patch"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--timeout": {
+      "about": "Global timeout in milliseconds. (default: no global timeout and 30 seconds per npm-registry-fetch)",
+      "args": [
+        {
+          "name": "ms",
+          "values": []
+        }
+      ]
+    },
+    "--upgrade, -u": {
+      "about": "Overwrite package file with upgraded versions instead of just outputting to console"
+    },
+    "--verbose": {
+      "about": "Log additional information for debugging. Alias for --loglevel verbose"
+    },
+    "--version, -v": {
+      "about": "Output the version number of npm-check-updates"
+    },
+    "--workspace, -w": {
+      "about": "Run on one or more specified workspaces. Add --root to also upgrade the root project. (default: [])",
+      "args": [
+        {
+          "name": "s",
+          "values": []
+        }
+      ]
+    },
+    "--workspaces, -ws": {
+      "about": "Run on all workspaces. Add --root to also upgrade the root project"
+    }
+  }
+}

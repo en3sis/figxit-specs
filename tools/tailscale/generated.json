@@ -1,0 +1,401 @@
+{
+  "name": "tailscale",
+  "commands": {
+    "up": {
+      "about": "Connect to Tailscale, logging in if needed",
+      "options": {
+        "--accept-dns": {
+          "about": "Accept DNS configuration from the admin panel"
+        },
+        "--accept-routes": {
+          "about": "Accept routes advertised by other Tailscale nodes"
+        },
+        "--advertise-exit-node": {
+          "about": "Offer to be an exit node for internet traffic for the tailnet"
+        },
+        "--advertise-routes": {
+          "about": "Routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "args": [
+            {
+              "name": "routes",
+              "values": []
+            }
+          ]
+        },
+        "--advertise-tags": {
+          "about": "Comma-separated ACL tags to request; each must start with \"tag:\" (e.g. \"tag:eng,tag:montreal,tag:ssh\")",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "--auth-key": {
+          "about": "Node authorization key; if it begins with \"file:\", then it's a path to a file containing the authkey",
+          "args": [
+            {
+              "name": "authkey",
+              "values": []
+            }
+          ]
+        },
+        "--exit-node": {
+          "about": "Tailscale exit node (IP or base name) for internet traffic, or empty string to not use an exit node",
+          "args": [
+            {
+              "name": "exitnode",
+              "values": []
+            }
+          ]
+        },
+        "--exit-node-allow-lan-access": {
+          "about": "Allow direct access to the local network when routing traffic via an exit node"
+        },
+        "--force-reauth": {
+          "about": "Force reauthentication"
+        },
+        "--host-routes": {
+          "about": "Install host routes to other Tailscale nodes"
+        },
+        "--hostname": {
+          "about": "Hostname to use instead of the one provided by the OS"
+        },
+        "--json": {
+          "about": "Output in JSON format"
+        },
+        "--login-server": {
+          "about": "Login server to use"
+        },
+        "--operator": {
+          "about": "Unix username to allow to operate on tailscaled without sudo",
+          "args": [
+            {
+              "name": "username",
+              "choices": [
+                "$USER"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--qr": {
+          "about": "Show QR code for login URLs"
+        },
+        "--reset": {
+          "about": "Reset unspecified settings to their default values"
+        },
+        "--shields-up": {
+          "about": "Don't allow incoming connections"
+        },
+        "--ssh": {
+          "about": "Run an SSH server, permitting access per tailnet admin's declared policy"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "down": {
+      "about": "Disconnect from Tailscale",
+      "options": {
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "logout": {
+      "about": "Disconnect from Tailscale and expire current node key",
+      "options": {
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "netcheck": {
+      "about": "Print an analysis of local network conditions",
+      "options": {
+        "--every": {
+          "about": "If non-zero, do an incremental report with the given frequency"
+        },
+        "--format": {
+          "about": "Output format",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "json",
+                "json-line",
+                {
+                  "name": "human-readable",
+                  "insert": "'' "
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--verbose": {
+          "about": "Verbose logs"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "ip": {
+      "about": "Show Tailscale IP addresses",
+      "args": [
+        {
+          "optional": true
+        }
+      ],
+      "options": {
+        "--1": {
+          "about": "Only print one IP address"
+        },
+        "--4": {
+          "about": "Only print IPv4 address"
+        },
+        "--6": {
+          "about": "Only print IPv6 address"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "status": {
+      "about": "Show state of tailscaled and its connections",
+      "options": {
+        "--active": {
+          "about": "Filter output to only peers with active sessions"
+        },
+        "--browser": {
+          "about": "Open a browser in web mode"
+        },
+        "--json": {
+          "about": "Output in JSON format"
+        },
+        "--listen": {
+          "about": "Listen address for web mode; use port 0 for automatic (default 127.0.0.1:8384)",
+          "args": [
+            {
+              "name": "address",
+              "values": []
+            }
+          ]
+        },
+        "--peers": {
+          "about": "Show status of peers"
+        },
+        "--self": {
+          "about": "Show status of local machine"
+        },
+        "--web": {
+          "about": "Run webserver with HTML showing status"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "ping": {
+      "about": "Ping a host at the Tailscale layer, see how it routed",
+      "options": {
+        "--c": {
+          "about": "Max number of pings to send",
+          "args": [
+            {
+              "name": "count",
+              "values": []
+            }
+          ]
+        },
+        "--timeout": {
+          "about": "Timeout before giving up on a ping",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--tsmp": {
+          "about": "Do a TSMP-level ping (through IP + wireguard, but not involving host OS stack)"
+        },
+        "--until-direct": {
+          "about": "Stop once a direct path is established"
+        },
+        "--verbose": {
+          "about": "Verbose logs"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "nc": {
+      "about": "Connect to a port on a host, connected to stdin/stdout",
+      "args": [
+        {
+          "name": "hosname-or-ip",
+          "values": []
+        },
+        {
+          "name": "port",
+          "values": []
+        }
+      ],
+      "options": {
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "ssh": {
+      "about": "SSH to a Tailscale machine",
+      "args": [
+        {
+          "name": "[user@]<host>",
+          "values": []
+        }
+      ],
+      "options": {
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "version": {
+      "about": "Print Tailscale version",
+      "options": {
+        "--daemon": {
+          "about": "Also print local node's daemon version"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "web": {
+      "about": "Run a web server for controlling Tailscale",
+      "options": {
+        "--cgi": {
+          "about": "Run as CGI script"
+        },
+        "--listen": {
+          "about": "Listen address; use port 0 for automatic (default localhost:8088)",
+          "args": [
+            {
+              "name": "address",
+              "values": []
+            }
+          ]
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "file": {
+      "about": "Send or receive files",
+      "commands": {
+        "cp": {
+          "about": "Copy file(s) to a host",
+          "args": [
+            {
+              "name": "file"
+            },
+            {
+              "name": "file or host",
+              "many": true
+            }
+          ]
+        },
+        "get": {
+          "about": "Move files out of the Tailscale file inbox",
+          "args": [
+            {
+              "name": "target-directory"
+            }
+          ]
+        }
+      },
+      "options": {
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "bugreport": {
+      "about": "Print a shareable identifier to help diagnose issues",
+      "args": [
+        {
+          "name": "note",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "cert": {
+      "about": "Get TLS certs",
+      "options": {
+        "--cert-file": {
+          "about": "Output cert file or \"-\" for stdout",
+          "args": [
+            {
+              "name": "file",
+              "choices": [
+                {
+                  "name": "-",
+                  "about": "Stdout"
+                }
+              ]
+            }
+          ]
+        },
+        "--key-file": {
+          "about": "Output cert file or \"-\" for stdout",
+          "args": [
+            {
+              "name": "file",
+              "choices": [
+                {
+                  "name": "-",
+                  "about": "Stdout"
+                }
+              ]
+            }
+          ]
+        },
+        "--serve-demo": {
+          "about": "Serve on port :443 using the cert as a demo, instead of writing out the files to disk"
+        },
+        "--help": {
+          "about": "Show help message"
+        }
+      }
+    },
+    "help": {
+      "about": "Print help message"
+    }
+  },
+  "options": {
+    "--socket": {
+      "about": "Path to tailscaled's unix socket",
+      "args": [
+        {
+          "name": "socket",
+          "values": []
+        }
+      ]
+    }
+  }
+}

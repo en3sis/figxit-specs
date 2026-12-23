@@ -1,0 +1,314 @@
+{
+  "name": "scc",
+  "about": "Sloc, Cloc and Code. Count lines of code in a directory with complexity estimation",
+  "args": [
+    {
+      "name": "files or directories",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--avg-wage": {
+      "about": "Average salary value used for COCOMO calculations",
+      "args": [
+        {
+          "name": "int",
+          "values": []
+        }
+      ]
+    },
+    "--binary": {
+      "about": "Disable binary file detection"
+    },
+    "--by-file": {
+      "about": "Display output for every file"
+    },
+    "--ci": {
+      "about": "Enable CI output settings where stdout is ASCII"
+    },
+    "--cocomo-project-type": {
+      "about": "Change the COCOMO model type (allows custom models, eg. \"name,1,1,1,1\")",
+      "args": [
+        {
+          "name": "string",
+          "choices": [
+            "organic",
+            "semi-detached",
+            "embedded"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--count-as": {
+      "about": "Count a file extension as a language (comma-separated key:value list, eg. jst:js,tpl:Markdown)",
+      "args": [
+        {
+          "name": "string"
+        }
+      ]
+    },
+    "--debug": {
+      "about": "Enable debug output"
+    },
+    "--exclude-dir": {
+      "about": "Directories to exclude",
+      "args": [
+        {
+          "name": "strings"
+        }
+      ]
+    },
+    "--file-gc-count": {
+      "about": "Number of files to parse before turning the GC on",
+      "args": [
+        {
+          "name": "int",
+          "values": []
+        }
+      ]
+    },
+    "-f, --format": {
+      "about": "Set output format",
+      "args": [
+        {
+          "name": "string",
+          "choices": [
+            "tabular",
+            "wide",
+            "json",
+            "csv",
+            "csv-stream",
+            "cloc-yaml",
+            "html",
+            "html-table",
+            "sql",
+            "sql-insert"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--format-multi": {
+      "about": "Multiple outputs with different formats (comma-separated key:value list, eg. tabular:stdout,csv:scc.csv)",
+      "args": [
+        {
+          "name": "string"
+        }
+      ]
+    },
+    "--gen": {
+      "about": "Identify generated files"
+    },
+    "--generated-markers": {
+      "about": "Identify generated files by the presence of a string (comma-separated list)",
+      "args": [
+        {
+          "name": "strings",
+          "values": []
+        }
+      ]
+    },
+    "-h, --help": {
+      "about": "Help for scc"
+    },
+    "-i, --include-ext": {
+      "about": "Limit to these file extensions (comma-separated list)",
+      "args": [
+        {
+          "name": "strings"
+        }
+      ]
+    },
+    "--include-symlinks": {
+      "about": "Count symbolic links"
+    },
+    "-l, --languages": {
+      "about": "Print supported languages and extensions"
+    },
+    "--large-byte-count": {
+      "about": "Number of bytes a file can contain before being omitted",
+      "args": [
+        {
+          "name": "int",
+          "values": []
+        }
+      ]
+    },
+    "--large-line-count": {
+      "about": "Number of lines a file can contain before being omitted",
+      "args": [
+        {
+          "name": "int",
+          "values": []
+        }
+      ]
+    },
+    "--min": {
+      "about": "Identify minified files"
+    },
+    "-z, --min-gen": {
+      "about": "Identify minified or generated files"
+    },
+    "--min-gen-line-length": {
+      "about": "Number of bytes per average line for file to be considered minified or generated",
+      "args": [
+        {
+          "name": "int",
+          "values": []
+        }
+      ]
+    },
+    "--no-cocomo": {
+      "about": "Skip COCOMO calculation"
+    },
+    "-c, --no-complexity": {
+      "about": "Skip code complexity calculation"
+    },
+    "-d, --no-duplicates": {
+      "about": "Remove duplicate files from stats and output"
+    },
+    "--no-gen": {
+      "about": "Ignore generated files in output (implies --gen)"
+    },
+    "--no-gitignore": {
+      "about": "Disables .gitignore file logic"
+    },
+    "--no-ignore": {
+      "about": "Disables .ignore file logic"
+    },
+    "--no-large": {
+      "about": "Ignore files over certain byte and line size set by --max-line-count and --max-byte-count"
+    },
+    "--no-min": {
+      "about": "Ignore minified files in output (implies --min)"
+    },
+    "--no-min-gen": {
+      "about": "Ignore minified or generated files in output (implies --min-gen)"
+    },
+    "--no-size": {
+      "about": "Remove size calculation output"
+    },
+    "-M, --not-match": {
+      "about": "Ignore files and directories matching regular expression",
+      "args": [
+        {
+          "name": "regex",
+          "values": []
+        }
+      ]
+    },
+    "-o, --output": {
+      "about": "Output filename (defaults to stdout if not provided)",
+      "args": [
+        {
+          "name": "string"
+        }
+      ]
+    },
+    "--remap-all": {
+      "about": "Inspect every file and set its type by checking for a string (comma-separated key:value list, eg. \"-*- C++ -*-\":\"C Header\")",
+      "args": [
+        {
+          "name": "string"
+        }
+      ]
+    },
+    "--remap-unknown": {
+      "about": "Inspect files of unknown type and set its type by checking for a string (comma-separated key:value list, eg. \"-*- C++ -*-\":\"C Header\")",
+      "args": [
+        {
+          "name": "string"
+        }
+      ]
+    },
+    "--size-unit": {
+      "about": "Set the unit used for file size output",
+      "args": [
+        {
+          "name": "string",
+          "about": "See https://xkcd.com/394/",
+          "choices": [
+            {
+              "name": "si",
+              "about": "1000^2 bytes"
+            },
+            {
+              "name": "binary",
+              "about": "1024^2 bytes"
+            },
+            {
+              "name": "mixed",
+              "about": "1,024,000 bytes (Binary kilobytes, SI megabytes)"
+            },
+            {
+              "name": "xkcd-kb",
+              "about": "1000 bytes during leap years, 1024 otherwise"
+            },
+            {
+              "name": "xkcd-kelly",
+              "about": "1012 bytes (a compromise between 1000 and 1024 bytes)"
+            },
+            {
+              "name": "xkcd-imaginary",
+              "about": "1024*sqrt(-1) bytes (used in quantum computing)"
+            },
+            {
+              "name": "xkcd-intel",
+              "about": "1023.937528 bytes (calculated on Pentium FPU)"
+            },
+            {
+              "name": "xkcd-drive",
+              "about": "Currently 856 bytes (shrinks by 4 each year for marketing reasons)"
+            },
+            {
+              "name": "xkcd-bakers",
+              "about": "1152 bytes (9 bits per byte, because you're such a good customer)"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "-s, --sort": {
+      "about": "Column to sort by",
+      "args": [
+        {
+          "name": "string",
+          "choices": [
+            "files",
+            "name",
+            "lines",
+            "blanks",
+            "code",
+            "comments",
+            "complexity"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--sql-project": {
+      "about": "Use supplied name as the project identifier for the current run. Only valid with the '--format sql' or '--format sql-insert' option",
+      "args": [
+        {
+          "name": "string",
+          "values": []
+        }
+      ]
+    },
+    "-t, --trace": {
+      "about": "Enable trace output (not recommended when processing multiple files)"
+    },
+    "-v, --verbose": {
+      "about": "Verbose output"
+    },
+    "--version": {
+      "about": "Version for scc"
+    },
+    "-w, --wide": {
+      "about": "Wider output with additional statistics (implies --complexity)"
+    }
+  }
+}

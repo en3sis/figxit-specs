@@ -1,0 +1,1107 @@
+{
+  "name": "infracost",
+  "about": "Cloud cost estimates for Terraform",
+  "commands": {
+    "auth": {
+      "about": "Get a free API key, or log in to your existing account",
+      "commands": {
+        "login": {
+          "about": "Authenticate the CLI with your Infracost account"
+        }
+      }
+    },
+    "breakdown": {
+      "about": "Show breakdown of costs",
+      "options": {
+        "--config-file": {
+          "about": "Path to Infracost config file. Cannot be used with path, terraform* or usage-file flags",
+          "args": [
+            {
+              "name": "config-file"
+            }
+          ]
+        },
+        "--exclude-path": {
+          "about": "Paths of directories to exclude, glob patterns need quotes",
+          "args": [
+            {
+              "name": "exclude-path",
+              "values": []
+            }
+          ]
+        },
+        "--fields": {
+          "about": "Comma separated list of output fields: all,price,monthlyQuantity,unit,hourlyCost,monthlyCost. Supported by table and html output formats",
+          "args": [
+            {
+              "name": "fields",
+              "values": []
+            }
+          ]
+        },
+        "--format": {
+          "about": "Output format: json, table, html",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "json",
+                "table",
+                "html"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--git-diff-target": {
+          "about": "Show only costs that have git changes compared to the provided branch. Use the name of the current branch to fetch changes from the last two commits",
+          "args": [
+            {
+              "name": "git-diff-target",
+              "values": []
+            }
+          ]
+        },
+        "--include-all-paths": {
+          "about": "Set project auto-detection to use all subdirectories in given path"
+        },
+        "--no-cache": {
+          "about": "Don't attempt to cache Terraform plans"
+        },
+        "--out-file": {
+          "about": "Save output to a file, helpful with format flag",
+          "args": [
+            {
+              "name": "out-file",
+              "values": []
+            }
+          ]
+        },
+        "--path, -p": {
+          "about": "Path to the Terraform directory or JSON/plan file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--project-name": {
+          "about": "Name of project in the output. Defaults to path or git repo name",
+          "args": [
+            {
+              "name": "project-name",
+              "values": []
+            }
+          ]
+        },
+        "--show-skipped": {
+          "about": "List unsupported and free resources"
+        },
+        "--sync-usage-file": {
+          "about": "Sync usage-file with missing resources, needs usage-file too (experimental)"
+        },
+        "--terraform-force-cli": {
+          "about": "Generate the Terraform plan JSON using the Terraform CLI. This may require cloud credentials"
+        },
+        "--terraform-init-flags": {
+          "about": "Flags to pass to 'terraform init'. Applicable with --terraform-force-cli",
+          "args": [
+            {
+              "name": "terraform-init-flags",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-plan-flags": {
+          "about": "Flags to pass to 'terraform plan'. Applicable with --terraform-force-cli",
+          "args": [
+            {
+              "name": "terraform-plan-flags",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-use-state": {
+          "about": "Use Terraform state instead of generating a plan. Applicable with --terraform-force-cli"
+        },
+        "--terraform-var": {
+          "about": "Set value for an input variable, similar to Terraform's -var flag",
+          "args": [
+            {
+              "name": "terraform-var",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-var-file": {
+          "about": "Load variable files, similar to Terraform's -var-file flag. Provided files must be relative to the --path flag",
+          "args": [
+            {
+              "name": "terraform-var-file",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-workspace": {
+          "about": "Terraform workspace to use. Applicable when path is a Terraform directory",
+          "args": [
+            {
+              "name": "terraform-workspace",
+              "values": []
+            }
+          ]
+        },
+        "--usage-file": {
+          "about": "Path to Infracost usage file that specifies values for usage-based resources",
+          "args": [
+            {
+              "name": "usage-file"
+            }
+          ]
+        }
+      }
+    },
+    "comment": {
+      "about": "Post an Infracost comment to GitHub, GitLab, Azure Repos or Bitbucket",
+      "commands": {
+        "azure-repos": {
+          "about": "Post an Infracost comment to Azure Repos",
+          "options": {
+            "--additional-comment-data-path": {
+              "about": "Path to additional comment text (experimental)",
+              "args": [
+                {
+                  "name": "additional-comment-data-path",
+                  "values": []
+                }
+              ]
+            },
+            "--azure-access-token": {
+              "about": "Azure DevOps access token",
+              "args": [
+                {
+                  "name": "azure-access-token",
+                  "values": []
+                }
+              ]
+            },
+            "--behavior": {
+              "about": "Behavior when posting comment",
+              "args": [
+                {
+                  "name": "behavior",
+                  "choices": [
+                    {
+                      "name": "update",
+                      "about": "Update latest comment"
+                    },
+                    {
+                      "name": "new",
+                      "about": "Create a new comment"
+                    },
+                    {
+                      "name": "hide-and-new",
+                      "about": "Hide previous matching comments and create a new comment"
+                    },
+                    {
+                      "name": "delete-and-new",
+                      "about": "Delete previous matching comments and create a new comment"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--dry-run": {
+              "about": "Generate comment without actually posting to Azure Repos"
+            },
+            "--path, -p": {
+              "about": "Path to Infracost JSON files, glob patterns need quotes",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "repeat": true
+            },
+            "--policy-path": {
+              "about": "Path to Infracost policy files, glob patterns need quotes (experimental)",
+              "args": [
+                {
+                  "name": "policy-path",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--pull-request": {
+              "about": "Pull request number to post comment on",
+              "args": [
+                {
+                  "name": "pull-request",
+                  "values": []
+                }
+              ]
+            },
+            "--repo-url": {
+              "about": "Repository URL, e.g. https://dev.azure.com/my-org/my-project/_git/my-repo",
+              "args": [
+                {
+                  "name": "repo-url",
+                  "values": []
+                }
+              ]
+            },
+            "--show-all-projects": {
+              "about": "Show all projects in the table of the comment output"
+            },
+            "--show-changed": {
+              "about": "Show only projects in the table that have code changes"
+            },
+            "--show-skipped": {
+              "about": "List unsupported and free resources"
+            },
+            "--skip-no-diff": {
+              "about": "Skip posting comment if there are no resource changes. Only applies to update, hide-and-new, and delete-and-new behaviors"
+            },
+            "--tag": {
+              "about": "Customize hidden markdown tag used to detect comments posted by Infracost",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "bitbucket": {
+          "about": "Post an Infracost comment to Bitbucket",
+          "options": {
+            "--additional-comment-data-path": {
+              "about": "Path to additional comment text (experimental)",
+              "args": [
+                {
+                  "name": "additional-comment-data-path",
+                  "values": []
+                }
+              ]
+            },
+            "--behavior": {
+              "about": "Behavior when posting comment",
+              "args": [
+                {
+                  "name": "behavior",
+                  "choices": [
+                    {
+                      "name": "update",
+                      "about": "Update latest comment"
+                    },
+                    {
+                      "name": "new",
+                      "about": "Create a new comment"
+                    },
+                    {
+                      "name": "delete-and-new",
+                      "about": "Delete previous matching comments and create a new comment"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--bitbucket-server-url": {
+              "about": "Bitbucket Server URL",
+              "args": [
+                {
+                  "name": "bitbucket-server-url",
+                  "values": []
+                }
+              ]
+            },
+            "--bitbucket-token": {
+              "about": "Bitbucket access token. Use 'username:app-password' for Bitbucket Cloud and HTTP access token for Bitbucket Server",
+              "args": [
+                {
+                  "name": "bitbucket-token",
+                  "values": []
+                }
+              ]
+            },
+            "--commit": {
+              "about": "Commit SHA to post comment on, mutually exclusive with pull-request. Not available when bitbucket-server-url is set",
+              "args": [
+                {
+                  "name": "commit",
+                  "values": []
+                }
+              ]
+            },
+            "--dry-run": {
+              "about": "Generate comment without actually posting to Bitbucket"
+            },
+            "--exclude-cli-output": {
+              "about": "Exclude CLI output so comment has just the summary table"
+            },
+            "--path, -p": {
+              "about": "Path to Infracost JSON files, glob patterns need quotes",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "repeat": true
+            },
+            "--policy-path": {
+              "about": "Path to Infracost policy files, glob patterns need quotes (experimental)",
+              "args": [
+                {
+                  "name": "policy-path",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--pull-request": {
+              "about": "Pull request number to post comment on",
+              "args": [
+                {
+                  "name": "pull-request",
+                  "values": []
+                }
+              ]
+            },
+            "--repo": {
+              "about": "Repository in format workspace/repo",
+              "args": [
+                {
+                  "name": "workspace/repo",
+                  "values": []
+                }
+              ]
+            },
+            "--show-all-projects": {
+              "about": "Show all projects in the table of the comment output"
+            },
+            "--show-changed": {
+              "about": "Show only projects in the table that have code changes"
+            },
+            "--show-skipped": {
+              "about": "List unsupported and free resources"
+            },
+            "--skip-no-diff": {
+              "about": "Skip posting comment if there are no resource changes. Only applies to update, hide-and-new, and delete-and-new behaviors"
+            },
+            "--tag": {
+              "about": "Customize special text used to detect comments posted by Infracost (placed at the bottom of a comment)",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "github": {
+          "about": "Post an Infracost comment to GitHub",
+          "options": {
+            "--additional-comment-data-path": {
+              "about": "Path to additional comment text (experimental)",
+              "args": [
+                {
+                  "name": "additional-comment-data-path",
+                  "values": []
+                }
+              ]
+            },
+            "--behavior": {
+              "about": "Behavior when posting comment",
+              "args": [
+                {
+                  "name": "behavior",
+                  "choices": [
+                    {
+                      "name": "update",
+                      "about": "Update latest comment"
+                    },
+                    {
+                      "name": "new",
+                      "about": "Create a new comment"
+                    },
+                    {
+                      "name": "hide-and-new",
+                      "about": "Hide previous matching comments and create a new comment"
+                    },
+                    {
+                      "name": "delete-and-new",
+                      "about": "Delete previous matching comments and create a new comment"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--commit": {
+              "about": "Commit SHA to post comment on, mutually exclusive with pull-request",
+              "args": [
+                {
+                  "name": "commit",
+                  "values": []
+                }
+              ]
+            },
+            "--dry-run": {
+              "about": "Generate comment without actually posting to GitHub"
+            },
+            "--github-api-url": {
+              "about": "GitHub API URL",
+              "args": [
+                {
+                  "name": "github-api-url",
+                  "values": []
+                }
+              ]
+            },
+            "--github-tls-cert-file": {
+              "about": "Path to optional client certificate file when communicating with GitHub Enterprise API",
+              "args": [
+                {
+                  "name": "github-tls-cert-file",
+                  "values": []
+                }
+              ]
+            },
+            "--github-tls-insecure-skip-verify": {
+              "about": "Skip TLS certificate checks for GitHub Enterprise API"
+            },
+            "--github-tls-key-file": {
+              "about": "Path to optional client key file when communicating with GitHub Enterprise API",
+              "args": [
+                {
+                  "name": "github-tls-key-file",
+                  "values": []
+                }
+              ]
+            },
+            "--github-token": {
+              "about": "GitHub token",
+              "args": [
+                {
+                  "name": "github-token",
+                  "values": []
+                }
+              ]
+            },
+            "--path, -p": {
+              "about": "Path to Infracost JSON files, glob patterns need quotes",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "repeat": true
+            },
+            "--policy-path": {
+              "about": "Path to Infracost policy files, glob patterns need quotes (experimental)",
+              "args": [
+                {
+                  "name": "policy-path",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--pull-request": {
+              "about": "Pull request number to post comment on, mutually exclusive with commit",
+              "args": [
+                {
+                  "name": "pull-request",
+                  "values": []
+                }
+              ]
+            },
+            "--repo": {
+              "about": "Repository in format owner/repo",
+              "args": [
+                {
+                  "name": "owner/repo",
+                  "values": []
+                }
+              ]
+            },
+            "--show-all-projects": {
+              "about": "Show all projects in the table of the comment output"
+            },
+            "--show-changed": {
+              "about": "Show only projects in the table that have code changes"
+            },
+            "--show-skipped": {
+              "about": "List unsupported and free resources"
+            },
+            "--skip-no-diff": {
+              "about": "Skip posting comment if there are no resource changes. Only applies to update, hide-and-new, and delete-and-new behaviors"
+            },
+            "--tag": {
+              "about": "Customize hidden markdown tag used to detect comments posted by Infracost",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "gitlab": {
+          "about": "Post an Infracost comment to GitLab",
+          "options": {
+            "--additional-comment-data-path": {
+              "about": "Path to additional comment text (experimental)",
+              "args": [
+                {
+                  "name": "additional-comment-data-path",
+                  "values": []
+                }
+              ]
+            },
+            "--behavior": {
+              "about": "Behavior when posting comment",
+              "args": [
+                {
+                  "name": "behavior",
+                  "choices": [
+                    {
+                      "name": "update",
+                      "about": "Update latest comment"
+                    },
+                    {
+                      "name": "new",
+                      "about": "Create a new comment"
+                    },
+                    {
+                      "name": "delete-and-new",
+                      "about": "Delete previous matching comments and create a new comment"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--commit": {
+              "about": "Commit SHA to post comment on, mutually exclusive with merge-request",
+              "args": [
+                {
+                  "name": "commit",
+                  "values": []
+                }
+              ]
+            },
+            "--dry-run": {
+              "about": "Generate comment without actually posting to GitLab"
+            },
+            "--gitlab-server-url": {
+              "about": "GitLab Server URL",
+              "args": [
+                {
+                  "name": "gitlab-server-url",
+                  "values": []
+                }
+              ]
+            },
+            "--gitlab-token": {
+              "about": "GitLab token",
+              "args": [
+                {
+                  "name": "gitlab-token",
+                  "values": []
+                }
+              ]
+            },
+            "--merge-request": {
+              "about": "Merge request number to post comment on, mutually exclusive with commit",
+              "args": [
+                {
+                  "name": "merge-request",
+                  "values": []
+                }
+              ]
+            },
+            "--path, -p": {
+              "about": "Path to Infracost JSON files, glob patterns need quotes",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "repeat": true
+            },
+            "--policy-path": {
+              "about": "Path to Infracost policy files, glob patterns need quotes (experimental)",
+              "args": [
+                {
+                  "name": "policy-path",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--repo": {
+              "about": "Repository in format owner/repo",
+              "args": [
+                {
+                  "name": "owner/repo",
+                  "values": []
+                }
+              ]
+            },
+            "--show-all-projects": {
+              "about": "Show all projects in the table of the comment output"
+            },
+            "--show-changed": {
+              "about": "Show only projects in the table that have code changes"
+            },
+            "--show-skipped": {
+              "about": "List unsupported and free resources"
+            },
+            "--skip-no-diff": {
+              "about": "Skip posting comment if there are no resource changes. Only applies to update, hide-and-new, and delete-and-new behaviors"
+            },
+            "--tag": {
+              "about": "Customize hidden markdown tag used to detect comments posted by Infracost",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate shell completion script",
+      "options": {
+        "--shell": {
+          "about": "Supported shell formats: bash, zsh, fish, powershell",
+          "args": [
+            {
+              "name": "shell",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "configure": {
+      "about": "Display or change global configuration",
+      "commands": {
+        "get": {
+          "about": "Get global configuration",
+          "commands": {
+            "api_key": {},
+            "currency": {},
+            "pricing_api_endpoint": {},
+            "enable_dashboard": {},
+            "enable_cloud": {},
+            "disable_hcl": {},
+            "tls_insecure_skip_verify": {},
+            "tls_ca_cert_file": {}
+          }
+        },
+        "set": {
+          "about": "Set global configuration",
+          "commands": {
+            "api_key": {
+              "args": [
+                {
+                  "name": "api_key",
+                  "values": []
+                }
+              ]
+            },
+            "currency": {
+              "about": "Currency code (ISO 4217)",
+              "args": [
+                {
+                  "name": "currency",
+                  "values": []
+                }
+              ]
+            },
+            "pricing_api_endpoint": {
+              "args": [
+                {
+                  "name": "Pricing API endpoint",
+                  "values": []
+                }
+              ]
+            },
+            "enable_dashboard": {},
+            "enable_cloud": {},
+            "disable_hcl": {},
+            "tls_insecure_skip_verify": {
+              "args": [
+                {
+                  "name": "tls_insecure_skip_verify",
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "tls_ca_cert_file": {}
+          }
+        }
+      }
+    },
+    "diff": {
+      "about": "Show diff of monthly costs between current and planned state",
+      "options": {
+        "--compare-to": {
+          "about": "Path to Infracost JSON file to compare against",
+          "args": [
+            {
+              "name": "compare-to",
+              "values": []
+            }
+          ]
+        },
+        "--config-file": {
+          "about": "Path to Infracost config file. Cannot be used with path, terraform* or usage-file flags",
+          "args": [
+            {
+              "name": "config-file"
+            }
+          ]
+        },
+        "--exclude-path": {
+          "about": "Paths of directories to exclude, glob patterns need quotes",
+          "args": [
+            {
+              "name": "exclude-path",
+              "values": []
+            }
+          ]
+        },
+        "--format": {
+          "about": "Output format: json, diff",
+          "args": [
+            {
+              "name": "format",
+              "values": []
+            }
+          ]
+        },
+        "--git-diff-target": {
+          "about": "Show only costs that have git changes compared to the provided branch. Use the name of the current branch to fetch changes from the last two commits",
+          "args": [
+            {
+              "name": "git-diff-target",
+              "values": []
+            }
+          ]
+        },
+        "--include-all-paths": {
+          "about": "Set project auto-detection to use all subdirectories in given path"
+        },
+        "--no-cache": {
+          "about": "Don't attempt to cache Terraform plans"
+        },
+        "--out-file": {
+          "about": "Save output to a file",
+          "args": [
+            {
+              "name": "out-file",
+              "values": []
+            }
+          ]
+        },
+        "--path, -p": {
+          "about": "Path to the Terraform directory or JSON/plan file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--project-name": {
+          "about": "Name of project in the output. Defaults to path or git repo name",
+          "args": [
+            {
+              "name": "project-name",
+              "values": []
+            }
+          ]
+        },
+        "--show-skipped": {
+          "about": "List unsupported and free resources"
+        },
+        "--sync-usage-file": {
+          "about": "Sync usage-file with missing resources, needs usage-file too (experimental)"
+        },
+        "--terraform-force-cli": {
+          "about": "Generate the Terraform plan JSON using the Terraform CLI. This may require cloud credentials"
+        },
+        "--terraform-init-flags": {
+          "about": "Flags to pass to 'terraform init'. Applicable with --terraform-force-cli",
+          "args": [
+            {
+              "name": "terraform-init-flags",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-plan-flags": {
+          "about": "Flags to pass to 'terraform plan'. Applicable with --terraform-force-cli",
+          "args": [
+            {
+              "name": "terraform-plan-flags",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-var": {
+          "about": "Set value for an input variable, similar to Terraform's -var flag",
+          "args": [
+            {
+              "name": "terraform-var",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-var-file": {
+          "about": "Load variable files, similar to Terraform's -var-file flag. Provided files must be relative to the --path flag",
+          "args": [
+            {
+              "name": "terraform-var-file",
+              "values": []
+            }
+          ]
+        },
+        "--terraform-workspace": {
+          "about": "Terraform workspace to use. Applicable when path is a Terraform directory",
+          "args": [
+            {
+              "name": "terraform-workspace",
+              "values": []
+            }
+          ]
+        },
+        "--usage-file": {
+          "about": "Path to Infracost usage file that specifies values for usage-based resources",
+          "args": [
+            {
+              "name": "usage-file"
+            }
+          ]
+        }
+      }
+    },
+    "generate": {
+      "about": "Generate configuration to help run Infracost",
+      "commands": {
+        "config": {
+          "about": "Generate Infracost config file from a template file",
+          "options": {
+            "--out-file": {
+              "about": "Save output to a file",
+              "args": [
+                {
+                  "name": "out-file",
+                  "values": []
+                }
+              ]
+            },
+            "--repo-path": {
+              "about": "Path to the Terraform repo or directory you want to run the template file on",
+              "args": [
+                {
+                  "name": "repo-path",
+                  "values": []
+                }
+              ]
+            },
+            "--template": {
+              "about": "Infracost template string that will generate the config-file yaml output",
+              "args": [
+                {
+                  "name": "template",
+                  "values": []
+                }
+              ]
+            },
+            "--template-path": {
+              "about": "Path to the Infracost template file that will generate the config-file yaml output",
+              "args": [
+                {
+                  "name": "template-path",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "output": {
+      "about": "Combine and output Infracost JSON files in different formats",
+      "options": {
+        "--fields": {
+          "about": "Comma separated list of output fields: all,price,monthlyQuantity,unit,hourlyCost,monthlyCost. Supported by table and html output formats",
+          "args": [
+            {
+              "name": "fields",
+              "values": []
+            }
+          ]
+        },
+        "--format": {
+          "about": "Output format: json, diff, table, html, github-comment, gitlab-comment, azure-repos-comment, bitbucket-comment, bitbucket-comment-summary, slack-message",
+          "args": [
+            {
+              "name": "format",
+              "values": []
+            }
+          ]
+        },
+        "--out-file, -o": {
+          "about": "Save output to a file, helpful with format flag",
+          "args": [
+            {
+              "name": "out-file",
+              "values": []
+            }
+          ]
+        },
+        "--path, -p": {
+          "about": "Path to Infracost JSON files, glob patterns need quotes",
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "repeat": true
+        },
+        "--show-all-projects": {
+          "about": "Show all projects in the table of the comment output"
+        },
+        "--show-skipped": {
+          "about": "List unsupported and free resources"
+        }
+      }
+    },
+    "upload": {
+      "about": "Upload an Infracost JSON file to Infracost Cloud",
+      "options": {
+        "--path": {
+          "about": "Path to Infracost JSON file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command",
+      "commands": {
+        "auth": {
+          "about": "Get a free API key, or log in to your existing account",
+          "commands": {
+            "login": {
+              "about": "Authenticate the CLI with your Infracost account"
+            }
+          }
+        },
+        "breakdown": {
+          "about": "Show breakdown of costs"
+        },
+        "comment": {
+          "about": "Post an Infracost comment to GitHub, GitLab, Azure Repos or Bitbucket",
+          "commands": {
+            "azure-repos": {
+              "about": "Post an Infracost comment to Azure Repos"
+            },
+            "bitbucket": {
+              "about": "Post an Infracost comment to Bitbucket"
+            },
+            "github": {
+              "about": "Post an Infracost comment to GitHub"
+            },
+            "gitlab": {
+              "about": "Post an Infracost comment to GitLab"
+            }
+          }
+        },
+        "completion": {
+          "about": "Generate shell completion script"
+        },
+        "configure": {
+          "about": "Display or change global configuration",
+          "commands": {
+            "get": {
+              "about": "Get global configuration"
+            },
+            "set": {
+              "about": "Set global configuration"
+            }
+          }
+        },
+        "diff": {
+          "about": "Show diff of monthly costs between current and planned state"
+        },
+        "generate": {
+          "about": "Generate configuration to help run Infracost",
+          "commands": {
+            "config": {
+              "about": "Generate Infracost config file from a template file"
+            }
+          }
+        },
+        "output": {
+          "about": "Combine and output Infracost JSON files in different formats"
+        },
+        "upload": {
+          "about": "Upload an Infracost JSON file to Infracost Cloud"
+        }
+      }
+    }
+  },
+  "options": {
+    "--debug-report": {
+      "about": "Generate a debug report file which can be sent to Infracost team",
+      "inherited": true
+    },
+    "--log-level": {
+      "about": "Log level",
+      "args": [
+        {
+          "name": "log-level",
+          "choices": [
+            "trace",
+            "debug",
+            "info",
+            "warn",
+            "error",
+            "fatal"
+          ],
+          "values": []
+        }
+      ],
+      "inherited": true
+    },
+    "--no-color": {
+      "about": "Turn off colored output",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Display help",
+      "inherited": true
+    }
+  }
+}

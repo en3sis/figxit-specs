@@ -1,0 +1,1110 @@
+{
+  "name": "cci",
+  "about": "CumulusCI command line interface",
+  "commands": {
+    "flow": {
+      "about": "Commands for finding and running flows for a project",
+      "commands": {
+        "doc": {
+          "about": "Exports RST format documentation for all flows",
+          "options": {
+            "--project": {
+              "about": "Include project-specific flows only"
+            },
+            "--help": {
+              "about": "Help for flow doc"
+            }
+          }
+        },
+        "info": {
+          "about": "Displays information for a flow",
+          "args": [
+            {
+              "name": "FLOW_NAME",
+              "about": "Name of the flow",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help": {
+              "about": "Help for flow info"
+            }
+          }
+        },
+        "list": {
+          "about": "List available flows for the current context",
+          "options": {
+            "--plain": {
+              "about": "Print the table using plain ascii"
+            },
+            "--json": {
+              "about": "Print a json string"
+            },
+            "--help": {
+              "about": "Help for flow list"
+            }
+          }
+        },
+        "run": {
+          "about": "Runs a flow",
+          "args": [
+            {
+              "name": "FLOW_NAME",
+              "about": "Name of the flow to run",
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Specify the target org. By default, runs against the current default org",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "about": "Name of the target org",
+                  "values": []
+                }
+              ]
+            },
+            "--delete-org": {
+              "about": "If set, deletes the scratch org after the flow completes"
+            },
+            "--debug": {
+              "about": "Drops into pdb, the Python debugger, on an exception"
+            },
+            "-o": {
+              "about": "Pass task specific options for the task as '-o taskname__option value'. You can specify more than one option by using -o more than once",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "about": "Task specific options",
+                  "values": []
+                }
+              ]
+            },
+            "--no-prompt": {
+              "about": "Disables all prompts. Set for non-interactive mode use such as calling from scripts or CI systems"
+            },
+            "--help": {
+              "about": "Help for flow run"
+            }
+          }
+        }
+      }
+    },
+    "org": {
+      "about": "Commands for connecting and interacting with Salesforce orgs",
+      "commands": {
+        "browser": {
+          "about": "Opens a browser window and logs into the org using the stored OAuth credentials",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "about": "Name of the org",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. By default, runs against the current default org",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "about": "Name of the target org",
+                  "values": []
+                }
+              ]
+            },
+            "-p, --path": {
+              "about": "Navigate to the specified page after logging in",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "about": "Page to navigate to"
+                }
+              ]
+            },
+            "-r, --url-only": {
+              "about": "Display the target URL, but don't open a browser"
+            },
+            "--help": {
+              "about": "Help for org browser"
+            }
+          }
+        },
+        "connect": {
+          "about": "Connects a new org's credentials using OAuth Web Flow",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. One of ORGNAME (see above) or --org is required",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--connected-app": {
+              "about": "Name of the connected_app service to use",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--sandbox": {
+              "about": "If set, connects to a Salesforce sandbox org"
+            },
+            "--login-url": {
+              "about": "If set, login to this hostname",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--default": {
+              "about": "If set, sets the connected org as the new default org"
+            },
+            "--global-org": {
+              "about": "If set, the connected org is available to all CumulusCI projects"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "default": {
+          "about": "Sets an org as the default org for tasks and flows",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. By default, runs against the current default org",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--unset": {
+              "about": "Unset the org as the default org leaving no default org selected"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "import": {
+          "about": "Import an org from Salesforce DX",
+          "args": [
+            {
+              "name": "USERNAME_OR_ALIAS",
+              "values": []
+            },
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. One of ORGNAME (see above) or --org is required",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "info": {
+          "about": "Display information for a connected org",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. By default, runs against the current default org",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--json": {
+              "about": "Print as JSON. Includes access token"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "list": {
+          "about": "Lists all orgs in scope for the current project",
+          "options": {
+            "--plain": {
+              "about": "Print the table using plain ascii"
+            },
+            "--json": {
+              "about": "Output results in JSON format"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "prune": {
+          "about": "Removes all expired scratch orgs from the current project",
+          "options": {
+            "--include-active": {
+              "about": "Remove all scratch orgs, regardless of expiry"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "remove": {
+          "about": "Removes an org from the keychain",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. One of ORGNAME (see above) or --org is required",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--global-org": {
+              "about": "Set this option to force remove a global org. Default behavior is to error if you attempt to delete a global org"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "scratch": {
+          "about": "Connects a Salesforce DX Scratch Org to the keychain",
+          "args": [
+            {
+              "name": "CONFIG_NAME",
+              "values": []
+            },
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. One of ORGNAME (see above) or --org is required",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--default": {
+              "about": "If set, sets the connected org as the new default org"
+            },
+            "--devhub": {
+              "about": "If provided, overrides the devhub used to create the scratch org",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--days": {
+              "about": "If provided, overrides the scratch config default days value for how many days the scratch org should persist",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--no-password": {
+              "about": "If set, don't set a password for the org"
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "scratch_delete": {
+          "about": "Deletes a Salesforce DX Scratch Org leaving the config in the keychain for regeneration",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. One of ORGNAME (see above) or --org is required",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "shell": {
+          "about": "Drop into a Python shell with a simple_salesforce connection in `sf`, as well as the `org_config` and `project_config`",
+          "args": [
+            {
+              "name": "ORGNAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--org": {
+              "about": "Alternate way to specify the target org. By default, runs against the current default org",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--script": {
+              "about": "Path to a script to run",
+              "args": [
+                {
+                  "name": "PATH",
+                  "values": []
+                }
+              ]
+            },
+            "--python": {
+              "about": "Python code to run directly",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        }
+      }
+    },
+    "plan": {
+      "about": "Commands for getting information about MetaDeploy plans",
+      "commands": {
+        "info": {
+          "about": "Displays information for a MetaDeploy plan",
+          "args": [
+            {
+              "name": "PLAN_NAME",
+              "about": "Name of the plan",
+              "values": []
+            }
+          ],
+          "options": {
+            "--messages": {
+              "about": "Show only plan messages"
+            },
+            "--help": {
+              "about": "Help for plan info"
+            }
+          }
+        },
+        "list": {
+          "about": "List available plans for the current context",
+          "options": {
+            "--json": {
+              "about": "Return the list of plans in JSON format"
+            },
+            "--help": {
+              "about": "Help for plan list"
+            }
+          }
+        }
+      }
+    },
+    "robot": {
+      "about": "Commands for working with Robot Framework",
+      "commands": {
+        "install_playwright": {
+          "about": "Install libraries necessary to use playwright with robot framework",
+          "options": {
+            "-n, --dry_run": {
+              "about": "Dry run"
+            },
+            "--help": {
+              "about": "Help for install_playwright"
+            }
+          }
+        },
+        "uninstall_playwright": {
+          "about": "Uninstalls the robotframework-browser package and node modules",
+          "options": {
+            "--help": {
+              "about": "Help for uninstall_playwright"
+            }
+          }
+        }
+      }
+    },
+    "service": {
+      "about": "Commands for connecting services to the keychain",
+      "commands": {
+        "connect": {
+          "about": "Connect an external service to CumulusCI",
+          "commands": {
+            "connected_app": {
+              "about": "Connect a Connected App service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--login_url": {
+                  "about": "Default Salesforce Login URL to be used with this Connected App",
+                  "args": [
+                    {
+                      "name": "login_url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--callback_url": {
+                  "about": "Callback URL configured on the Connected App",
+                  "args": [
+                    {
+                      "name": "callback_url",
+                      "values": []
+                    }
+                  ]
+                },
+                "--client_id": {
+                  "about": "Client ID/Consumer Key from the Connected App",
+                  "args": [
+                    {
+                      "name": "client_id",
+                      "values": []
+                    }
+                  ]
+                },
+                "--client_secret": {
+                  "about": "Client Secret/Consumer Secret from the Connected App",
+                  "args": [
+                    {
+                      "name": "client_secret",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Help for cci service connect connected_app"
+                }
+              }
+            },
+            "devhub": {
+              "about": "Connect a DevHub service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--username": {
+                  "about": "Username or alias of the SFDX org to use as a Dev Hub",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            },
+            "github": {
+              "about": "Connect a GitHub service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--username": {
+                  "about": "The Github username to use for tasks",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--email": {
+                  "about": "The email address to used by Github tasks when an operation requires an email address",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--token": {
+                  "about": "Personal Access Token for GitHub. Leave blank to log in via browser",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            },
+            "github_enterprise": {
+              "about": "Connect a GitHub Enterprise service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--username": {
+                  "about": "The GitHub Enterprise username to use for tasks",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--email": {
+                  "about": "The email address to used by GitHub tasks when an operation requires an email address",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--server_domain": {
+                  "about": "GitHub Enterprise domain (Example: git.ent.domain.com)",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--token": {
+                  "about": "Personal Access Token",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            },
+            "marketing_cloud": {
+              "about": "Connect a Marketing Cloud service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--oauth2_client": {
+                  "about": "The name of the oauth2_client service with which to establish a connection to Marketing Cloud",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            },
+            "metaci": {
+              "about": "Connect a MetaCI service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--app_name": {
+                  "about": "The Heroku app name",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--url": {
+                  "about": "The main url to the MetaCI site",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--token": {
+                  "about": "Your API token to the MetaCI site (get from SITE_URL/api/token)",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            },
+            "metadeploy": {
+              "about": "Connect a MetaDeploy service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--url": {
+                  "about": "The main url for your MetaDeploy instance",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--token": {
+                  "about": "Your API token to the MetaDeploy site (get from SITE_URL/admin/authtoken/token)",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            },
+            "oauth2_client": {
+              "about": "Connect an OAuth2 Client service to CumulusCI",
+              "args": [
+                {
+                  "name": "SERVICE_NAME",
+                  "optional": true,
+                  "values": []
+                }
+              ],
+              "options": {
+                "--client_id": {
+                  "about": "The client Id",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--client_secret": {
+                  "about": "The client secret",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--auth_uri": {
+                  "about": "The URI for where users are directed to login",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--token_uri": {
+                  "about": "The URI for where we request an access token",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--callback_url": {
+                  "about": "The URL that the auth server will callback to after authentication of the user",
+                  "args": [
+                    {
+                      "name": "TEXT",
+                      "values": []
+                    }
+                  ]
+                },
+                "--default": {
+                  "about": "Set this service as the global default"
+                },
+                "--help": {
+                  "about": "Show this message and exit"
+                }
+              }
+            }
+          }
+        },
+        "default": {
+          "about": "Set the default service for a given service type",
+          "args": [
+            {
+              "name": "SERVICE_TYPE",
+              "values": []
+            },
+            {
+              "name": "SERVICE_NAME",
+              "values": []
+            }
+          ],
+          "options": {
+            "--project": {
+              "about": "Sets the service as the default for the current project"
+            },
+            "--help": {
+              "about": "Help for cci service default"
+            }
+          }
+        },
+        "info": {
+          "about": "Show the details of a connected service",
+          "args": [
+            {
+              "name": "SERVICE_TYPE",
+              "values": []
+            },
+            {
+              "name": "SERVICE_NAME",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Print a json string"
+            },
+            "--help": {
+              "about": "Help for cci service info"
+            }
+          }
+        },
+        "list": {
+          "about": "List services available for configuration and use",
+          "options": {
+            "--plain": {
+              "about": "Print the table using plain ascii"
+            },
+            "--json": {
+              "about": "Print a json string"
+            },
+            "--help": {
+              "about": "Help for cci service list"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove a service",
+          "args": [
+            {
+              "name": "SERVICE_TYPE",
+              "values": []
+            },
+            {
+              "name": "SERVICE_NAME",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help": {
+              "about": "Help for cci service remove"
+            }
+          }
+        },
+        "rename": {
+          "about": "Rename a service",
+          "args": [
+            {
+              "name": "SERVICE_TYPE",
+              "values": []
+            },
+            {
+              "name": "SERVICE_NAME",
+              "values": []
+            },
+            {
+              "name": "NEW_NAME",
+              "values": []
+            }
+          ],
+          "options": {
+            "--help": {
+              "about": "Help for cci service remove"
+            }
+          }
+        },
+        "update": {
+          "about": "Allow users to update attribute values of a particular service",
+          "args": [
+            {
+              "name": "SERVICE_TYPE",
+              "values": []
+            },
+            {
+              "name": "SERVICE_NAME",
+              "values": []
+            }
+          ],
+          "options": {
+            "-s, --attribute": {
+              "about": "Provide values to update the service with directly. Using `--attribute foo var` will set the 'foo' attribute to a value of 'bar' on the specified service",
+              "args": [
+                {
+                  "name": "TEXT TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--help": {
+              "about": "Help for cci service remove"
+            }
+          }
+        }
+      }
+    },
+    "shell": {
+      "about": "Drop into a Python shell",
+      "options": {
+        "--script": {
+          "about": "Path to a script to run",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--python": {
+          "about": "Python code to run directly",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "task": {
+      "about": "Commands for finding and running tasks for a project",
+      "commands": {
+        "doc": {
+          "about": "Exports RST format documentation for all tasks"
+        },
+        "info": {
+          "about": "Displays information for a task",
+          "args": [
+            {
+              "name": "TASK_NAME",
+              "values": []
+            }
+          ]
+        },
+        "list": {
+          "about": "List available tasks for the current context"
+        },
+        "run": {
+          "about": "Runs a task",
+          "args": [
+            {
+              "name": "TASK_NAME",
+              "values": []
+            }
+          ]
+        }
+      },
+      "options": {
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "version": {
+      "about": "Print the current version of CumulusCI",
+      "options": {
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "error": {
+      "about": "Get or share information about an error",
+      "commands": {
+        "gist": {
+          "about": "Creates a GitHub gist from the latest logfile"
+        },
+        "info": {
+          "about": "Outputs the most recent traceback (if one exists in the most recent logfile)"
+        }
+      },
+      "options": {
+        "--help": {
+          "about": "Show this message and exit"
+        }
+      }
+    },
+    "project": {
+      "about": "Commands for interacting with project repository configurations",
+      "commands": {
+        "dependencies": {
+          "about": "Displays the current dependencies for the project. If the dependencies section has references to other github repositories, the repositories are inspected and a static list of dependencies is created",
+          "options": {
+            "--resolution-strategy": {
+              "about": "The resolution strategy to use. Defaults to production",
+              "args": [
+                {
+                  "name": "TEXT",
+                  "values": []
+                }
+              ]
+            },
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "info": {
+          "about": "Display information about the current project's configuration",
+          "options": {
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        },
+        "init": {
+          "about": "Initialize a new project for use with the cumulusci toolbelt",
+          "options": {
+            "--help": {
+              "about": "Show this message and exit"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "--help": {
+      "about": "Help for cci"
+    }
+  }
+}

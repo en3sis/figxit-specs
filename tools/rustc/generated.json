@@ -1,0 +1,426 @@
+{
+  "name": "rustc",
+  "about": "CLI for rustc",
+  "args": [
+    {
+      "name": "filepath"
+    }
+  ],
+  "options": {
+    "-h, --help": {
+      "about": "Prints out help info"
+    },
+    "--cfg": {
+      "about": "Configures compilation settings",
+      "args": [
+        {
+          "name": "Spec",
+          "about": "Ex: verbose' or 'feature=\"serde\"'",
+          "values": []
+        }
+      ]
+    },
+    "-L": {
+      "about": "Adds a directory to the library search path",
+      "args": [
+        {
+          "name": "kind",
+          "about": "The kind of search path",
+          "optional": true,
+          "choices": [
+            {
+              "name": "dependency",
+              "about": "Only search for transitive dependencies in this directory",
+              "insert": "KIND=dependency"
+            },
+            {
+              "name": "crate",
+              "about": "Only search for this crate's direct dependencies in this directory",
+              "insert": "KIND=crate"
+            },
+            {
+              "name": "native",
+              "about": "Only search for native libraries in this directory",
+              "insert": "KIND=native"
+            },
+            {
+              "name": "framework",
+              "about": "Only search for macOS frameworks in this directory",
+              "insert": "KIND=framework"
+            },
+            {
+              "name": "all",
+              "about": "Search for all library kinds in this directory",
+              "insert": "KIND=all"
+            }
+          ],
+          "values": []
+        },
+        {
+          "name": "path",
+          "about": "Path to search for external crates and libraries"
+        }
+      ]
+    },
+    "--l": {
+      "about": "Links the generated crate to a native library",
+      "args": [
+        {
+          "name": "kind",
+          "about": "Kind of library",
+          "optional": true,
+          "choices": [
+            {
+              "name": "dylib",
+              "about": "A native dynamic library",
+              "insert": "KIND=dylib"
+            },
+            {
+              "name": "static",
+              "about": "A native static library",
+              "insert": "KIND=static"
+            },
+            {
+              "name": "framework",
+              "about": "A macOS framework",
+              "insert": "KIND=framework"
+            }
+          ],
+          "values": []
+        },
+        {
+          "name": "Name",
+          "about": "Native library name",
+          "values": []
+        }
+      ]
+    },
+    "--crate-type": {
+      "about": "Specify types of crates for the compiler to emit",
+      "args": [
+        {
+          "name": "type",
+          "about": "Type of crates",
+          "choices": [
+            {
+              "name": "bin",
+              "about": "A runnable executable program"
+            },
+            {
+              "name": "lib",
+              "about": "Generates a library kind preferred by the compiler"
+            },
+            {
+              "name": "rlib",
+              "about": "A Rust static library"
+            },
+            {
+              "name": "dylib",
+              "about": "A native dynamic library"
+            },
+            {
+              "name": "cdylib",
+              "about": "A native static library"
+            },
+            {
+              "name": "staticlib",
+              "about": "A macOS framework"
+            },
+            {
+              "name": "proc-macro",
+              "about": "Generates a format suitable for a procedural macro library that may be loaded by the compiler"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--crate-name": {
+      "about": "Specify the name of the crate being built",
+      "args": [
+        {
+          "name": "Name",
+          "values": []
+        }
+      ]
+    },
+    "--edition": {
+      "about": "Specify the edition to use",
+      "args": [
+        {
+          "name": "edition",
+          "choices": [
+            "2015",
+            "2018",
+            "2021"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--emit": {
+      "about": "Specify the types of output files to generate",
+      "args": [
+        {
+          "name": "type",
+          "choices": [
+            {
+              "name": "asm",
+              "about": "Generates a file with the crate's assembly code"
+            },
+            {
+              "name": "llvm-bc",
+              "about": "Generates a binary file containing the LLVM bitcode"
+            },
+            {
+              "name": "llvm-ir",
+              "about": "Generates a file containing LLVM IR"
+            },
+            {
+              "name": "obj",
+              "about": "Generates a native object file"
+            },
+            {
+              "name": "metadata",
+              "about": "Generates a file containing metadata about the crate"
+            },
+            {
+              "name": "link",
+              "about": "Generates the crates specified by --crate-type"
+            },
+            {
+              "name": "dep-info",
+              "about": "Generates a file with Makefile syntax that indicates all the source files that were loaded to generate the crate"
+            },
+            {
+              "name": "mir",
+              "about": "Generates a file containing rustc's mid-level intermediate representation"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--print": {
+      "about": "Prints compiler info",
+      "args": [
+        {
+          "name": "type",
+          "choices": [
+            {
+              "name": "crate-name",
+              "about": "The name of the crate"
+            },
+            {
+              "name": "file-names",
+              "about": "The names of the files created by the link emit kind"
+            },
+            {
+              "name": "sysroot",
+              "about": "Path to the sysroot"
+            },
+            {
+              "name": "target-libdir",
+              "about": "Path to the target libdir"
+            },
+            {
+              "name": "cfg",
+              "about": "List of cfg values"
+            },
+            {
+              "name": "target-list",
+              "about": "List of known targets. The target may be selected with the --target flag"
+            },
+            {
+              "name": "target-cpus",
+              "about": "List of available CPU values for the current target"
+            },
+            {
+              "name": "target-features",
+              "about": "List of available target features for the current target"
+            },
+            {
+              "name": "relocation-models",
+              "about": "List of relocation models. Relocation models may be selected with the -C relocation-model=val flag"
+            },
+            {
+              "name": "code-models",
+              "about": "List of code models"
+            },
+            {
+              "name": "tls-models",
+              "about": "List of Thread Local Storage models supported"
+            },
+            "target-spec-json",
+            {
+              "name": "native-static-libs",
+              "about": "This may be used when creating a staticlib crate type"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "-g": {
+      "about": "Synonym for -C debuginfo=2"
+    },
+    "-O": {
+      "about": "Synonym for -C opt-level=2"
+    },
+    "-o": {
+      "about": "Specify the filename to write output",
+      "args": [
+        {
+          "name": "filename",
+          "values": []
+        }
+      ]
+    },
+    "--out-dir": {
+      "about": "Specify directory to write output",
+      "args": [
+        {
+          "name": "dir",
+          "values": []
+        }
+      ]
+    },
+    "--explain": {
+      "about": "Provides a detailed explanation of an error message",
+      "args": [
+        {
+          "name": "Error Code",
+          "values": []
+        }
+      ]
+    },
+    "--test": {
+      "about": "Builds a test harness"
+    },
+    "--target": {
+      "about": "Selects a target triple to build",
+      "args": [
+        {
+          "name": "Target",
+          "values": []
+        }
+      ]
+    },
+    "-W, --warn": {
+      "about": "Sets lint warnings",
+      "args": [
+        {
+          "name": "OPT",
+          "values": []
+        }
+      ]
+    },
+    "-A, --allow": {
+      "about": "Set lint allowed",
+      "args": [
+        {
+          "name": "OPT",
+          "values": []
+        }
+      ]
+    },
+    "-D, --deny": {
+      "about": "Set lint denied",
+      "args": [
+        {
+          "name": "OPT",
+          "values": []
+        }
+      ]
+    },
+    "-F, --forbid": {
+      "about": "Set lint forbid",
+      "args": [
+        {
+          "name": "Opt",
+          "values": []
+        }
+      ]
+    },
+    "--cap-lints": {
+      "about": "Set the most restrictive lint level",
+      "args": [
+        {
+          "name": "Level",
+          "values": []
+        }
+      ]
+    },
+    "-C, --codegen": {
+      "about": "Set a codegen option",
+      "args": [
+        {
+          "name": "option",
+          "values": []
+        }
+      ]
+    },
+    "-Z": {
+      "about": "Set unstable options",
+      "args": [
+        {
+          "name": "option",
+          "about": "Unstable options to pass to rustc",
+          "values": []
+        }
+      ]
+    },
+    "-V, --version": {
+      "about": "Prints version"
+    },
+    "-v, --verbose": {
+      "about": "Use verbose output"
+    },
+    "--extern": {
+      "about": "Specify where an external library is located",
+      "args": [
+        {
+          "name": "Path",
+          "about": "Path where crate(s) can be found"
+        }
+      ]
+    },
+    "--sysroot": {
+      "about": "Overrides the system root",
+      "args": [
+        {
+          "name": "directory",
+          "values": []
+        }
+      ]
+    },
+    "--error-format": {
+      "about": "Controls how errors are produced",
+      "args": [
+        {
+          "name": "format",
+          "choices": [
+            "human",
+            "json",
+            "short"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--color": {
+      "about": "Configures coloring of output",
+      "args": [
+        {
+          "name": "color",
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "values": []
+        }
+      ]
+    }
+  }
+}

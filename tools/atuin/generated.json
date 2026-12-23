@@ -1,0 +1,567 @@
+{
+  "name": "atuin",
+  "about": "Magical shell history",
+  "commands": {
+    "history": {
+      "about": "Manipulate shell history",
+      "commands": {
+        "start": {
+          "about": "Begins a new command in the history",
+          "args": [
+            {
+              "name": "COMMAND",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "end": {
+          "about": "Finishes a new command in the history (adds time, exit code)",
+          "args": [
+            {
+              "name": "ID",
+              "values": []
+            }
+          ],
+          "options": {
+            "--exit, -e": {
+              "args": [
+                {
+                  "name": "EXIT",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "list": {
+          "about": "List all items in history",
+          "options": {
+            "--cwd, -c": {},
+            "--session, -s": {},
+            "--human": {},
+            "--cmd-only": {
+              "about": "Show only the text of the command"
+            },
+            "--format, -f": {
+              "args": [
+                {
+                  "name": "FORMAT",
+                  "about": "Available variables: {command}, {directory}, {duration}, {user}, {host} and {time}. Example: --format \"{time} - [{duration}] - {directory}$\\t{command}\"",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "last": {
+          "about": "Get the last command ran",
+          "options": {
+            "--human": {},
+            "--cmd-only": {
+              "about": "Show only the text of the command"
+            },
+            "--format, -f": {
+              "args": [
+                {
+                  "name": "FORMAT",
+                  "about": "Available variables: {command}, {directory}, {duration}, {user}, {host} and {time}. Example: --format \"{time} - [{duration}] - {directory}$\\t{command}\"",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "import": {
+      "about": "Import shell history from file",
+      "commands": {
+        "auto": {
+          "about": "Import history for the current shell"
+        },
+        "zsh": {
+          "about": "Import history from the zsh history file"
+        },
+        "zsh-hist-db": {
+          "about": "Import history from the zsh history file"
+        },
+        "bash": {
+          "about": "Import history from the bash history file"
+        },
+        "resh": {
+          "about": "Import history from the resh history file"
+        },
+        "fish": {
+          "about": "Import history from the fish history file"
+        },
+        "nu": {
+          "about": "Import history from the nu history file"
+        },
+        "nu-hist-db": {
+          "about": "Import history from the nu history file"
+        }
+      }
+    },
+    "stats": {
+      "about": "Calculate statistics for your history",
+      "args": [
+        {
+          "name": "PERIOD",
+          "about": "Compute statistics for the specified period, leave blank for statistics since the beginning",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--count, -c": {
+          "about": "How many top commands to list",
+          "args": [
+            {
+              "name": "COUNT",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "search": {
+      "about": "Interactive history search",
+      "args": [
+        {
+          "name": "QUERY",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--cwd, -c": {
+          "about": "Filter search result by directory",
+          "args": [
+            {
+              "name": "CWD",
+              "values": []
+            }
+          ]
+        },
+        "--exclude-cwd": {
+          "about": "Exclude directory from results",
+          "args": [
+            {
+              "name": "EXCLUDE_CWD",
+              "values": []
+            }
+          ]
+        },
+        "--exit, -e": {
+          "about": "Filter search result by exit code",
+          "args": [
+            {
+              "name": "EXIT",
+              "values": []
+            }
+          ]
+        },
+        "--exclude-exit": {
+          "about": "Exclude results with this exit code",
+          "args": [
+            {
+              "name": "EXCLUDE_EXIT",
+              "values": []
+            }
+          ]
+        },
+        "--before, -b": {
+          "about": "Only include results added before this date",
+          "args": [
+            {
+              "name": "BEFORE",
+              "values": []
+            }
+          ]
+        },
+        "--after": {
+          "about": "Only include results after this date",
+          "args": [
+            {
+              "name": "AFTER",
+              "values": []
+            }
+          ]
+        },
+        "--limit": {
+          "about": "How many entries to return at most",
+          "args": [
+            {
+              "name": "LIMIT",
+              "values": []
+            }
+          ]
+        },
+        "--offset": {
+          "about": "Offset from the start of the results",
+          "args": [
+            {
+              "name": "OFFSET",
+              "values": []
+            }
+          ]
+        },
+        "--interactive, -i": {
+          "about": "Open interactive search UI"
+        },
+        "--filter-mode": {
+          "about": "Allow overriding filter mode over config",
+          "args": [
+            {
+              "name": "FILTER_MODE",
+              "choices": [
+                "global",
+                "host",
+                "session",
+                "directory",
+                "workspace"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--search-mode": {
+          "about": "Allow overriding search mode over config",
+          "args": [
+            {
+              "name": "SEARCH_MODE",
+              "choices": [
+                "prefix",
+                "full-text",
+                "fuzzy",
+                "skim"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--human": {
+          "about": "Use human-readable formatting for time"
+        },
+        "--cmd-only": {
+          "about": "Show only the text of the command"
+        },
+        "--delete": {
+          "about": "Delete anything matching this query. Will not print out the match"
+        },
+        "--delete-it-all": {
+          "about": "Delete EVERYTHING!"
+        },
+        "--reverse, -r": {
+          "about": "Reverse the order of results, oldest first"
+        },
+        "--format, -f": {
+          "args": [
+            {
+              "name": "FORMAT",
+              "about": "Available variables: {command}, {directory}, {duration}, {user}, {host} and {time}. Example: --format \"{time} - [{duration}] - {directory}$\\t{command}\"",
+              "values": []
+            }
+          ]
+        },
+        "--inline-height": {
+          "about": "Set the maximum number of lines Atuin's interface should take up",
+          "args": [
+            {
+              "name": "INLINE_HEIGHT",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "sync": {
+      "about": "Sync with the configured server",
+      "options": {
+        "--force, -f": {
+          "about": "Force re-download everything"
+        }
+      }
+    },
+    "login": {
+      "about": "Login to the configured server",
+      "options": {
+        "--username, -u": {
+          "args": [
+            {
+              "name": "USERNAME",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p": {
+          "args": [
+            {
+              "name": "PASSWORD",
+              "values": []
+            }
+          ]
+        },
+        "--key, -k": {
+          "about": "The encryption key for your account",
+          "args": [
+            {
+              "name": "KEY",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "logout": {
+      "about": "Log out"
+    },
+    "register": {
+      "about": "Register with the configured server",
+      "options": {
+        "--username, -u": {
+          "args": [
+            {
+              "name": "USERNAME",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p": {
+          "args": [
+            {
+              "name": "PASSWORD",
+              "values": []
+            }
+          ]
+        },
+        "--email, -e": {
+          "args": [
+            {
+              "name": "EMAIL",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "key": {
+      "about": "Print the encryption key for transfer to another machine",
+      "options": {
+        "--base64": {
+          "about": "Switch to base64 output of the key"
+        }
+      }
+    },
+    "status": {},
+    "account": {
+      "commands": {
+        "login": {
+          "about": "Login to the configured server",
+          "options": {
+            "--username, -u": {
+              "args": [
+                {
+                  "name": "USERNAME",
+                  "values": []
+                }
+              ]
+            },
+            "--password, -p": {
+              "args": [
+                {
+                  "name": "PASSWORD",
+                  "values": []
+                }
+              ]
+            },
+            "--key, -k": {
+              "about": "The encryption key for your account",
+              "args": [
+                {
+                  "name": "KEY",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "register": {
+          "options": {
+            "--username, -u": {
+              "args": [
+                {
+                  "name": "USERNAME",
+                  "values": []
+                }
+              ]
+            },
+            "--password, -p": {
+              "args": [
+                {
+                  "name": "PASSWORD",
+                  "values": []
+                }
+              ]
+            },
+            "--email, -e": {
+              "args": [
+                {
+                  "name": "EMAIL",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "logout": {
+          "about": "Log out"
+        },
+        "delete": {}
+      }
+    },
+    "kv": {
+      "commands": {
+        "set": {
+          "args": [
+            {
+              "name": "VALUE",
+              "values": []
+            }
+          ],
+          "options": {
+            "--key, -k": {
+              "args": [
+                {
+                  "name": "KEY",
+                  "values": []
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "NAMESPACE",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "args": [
+            {
+              "name": "KEY",
+              "values": []
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "NAMESPACE",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "server": {
+      "about": "Start an atuin server",
+      "commands": {
+        "start": {
+          "about": "Start the server",
+          "options": {
+            "--host": {
+              "about": "The host address to bind",
+              "args": [
+                {
+                  "name": "HOST",
+                  "values": []
+                }
+              ]
+            },
+            "--port, -p": {
+              "about": "The port to bind",
+              "args": [
+                {
+                  "name": "PORT",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "init": {
+      "about": "Output shell setup",
+      "args": [
+        {
+          "name": "SHELL",
+          "choices": [
+            "zsh",
+            "bash",
+            "fish",
+            "nu"
+          ],
+          "values": []
+        }
+      ],
+      "options": {
+        "--disable-ctrl-r": {
+          "about": "Disable the binding of CTRL-R to atuin"
+        },
+        "--disable-up-arrow": {
+          "about": "Disable the binding of the Up Arrow key to atuin"
+        }
+      }
+    },
+    "uuid": {
+      "about": "Generate a UUID"
+    },
+    "contributors": {},
+    "gen-completions": {
+      "about": "Generate shell completions",
+      "options": {
+        "--shell, -s": {
+          "about": "Set the shell for generating completions",
+          "args": [
+            {
+              "name": "SHELL",
+              "choices": [
+                "bash",
+                "elvish",
+                "fish",
+                "powershell",
+                "zsh"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--out-dir, -o": {
+          "about": "Set the output directory",
+          "args": [
+            {
+              "name": "OUT_DIR",
+              "values": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "options": {
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "name": "http",
+  "about": "HTTPie: command-line HTTP client for the API era",
+  "args": [
+    {
+      "name": "METHOD",
+      "about": "The HTTP method to be used for the request (GET, POST, PUT, DELETE, ...)",
+      "optional": true,
+      "choices": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "HEAD"
+      ],
+      "values": []
+    },
+    {
+      "name": "URL",
+      "about": "The scheme defaults to 'http://' if the URL does not include one",
+      "values": []
+    },
+    {
+      "name": "REQUEST_ITEM",
+      "about": "Optional key-value pairs to be included in the request. The separator used determines the type",
+      "optional": true,
+      "many": true,
+      "values": []
+    }
+  ],
+  "options": {
+    "--json, -j": {
+      "about": "Data items from the command line are serialized as a JSON object. The Content-Type and Accept headers are set to application/json"
+    },
+    "--form, -f": {
+      "about": "FData items from the command line are serialized as form fields."
+    },
+    "--multipart": {
+      "about": "Similar to --form, but always sends a multipart/form-data request (i.e., even without files)"
+    },
+    "--boundary": {
+      "about": "Specify a custom boundary string for multipart/form-data requests. Has effect only together with --form"
+    },
+    "--compress, -x": {
+      "about": "Content compressed (encoded) with Deflate algorithm. The Content-Encoding header is set to deflate"
+    },
+    "--pretty": {
+      "about": "Controls output processing. The value can be \"none\" to not prettify",
+      "args": [
+        {
+          "choices": [
+            "all",
+            "colors",
+            "format",
+            "none"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--style, -s": {
+      "args": [
+        {
+          "name": "STYLE",
+          "choices": [
+            "abap",
+            "algol",
+            "algol_nu",
+            "arduino",
+            "auto",
+            "autumn",
+            "borland",
+            "bw",
+            "colorful",
+            "default",
+            "emacs",
+            "friendly",
+            "fruity",
+            "igor",
+            "inkpot",
+            "lovelace",
+            "manni",
+            "monokai",
+            "murphy",
+            "native",
+            "paraiso-dark",
+            "paraiso-light",
+            "pastie",
+            "perldoc",
+            "rainbow_dash",
+            "rrt",
+            "sas",
+            "solarized",
+            "solarized-dark",
+            "solarized-light",
+            "stata",
+            "stata-dark",
+            "stata-light",
+            "tango",
+            "trac",
+            "vim",
+            "vs",
+            "xcode"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--unsorted": {
+      "about": "Disables all sorting while formatting output"
+    },
+    "--sorted": {
+      "about": "Re-enables all sorting options while formatting output"
+    },
+    "--format-options": {
+      "about": "Controls output formatting",
+      "args": [
+        {
+          "name": "FORMAT_OPTIONS",
+          "choices": [
+            "headers.sort:true",
+            "json.format:true",
+            "json.indent:4",
+            "json.sort_keys:true"
+          ],
+          "values": []
+        }
+      ],
+      "repeat": true
+    },
+    "--print, -p": {
+      "about": "String specifying what the output should contain",
+      "args": [
+        {
+          "name": "WHAT",
+          "choices": [
+            {
+              "name": "H",
+              "about": "Request headers"
+            },
+            {
+              "name": "B",
+              "about": "Request body"
+            },
+            {
+              "name": "h",
+              "about": "Response headers"
+            },
+            {
+              "name": "b",
+              "about": "Response body"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--headers, -h": {
+      "about": "Print only the response headers. Shortcut for --print=h"
+    },
+    "--body, -b": {
+      "about": "Print only the response body. Shortcut for --print=b"
+    },
+    "--verbose, -v": {
+      "about": "Verbose output. Print the whole request as well as the response. Also print"
+    },
+    "--all": {
+      "about": "By default, only the final request/response is shown. Use this flag to show"
+    },
+    "--history-print, -P": {
+      "about": "The same as --print, -p but applies only to intermediary requests/responses",
+      "args": [
+        {
+          "name": "WHAT",
+          "choices": [
+            {
+              "name": "H",
+              "about": "Request headers"
+            },
+            {
+              "name": "B",
+              "about": "Request body"
+            },
+            {
+              "name": "h",
+              "about": "Response headers"
+            },
+            {
+              "name": "b",
+              "about": "Response body"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--stream, -S": {
+      "about": "Always stream the response body by line, i.e., behave like `tail -f'"
+    },
+    "--output, -o": {
+      "about": "Save output to FILE instead of stdout. If --download is also set, then only",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ]
+    },
+    "--download, -d": {
+      "about": "Do not print the response body to stdout. Rather, download it and store it"
+    },
+    "--continue, -c": {
+      "about": "Resume an interrupted download. Note that the --output option needs to be specified as well"
+    },
+    "--quiet, -q": {
+      "about": "Do not print to stdout or stderr."
+    },
+    "--session": {
+      "about": "Create, or reuse and update a session. Within a session, custom headers,",
+      "args": [
+        {
+          "name": "SESSION_NAME_OR_PATH"
+        }
+      ]
+    },
+    "--session-read-only": {
+      "about": "Create or read a session without updating it form the request/response exchange",
+      "args": [
+        {
+          "name": "SESSION_NAME_OR_PATH"
+        }
+      ]
+    },
+    "--auth, -a": {
+      "about": "If only the username is provided (-a username), HTTPie will prompt for the password",
+      "args": [
+        {
+          "name": "USER[:PASS]",
+          "values": []
+        }
+      ]
+    },
+    "--auth-type, -A": {
+      "about": "The authentication mechanism to be used. Defaults to \"basic\"",
+      "args": [
+        {
+          "choices": [
+            {
+              "name": "basic",
+              "about": "Basic HTTP auth"
+            },
+            {
+              "name": "digest",
+              "about": "Digest HTTP auth"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--ignore-netrc": {
+      "about": "Ignore credentials from .netrc"
+    },
+    "--offline": {
+      "about": "Build the request and print it but don’t actually send it"
+    },
+    "--proxy": {
+      "about": "String mapping protocol to the URL of the proxy",
+      "args": [
+        {
+          "name": "PROTOCOL:PROXY_URL",
+          "values": []
+        }
+      ]
+    },
+    "--follow, -F": {
+      "about": "Follow 30x Location redirects"
+    },
+    "--max-redirects": {
+      "about": "By default, requests have a limit of 30 redirects (works with --follow)",
+      "args": [
+        {
+          "name": "MAX_REDIRECTS",
+          "values": []
+        }
+      ]
+    },
+    "--max-headers": {
+      "about": "The maximum number of response headers to be read before giving up (default 0, i.e., no limit)",
+      "args": [
+        {
+          "name": "MAX_HEADERS",
+          "values": []
+        }
+      ]
+    },
+    "--timeout": {
+      "about": "The connection timeout of the request in seconds.",
+      "args": [
+        {
+          "name": "SECONDS",
+          "values": []
+        }
+      ]
+    },
+    "--check-status": {
+      "about": "By default, HTTPie exits with 0 when no network or other fatal errors"
+    },
+    "--path-as-is": {
+      "about": "Bypass dot segment (/../ or /./) URL squashing"
+    },
+    "--chunked": {
+      "about": "Enable streaming via chunked transfer encoding"
+    },
+    "--verify": {
+      "about": "Set to \"no\" (or \"false\") to skip checking the host's SSL certificate.",
+      "args": [
+        {
+          "name": "VERIFY",
+          "choices": [
+            "no",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "--ssl": {
+      "about": "The desired protocol version to use. This will default to",
+      "args": [
+        {
+          "choices": [
+            "ssl2.3",
+            "tls1",
+            "tls1.1",
+            "tls1.2"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--ciphers": {
+      "about": "A string in the OpenSSL cipher list format",
+      "args": [
+        {
+          "values": []
+        }
+      ]
+    },
+    "--cert": {
+      "about": "You can specify a local cert to use as client side SSL certificate.",
+      "args": [
+        {}
+      ]
+    },
+    "--cert-key": {
+      "about": "The private key to use with SSL. Only needed if --cert is given and the certificate file does not contain the private key",
+      "args": [
+        {}
+      ]
+    },
+    "--ignore-stdin, -I": {
+      "about": "Do not attempt to read stdin"
+    },
+    "--help": {
+      "about": "Show the help message and exit"
+    },
+    "--version": {
+      "about": "Show version and exit"
+    },
+    "--traceback": {
+      "about": "Prints the exception traceback should one occur"
+    },
+    "--default-scheme": {
+      "about": "The default scheme to use if not specified in the URL",
+      "args": [
+        {
+          "name": "DEFAULT_SCHEME",
+          "values": []
+        }
+      ]
+    },
+    "--debug": {
+      "about": "Prints the exception traceback should one occur, as well as other"
+    }
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "name": "dcli",
+  "about": "Dashlane CLI",
+  "commands": {
+    "sync, s": {
+      "about": "Manually synchronize the local vault with Dashlane"
+    },
+    "read": {
+      "about": "Retrieve a secret from the local vault via its path",
+      "args": [
+        {
+          "name": "path",
+          "about": "Path to the secret (dl://<title>/<field> or dl://<id>/<field>)",
+          "values": []
+        }
+      ]
+    },
+    "exec": {
+      "about": "Execute a command with secrets injected into the environment variables (-- <command>)",
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "inject": {
+      "about": "Inject secrets into a templated string or file (uses stdin and stdout by default)",
+      "options": {
+        "-i, --in": {
+          "about": "Input file of a template to inject the credential into",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "-o, --out": {
+          "about": "Output file to write the injected template to",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        }
+      }
+    },
+    "password, p": {
+      "about": "Retrieve a password from the local vault and copy it to the clipboard",
+      "args": [
+        {
+          "name": "filters",
+          "about": "Filter credentials based on any parameter using <param>=<value>; if <param> is not specified in the filter, will default to url and title",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-o, --output": {
+          "about": "How to print the passwords. The JSON option outputs all the matching credentials",
+          "args": [
+            {
+              "name": "type",
+              "choices": [
+                "clipboard",
+                "password",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "otp, o": {
+      "about": "Retrieve an OTP code from local vault and copy it to the clipboard",
+      "args": [
+        {
+          "name": "filters",
+          "about": "Filter credentials based on any parameter using <param>=<value>; if <param> is not specified in the filter, will default to url and title",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--print": {
+          "about": "Prints just the OTP code, instead of copying it to the clipboard"
+        }
+      }
+    },
+    "note, n": {
+      "about": "Retrieve a secure note from the local vault and open it",
+      "args": [
+        {
+          "name": "filters",
+          "about": "Filter notes based on any parameter using <param>=<value>; if <param> is not specified in the filter, will default to title only",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-o, --output": {
+          "about": "How to print the notes. The JSON option outputs all the matching notes",
+          "args": [
+            {
+              "name": "type",
+              "choices": [
+                "text",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "accounts, a": {
+      "about": "Manage your accounts connected to the CLI",
+      "commands": {
+        "whoami": {
+          "about": "Prints the login email of the account currently in use"
+        },
+        "help": {
+          "about": "Display help for command",
+          "args": [
+            {
+              "name": "command",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "devices, d": {
+      "about": "Operations on devices",
+      "commands": {
+        "list": {
+          "about": "Lists all registered devices that can access your account",
+          "options": {
+            "--json": {
+              "about": "Output in JSON format"
+            }
+          }
+        },
+        "remove": {
+          "about": "De-registers a list of devices. De-registering the CLI will implies doing a \"dcli logout\"",
+          "args": [
+            {
+              "name": "device ids",
+              "about": "Ids of the devices to remove",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--all": {
+              "about": "Remove all devices including this one (dangerous)"
+            },
+            "--others": {
+              "about": "Remove all other devices"
+            }
+          }
+        },
+        "register": {
+          "about": "Registers a new device to be used in non-interactive mode",
+          "args": [
+            {
+              "name": "device name",
+              "about": "Name of the device to register",
+              "values": []
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output in JSON format"
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command",
+          "args": [
+            {
+              "name": "command",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "team, t": {
+      "about": "Team related commands",
+      "commands": {
+        "credentials, c": {
+          "about": "Team credentials operations",
+          "commands": {
+            "generate": {
+              "about": "Generate new team credentials",
+              "options": {
+                "--json": {
+                  "about": "Output in JSON format"
+                }
+              }
+            },
+            "list": {
+              "about": "List all team credentials",
+              "options": {
+                "--json": {
+                  "about": "Output in JSON format"
+                }
+              }
+            },
+            "revoke": {
+              "about": "Revoke credentials by access key",
+              "args": [
+                {
+                  "name": "accessKey",
+                  "about": "Access key of the credentials to revoke"
+                }
+              ]
+            },
+            "help": {
+              "about": "Display help for command",
+              "args": [
+                {
+                  "name": "command",
+                  "optional": true,
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "members, m": {
+          "about": "List team members",
+          "args": [
+            {
+              "name": "page",
+              "about": "Page number",
+              "optional": true,
+              "values": []
+            },
+            {
+              "name": "limit",
+              "about": "Limit of members per page",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--csv": {
+              "about": "Output in CSV format"
+            },
+            "--human-readable": {
+              "about": "Output dates in human readable format"
+            }
+          }
+        },
+        "logs, l": {
+          "about": "List audit logs",
+          "options": {
+            "--start": {
+              "about": "Start timestamp in ms",
+              "args": [
+                {
+                  "name": "start",
+                  "values": []
+                }
+              ]
+            },
+            "--end": {
+              "about": "End timestamp in ms (use \"now\" to get the current timestamp)",
+              "args": [
+                {
+                  "name": "end",
+                  "values": []
+                }
+              ]
+            },
+            "--type": {
+              "about": "Log type",
+              "args": [
+                {
+                  "name": "type",
+                  "values": []
+                }
+              ]
+            },
+            "--category": {
+              "about": "Log category",
+              "args": [
+                {
+                  "name": "category",
+                  "values": []
+                }
+              ]
+            },
+            "--csv": {
+              "about": "Output in CSV format"
+            },
+            "--human-readable": {
+              "about": "Output dates in human readable format"
+            }
+          }
+        },
+        "report, r": {
+          "about": "Get team report",
+          "args": [
+            {
+              "name": "days",
+              "about": "Number of days in history",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "help": {
+          "about": "Display help for command",
+          "args": [
+            {
+              "name": "command",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "configure, c": {
+      "about": "Configure the CLI",
+      "commands": {
+        "disable-auto-sync": {
+          "about": "Disable automatic synchronization which is done once per hour (default: false)",
+          "args": [
+            {
+              "name": "boolean",
+              "choices": [
+                "true",
+                "false"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "save-master-password": {
+          "about": "Should the encrypted master password be saved and the OS keychain be used (default: true)",
+          "args": [
+            {
+              "name": "boolean",
+              "choices": [
+                "true",
+                "false"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "help": {
+          "about": "Display help for command",
+          "args": [
+            {
+              "name": "command",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "backup": {
+      "about": "Backup your local vault (will use the current directory by default)",
+      "options": {
+        "--directory": {
+          "about": "Output directory of the backup (\".\" by default)",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--filename": {
+          "about": "Filename of the backup (\"dashlane-backup-<unix_timestamp>.db by default\")",
+          "args": [
+            {
+              "name": "filename",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "logout": {
+      "about": "Logout and clean your local database and OS keychain"
+    },
+    "help": {
+      "about": "Display help for command",
+      "args": [
+        {
+          "name": "command",
+          "optional": true,
+          "values": []
+        }
+      ]
+    }
+  },
+  "options": {
+    "-h, --help": {
+      "about": "Display help for command",
+      "inherited": true
+    },
+    "-V, --version": {
+      "about": "Output the version number"
+    },
+    "--debug": {
+      "about": "Print debug messages",
+      "inherited": true
+    }
+  }
+}

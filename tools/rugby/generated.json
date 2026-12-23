@@ -1,0 +1,881 @@
+{
+  "name": "rugby",
+  "about": "Cache Cocoa 🌱 pods for faster rebuild and indexing Xcode project. https://github.com/swiftyfinch/Rugby",
+  "args": [
+    {
+      "name": "name",
+      "about": "Name of plan to run",
+      "optional": true,
+      "values": []
+    }
+  ],
+  "commands": {
+    "cache": {
+      "about": "Run the build and use commands",
+      "options": {
+        "--ignore-cache": {
+          "about": "Ignore shared cache"
+        },
+        "--delete-sources": {
+          "about": "Delete target groups from project"
+        },
+        "--rollback, -r": {
+          "about": "Restore projects state before the last Rugby usage"
+        },
+        "--sdk, -s": {
+          "about": "Build SDK: sim or ios",
+          "args": [
+            {
+              "name": "sdk",
+              "values": []
+            }
+          ]
+        },
+        "--arch, -a": {
+          "about": "Build architecture: auto, x86_64 or arm64",
+          "args": [
+            {
+              "name": "arch",
+              "values": []
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Build configuration",
+          "args": [
+            {
+              "name": "config",
+              "values": []
+            }
+          ]
+        },
+        "--strip": {
+          "about": "Build without debug symbols"
+        },
+        "--targets, -t": {
+          "about": "Targets for building. Empty means all targets",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--targets-as-regex, -g": {
+          "about": "Targets for building as a RegEx pattern",
+          "args": [
+            {
+              "name": "targets-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except, -e": {
+          "about": "Exclude targets from building",
+          "args": [
+            {
+              "name": "except",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except-as-regex, -x": {
+          "about": "Exclude targets from building as a RegEx pattern",
+          "args": [
+            {
+              "name": "except-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--warmup": {
+          "about": "Warmup cache with this endpoint",
+          "args": [
+            {
+              "name": "warmup",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "shortcuts": {
+      "about": "Set of base commands combinations",
+      "commands": {
+        "umbrella": {
+          "about": "Run the plan command if plans file exists or run the cache command",
+          "args": [
+            {
+              "name": "arguments",
+              "about": "Any arguments of plan or cache commands",
+              "optional": true,
+              "many": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Show help information"
+            }
+          }
+        },
+        "cache": {
+          "about": "Run the build and use commands",
+          "options": {
+            "--ignore-cache": {
+              "about": "Ignore shared cache"
+            },
+            "--delete-sources": {
+              "about": "Delete target groups from project"
+            },
+            "--rollback, -r": {
+              "about": "Restore projects state before the last Rugby usage"
+            },
+            "--sdk, -s": {
+              "about": "Build SDK: sim or ios",
+              "args": [
+                {
+                  "name": "sdk",
+                  "values": []
+                }
+              ]
+            },
+            "--arch, -a": {
+              "about": "Build architecture: auto, x86_64 or arm64",
+              "args": [
+                {
+                  "name": "arch",
+                  "values": []
+                }
+              ]
+            },
+            "--config, -c": {
+              "about": "Build configuration",
+              "args": [
+                {
+                  "name": "config",
+                  "values": []
+                }
+              ]
+            },
+            "--strip": {
+              "about": "Build without debug symbols"
+            },
+            "--targets, -t": {
+              "about": "Targets for building. Empty means all targets",
+              "args": [
+                {
+                  "name": "targets",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--targets-as-regex, -g": {
+              "about": "Targets for building as a RegEx pattern",
+              "args": [
+                {
+                  "name": "targets-as-regex",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--except, -e": {
+              "about": "Exclude targets from building",
+              "args": [
+                {
+                  "name": "except",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--except-as-regex, -x": {
+              "about": "Exclude targets from building as a RegEx pattern",
+              "args": [
+                {
+                  "name": "except-as-regex",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--output, -o": {
+              "about": "Output mode: fold, multiline, quiet",
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ]
+            },
+            "--verbose, -v": {
+              "about": "Log level",
+              "repeat": true
+            },
+            "--warmup": {
+              "about": "Warmup cache with this endpoint",
+              "args": [
+                {
+                  "name": "warmup",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Show help information"
+            }
+          }
+        }
+      },
+      "options": {
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "build": {
+      "about": "Build targets from Pods project",
+      "options": {
+        "--ignore-cache": {
+          "about": "Ignore shared cache"
+        },
+        "--sdk, -s": {
+          "about": "Build SDK: sim or ios",
+          "args": [
+            {
+              "name": "sdk",
+              "values": []
+            }
+          ]
+        },
+        "--arch, -a": {
+          "about": "Build architecture: auto, x86_64 or arm64",
+          "args": [
+            {
+              "name": "arch",
+              "values": []
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Build configuration",
+          "args": [
+            {
+              "name": "config",
+              "values": []
+            }
+          ]
+        },
+        "--strip": {
+          "about": "Build without debug symbols"
+        },
+        "--targets, -t": {
+          "about": "Targets for building. Empty means all targets",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--targets-as-regex, -g": {
+          "about": "Targets for building as a RegEx pattern",
+          "args": [
+            {
+              "name": "targets-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except, -e": {
+          "about": "Exclude targets from building",
+          "args": [
+            {
+              "name": "except",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except-as-regex, -x": {
+          "about": "Exclude targets from building as a RegEx pattern",
+          "args": [
+            {
+              "name": "except-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "use": {
+      "about": "Use already built binaries instead of sources",
+      "options": {
+        "--delete-sources": {
+          "about": "Delete target groups from project"
+        },
+        "--targets, -t": {
+          "about": "Targets for building. Empty means all targets",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--targets-as-regex, -g": {
+          "about": "Targets for building as a RegEx pattern",
+          "args": [
+            {
+              "name": "targets-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except, -e": {
+          "about": "Exclude targets from building",
+          "args": [
+            {
+              "name": "except",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except-as-regex, -x": {
+          "about": "Exclude targets from building as a RegEx pattern",
+          "args": [
+            {
+              "name": "except-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--strip": {
+          "about": "Build without debug symbols"
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "delete": {
+      "about": "Delete targets from the project",
+      "options": {
+        "--path, -p": {
+          "about": "Project location",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ]
+        },
+        "--safe": {
+          "about": "Keep dependencies of excepted targets"
+        },
+        "--delete-sources": {
+          "about": "Delete target groups from project"
+        },
+        "--targets, -t": {
+          "about": "Targets for building. Empty means all targets",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--targets-as-regex, -g": {
+          "about": "Targets for building as a RegEx pattern",
+          "args": [
+            {
+              "name": "targets-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except, -e": {
+          "about": "Exclude targets from building",
+          "args": [
+            {
+              "name": "except",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except-as-regex, -x": {
+          "about": "Exclude targets from building as a RegEx pattern",
+          "args": [
+            {
+              "name": "except-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "warmup": {
+      "about": "Download remote binaries for targets from Pods project",
+      "args": [
+        {
+          "name": "endpoint",
+          "about": "Endpoint for your binaries storage (s3.eu-west-2.amazonaws.com)",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--analyse": {
+          "about": "Run only in analyse mode without downloading. The endpoint is optional"
+        },
+        "--sdk, -s": {
+          "about": "Build SDK: sim or ios",
+          "args": [
+            {
+              "name": "sdk",
+              "values": []
+            }
+          ]
+        },
+        "--arch, -a": {
+          "about": "Build architecture: auto, x86_64 or arm64",
+          "args": [
+            {
+              "name": "arch",
+              "values": []
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Build configuration",
+          "args": [
+            {
+              "name": "config",
+              "values": []
+            }
+          ]
+        },
+        "--strip": {
+          "about": "Build without debug symbols"
+        },
+        "--targets, -t": {
+          "about": "Targets for building. Empty means all targets",
+          "args": [
+            {
+              "name": "targets",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--targets-as-regex, -g": {
+          "about": "Targets for building as a RegEx pattern",
+          "args": [
+            {
+              "name": "targets-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except, -e": {
+          "about": "Exclude targets from building",
+          "args": [
+            {
+              "name": "except",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--except-as-regex, -x": {
+          "about": "Exclude targets from building as a RegEx pattern",
+          "args": [
+            {
+              "name": "except-as-regex",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--timeout": {
+          "about": "Timeout for requests in seconds",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--max-connections": {
+          "about": "The maximum number of simultaneous connections",
+          "args": [
+            {
+              "name": "max-connections",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "rollback": {
+      "about": "Restore projects state before the last Rugby usage",
+      "options": {
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "plan": {
+      "about": "Run sequence of Rugby commands",
+      "args": [
+        {
+          "name": "name",
+          "about": "Name of plan to run",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--path, -p": {
+          "about": "Path to plans yaml",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ]
+        },
+        "--rollback, -r": {
+          "about": "Restore projects state before the last Rugby usage"
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "clear": {
+      "about": "Clear modules cache",
+      "commands": {
+        "build": {
+          "about": "Delete .rugby/build folder",
+          "options": {
+            "--output, -o": {
+              "about": "Output mode: fold, multiline, quiet",
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ]
+            },
+            "--verbose, -v": {
+              "about": "Log level",
+              "repeat": true
+            },
+            "--help, -h": {
+              "about": "Show help information"
+            }
+          }
+        },
+        "shared": {
+          "about": "Delete .rugby/bin folder",
+          "options": {
+            "--output, -o": {
+              "about": "Output mode: fold, multiline, quiet",
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ]
+            },
+            "--verbose, -v": {
+              "about": "Log level",
+              "repeat": true
+            },
+            "--help, -h": {
+              "about": "Show help information"
+            }
+          }
+        }
+      },
+      "options": {
+        "--modules, -m": {
+          "about": "List of modules for deletion",
+          "args": [
+            {
+              "name": "modules",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "update": {
+      "about": "Update Rugby version",
+      "commands": {
+        "list": {
+          "about": "List of available versions",
+          "options": {
+            "--count": {
+              "about": "Maximum versions count",
+              "args": [
+                {
+                  "name": "count",
+                  "values": []
+                }
+              ]
+            },
+            "--output, -o": {
+              "about": "Output mode: fold, multiline, quiet",
+              "args": [
+                {
+                  "name": "output",
+                  "values": []
+                }
+              ]
+            },
+            "--verbose, -v": {
+              "about": "Log level",
+              "repeat": true
+            },
+            "--help, -h": {
+              "about": "Show help information"
+            }
+          }
+        }
+      },
+      "options": {
+        "--version": {
+          "about": "Version, like 2.0.0",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ]
+        },
+        "--arch, -a": {
+          "about": "Binary architecture: x86_64 or arm64",
+          "args": [
+            {
+              "name": "arch",
+              "values": []
+            }
+          ]
+        },
+        "--beta": {
+          "about": "Allow install the latest pre-release version"
+        },
+        "--force, -f": {
+          "about": "Force an install even if Rugby is already installed"
+        },
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "doctor": {
+      "about": "Heal your wounds after using Rugby (or not)",
+      "options": {
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "shell": {
+      "about": "Run shell command from Rugby",
+      "args": [
+        {
+          "name": "command",
+          "about": "Shell script command",
+          "values": []
+        }
+      ],
+      "options": {
+        "--output, -o": {
+          "about": "Output mode: fold, multiline, quiet",
+          "args": [
+            {
+              "name": "output",
+              "values": []
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Log level",
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    },
+    "env": {
+      "about": "Print Rugby environment",
+      "options": {
+        "--help, -h": {
+          "about": "Show help information"
+        }
+      }
+    }
+  },
+  "options": {
+    "--version": {
+      "about": "Show the version"
+    },
+    "--help, -h": {
+      "about": "Show help information"
+    }
+  }
+}

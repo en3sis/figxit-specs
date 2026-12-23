@@ -1,0 +1,519 @@
+{
+  "name": "checkov",
+  "about": "Checkov scans cloud infrastructure configurations to find misconfigurations before they're deployed",
+  "options": {
+    "--help, -h": {
+      "about": "Show help for checkov"
+    },
+    "--version, -v": {
+      "about": "Show the version of checkov"
+    },
+    "--quiet": {
+      "about": "CLI output, display only failed checks"
+    },
+    "--compact": {
+      "about": "CLI output, do not display code blocks"
+    },
+    "--list, -l": {
+      "about": "List checks"
+    },
+    "--no-guide": {
+      "about": "Do not fetch Bridgecrew platform IDs and guidelines for the checkov output report. Note: this prevents Bridgecrew platform check IDs from being used anywhere in the CLI"
+    },
+    "--output-bc-ids": {
+      "about": "Print Bridgecrew platform IDs (BC...) instead of Checkov IDs (CKV...), if the check exists in the platform"
+    },
+    "--directory, -d": {
+      "about": "IaC root directory (can not be used together with --file)",
+      "args": [
+        {
+          "name": "Directory"
+        }
+      ]
+    },
+    "--output, -o": {
+      "about": "Report output format. Add multiple outputs by using the flag multiple times (-o sarif -o cli)",
+      "args": [
+        {
+          "name": "FORMAT",
+          "choices": [
+            "cli",
+            "cyclonedx",
+            "json",
+            "junitxml",
+            "github_failed_only",
+            "sarif"
+          ],
+          "values": []
+        }
+      ],
+      "repeat": true
+    },
+    "--framework": {
+      "about": "IaC frameworks to include checks for",
+      "args": [
+        {
+          "name": "FRAMEWORKS",
+          "many": true,
+          "choices": [
+            "arm",
+            "cloudformation",
+            "dockerfile",
+            "github_configuration",
+            "gitlab_configuration",
+            "helm",
+            "json",
+            "kubernetes",
+            "kustomize",
+            "sca_package",
+            "secrets",
+            "serverless",
+            "terraform",
+            "terraform_plan",
+            "all"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--skip-framework": {
+      "about": "IaC frameworks to exclude checks for",
+      "args": [
+        {
+          "name": "FRAMEWORKS",
+          "many": true,
+          "choices": [
+            "arm",
+            "cloudformation",
+            "dockerfile",
+            "github_configuration",
+            "gitlab_configuration",
+            "helm",
+            "json",
+            "kubernetes",
+            "kustomize",
+            "sca_package",
+            "secrets",
+            "serverless",
+            "terraform",
+            "terraform_plan",
+            "all"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--add-check": {
+      "about": "Generate a new check via CLI prompt"
+    },
+    "--file, -f": {
+      "about": "IaC file(can not be used together with --directory)",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ]
+    },
+    "--skip-path": {
+      "about": "Path (file or directory) to skip, using regular expression logic, relative to current working directory. Word boundaries are not implicit; i.e., specifying 'dir1' will skip any directory or subdirectory named 'dir1'. Ignored with -f. Can be specified multiple times",
+      "args": [
+        {
+          "name": "SKIP_PATH"
+        }
+      ],
+      "repeat": true
+    },
+    "--check, -c": {
+      "about": "Filter scan to run only on a specific check identifier (allowlist). You can specify multiple checks separated by comma delimiter. You may also use the environment variable: CKV_CHECK",
+      "args": [
+        {
+          "name": "CHECKS",
+          "values": []
+        }
+      ]
+    },
+    "--skip-check": {
+      "about": "Filter scan to run all check except a specific check identifier (denylist). You can specify multiple checks separated by comma delimiter. You may also use the environment variable: CKV_SKIP_CHECK",
+      "args": [
+        {
+          "name": "CHECKS",
+          "values": []
+        }
+      ]
+    },
+    "--run-all-external-checks": {
+      "about": "Run all external checks (loaded via --external-checks options) even if the checks are not present in the --check list. This allows you to always ensure that new checks present in the external source are used. If an external check is included in --skip-check, it will still be skipped"
+    },
+    "--external-checks-dir": {
+      "about": "Directory for custom checks to be loaded. Can be repeated",
+      "args": [
+        {
+          "name": "EXTERNAL_CHECKS_DIR",
+          "values": []
+        }
+      ],
+      "repeat": true
+    },
+    "--bc-api-key": {
+      "about": "Bridgecrew API key. You may also use the environment variable: BC_API_KEY",
+      "args": [
+        {
+          "name": "BC_API_KEY",
+          "values": []
+        }
+      ]
+    },
+    "--docker-image": {
+      "about": "Scan docker images by name or ID. Only works with --bc-api-key flag",
+      "args": [
+        {
+          "name": "DOCKER_IMAGE",
+          "values": []
+        }
+      ]
+    },
+    "--dockerfile-path": {
+      "about": "Path to the Dockerfile of the scanned docker image",
+      "args": [
+        {
+          "name": "DOCKERFILE_PATH",
+          "values": []
+        }
+      ]
+    },
+    "--repo-id": {
+      "about": "Identity string of the repository, with form <repo_owner>/<repo_name>",
+      "args": [
+        {
+          "name": "REPO_ID",
+          "values": []
+        }
+      ]
+    },
+    "--branch, -b": {
+      "about": "Selected branch of the persisted repository. Only has effect when using the --bc-api-key flag",
+      "args": [
+        {
+          "name": "BRANCH"
+        }
+      ]
+    },
+    "--skip-fixes": {
+      "about": "Do not download fixed resource templates from Bridgecrew. Only has an effect when using the --bc-api-key flag"
+    },
+    "--skip-suppressions": {
+      "about": "Do not download preconfigured suppressions from the Bridgecrew platform. Code comment suppressions will still be honored. Only has an effect when using the --bc-api-key flag"
+    },
+    "--skip-policy-download": {
+      "about": "Do not download custom policies configured in the Bridgecrew platform. Only has an effect when using the --bc-api-key flag"
+    },
+    "--download-external-modules": {
+      "about": "Download external terraform modules from public git repositories and terraform registry. You may also use the environment variable: DOWNLOAD_EXTERNAL_MODULES]",
+      "args": [
+        {
+          "name": "DOWNLOAD_EXTERNAL_MODULES",
+          "values": []
+        }
+      ]
+    },
+    "--var-file": {
+      "about": "Variable files to load in addition to the default files (see https://www.terraform.io/docs/language/values/variables.html#variable-definitions-tfvars-files). Currently only supported for source Terraform (.tf file), and Helm chart scans. Requires using --directory, NOT --file",
+      "args": [
+        {
+          "name": "VAR_FILE",
+          "values": []
+        }
+      ]
+    },
+    "--external-modules-download-path": {
+      "about": "Set the path for the download external terraform modules. You may also use the environment variable: EXTERNAL_MODULES_DIR",
+      "args": [
+        {
+          "name": "EXTERNAL_MODULES_DIR",
+          "values": []
+        }
+      ]
+    },
+    "--evaluate-variables": {
+      "about": "Evaluate the values of variables and locals",
+      "args": [
+        {
+          "name": "EVALUATE_VARIABLES",
+          "values": []
+        }
+      ]
+    },
+    "--ca-certificate, -ca": {
+      "about": "Custom CA (bundle) fila. You may also use the environment variablee: CA_CERTIFICATE",
+      "args": [
+        {
+          "name": "CA_CERTIFICATE",
+          "values": []
+        }
+      ]
+    },
+    "--repo-root-for-plan-enrichment": {
+      "about": "Directory containing the hcl code used to generate a given plan file. Use with -f FILE",
+      "args": [
+        {
+          "name": "REPO_ROOT_FOR_PLAN_ENRICHMENT",
+          "values": []
+        }
+      ]
+    },
+    "--config-file": {
+      "about": "Path to the Checkov configuration YAML file",
+      "args": [
+        {
+          "name": "CONFIG_FILE"
+        }
+      ]
+    },
+    "--create-config": {
+      "about": "Takes the current command line args and writes them out to a config file at the given path",
+      "args": [
+        {
+          "name": "CONFIG_FILE",
+          "values": []
+        }
+      ]
+    },
+    "--show-config": {
+      "about": "Prints all arguments and config settings and where they came from (eg. commandline, config file, environment variable or default)"
+    },
+    "--create-baseline": {
+      "about": "Save all current results to a '.checkov.baseline' file so future runs will only flag new findings. Works only with `--directory` flag"
+    },
+    "--baseline": {
+      "about": "Use a '.checkov.baseline' file to compare current results with a known baseline. Report will include only failed checks that are newwith respect to the provided baseline. See --create-baseline",
+      "args": [
+        {
+          "name": "BASELINE",
+          "values": []
+        }
+      ]
+    },
+    "--soft-fail, -s": {
+      "about": "Runs checks but suppresses the error code"
+    },
+    "--soft-fail-on": {
+      "about": "Exits with a 0 exit code for specified checks. You can specify multiple checks separated by comma delimiter",
+      "args": [
+        {
+          "name": "CHECKS",
+          "values": []
+        }
+      ]
+    },
+    "--hard-fail-on": {
+      "about": "Exits with a non-zero exit code for specified checks. You can specify multiple checks separated by comma delimiter",
+      "args": [
+        {
+          "name": "CHECKS",
+          "values": []
+        }
+      ]
+    },
+    "--min-cve-severity": {
+      "about": "Set minimum severity to return a non-zero exit code",
+      "args": [
+        {
+          "name": "MIN_SEVERITY",
+          "choices": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "none"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--skip-cve-package": {
+      "about": "Ignore specific open source package when SCA scanning for CVEs in package dependencies. Can be used multiple times to skip multiple packages",
+      "args": [
+        {
+          "name": "SKIP_CVE_PACKAGE",
+          "values": []
+        }
+      ],
+      "repeat": true
+    },
+    "--use-enforcement-rules": {
+      "about": "Use the Enforcement rules configured in the platform for hard / soft fail logic",
+      "args": [
+        {
+          "name": "USE_ENFORCEMENT_RULES",
+          "values": []
+        }
+      ]
+    },
+    "--support": {
+      "about": "Enable debug logs and upload the logs to the server",
+      "args": [
+        {
+          "name": "SUPPORT",
+          "values": []
+        }
+      ]
+    },
+    "--summary-position": {
+      "about": "Chose whether the summary will be appended on top or on bottom",
+      "args": [
+        {
+          "name": "SUMMARY_POSITION",
+          "choices": [
+            "top",
+            "bottom"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--skip-resources-without-violations": {
+      "about": "Exclude extra resources (resources without violations)",
+      "args": [
+        {
+          "name": "SKIP_RESOURCES_WITHOUT_VIOLATIONS",
+          "values": []
+        }
+      ]
+    },
+    "--skip-download": {
+      "about": "Do not download any data from Prisma Cloud",
+      "args": [
+        {
+          "name": "SKIP_DOWNLOAD",
+          "values": []
+        }
+      ]
+    },
+    "--secrets-history-timeout": {
+      "about": "Maximum time to run the history scan",
+      "args": [
+        {
+          "name": "SECRETS_HISTORY_TIMEOUT",
+          "values": []
+        }
+      ]
+    },
+    "--scan-secrets-history": {
+      "about": "Will scan the history of commits for secrets",
+      "args": [
+        {
+          "name": "SCAN_SECRETS_HISTORY",
+          "values": []
+        }
+      ]
+    },
+    "--prisma-api-url": {
+      "about": "The Prisma Cloud API URL",
+      "args": [
+        {
+          "name": "PRISMA_API_URL",
+          "values": []
+        }
+      ]
+    },
+    "--policy-metadata-filter": {
+      "about": "Comma separated key:value string to filter policies based on Prisma Cloud policy metadata",
+      "args": [
+        {
+          "name": "POLICY_METADATA_FILTER",
+          "values": []
+        }
+      ]
+    },
+    "--output-file-path": {
+      "about": "Name of the output folder to save the chosen output formats",
+      "args": [
+        {
+          "name": "OUTPUT_FILE_PATH",
+          "values": []
+        }
+      ]
+    },
+    "--output-baseline-as-skipped": {
+      "about": "Output checks that are skipped due to baseline file presence",
+      "args": [
+        {
+          "name": "OUTPUT_BASELINE_AS_SKIPPED",
+          "values": []
+        }
+      ]
+    },
+    "--openai-api-key": {
+      "about": "Add an OpenAI API key to enhance finding guidelines. This will send Code to OpenAI",
+      "args": [
+        {
+          "name": "OPENAI_API_KEY",
+          "values": []
+        }
+      ]
+    },
+    "--no-fail-on-crash": {
+      "about": "Return exit code 0 instead of 2",
+      "args": [
+        {
+          "name": "NO_FAIL_ON_CRASH",
+          "values": []
+        }
+      ]
+    },
+    "--mask": {
+      "about": "Each entry in the list will be used for masking the desired attribute",
+      "args": [
+        {
+          "name": "MASK",
+          "values": []
+        }
+      ]
+    },
+    "--include-all-checkov-policies": {
+      "about": "When running with an API key, Checkov will omit any policies that do not exist in the Bridgecrew or Prisma Cloud platform",
+      "args": [
+        {
+          "name": "INCLUDE_ALL_CHECKOV_POLICIES",
+          "values": []
+        }
+      ]
+    },
+    "--external-checks-git": {
+      "about": "GitHub URL of external checks to be added",
+      "args": [
+        {
+          "name": "EXTERNAL_CHECKS_GIT",
+          "values": []
+        }
+      ]
+    },
+    "--enable-secret-scan-all-files": {
+      "about": "Enable secret scan for all files",
+      "args": [
+        {
+          "name": "ENABLE_SECRET_SCAN_ALL_FILES",
+          "values": []
+        }
+      ]
+    },
+    "--deep-analysis": {
+      "about": "Enable combine TF graph and TF Plan graph",
+      "args": [
+        {
+          "name": "DEEP_ANALYSIS",
+          "values": []
+        }
+      ]
+    },
+    "--block-list-secret-scan": {
+      "about": "List of files to filter out from the secret scanner",
+      "args": [
+        {
+          "name": "BLOCK_LIST_SECRET_SCAN",
+          "values": []
+        }
+      ]
+    }
+  }
+}

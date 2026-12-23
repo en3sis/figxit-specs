@@ -1,0 +1,402 @@
+{
+  "name": "rancher",
+  "about": "The Rancher CLI (Command Line Interface) is a unified tool that you can use to interact with Rancher",
+  "commands": {
+    "apps, app": {
+      "about": "Operations with apps. Uses helm. Flags are prepended with 'helm' can also be accurately described by helm documentation",
+      "commands": {
+        "ls": {
+          "about": "List all apps in the current Rancher server"
+        },
+        "delete": {
+          "about": "Delete an app",
+          "args": [
+            {
+              "name": "APP_NAME/APP_ID",
+              "about": "The name of the app to delete",
+              "values": []
+            }
+          ]
+        },
+        "install": {
+          "about": "Install an app template",
+          "args": [
+            {
+              "name": "TEMPLATE_NAME/TEMPLATE_PATH",
+              "about": "Install an app template in the current Rancher server",
+              "values": []
+            },
+            {
+              "name": "APP_NAME",
+              "about": "The name of the app to install",
+              "values": []
+            }
+          ],
+          "options": {
+            "--answers, -a": {
+              "about": "Path to an answers file, the format of the file is a map with key:value. This supports JSON and YAML",
+              "args": [
+                {
+                  "name": "answers-file-path"
+                }
+              ]
+            },
+            "--values, -v": {
+              "about": "Path to a helm values file",
+              "args": [
+                {
+                  "name": "values-file-path"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Namespace to install the app into",
+              "args": [
+                {
+                  "name": "namespace",
+                  "values": []
+                }
+              ]
+            },
+            "--set": {
+              "about": "Set answers for the template, can be used multiple times. Example: --set foo=bar",
+              "args": [
+                {
+                  "name": "key=value",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--set-string": {
+              "about": "Set string answers for the template (Skips Helm's type conversion), can be used multiple times. Example: --set-string foo=bar",
+              "args": [
+                {
+                  "name": "key=value",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--version": {
+              "about": "Version of the template to use",
+              "args": [
+                {
+                  "name": "version",
+                  "values": []
+                }
+              ]
+            },
+            "--no-prompt": {
+              "about": "Suppress asking questions and use the default values when required answers are not provided"
+            },
+            "--helm-timeout": {
+              "about": "Amount of time for helm to wait for k8s commands (default is 300 secs). Example: --helm-timeout 600 (default: 300)",
+              "args": [
+                {
+                  "name": "seconds",
+                  "values": []
+                }
+              ]
+            },
+            "--helm-wait": {
+              "about": "Helm will wait for as long as timeout value, for installed resources to be ready (pods, PVCs, deployments, etc.). Example: --helm-wait"
+            }
+          }
+        },
+        "rollback": {
+          "about": "Rollback an app to a previous version",
+          "args": [
+            {
+              "name": "APP_NAME/APP_ID",
+              "about": "The name/id of the app to rollback",
+              "values": []
+            },
+            {
+              "name": "REVISION_ID/REVISION_NAME",
+              "about": "The name/id of the revision to rollback",
+              "values": []
+            }
+          ]
+        },
+        "upgrade": {
+          "about": "Upgrade an existing app to a newer version"
+        },
+        "list-templates, lt": {
+          "about": "List templates available for installation"
+        },
+        "show-tempate, st": {
+          "about": "Show versions available to install for an app template"
+        },
+        "show-app, sa": {
+          "about": "Show an app's available versions and revisions"
+        },
+        "show-notes": {
+          "about": "Show contents of apps notes.txt"
+        }
+      },
+      "options": {
+        "--format, -o": {
+          "about": "Output format: 'json', 'yaml' or custom format",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "json",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Only display IDs or suppress help text"
+        },
+        "--help, -h": {
+          "about": "Show help"
+        }
+      }
+    },
+    "catalog": {
+      "about": "Operations with catalogs",
+      "commands": {
+        "ls": {
+          "about": "List all catalogs in the current Rancher server",
+          "options": {
+            "--format, -o": {
+              "about": "Output format: 'json', 'yaml' or custom format",
+              "args": [
+                {
+                  "name": "format",
+                  "choices": [
+                    "json",
+                    "yaml"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            },
+            "--verbose, -v": {}
+          }
+        },
+        "add": {
+          "about": "Add a catalog",
+          "args": [
+            {
+              "name": "CATALOG_NAME",
+              "about": "The name of the catalog to add",
+              "values": []
+            },
+            {
+              "name": "CATALOG_URL",
+              "about": "The URL of the catalog to add",
+              "values": []
+            }
+          ],
+          "options": {
+            "--branch": {
+              "about": "Branch from the url to use (default: 'master')",
+              "args": [
+                {
+                  "name": "branch name",
+                  "values": []
+                }
+              ]
+            },
+            "--helm-version": {
+              "about": "Version of helm the app(s) in your catalog will use for deployment. Use 'v2' for helm 2 or 'v3' for helm 3 (default: 'v2')",
+              "args": [
+                {
+                  "name": "version",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "clusters, cluster": {
+      "about": "Operations on clusters"
+    },
+    "context": {
+      "about": "Operations for the context"
+    },
+    "globaldns": {
+      "about": "Operations on global DNS providers and entries"
+    },
+    "inspect": {
+      "about": "View details of resources"
+    },
+    "kubectl": {
+      "about": "Run kubectl commands"
+    },
+    "login, -l": {
+      "about": "Login to a Rancher server",
+      "args": [
+        {
+          "name": "SERVER_URL",
+          "about": "The server url you want to login to",
+          "values": []
+        }
+      ],
+      "options": {
+        "--token": {
+          "about": "API Bearer Token to authenticate Rancher CLI to your Rancher server",
+          "args": [
+            {
+              "name": "BEARER_TOKEN",
+              "about": "The bearer token you want to use",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "machines, machine": {
+      "about": "Operations on machines"
+    },
+    "multiclusterapps, multiclusterapp": {
+      "about": "Operations with multi-cluster apps"
+    },
+    "namespaces, namespace": {
+      "about": "Operations on namespaces"
+    },
+    "nodes, node": {
+      "about": "Operations on nodes"
+    },
+    "projects, project": {
+      "about": "Operations on projects"
+    },
+    "ps": {
+      "about": "Show workloads in a project"
+    },
+    "server": {
+      "about": "Operations for the server",
+      "commands": {
+        "current": {
+          "about": "Display the current server"
+        },
+        "delete": {
+          "about": "⚠️ Delete a server from the local config",
+          "args": [
+            {
+              "name": "SERVER_NAME",
+              "about": "The name of server you want to delete"
+            }
+          ]
+        },
+        "ls": {
+          "about": "List all servers"
+        },
+        "switch": {
+          "about": "Switch to a new server",
+          "args": [
+            {
+              "name": "SERVER_NAME",
+              "about": "The name of server you want to switch to"
+            }
+          ]
+        }
+      }
+    },
+    "settings, setting": {
+      "about": "Show settings for the current server",
+      "commands": {
+        "ls": {
+          "about": "List settings"
+        },
+        "get": {
+          "about": "Print a setting",
+          "args": [
+            {
+              "name": "SETTING_NAME",
+              "about": "The name of setting you want to get",
+              "values": []
+            }
+          ]
+        },
+        "set": {
+          "about": "Set the value for a setting",
+          "args": [
+            {
+              "name": "SETTINGNAME",
+              "about": "The name of setting you want to set",
+              "values": []
+            },
+            {
+              "name": "SETTING_VALUE",
+              "about": "The value of setting you want to set",
+              "values": []
+            }
+          ],
+          "options": {
+            "--format, -o": {
+              "about": "Output format: 'json', 'yaml' or custom format",
+              "args": [
+                {
+                  "name": "format",
+                  "choices": [
+                    "json",
+                    "yaml"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--quiet, -q": {
+              "about": "Only display IDs or suppress help text"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            },
+            "--default": {
+              "about": "Reset the setting back to it's default value. If the default value is (blank) it will be set to that"
+            }
+          }
+        }
+      }
+    },
+    "ssh": {
+      "about": "SSH into a node"
+    },
+    "up": {
+      "about": "Apply compose config"
+    },
+    "wait": {
+      "about": "Wait for resources cluster, app, project, multiClusterApp"
+    },
+    "token": {
+      "about": "Authenticate and generate new kubeconfig token"
+    },
+    "help, h": {
+      "about": "Shows a list of commands or help for one command"
+    }
+  },
+  "options": {
+    "--debug": {
+      "about": "Debug logging"
+    },
+    "--config, -c": {
+      "about": "Path to rancher config (default: `$home/.rancher`) [$RANCHER_CONFIG_DIR]",
+      "args": [
+        {
+          "name": "RANCHER_CONFIG_PATH",
+          "about": "The path to the rancher config"
+        }
+      ]
+    },
+    "--help, -h": {
+      "about": "Show help for rancher cli"
+    },
+    "--version, -v": {
+      "about": "Print the version"
+    }
+  }
+}

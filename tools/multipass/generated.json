@@ -1,0 +1,548 @@
+{
+  "name": "multipass",
+  "about": "Create, control and connect to Ubuntu instances",
+  "commands": {
+    "alias": {
+      "about": "Create an alias",
+      "args": [
+        {
+          "name": "options",
+          "optional": true,
+          "values": []
+        },
+        {
+          "name": "definition",
+          "about": "Alias definition in the form <instance>:<command>",
+          "values": []
+        },
+        {
+          "name": "name",
+          "about": "Name given to the alias being defined, defaults to <command>",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "aliases": {
+      "about": "List available aliases",
+      "options": {
+        "--format": {
+          "about": "Output list in the requested format. Valid formats are: table (default), json, csv and yaml",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "table",
+                "json",
+                "csv",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "delete": {
+      "about": "Delete instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Name of instances to delete",
+          "many": true
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Delete all instances"
+        },
+        "-p, --purge": {
+          "about": "Purge instances immediately"
+        }
+      }
+    },
+    "exec": {
+      "about": "Run a command on an instance",
+      "args": [
+        {
+          "name": "name",
+          "about": "Name of the instance to run the command on"
+        },
+        {
+          "name": "command",
+          "about": "Command to execute on the instance",
+          "values": []
+        }
+      ]
+    },
+    "find": {
+      "about": "Display available images to create instances from",
+      "args": [
+        {
+          "name": "string",
+          "about": "An optional value to search for in [<remote:>]<string> format, where <remote> can be either 'release' or 'daily'. If <remote> is omitted, it will search 'release' first, and if no matches are found, it will then search 'daily'. <string> can be a partial image hash or an Ubuntu release version, codename or alias.",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--format": {
+          "about": "Output list in the requested format. Valid formats are: table (default), json, csv and yaml",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "table",
+                "json",
+                "csv",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--show-unsupported": {
+          "about": "Show unsupported cloud images as well"
+        }
+      }
+    },
+    "get": {
+      "about": "Get a configuration setting",
+      "args": [
+        {
+          "name": "key",
+          "about": "Path to the setting whose configured value should be obtained",
+          "choices": [
+            "client.gui.autostart",
+            "client.gui.hotkey",
+            "client.primary-name",
+            "local.bridged-network",
+            "local.driver",
+            "local.privileged-mounts"
+          ],
+          "values": []
+        }
+      ],
+      "options": {
+        "--raw": {
+          "about": "Output in raw format. For now, this affects only the representation of empty values (i.e. \"\" instead of \"<empty>\")"
+        }
+      }
+    },
+    "help": {
+      "about": "Display help about a command",
+      "args": [
+        {
+          "name": "command",
+          "about": "Name of command to display help for",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "info": {
+      "about": "Display information about instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Names of instances to display information about",
+          "many": true
+        }
+      ],
+      "options": {
+        "--format": {
+          "about": "Output list in the requested format. Valid formats are: table (default), json, csv and yaml",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "table",
+                "json",
+                "csv",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--all": {
+          "about": "Display info for all instances"
+        }
+      }
+    },
+    "launch": {
+      "about": "Create and start an Ubuntu instance",
+      "args": [
+        {
+          "name": "image",
+          "about": "Optional image to launch. If omitted, then the default Ubuntu LTS will be used",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--timeout": {
+          "about": "Maximum time, in seconds, to wait for the command to complete. Note that some background operations may continue beyond that. By default, instance startup and initialization is limited to 5 minutes each",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "-c, --cpus": {
+          "about": "Number of CPUs to allocate. Minimum: 1, default: 1",
+          "args": [
+            {
+              "name": "cpus",
+              "values": []
+            }
+          ]
+        },
+        "-d, --disk": {
+          "about": "Disk space to allocate. Positive integers, in bytes, or with K, M, G suffix Minimum: 512M, default: 5G.",
+          "args": [
+            {
+              "name": "disk",
+              "values": []
+            }
+          ]
+        },
+        "-m, --mem": {
+          "about": "Amount of memory to allocate. Positive integers, in bytes, or with K, M, G suffix Minimum: 128M, default: 1G.",
+          "args": [
+            {
+              "name": "mem",
+              "values": []
+            }
+          ]
+        },
+        "-n, --name": {
+          "about": "Name for the instance. If it is 'primary' (the configured primary instance name), the user's home directory is mounted inside the newly launched instance, in 'Home'",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "--cloud-init": {
+          "about": "Path to a user-data cloud-init configuration, or '-' forstdin",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Add a network interface to the instance, where <spec> is in the \"key=value,key=value\" format",
+          "args": [
+            {
+              "name": "spec",
+              "values": []
+            }
+          ]
+        },
+        "--bridged": {
+          "about": "Adds one `--network bridged` network"
+        }
+      }
+    },
+    "list": {
+      "about": "List all available instances",
+      "options": {
+        "--format": {
+          "about": "Output list in the requested format. Valid formats are: table (default), json, csv and yaml",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "table",
+                "json",
+                "csv",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "mount": {
+      "about": "Mount a local directory in the instance",
+      "args": [
+        {
+          "name": "source",
+          "about": "Path to the local directory to mount"
+        },
+        {
+          "name": "target",
+          "about": "Target mount points, in <name>[:<path>] format, where <name> is an instance name, and optional <path> is the mount point. If omitted, the mount point will be the same as the source's absolute path",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-g, --gid-map": {
+          "about": "A mapping of group IDs for use in the mount. File and folder ownership will be mapped from <host> to <instance> inside the instance. Can be used multiple times",
+          "args": [
+            {
+              "name": "host:instance",
+              "values": []
+            }
+          ]
+        },
+        "-u, --uid-map": {
+          "about": "A mapping of user IDs for use in the mount. File and folder ownership will be mapped from <host> to <instance> inside the instance. Can be used multiple times",
+          "args": [
+            {
+              "name": "host:instance",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "networks": {
+      "about": "List all available networks interfaces",
+      "options": {
+        "--format": {
+          "about": "Output list in the requested format. Valid formats are: table (default), json, csv and yaml",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "table",
+                "json",
+                "csv",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "purge": {
+      "about": "Purge all deleted instances permanently"
+    },
+    "recover": {
+      "about": "Recover deleted instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Names of instances to recover",
+          "many": true
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Recover all deleted instances"
+        }
+      }
+    },
+    "restart": {
+      "about": "Restart instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Names of instances to restart. If omitted, and without the --all option, 'primary' will be assumed",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--timeout": {
+          "about": "Maximum time, in seconds, to wait for the command to complete. Note that some background operations may continue beyond that. By default, instance startup and initialization is limited to 5 minutes each",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--all": {
+          "about": "Restart all instances"
+        }
+      }
+    },
+    "set": {
+      "about": "Set a configuration setting",
+      "args": [
+        {
+          "name": "key=value",
+          "about": "A key-value pair. The key specifies a path to the setting to configure. The value is its intended value",
+          "choices": [
+            "client.gui.autostart=",
+            "client.gui.hotkey=",
+            "client.primary-name=",
+            "local.bridged-network=",
+            "local.driver=",
+            "local.privileged-mounts="
+          ],
+          "values": []
+        }
+      ]
+    },
+    "shell": {
+      "about": "Open a shell on a running instance",
+      "args": [
+        {
+          "name": "name",
+          "about": "Name of the instance to open a shell on. If omitted, 'primary' (the configured primary instance name) will be assumed. If the instance is not running, an attempt is made to start it (see `start` for more info)",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--timeout": {
+          "about": "Maximum time, in seconds, to wait for the command to complete. Note that some background operations may continue beyond that. By default, instance startup and initialization is limited to 5 minutes each",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "start": {
+      "about": "Start instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Names of instances to start. If omitted, and without the --all option, 'primary' (the configured primary instance name) will be assumed. If 'primary' does not exist but is included in a successful start command either implicitly or explicitly), it is launched automatically (see`launch` for more info).",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--timeout": {
+          "about": "Maximum time, in seconds, to wait for the command to complete. Note that some background operations may continue beyond that. By default, instance startup and initialization is limited to 5 minutes each",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--all": {
+          "about": "Start all instances"
+        }
+      }
+    },
+    "stop": {
+      "about": "Stop running instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Names of instances to stop. If omitted, and without the --all option, 'primary' will be assumed.",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Stop all instances"
+        },
+        "-t, --time": {
+          "about": "Time from now, in minutes, to delay shutdown of the instance",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-c, --cancel": {
+          "about": "Cancel a pending delayed shutdown"
+        }
+      }
+    },
+    "suspend": {
+      "about": "Suspend running instances",
+      "args": [
+        {
+          "name": "name",
+          "about": "Names of instances to suspend. If omitted, and without the --all option, 'primary' will be assumed.",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Suspend all instances"
+        }
+      }
+    },
+    "transfer": {
+      "about": "Transfer files between the host and instances",
+      "args": [
+        {
+          "name": "source",
+          "about": "One or more paths to transfer, prefixed with <name:> for paths inside the instance, or '-' for stdin",
+          "many": true
+        },
+        {
+          "name": "destination",
+          "about": "The destination path, prefixed with <name:> for paths inside the instance, or '-' for stdout"
+        }
+      ]
+    },
+    "umount": {
+      "about": "Unmount a directory from an instance",
+      "args": [
+        {
+          "name": "mount",
+          "about": "Mount points, in <name>[:<path>] format, where <name> are instance names, and optional <path> are mount points. If omitted, all mounts will be removed from the named instances.",
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "unalias": {
+      "about": "Remove an alias",
+      "args": [
+        {
+          "name": "name",
+          "about": "The name of the alias to remove",
+          "values": []
+        }
+      ]
+    },
+    "version": {
+      "about": "Show version details",
+      "options": {
+        "--format": {
+          "about": "Output list in the requested format. Valid formats are: table (default), json, csv and yaml",
+          "args": [
+            {
+              "name": "format",
+              "choices": [
+                "table",
+                "json",
+                "csv",
+                "yaml"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "options": {
+    "-h, --help": {
+      "about": "Displays help on commandline options",
+      "inherited": true
+    },
+    "--help-all": {
+      "about": "Displays help including Qt specific options",
+      "inherited": true
+    },
+    "-v, --verbose": {
+      "about": "Increase logging verbosity. Repeat the 'v' in the short option for more detail. Maximum verbosity is obtained with 4 (or more) v's, i.e. -vvvv",
+      "inherited": true
+    }
+  }
+}

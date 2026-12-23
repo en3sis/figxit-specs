@@ -1,0 +1,4084 @@
+{
+  "name": "ruff",
+  "about": "Ruff: An extremely fast Python linter",
+  "commands": {
+    "check": {
+      "about": "Run Ruff on the given files or directories",
+      "args": [
+        {
+          "name": "Path",
+          "about": "The path to use for the project/script",
+          "many": true
+        }
+      ],
+      "options": {
+        "--fix": {
+          "about": "Apply fixes to resolve lint violations"
+        },
+        "--unsafe-fixes": {
+          "about": "Include fixes that may not retain the original intent of the code"
+        },
+        "--show-fixes": {
+          "about": "Show an enumeration of all fixed lint violations"
+        },
+        "--diff": {
+          "about": "Avoid writing any fixed files back; instead, output a diff for each changed file to stdout, and exit 0 if there are no diffs. Implies `--fix-only`"
+        },
+        "-w, --watch": {
+          "about": "Run in watch mode by re-running whenever files change"
+        },
+        "--fix-only": {
+          "about": "Apply fixes to resolve lint violations, but don't report on, or exit non-zero for, leftover violations. Implies `--fix`"
+        },
+        "--ignore-noqa": {
+          "about": "Ignore any `# noqa` comments"
+        },
+        "--output-format": {
+          "about": "Output serialization format for violations. The default serialization format is 'full'",
+          "args": [
+            {
+              "name": "output_format",
+              "optional": true,
+              "choices": [
+                "concise",
+                "full",
+                "json",
+                "json-lines",
+                "junit",
+                "grouped",
+                "github",
+                "gitlab",
+                "pylint",
+                "rdjson",
+                "azure",
+                "sarif"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-o, --output-file": {
+          "about": "Specify file to write the linter output to (default: stdout)",
+          "args": [
+            {
+              "name": "output_file",
+              "optional": true
+            }
+          ]
+        },
+        "--target-version": {
+          "about": "The minimum Python version that should be supported",
+          "args": [
+            {
+              "name": "target_version",
+              "optional": true,
+              "choices": [
+                "py37",
+                "py38",
+                "py39",
+                "py310",
+                "py311",
+                "py312",
+                "py313"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--preview": {
+          "about": "Enable preview mode; checks will include unstable rules and fixes"
+        },
+        "--extension": {
+          "about": "List of mappings from file extension to language (one of `python`, `ipynb`, `pyi`). For example, to treat `.ipy` files as IPython notebooks, use `--extension ipy:ipynb`",
+          "args": [
+            {
+              "name": "extension",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--statistics": {
+          "about": "Show counts for every rule with at least one violation"
+        },
+        "--add-noqa": {
+          "about": "Enable automatic additions of `noqa` directives to failing lines"
+        },
+        "--show-files": {
+          "about": "See the files Ruff will be run against with the current settings"
+        },
+        "--show-settings": {
+          "about": "See the settings Ruff will use to lint a given Python file"
+        },
+        "-h, --help": {
+          "about": "Print help"
+        },
+        "--select": {
+          "about": "Comma-separated list of rule codes to enable (or ALL, to enable all rules)",
+          "args": [
+            {
+              "name": "select",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--ignore": {
+          "about": "Comma-separated list of rule codes to disable",
+          "args": [
+            {
+              "name": "ignore",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--extend-select": {
+          "about": "Like --select, but adds additional rule codes on top of the selected ones",
+          "args": [
+            {
+              "name": "extend_select",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--per-file-ignores": {
+          "about": "List of mappings from file pattern to code to exclude",
+          "args": [
+            {
+              "name": "per_file_ignores",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--extend-per-file-ignores": {
+          "about": "Like `--per-file-ignores`, but adds additional ignores on top of those already specified",
+          "args": [
+            {
+              "name": "extend_per_file_ignores",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--fixable": {
+          "about": "List of rule codes to treat as eligible for fix. Only applicable when fix itself is enabled (e.g., via `--fix`)",
+          "args": [
+            {
+              "name": "fixable",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--unfixable": {
+          "about": "List of rule codes to treat as ineligible for fix. Only applicable when fix itself is enabled (e.g., via `--fix`)",
+          "args": [
+            {
+              "name": "unfixable",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--extend-fixable": {
+          "about": "Like --fixable, but adds additional rule codes on top of those already specified",
+          "args": [
+            {
+              "name": "extend_fixable",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--exclude": {
+          "about": "List of paths, used to omit files and/or directories from analysis",
+          "args": [
+            {
+              "name": "exclude",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--extend-exclude": {
+          "about": "Like --exclude, but adds additional files and directories on top of those already excluded",
+          "args": [
+            {
+              "name": "extend_exclude",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--respect-gitignore": {
+          "about": "Respect file exclusions via `.gitignore` and other standard ignore files"
+        },
+        "--force-exclude": {
+          "about": "Enforce exclusions, even for paths passed to Ruff directly on the command-line"
+        },
+        "-n, --no-cache": {
+          "about": "Disable cache reads"
+        },
+        "--cache-dir": {
+          "about": "Path to the cache directory",
+          "args": [
+            {
+              "name": "cache_dir",
+              "optional": true
+            }
+          ]
+        },
+        "--stdin-filename": {
+          "about": "The name of the file when passing it through stdin",
+          "args": [
+            {
+              "name": "stdin_filename",
+              "optional": true
+            }
+          ]
+        },
+        "-e, --exit-zero": {
+          "about": "Exit with status code \"0\", even upon detecting lint violations"
+        },
+        "--exit-non-zero-on-fix": {
+          "about": "Exit with a non-zero status code if any files were modified via fix, even if no lint violations remain"
+        }
+      }
+    },
+    "rule": {
+      "about": "Explain a rule (or all rules)",
+      "args": [
+        {
+          "name": "rule",
+          "about": "Rule(s) to explain",
+          "choices": [
+            {
+              "name": "F401",
+              "about": "Unused-import"
+            },
+            {
+              "name": "F402",
+              "about": "Import-shadowed-by-loop-var"
+            },
+            {
+              "name": "F403",
+              "about": "Undefined-local-with-import-star"
+            },
+            {
+              "name": "F404",
+              "about": "Late-future-import"
+            },
+            {
+              "name": "F405",
+              "about": "Undefined-local-with-import-star-usage"
+            },
+            {
+              "name": "F406",
+              "about": "Undefined-local-with-nested-import-star-usage"
+            },
+            {
+              "name": "F407",
+              "about": "Future-feature-not-defined"
+            },
+            {
+              "name": "F501",
+              "about": "Percent-format-invalid-format"
+            },
+            {
+              "name": "F502",
+              "about": "Percent-format-expected-mapping"
+            },
+            {
+              "name": "F503",
+              "about": "Percent-format-expected-sequence"
+            },
+            {
+              "name": "F504",
+              "about": "Percent-format-extra-named-arguments"
+            },
+            {
+              "name": "F505",
+              "about": "Percent-format-missing-argument"
+            },
+            {
+              "name": "F506",
+              "about": "Percent-format-mixed-positional-and-named"
+            },
+            {
+              "name": "F507",
+              "about": "Percent-format-positional-count-mismatch"
+            },
+            {
+              "name": "F508",
+              "about": "Percent-format-star-requires-sequence"
+            },
+            {
+              "name": "F509",
+              "about": "Percent-format-unsupported-format-character"
+            },
+            {
+              "name": "F521",
+              "about": "String-dot-format-invalid-format"
+            },
+            {
+              "name": "F522",
+              "about": "String-dot-format-extra-named-arguments"
+            },
+            {
+              "name": "F523",
+              "about": "String-dot-format-extra-positional-arguments"
+            },
+            {
+              "name": "F524",
+              "about": "String-dot-format-missing-arguments"
+            },
+            {
+              "name": "F525",
+              "about": "String-dot-format-mixing-automatic"
+            },
+            {
+              "name": "F541",
+              "about": "F-string-missing-placeholders"
+            },
+            {
+              "name": "F601",
+              "about": "Multi-value-repeated-key-literal"
+            },
+            {
+              "name": "F602",
+              "about": "Multi-value-repeated-key-variable"
+            },
+            {
+              "name": "F621",
+              "about": "Expressions-in-star-assignment"
+            },
+            {
+              "name": "F622",
+              "about": "Multiple-starred-expressions"
+            },
+            {
+              "name": "F631",
+              "about": "Assert-tuple"
+            },
+            {
+              "name": "F632",
+              "about": "Is-literal"
+            },
+            {
+              "name": "F633",
+              "about": "Invalid-print-syntax"
+            },
+            {
+              "name": "F634",
+              "about": "If-tuple"
+            },
+            {
+              "name": "F701",
+              "about": "Break-outside-loop"
+            },
+            {
+              "name": "F702",
+              "about": "Continue-outside-loop"
+            },
+            {
+              "name": "F704",
+              "about": "Yield-outside-function"
+            },
+            {
+              "name": "F706",
+              "about": "Return-outside-function"
+            },
+            {
+              "name": "F707",
+              "about": "Default-except-not-last"
+            },
+            {
+              "name": "F722",
+              "about": "Forward-annotation-syntax-error"
+            },
+            {
+              "name": "F811",
+              "about": "Redefined-while-unused"
+            },
+            {
+              "name": "F821",
+              "about": "Undefined-name"
+            },
+            {
+              "name": "F822",
+              "about": "Undefined-export"
+            },
+            {
+              "name": "F823",
+              "about": "Undefined-local"
+            },
+            {
+              "name": "F841",
+              "about": "Unused-variable"
+            },
+            {
+              "name": "F842",
+              "about": "Unused-annotation"
+            },
+            {
+              "name": "F901",
+              "about": "Raise-not-implemented"
+            },
+            {
+              "name": "E101",
+              "about": "Mixed-spaces-and-tabs"
+            },
+            {
+              "name": "E111",
+              "about": "Indentation-with-invalid-multiple"
+            },
+            {
+              "name": "E112",
+              "about": "No-indented-block"
+            },
+            {
+              "name": "E113",
+              "about": "Unexpected-indentation"
+            },
+            {
+              "name": "E114",
+              "about": "Indentation-with-invalid-multiple-comment"
+            },
+            {
+              "name": "E115",
+              "about": "No-indented-block-comment"
+            },
+            {
+              "name": "E116",
+              "about": "Unexpected-indentation-comment"
+            },
+            {
+              "name": "E117",
+              "about": "Over-indented"
+            },
+            {
+              "name": "E201",
+              "about": "Whitespace-after-open-bracket"
+            },
+            {
+              "name": "E202",
+              "about": "Whitespace-before-close-bracket"
+            },
+            {
+              "name": "E203",
+              "about": "Whitespace-before-punctuation"
+            },
+            {
+              "name": "E204",
+              "about": "Whitespace-after-decorator"
+            },
+            {
+              "name": "E211",
+              "about": "Whitespace-before-parameters"
+            },
+            {
+              "name": "E221",
+              "about": "Multiple-spaces-before-operator"
+            },
+            {
+              "name": "E222",
+              "about": "Multiple-spaces-after-operator"
+            },
+            {
+              "name": "E223",
+              "about": "Tab-before-operator"
+            },
+            {
+              "name": "E224",
+              "about": "Tab-after-operator"
+            },
+            {
+              "name": "E225",
+              "about": "Missing-whitespace-around-operator"
+            },
+            {
+              "name": "E226",
+              "about": "Missing-whitespace-around-arithmetic-operator"
+            },
+            {
+              "name": "E227",
+              "about": "Missing-whitespace-around-bitwise-or-shift-operator"
+            },
+            {
+              "name": "E228",
+              "about": "Missing-whitespace-around-modulo-operator"
+            },
+            {
+              "name": "E231",
+              "about": "Missing-whitespace"
+            },
+            {
+              "name": "E241",
+              "about": "Multiple-spaces-after-comma"
+            },
+            {
+              "name": "E242",
+              "about": "Tab-after-comma"
+            },
+            {
+              "name": "E251",
+              "about": "Unexpected-spaces-around-keyword-parameter-equals"
+            },
+            {
+              "name": "E252",
+              "about": "Missing-whitespace-around-parameter-equals"
+            },
+            {
+              "name": "E261",
+              "about": "Too-few-spaces-before-inline-comment"
+            },
+            {
+              "name": "E262",
+              "about": "No-space-after-inline-comment"
+            },
+            {
+              "name": "E265",
+              "about": "No-space-after-block-comment"
+            },
+            {
+              "name": "E266",
+              "about": "Multiple-leading-hashes-for-block-comment"
+            },
+            {
+              "name": "E271",
+              "about": "Multiple-spaces-after-keyword"
+            },
+            {
+              "name": "E272",
+              "about": "Multiple-spaces-before-keyword"
+            },
+            {
+              "name": "E273",
+              "about": "Tab-after-keyword"
+            },
+            {
+              "name": "E274",
+              "about": "Tab-before-keyword"
+            },
+            {
+              "name": "E275",
+              "about": "Missing-whitespace-after-keyword"
+            },
+            {
+              "name": "E301",
+              "about": "Blank-line-between-methods"
+            },
+            {
+              "name": "E302",
+              "about": "Blank-lines-top-level"
+            },
+            {
+              "name": "E303",
+              "about": "Too-many-blank-lines"
+            },
+            {
+              "name": "E304",
+              "about": "Blank-line-after-decorator"
+            },
+            {
+              "name": "E305",
+              "about": "Blank-lines-after-function-or-class"
+            },
+            {
+              "name": "E306",
+              "about": "Blank-lines-before-nested-definition"
+            },
+            {
+              "name": "E401",
+              "about": "Multiple-imports-on-one-line"
+            },
+            {
+              "name": "E402",
+              "about": "Module-import-not-at-top-of-file"
+            },
+            {
+              "name": "E501",
+              "about": "Line-too-long"
+            },
+            {
+              "name": "E502",
+              "about": "Redundant-backslash"
+            },
+            {
+              "name": "E701",
+              "about": "Multiple-statements-on-one-line-colon"
+            },
+            {
+              "name": "E702",
+              "about": "Multiple-statements-on-one-line-semicolon"
+            },
+            {
+              "name": "E703",
+              "about": "Useless-semicolon"
+            },
+            {
+              "name": "E711",
+              "about": "None-comparison"
+            },
+            {
+              "name": "E712",
+              "about": "True-false-comparison"
+            },
+            {
+              "name": "E713",
+              "about": "Not-in-test"
+            },
+            {
+              "name": "E714",
+              "about": "Not-is-test"
+            },
+            {
+              "name": "E721",
+              "about": "Type-comparison"
+            },
+            {
+              "name": "E722",
+              "about": "Bare-except"
+            },
+            {
+              "name": "E731",
+              "about": "Lambda-assignment"
+            },
+            {
+              "name": "E741",
+              "about": "Ambiguous-variable-name"
+            },
+            {
+              "name": "E742",
+              "about": "Ambiguous-class-name"
+            },
+            {
+              "name": "E743",
+              "about": "Ambiguous-function-name"
+            },
+            {
+              "name": "E902",
+              "about": "Io-error"
+            },
+            {
+              "name": "W191",
+              "about": "Tab-indentation"
+            },
+            {
+              "name": "W291",
+              "about": "Trailing-whitespace"
+            },
+            {
+              "name": "W292",
+              "about": "Missing-newline-at-end-of-file"
+            },
+            {
+              "name": "W293",
+              "about": "Blank-line-with-whitespace"
+            },
+            {
+              "name": "W391",
+              "about": "Too-many-newlines-at-end-of-file"
+            },
+            {
+              "name": "W505",
+              "about": "Doc-line-too-long"
+            },
+            {
+              "name": "W605",
+              "about": "Invalid-escape-sequence"
+            },
+            {
+              "name": "C901",
+              "about": "Complex-structure"
+            },
+            {
+              "name": "N801",
+              "about": "Invalid-class-name"
+            },
+            {
+              "name": "N802",
+              "about": "Invalid-function-name"
+            },
+            {
+              "name": "N803",
+              "about": "Invalid-argument-name"
+            },
+            {
+              "name": "N804",
+              "about": "Invalid-first-argument-name-for-class-method"
+            },
+            {
+              "name": "N805",
+              "about": "Invalid-first-argument-name-for-method"
+            },
+            {
+              "name": "N806",
+              "about": "Non-lowercase-variable-in-function"
+            },
+            {
+              "name": "N807",
+              "about": "Dunder-function-name"
+            },
+            {
+              "name": "N811",
+              "about": "Constant-imported-as-non-constant"
+            },
+            {
+              "name": "N812",
+              "about": "Lowercase-imported-as-non-lowercase"
+            },
+            {
+              "name": "N813",
+              "about": "Camelcase-imported-as-lowercase"
+            },
+            {
+              "name": "N814",
+              "about": "Camelcase-imported-as-constant"
+            },
+            {
+              "name": "N815",
+              "about": "Mixed-case-variable-in-class-scope"
+            },
+            {
+              "name": "N816",
+              "about": "Mixed-case-variable-in-global-scope"
+            },
+            {
+              "name": "N817",
+              "about": "Camelcase-imported-as-acronym"
+            },
+            {
+              "name": "N818",
+              "about": "Error-suffix-on-exception-name"
+            },
+            {
+              "name": "N999",
+              "about": "Invalid-module-name"
+            },
+            {
+              "name": "D100",
+              "about": "Undocumented-public-module"
+            },
+            {
+              "name": "D101",
+              "about": "Undocumented-public-class"
+            },
+            {
+              "name": "D102",
+              "about": "Undocumented-public-method"
+            },
+            {
+              "name": "D103",
+              "about": "Undocumented-public-function"
+            },
+            {
+              "name": "D104",
+              "about": "Undocumented-public-package"
+            },
+            {
+              "name": "D105",
+              "about": "Undocumented-magic-method"
+            },
+            {
+              "name": "D106",
+              "about": "Undocumented-public-nested-class"
+            },
+            {
+              "name": "D107",
+              "about": "Undocumented-public-init"
+            },
+            {
+              "name": "D200",
+              "about": "Fits-on-one-line"
+            },
+            {
+              "name": "D201",
+              "about": "No-blank-line-before-function"
+            },
+            {
+              "name": "D202",
+              "about": "No-blank-line-after-function"
+            },
+            {
+              "name": "D203",
+              "about": "One-blank-line-before-class"
+            },
+            {
+              "name": "D204",
+              "about": "One-blank-line-after-class"
+            },
+            {
+              "name": "D205",
+              "about": "Blank-line-after-summary"
+            },
+            {
+              "name": "D206",
+              "about": "Indent-with-spaces"
+            },
+            {
+              "name": "D207",
+              "about": "Under-indentation"
+            },
+            {
+              "name": "D208",
+              "about": "Over-indentation"
+            },
+            {
+              "name": "D209",
+              "about": "New-line-after-last-paragraph"
+            },
+            {
+              "name": "D210",
+              "about": "Surrounding-whitespace"
+            },
+            {
+              "name": "D211",
+              "about": "Blank-line-before-class"
+            },
+            {
+              "name": "D212",
+              "about": "Multi-line-summary-first-line"
+            },
+            {
+              "name": "D213",
+              "about": "Multi-line-summary-second-line"
+            },
+            {
+              "name": "D214",
+              "about": "Section-not-over-indented"
+            },
+            {
+              "name": "D215",
+              "about": "Section-underline-not-over-indented"
+            },
+            {
+              "name": "D300",
+              "about": "Triple-single-quotes"
+            },
+            {
+              "name": "D301",
+              "about": "Escape-sequence-in-docstring"
+            },
+            {
+              "name": "D400",
+              "about": "Ends-in-period"
+            },
+            {
+              "name": "D401",
+              "about": "Non-imperative-mood"
+            },
+            {
+              "name": "D402",
+              "about": "No-signature"
+            },
+            {
+              "name": "D403",
+              "about": "First-line-capitalized"
+            },
+            {
+              "name": "D404",
+              "about": "Docstring-starts-with-this"
+            },
+            {
+              "name": "D405",
+              "about": "Capitalize-section-name"
+            },
+            {
+              "name": "D406",
+              "about": "New-line-after-section-name"
+            },
+            {
+              "name": "D407",
+              "about": "Dashed-underline-after-section"
+            },
+            {
+              "name": "D408",
+              "about": "Section-underline-after-name"
+            },
+            {
+              "name": "D409",
+              "about": "Section-underline-matches-section-length"
+            },
+            {
+              "name": "D410",
+              "about": "No-blank-line-after-section"
+            },
+            {
+              "name": "D411",
+              "about": "No-blank-line-before-section"
+            },
+            {
+              "name": "D412",
+              "about": "Blank-lines-between-header-and-content"
+            },
+            {
+              "name": "D413",
+              "about": "Blank-line-after-last-section"
+            },
+            {
+              "name": "D414",
+              "about": "Empty-docstring-section"
+            },
+            {
+              "name": "D415",
+              "about": "Ends-in-punctuation"
+            },
+            {
+              "name": "D416",
+              "about": "Section-name-ends-in-colon"
+            },
+            {
+              "name": "D417",
+              "about": "Undocumented-param"
+            },
+            {
+              "name": "D418",
+              "about": "Overload-with-docstring"
+            },
+            {
+              "name": "D419",
+              "about": "Empty-docstring"
+            },
+            {
+              "name": "I001",
+              "about": "Unsorted-imports"
+            },
+            {
+              "name": "I002",
+              "about": "Missing-required-import"
+            },
+            {
+              "name": "UP001",
+              "about": "Useless-metaclass-type"
+            },
+            {
+              "name": "UP003",
+              "about": "Type-of-primitive"
+            },
+            {
+              "name": "UP004",
+              "about": "Useless-object-inheritance"
+            },
+            {
+              "name": "UP005",
+              "about": "Deprecated-unittest-alias"
+            },
+            {
+              "name": "UP006",
+              "about": "Non-pep585-annotation"
+            },
+            {
+              "name": "UP007",
+              "about": "Non-pep604-annotation"
+            },
+            {
+              "name": "UP008",
+              "about": "Super-call-with-parameters"
+            },
+            {
+              "name": "UP009",
+              "about": "Utf8-encoding-declaration"
+            },
+            {
+              "name": "UP010",
+              "about": "Unnecessary-future-import"
+            },
+            {
+              "name": "UP011",
+              "about": "Lru-cache-without-parameters"
+            },
+            {
+              "name": "UP012",
+              "about": "Unnecessary-encode-utf8"
+            },
+            {
+              "name": "UP013",
+              "about": "Convert-typed-dict-functional-to-class"
+            },
+            {
+              "name": "UP014",
+              "about": "Convert-named-tuple-functional-to-class"
+            },
+            {
+              "name": "UP015",
+              "about": "Redundant-open-modes"
+            },
+            {
+              "name": "UP017",
+              "about": "Datetime-timezone-utc"
+            },
+            {
+              "name": "UP018",
+              "about": "Native-literals"
+            },
+            {
+              "name": "UP019",
+              "about": "Typing-text-str-alias"
+            },
+            {
+              "name": "UP020",
+              "about": "Open-alias"
+            },
+            {
+              "name": "UP021",
+              "about": "Replace-universal-newlines"
+            },
+            {
+              "name": "UP022",
+              "about": "Replace-stdout-stderr"
+            },
+            {
+              "name": "UP023",
+              "about": "Deprecated-c-element-tree"
+            },
+            {
+              "name": "UP024",
+              "about": "Os-error-alias"
+            },
+            {
+              "name": "UP025",
+              "about": "Unicode-kind-prefix"
+            },
+            {
+              "name": "UP026",
+              "about": "Deprecated-mock-import"
+            },
+            {
+              "name": "UP027",
+              "about": "Unpacked-list-comprehension"
+            },
+            {
+              "name": "UP028",
+              "about": "Yield-in-for-loop"
+            },
+            {
+              "name": "UP029",
+              "about": "Unnecessary-builtin-import"
+            },
+            {
+              "name": "UP030",
+              "about": "Format-literals"
+            },
+            {
+              "name": "UP031",
+              "about": "Printf-string-formatting"
+            },
+            {
+              "name": "UP032",
+              "about": "F-string"
+            },
+            {
+              "name": "UP033",
+              "about": "Lru-cache-with-maxsize-none"
+            },
+            {
+              "name": "UP034",
+              "about": "Extraneous-parentheses"
+            },
+            {
+              "name": "UP035",
+              "about": "Deprecated-import"
+            },
+            {
+              "name": "UP036",
+              "about": "Outdated-version-block"
+            },
+            {
+              "name": "UP037",
+              "about": "Quoted-annotation"
+            },
+            {
+              "name": "UP038",
+              "about": "Non-pep604-isinstance"
+            },
+            {
+              "name": "UP039",
+              "about": "Unnecessary-class-parentheses"
+            },
+            {
+              "name": "UP040",
+              "about": "Non-pep695-type-alias"
+            },
+            {
+              "name": "UP041",
+              "about": "Timeout-error-alias"
+            },
+            {
+              "name": "UP042",
+              "about": "Replace-str-enum"
+            },
+            {
+              "name": "UP043",
+              "about": "Unnecessary-default-type-args"
+            },
+            {
+              "name": "UP044",
+              "about": "Non-pep646-unpack"
+            },
+            {
+              "name": "YTT101",
+              "about": "Sys-version-slice3"
+            },
+            {
+              "name": "YTT102",
+              "about": "Sys-version2"
+            },
+            {
+              "name": "YTT103",
+              "about": "Sys-version-cmp-str3"
+            },
+            {
+              "name": "YTT201",
+              "about": "Sys-version-info0-eq3"
+            },
+            {
+              "name": "YTT202",
+              "about": "Six-py3"
+            },
+            {
+              "name": "YTT203",
+              "about": "Sys-version-info1-cmp-int"
+            },
+            {
+              "name": "YTT204",
+              "about": "Sys-version-info-minor-cmp-int"
+            },
+            {
+              "name": "YTT301",
+              "about": "Sys-version0"
+            },
+            {
+              "name": "YTT302",
+              "about": "Sys-version-cmp-str10"
+            },
+            {
+              "name": "YTT303",
+              "about": "Sys-version-slice1"
+            },
+            {
+              "name": "ANN001",
+              "about": "Missing-type-function-argument"
+            },
+            {
+              "name": "ANN002",
+              "about": "Missing-type-args"
+            },
+            {
+              "name": "ANN003",
+              "about": "Missing-type-kwargs"
+            },
+            {
+              "name": "ANN201",
+              "about": "Missing-return-type-undocumented-public-function"
+            },
+            {
+              "name": "ANN202",
+              "about": "Missing-return-type-private-function"
+            },
+            {
+              "name": "ANN204",
+              "about": "Missing-return-type-special-method"
+            },
+            {
+              "name": "ANN205",
+              "about": "Missing-return-type-static-method"
+            },
+            {
+              "name": "ANN206",
+              "about": "Missing-return-type-class-method"
+            },
+            {
+              "name": "ANN401",
+              "about": "Any-type"
+            },
+            {
+              "name": "ASYNC100",
+              "about": "Cancel-scope-no-checkpoint"
+            },
+            {
+              "name": "ASYNC105",
+              "about": "Trio-sync-call"
+            },
+            {
+              "name": "ASYNC109",
+              "about": "Async-function-with-timeout"
+            },
+            {
+              "name": "ASYNC110",
+              "about": "Async-busy-wait"
+            },
+            {
+              "name": "ASYNC115",
+              "about": "Async-zero-sleep"
+            },
+            {
+              "name": "ASYNC116",
+              "about": "Long-sleep-not-forever"
+            },
+            {
+              "name": "ASYNC210",
+              "about": "Blocking-http-call-in-async-function"
+            },
+            {
+              "name": "ASYNC220",
+              "about": "Create-subprocess-in-async-function"
+            },
+            {
+              "name": "ASYNC221",
+              "about": "Run-process-in-async-function"
+            },
+            {
+              "name": "ASYNC222",
+              "about": "Wait-for-process-in-async-function"
+            },
+            {
+              "name": "ASYNC230",
+              "about": "Blocking-open-call-in-async-function"
+            },
+            {
+              "name": "ASYNC251",
+              "about": "Blocking-sleep-in-async-function"
+            },
+            {
+              "name": "S101",
+              "about": "Assert"
+            },
+            {
+              "name": "S102",
+              "about": "Exec-builtin"
+            },
+            {
+              "name": "S103",
+              "about": "Bad-file-permissions"
+            },
+            {
+              "name": "S104",
+              "about": "Hardcoded-bind-all-interfaces"
+            },
+            {
+              "name": "S105",
+              "about": "Hardcoded-password-string"
+            },
+            {
+              "name": "S106",
+              "about": "Hardcoded-password-func-arg"
+            },
+            {
+              "name": "S107",
+              "about": "Hardcoded-password-default"
+            },
+            {
+              "name": "S108",
+              "about": "Hardcoded-temp-file"
+            },
+            {
+              "name": "S110",
+              "about": "Try-except-pass"
+            },
+            {
+              "name": "S112",
+              "about": "Try-except-continue"
+            },
+            {
+              "name": "S113",
+              "about": "Request-without-timeout"
+            },
+            {
+              "name": "S201",
+              "about": "Flask-debug-true"
+            },
+            {
+              "name": "S202",
+              "about": "Tarfile-unsafe-members"
+            },
+            {
+              "name": "S301",
+              "about": "Suspicious-pickle-usage"
+            },
+            {
+              "name": "S302",
+              "about": "Suspicious-marshal-usage"
+            },
+            {
+              "name": "S303",
+              "about": "Suspicious-insecure-hash-usage"
+            },
+            {
+              "name": "S304",
+              "about": "Suspicious-insecure-cipher-usage"
+            },
+            {
+              "name": "S305",
+              "about": "Suspicious-insecure-cipher-mode-usage"
+            },
+            {
+              "name": "S306",
+              "about": "Suspicious-mktemp-usage"
+            },
+            {
+              "name": "S307",
+              "about": "Suspicious-eval-usage"
+            },
+            {
+              "name": "S308",
+              "about": "Suspicious-mark-safe-usage"
+            },
+            {
+              "name": "S310",
+              "about": "Suspicious-url-open-usage"
+            },
+            {
+              "name": "S311",
+              "about": "Suspicious-non-cryptographic-random-usage"
+            },
+            {
+              "name": "S312",
+              "about": "Suspicious-telnet-usage"
+            },
+            {
+              "name": "S313",
+              "about": "Suspicious-xmlc-element-tree-usage"
+            },
+            {
+              "name": "S314",
+              "about": "Suspicious-xml-element-tree-usage"
+            },
+            {
+              "name": "S315",
+              "about": "Suspicious-xml-expat-reader-usage"
+            },
+            {
+              "name": "S316",
+              "about": "Suspicious-xml-expat-builder-usage"
+            },
+            {
+              "name": "S317",
+              "about": "Suspicious-xml-sax-usage"
+            },
+            {
+              "name": "S318",
+              "about": "Suspicious-xml-mini-dom-usage"
+            },
+            {
+              "name": "S319",
+              "about": "Suspicious-xml-pull-dom-usage"
+            },
+            {
+              "name": "S320",
+              "about": "Suspicious-xmle-tree-usage"
+            },
+            {
+              "name": "S321",
+              "about": "Suspicious-ftp-lib-usage"
+            },
+            {
+              "name": "S323",
+              "about": "Suspicious-unverified-context-usage"
+            },
+            {
+              "name": "S324",
+              "about": "Hashlib-insecure-hash-function"
+            },
+            {
+              "name": "S401",
+              "about": "Suspicious-telnetlib-import"
+            },
+            {
+              "name": "S402",
+              "about": "Suspicious-ftplib-import"
+            },
+            {
+              "name": "S403",
+              "about": "Suspicious-pickle-import"
+            },
+            {
+              "name": "S404",
+              "about": "Suspicious-subprocess-import"
+            },
+            {
+              "name": "S405",
+              "about": "Suspicious-xml-etree-import"
+            },
+            {
+              "name": "S406",
+              "about": "Suspicious-xml-sax-import"
+            },
+            {
+              "name": "S407",
+              "about": "Suspicious-xml-expat-import"
+            },
+            {
+              "name": "S408",
+              "about": "Suspicious-xml-minidom-import"
+            },
+            {
+              "name": "S409",
+              "about": "Suspicious-xml-pulldom-import"
+            },
+            {
+              "name": "S410",
+              "about": "Suspicious-lxml-import"
+            },
+            {
+              "name": "S411",
+              "about": "Suspicious-xmlrpc-import"
+            },
+            {
+              "name": "S412",
+              "about": "Suspicious-httpoxy-import"
+            },
+            {
+              "name": "S413",
+              "about": "Suspicious-pycrypto-import"
+            },
+            {
+              "name": "S415",
+              "about": "Suspicious-pyghmi-import"
+            },
+            {
+              "name": "S501",
+              "about": "Request-with-no-cert-validation"
+            },
+            {
+              "name": "S502",
+              "about": "Ssl-insecure-version"
+            },
+            {
+              "name": "S503",
+              "about": "Ssl-with-bad-defaults"
+            },
+            {
+              "name": "S504",
+              "about": "Ssl-with-no-version"
+            },
+            {
+              "name": "S505",
+              "about": "Weak-cryptographic-key"
+            },
+            {
+              "name": "S506",
+              "about": "Unsafe-yaml-load"
+            },
+            {
+              "name": "S507",
+              "about": "Ssh-no-host-key-verification"
+            },
+            {
+              "name": "S508",
+              "about": "Snmp-insecure-version"
+            },
+            {
+              "name": "S509",
+              "about": "Snmp-weak-cryptography"
+            },
+            {
+              "name": "S601",
+              "about": "Paramiko-call"
+            },
+            {
+              "name": "S602",
+              "about": "Subprocess-popen-with-shell-equals-true"
+            },
+            {
+              "name": "S603",
+              "about": "Subprocess-without-shell-equals-true"
+            },
+            {
+              "name": "S604",
+              "about": "Call-with-shell-equals-true"
+            },
+            {
+              "name": "S605",
+              "about": "Start-process-with-a-shell"
+            },
+            {
+              "name": "S606",
+              "about": "Start-process-with-no-shell"
+            },
+            {
+              "name": "S607",
+              "about": "Start-process-with-partial-path"
+            },
+            {
+              "name": "S608",
+              "about": "Hardcoded-sql-expression"
+            },
+            {
+              "name": "S609",
+              "about": "Unix-command-wildcard-injection"
+            },
+            {
+              "name": "S610",
+              "about": "Django-extra"
+            },
+            {
+              "name": "S611",
+              "about": "Django-raw-sql"
+            },
+            {
+              "name": "S612",
+              "about": "Logging-config-insecure-listen"
+            },
+            {
+              "name": "S701",
+              "about": "Jinja2-autoescape-false"
+            },
+            {
+              "name": "S702",
+              "about": "Mako-templates"
+            },
+            {
+              "name": "BLE001",
+              "about": "Do not catch blind exception"
+            },
+            {
+              "name": "B002",
+              "about": "Unary-prefix-increment-decrement"
+            },
+            {
+              "name": "B003",
+              "about": "Assignment-to-os-environ"
+            },
+            {
+              "name": "B004",
+              "about": "Unreliable-callable-check"
+            },
+            {
+              "name": "B005",
+              "about": "Strip-with-multi-characters"
+            },
+            {
+              "name": "B006",
+              "about": "Mutable-argument-default"
+            },
+            {
+              "name": "B007",
+              "about": "Unused-loop-control-variable"
+            },
+            {
+              "name": "B008",
+              "about": "Function-call-in-default-argument"
+            },
+            {
+              "name": "B009",
+              "about": "Get-attr-with-constant"
+            },
+            {
+              "name": "B010",
+              "about": "Set-attr-with-constant"
+            },
+            {
+              "name": "B011",
+              "about": "Assert-false"
+            },
+            {
+              "name": "B012",
+              "about": "Jump-statement-in-finally"
+            },
+            {
+              "name": "B013",
+              "about": "Redundant-tuple-in-exception-handler"
+            },
+            {
+              "name": "B014",
+              "about": "Duplicate-handler-exception"
+            },
+            {
+              "name": "B015",
+              "about": "Useless-comparison"
+            },
+            {
+              "name": "B016",
+              "about": "Raise-literal"
+            },
+            {
+              "name": "B017",
+              "about": "Assert-raises-exception"
+            },
+            {
+              "name": "B018",
+              "about": "Useless-expression"
+            },
+            {
+              "name": "B019",
+              "about": "Cached-instance-method"
+            },
+            {
+              "name": "B020",
+              "about": "Loop-variable-overrides-iterator"
+            },
+            {
+              "name": "B021",
+              "about": "F-string-docstring"
+            },
+            {
+              "name": "B022",
+              "about": "Useless-contextlib-suppress"
+            },
+            {
+              "name": "B023",
+              "about": "Function-uses-loop-variable"
+            },
+            {
+              "name": "B024",
+              "about": "Abstract-base-class-without-abstract-method"
+            },
+            {
+              "name": "B025",
+              "about": "Duplicate-try-block-exception"
+            },
+            {
+              "name": "B026",
+              "about": "Star-arg-unpacking-after-keyword-arg"
+            },
+            {
+              "name": "B027",
+              "about": "Empty-method-without-abstract-decorator"
+            },
+            {
+              "name": "B028",
+              "about": "No-explicit-stacklevel"
+            },
+            {
+              "name": "B029",
+              "about": "Except-with-empty-tuple"
+            },
+            {
+              "name": "B030",
+              "about": "Except-with-non-exception-classes"
+            },
+            {
+              "name": "B031",
+              "about": "Reuse-of-groupby-generator"
+            },
+            {
+              "name": "B032",
+              "about": "Unintentional-type-annotation"
+            },
+            {
+              "name": "B033",
+              "about": "Duplicate-value"
+            },
+            {
+              "name": "B034",
+              "about": "Re-sub-positional-args"
+            },
+            {
+              "name": "B035",
+              "about": "Static-key-dict-comprehension"
+            },
+            {
+              "name": "B039",
+              "about": "Mutable-contextvar-default"
+            },
+            {
+              "name": "B901",
+              "about": "Return-in-generator"
+            },
+            {
+              "name": "B904",
+              "about": "Raise-without-from-inside-except"
+            },
+            {
+              "name": "B905",
+              "about": "Zip-without-explicit-strict"
+            },
+            {
+              "name": "B909",
+              "about": "Loop-iterator-mutation"
+            },
+            {
+              "name": "FBT001",
+              "about": "Boolean-typed positional argument in function definition"
+            },
+            {
+              "name": "FBT002",
+              "about": "Boolean default positional argument in function definition"
+            },
+            {
+              "name": "FBT003",
+              "about": "Boolean positional value in function call"
+            },
+            {
+              "name": "A001",
+              "about": "Builtin-variable-shadowing"
+            },
+            {
+              "name": "A002",
+              "about": "Builtin-argument-shadowing"
+            },
+            {
+              "name": "A003",
+              "about": "Builtin-attribute-shadowing"
+            },
+            {
+              "name": "A004",
+              "about": "Builtin-import-shadowing"
+            },
+            {
+              "name": "A005",
+              "about": "Builtin-module-shadowing"
+            },
+            {
+              "name": "A006",
+              "about": "Builtin-lambda-argument-shadowing"
+            },
+            {
+              "name": "COM812",
+              "about": "Missing-trailing-comma"
+            },
+            {
+              "name": "COM818",
+              "about": "Trailing-comma-on-bare-tuple"
+            },
+            {
+              "name": "COM819",
+              "about": "Prohibited-trailing-comma"
+            },
+            {
+              "name": "CPY001",
+              "about": "Missing-copyright-notice"
+            },
+            {
+              "name": "C400",
+              "about": "Unnecessary-generator-list"
+            },
+            {
+              "name": "C401",
+              "about": "Unnecessary-generator-set"
+            },
+            {
+              "name": "C402",
+              "about": "Unnecessary-generator-dict"
+            },
+            {
+              "name": "C403",
+              "about": "Unnecessary-list-comprehension-set"
+            },
+            {
+              "name": "C404",
+              "about": "Unnecessary-list-comprehension-dict"
+            },
+            {
+              "name": "C405",
+              "about": "Unnecessary-literal-set"
+            },
+            {
+              "name": "C406",
+              "about": "Unnecessary-literal-dict"
+            },
+            {
+              "name": "C408",
+              "about": "Unnecessary-collection-call"
+            },
+            {
+              "name": "C409",
+              "about": "Unnecessary-literal-within-tuple-call"
+            },
+            {
+              "name": "C410",
+              "about": "Unnecessary-literal-within-list-call"
+            },
+            {
+              "name": "C411",
+              "about": "Unnecessary-list-call"
+            },
+            {
+              "name": "C413",
+              "about": "Unnecessary-call-around-sorted"
+            },
+            {
+              "name": "C414",
+              "about": "Unnecessary-double-cast-or-process"
+            },
+            {
+              "name": "C415",
+              "about": "Unnecessary-subscript-reversal"
+            },
+            {
+              "name": "C416",
+              "about": "Unnecessary-comprehension"
+            },
+            {
+              "name": "C417",
+              "about": "Unnecessary-map"
+            },
+            {
+              "name": "C418",
+              "about": "Unnecessary-literal-within-dict-call"
+            },
+            {
+              "name": "C419",
+              "about": "Unnecessary-comprehension-in-call"
+            },
+            {
+              "name": "C420",
+              "about": "Unnecessary-dict-comprehension-for-iterable"
+            },
+            {
+              "name": "DTZ001",
+              "about": "Call-datetime-without-tzinfo"
+            },
+            {
+              "name": "DTZ002",
+              "about": "Call-datetime-today"
+            },
+            {
+              "name": "DTZ003",
+              "about": "Call-datetime-utcnow"
+            },
+            {
+              "name": "DTZ004",
+              "about": "Call-datetime-utcfromtimestamp"
+            },
+            {
+              "name": "DTZ005",
+              "about": "Call-datetime-now-without-tzinfo"
+            },
+            {
+              "name": "DTZ006",
+              "about": "Call-datetime-fromtimestamp"
+            },
+            {
+              "name": "DTZ007",
+              "about": "Call-datetime-strptime-without-zone"
+            },
+            {
+              "name": "DTZ011",
+              "about": "Call-date-today"
+            },
+            {
+              "name": "DTZ012",
+              "about": "Call-date-fromtimestamp"
+            },
+            {
+              "name": "DTZ901",
+              "about": "Datetime-min-max"
+            },
+            {
+              "name": "DJ001",
+              "about": "Django-nullable-model-string-field"
+            },
+            {
+              "name": "DJ003",
+              "about": "Django-locals-in-render-function"
+            },
+            {
+              "name": "DJ006",
+              "about": "Django-exclude-with-model-form"
+            },
+            {
+              "name": "DJ007",
+              "about": "Django-all-with-model-form"
+            },
+            {
+              "name": "DJ008",
+              "about": "Django-model-without-dunder-str"
+            },
+            {
+              "name": "DJ012",
+              "about": "Django-unordered-body-content-in-model"
+            },
+            {
+              "name": "DJ013",
+              "about": "Django-non-leading-receiver-decorator"
+            },
+            {
+              "name": "EM101",
+              "about": "Raw-string-in-exception"
+            },
+            {
+              "name": "EM102",
+              "about": "F-string-in-exception"
+            },
+            {
+              "name": "EM103",
+              "about": "Dot-format-in-exception"
+            },
+            {
+              "name": "EXE001",
+              "about": "Shebang-not-executable"
+            },
+            {
+              "name": "EXE002",
+              "about": "Shebang-missing-executable-file"
+            },
+            {
+              "name": "EXE003",
+              "about": "Shebang-missing-python"
+            },
+            {
+              "name": "EXE004",
+              "about": "Shebang-leading-whitespace"
+            },
+            {
+              "name": "EXE005",
+              "about": "Shebang-not-first-line"
+            },
+            {
+              "name": "FA100",
+              "about": "Future-rewritable-type-annotation"
+            },
+            {
+              "name": "FA102",
+              "about": "Future-required-type-annotation"
+            },
+            {
+              "name": "ISC001",
+              "about": "Single-line-implicit-string-concatenation"
+            },
+            {
+              "name": "ISC002",
+              "about": "Multi-line-implicit-string-concatenation"
+            },
+            {
+              "name": "ISC003",
+              "about": "Explicit-string-concatenation"
+            },
+            {
+              "name": "ICN001",
+              "about": "Unconventional-import-alias"
+            },
+            {
+              "name": "ICN002",
+              "about": "Banned-import-alias"
+            },
+            {
+              "name": "ICN003",
+              "about": "Banned-import-from"
+            },
+            {
+              "name": "LOG001",
+              "about": "Direct-logger-instantiation"
+            },
+            {
+              "name": "LOG002",
+              "about": "Invalid-get-logger-argument"
+            },
+            {
+              "name": "LOG007",
+              "about": "Exception-without-exc-info"
+            },
+            {
+              "name": "LOG009",
+              "about": "Undocumented-warn"
+            },
+            {
+              "name": "LOG015",
+              "about": "Root-logger-call"
+            },
+            {
+              "name": "G001",
+              "about": "Logging-string-format"
+            },
+            {
+              "name": "G002",
+              "about": "Logging-percent-format"
+            },
+            {
+              "name": "G003",
+              "about": "Logging-string-concat"
+            },
+            {
+              "name": "G004",
+              "about": "Logging-f-string"
+            },
+            {
+              "name": "G010",
+              "about": "Logging-warn"
+            },
+            {
+              "name": "G101",
+              "about": "Logging-extra-attr-clash"
+            },
+            {
+              "name": "G201",
+              "about": "Logging-exc-info"
+            },
+            {
+              "name": "G202",
+              "about": "Logging-redundant-exc-info"
+            },
+            {
+              "name": "INP001",
+              "about": "Implicit-namespace-package"
+            },
+            {
+              "name": "PIE790",
+              "about": "Unnecessary-placeholder"
+            },
+            {
+              "name": "PIE794",
+              "about": "Duplicate-class-field-definition"
+            },
+            {
+              "name": "PIE796",
+              "about": "Non-unique-enums"
+            },
+            {
+              "name": "PIE800",
+              "about": "Unnecessary-spread"
+            },
+            {
+              "name": "PIE804",
+              "about": "Unnecessary-dict-kwargs"
+            },
+            {
+              "name": "PIE807",
+              "about": "Reimplemented-container-builtin"
+            },
+            {
+              "name": "PIE808",
+              "about": "Unnecessary-range-start"
+            },
+            {
+              "name": "PIE810",
+              "about": "Multiple-starts-ends-with"
+            },
+            {
+              "name": "T201",
+              "about": "Print"
+            },
+            {
+              "name": "T203",
+              "about": "P-print"
+            },
+            {
+              "name": "PYI001",
+              "about": "Unprefixed-type-param"
+            },
+            {
+              "name": "PYI002",
+              "about": "Complex-if-statement-in-stub"
+            },
+            {
+              "name": "PYI003",
+              "about": "Unrecognized-version-info-check"
+            },
+            {
+              "name": "PYI004",
+              "about": "Patch-version-comparison"
+            },
+            {
+              "name": "PYI005",
+              "about": "Wrong-tuple-length-version-comparison"
+            },
+            {
+              "name": "PYI006",
+              "about": "Bad-version-info-comparison"
+            },
+            {
+              "name": "PYI007",
+              "about": "Unrecognized-platform-check"
+            },
+            {
+              "name": "PYI008",
+              "about": "Unrecognized-platform-name"
+            },
+            {
+              "name": "PYI009",
+              "about": "Pass-statement-stub-body"
+            },
+            {
+              "name": "PYI010",
+              "about": "Non-empty-stub-body"
+            },
+            {
+              "name": "PYI011",
+              "about": "Typed-argument-default-in-stub"
+            },
+            {
+              "name": "PYI012",
+              "about": "Pass-in-class-body"
+            },
+            {
+              "name": "PYI013",
+              "about": "Ellipsis-in-non-empty-class-body"
+            },
+            {
+              "name": "PYI014",
+              "about": "Argument-default-in-stub"
+            },
+            {
+              "name": "PYI015",
+              "about": "Assignment-default-in-stub"
+            },
+            {
+              "name": "PYI016",
+              "about": "Duplicate-union-member"
+            },
+            {
+              "name": "PYI017",
+              "about": "Complex-assignment-in-stub"
+            },
+            {
+              "name": "PYI018",
+              "about": "Unused-private-type-var"
+            },
+            {
+              "name": "PYI019",
+              "about": "Custom-type-var-return-type"
+            },
+            {
+              "name": "PYI020",
+              "about": "Quoted-annotation-in-stub"
+            },
+            {
+              "name": "PYI021",
+              "about": "Docstring-in-stub"
+            },
+            {
+              "name": "PYI024",
+              "about": "Collections-named-tuple"
+            },
+            {
+              "name": "PYI025",
+              "about": "Unaliased-collections-abc-set-import"
+            },
+            {
+              "name": "PYI026",
+              "about": "Type-alias-without-annotation"
+            },
+            {
+              "name": "PYI029",
+              "about": "Str-or-repr-defined-in-stub"
+            },
+            {
+              "name": "PYI030",
+              "about": "Unnecessary-literal-union"
+            },
+            {
+              "name": "PYI032",
+              "about": "Any-eq-ne-annotation"
+            },
+            {
+              "name": "PYI033",
+              "about": "Type-comment-in-stub"
+            },
+            {
+              "name": "PYI034",
+              "about": "Non-self-return-type"
+            },
+            {
+              "name": "PYI035",
+              "about": "Unassigned-special-variable-in-stub"
+            },
+            {
+              "name": "PYI036",
+              "about": "Bad-exit-annotation"
+            },
+            {
+              "name": "PYI041",
+              "about": "Redundant-numeric-union"
+            },
+            {
+              "name": "PYI042",
+              "about": "Snake-case-type-alias"
+            },
+            {
+              "name": "PYI043",
+              "about": "T-suffixed-type-alias"
+            },
+            {
+              "name": "PYI044",
+              "about": "Future-annotations-in-stub"
+            },
+            {
+              "name": "PYI045",
+              "about": "Iter-method-return-iterable"
+            },
+            {
+              "name": "PYI046",
+              "about": "Unused-private-protocol"
+            },
+            {
+              "name": "PYI047",
+              "about": "Unused-private-type-alias"
+            },
+            {
+              "name": "PYI048",
+              "about": "Stub-body-multiple-statements"
+            },
+            {
+              "name": "PYI049",
+              "about": "Unused-private-typed-dict"
+            },
+            {
+              "name": "PYI050",
+              "about": "No-return-argument-annotation-in-stub"
+            },
+            {
+              "name": "PYI051",
+              "about": "Redundant-literal-union"
+            },
+            {
+              "name": "PYI052",
+              "about": "Unannotated-assignment-in-stub"
+            },
+            {
+              "name": "PYI053",
+              "about": "String-or-bytes-too-long"
+            },
+            {
+              "name": "PYI054",
+              "about": "Numeric-literal-too-long"
+            },
+            {
+              "name": "PYI055",
+              "about": "Unnecessary-type-union"
+            },
+            {
+              "name": "PYI056",
+              "about": "Unsupported-method-call-on-all"
+            },
+            {
+              "name": "PYI057",
+              "about": "Byte-string-usage"
+            },
+            {
+              "name": "PYI058",
+              "about": "Generator-return-from-iter-method"
+            },
+            {
+              "name": "PYI059",
+              "about": "Generic-not-last-base-class"
+            },
+            {
+              "name": "PYI061",
+              "about": "Redundant-none-literal"
+            },
+            {
+              "name": "PYI062",
+              "about": "Duplicate-literal-member"
+            },
+            {
+              "name": "PYI063",
+              "about": "Pep484-style-positional-only-parameter"
+            },
+            {
+              "name": "PYI064",
+              "about": "Redundant-final-literal"
+            },
+            {
+              "name": "PYI066",
+              "about": "Bad-version-info-order"
+            },
+            {
+              "name": "PT001",
+              "about": "Pytest-fixture-incorrect-parentheses-style"
+            },
+            {
+              "name": "PT002",
+              "about": "Pytest-fixture-positional-args"
+            },
+            {
+              "name": "PT003",
+              "about": "Pytest-extraneous-scope-function"
+            },
+            {
+              "name": "PT004",
+              "about": "Pytest-missing-fixture-name-underscore"
+            },
+            {
+              "name": "PT005",
+              "about": "Pytest-incorrect-fixture-name-underscore"
+            },
+            {
+              "name": "PT006",
+              "about": "Pytest-parametrize-names-wrong-type"
+            },
+            {
+              "name": "PT007",
+              "about": "Pytest-parametrize-values-wrong-type"
+            },
+            {
+              "name": "PT008",
+              "about": "Pytest-patch-with-lambda"
+            },
+            {
+              "name": "PT009",
+              "about": "Pytest-unittest-assertion"
+            },
+            {
+              "name": "PT010",
+              "about": "Pytest-raises-without-exception"
+            },
+            {
+              "name": "PT011",
+              "about": "Pytest-raises-too-broad"
+            },
+            {
+              "name": "PT012",
+              "about": "Pytest-raises-with-multiple-statements"
+            },
+            {
+              "name": "PT013",
+              "about": "Pytest-incorrect-pytest-import"
+            },
+            {
+              "name": "PT014",
+              "about": "Pytest-duplicate-parametrize-test-cases"
+            },
+            {
+              "name": "PT015",
+              "about": "Pytest-assert-always-false"
+            },
+            {
+              "name": "PT016",
+              "about": "Pytest-fail-without-message"
+            },
+            {
+              "name": "PT017",
+              "about": "Pytest-assert-in-except"
+            },
+            {
+              "name": "PT018",
+              "about": "Pytest-composite-assertion"
+            },
+            {
+              "name": "PT019",
+              "about": "Pytest-fixture-param-without-value"
+            },
+            {
+              "name": "PT020",
+              "about": "Pytest-deprecated-yield-fixture"
+            },
+            {
+              "name": "PT021",
+              "about": "Pytest-fixture-finalizer-callback"
+            },
+            {
+              "name": "PT022",
+              "about": "Pytest-useless-yield-fixture"
+            },
+            {
+              "name": "PT023",
+              "about": "Pytest-incorrect-mark-parentheses-style"
+            },
+            {
+              "name": "PT024",
+              "about": "Pytest-unnecessary-asyncio-mark-on-fixture"
+            },
+            {
+              "name": "PT025",
+              "about": "Pytest-erroneous-use-fixtures-on-fixture"
+            },
+            {
+              "name": "PT026",
+              "about": "Pytest-use-fixtures-without-parameters"
+            },
+            {
+              "name": "PT027",
+              "about": "Pytest-unittest-raises-assertion"
+            },
+            {
+              "name": "Q000",
+              "about": "Bad-quotes-inline-string"
+            },
+            {
+              "name": "Q001",
+              "about": "Bad-quotes-multiline-string"
+            },
+            {
+              "name": "Q002",
+              "about": "Bad-quotes-docstring"
+            },
+            {
+              "name": "Q003",
+              "about": "Avoidable-escaped-quote"
+            },
+            {
+              "name": "Q004",
+              "about": "Unnecessary-escaped-quote"
+            },
+            {
+              "name": "RSE102",
+              "about": "Unnecessary-paren-on-raise-exception"
+            },
+            {
+              "name": "RET501",
+              "about": "Unnecessary-return-none"
+            },
+            {
+              "name": "RET502",
+              "about": "Implicit-return-value"
+            },
+            {
+              "name": "RET503",
+              "about": "Implicit-return"
+            },
+            {
+              "name": "RET504",
+              "about": "Unnecessary-assign"
+            },
+            {
+              "name": "RET505",
+              "about": "Superfluous-else-return"
+            },
+            {
+              "name": "RET506",
+              "about": "Superfluous-else-raise"
+            },
+            {
+              "name": "RET507",
+              "about": "Superfluous-else-continue"
+            },
+            {
+              "name": "RET508",
+              "about": "Superfluous-else-break"
+            },
+            {
+              "name": "SLF001",
+              "about": "Private-member-access"
+            },
+            {
+              "name": "SLOT000",
+              "about": "No-slots-in-str-subclass"
+            },
+            {
+              "name": "SLOT001",
+              "about": "No-slots-in-tuple-subclass"
+            },
+            {
+              "name": "SLOT002",
+              "about": "No-slots-in-namedtuple-subclass"
+            },
+            {
+              "name": "SIM101",
+              "about": "Duplicate-isinstance-call"
+            },
+            {
+              "name": "SIM102",
+              "about": "Collapsible-if"
+            },
+            {
+              "name": "SIM103",
+              "about": "Needless-bool"
+            },
+            {
+              "name": "SIM105",
+              "about": "Suppressible-exception"
+            },
+            {
+              "name": "SIM107",
+              "about": "Return-in-try-except-finally"
+            },
+            {
+              "name": "SIM108",
+              "about": "If-else-block-instead-of-if-exp"
+            },
+            {
+              "name": "SIM109",
+              "about": "Compare-with-tuple"
+            },
+            {
+              "name": "SIM110",
+              "about": "Reimplemented-builtin"
+            },
+            {
+              "name": "SIM112",
+              "about": "Uncapitalized-environment-variables"
+            },
+            {
+              "name": "SIM113",
+              "about": "Enumerate-for-loop"
+            },
+            {
+              "name": "SIM114",
+              "about": "If-with-same-arms"
+            },
+            {
+              "name": "SIM115",
+              "about": "Open-file-with-context-handler"
+            },
+            {
+              "name": "SIM116",
+              "about": "If-else-block-instead-of-dict-lookup"
+            },
+            {
+              "name": "SIM117",
+              "about": "Multiple-with-statements"
+            },
+            {
+              "name": "SIM118",
+              "about": "In-dict-keys"
+            },
+            {
+              "name": "SIM201",
+              "about": "Negate-equal-op"
+            },
+            {
+              "name": "SIM202",
+              "about": "Negate-not-equal-op"
+            },
+            {
+              "name": "SIM208",
+              "about": "Double-negation"
+            },
+            {
+              "name": "SIM210",
+              "about": "If-expr-with-true-false"
+            },
+            {
+              "name": "SIM211",
+              "about": "If-expr-with-false-true"
+            },
+            {
+              "name": "SIM212",
+              "about": "If-expr-with-twisted-arms"
+            },
+            {
+              "name": "SIM220",
+              "about": "Expr-and-not-expr"
+            },
+            {
+              "name": "SIM221",
+              "about": "Expr-or-not-expr"
+            },
+            {
+              "name": "SIM222",
+              "about": "Expr-or-true"
+            },
+            {
+              "name": "SIM223",
+              "about": "Expr-and-false"
+            },
+            {
+              "name": "SIM300",
+              "about": "Yoda-conditions"
+            },
+            {
+              "name": "SIM401",
+              "about": "If-else-block-instead-of-dict-get"
+            },
+            {
+              "name": "SIM905",
+              "about": "Split-static-string"
+            },
+            {
+              "name": "SIM910",
+              "about": "Dict-get-with-none-default"
+            },
+            {
+              "name": "SIM911",
+              "about": "Zip-dict-keys-and-values"
+            },
+            {
+              "name": "TID251",
+              "about": "Banned-api"
+            },
+            {
+              "name": "TID252",
+              "about": "Relative-imports"
+            },
+            {
+              "name": "TID253",
+              "about": "Banned-module-level-imports"
+            },
+            {
+              "name": "TC001",
+              "about": "Typing-only-first-party-import"
+            },
+            {
+              "name": "TC002",
+              "about": "Typing-only-third-party-import"
+            },
+            {
+              "name": "TC003",
+              "about": "Typing-only-standard-library-import"
+            },
+            {
+              "name": "TC004",
+              "about": "Runtime-import-in-type-checking-block"
+            },
+            {
+              "name": "TC005",
+              "about": "Empty-type-checking-block"
+            },
+            {
+              "name": "TC006",
+              "about": "Runtime-cast-value"
+            },
+            {
+              "name": "TC007",
+              "about": "Unquoted-type-alias"
+            },
+            {
+              "name": "TC008",
+              "about": "Quoted-type-alias"
+            },
+            {
+              "name": "TC010",
+              "about": "Runtime-string-union"
+            },
+            {
+              "name": "INT001",
+              "about": "F-string-in-get-text-func-call"
+            },
+            {
+              "name": "INT002",
+              "about": "Format-in-get-text-func-call"
+            },
+            {
+              "name": "INT003",
+              "about": "Printf-in-get-text-func-call"
+            },
+            {
+              "name": "ARG001",
+              "about": "Unused-function-argument"
+            },
+            {
+              "name": "ARG002",
+              "about": "Unused-method-argument"
+            },
+            {
+              "name": "ARG003",
+              "about": "Unused-class-method-argument"
+            },
+            {
+              "name": "ARG004",
+              "about": "Unused-static-method-argument"
+            },
+            {
+              "name": "ARG005",
+              "about": "Unused-lambda-argument"
+            },
+            {
+              "name": "PTH100",
+              "about": "Os-path-abspath"
+            },
+            {
+              "name": "PTH101",
+              "about": "Os-chmod"
+            },
+            {
+              "name": "PTH102",
+              "about": "Os-mkdir"
+            },
+            {
+              "name": "PTH103",
+              "about": "Os-makedirs"
+            },
+            {
+              "name": "PTH104",
+              "about": "Os-rename"
+            },
+            {
+              "name": "PTH105",
+              "about": "Os-replace"
+            },
+            {
+              "name": "PTH106",
+              "about": "Os-rmdir"
+            },
+            {
+              "name": "PTH107",
+              "about": "Os-remove"
+            },
+            {
+              "name": "PTH108",
+              "about": "Os-unlink"
+            },
+            {
+              "name": "PTH109",
+              "about": "Os-getcwd"
+            },
+            {
+              "name": "PTH110",
+              "about": "Os-path-exists"
+            },
+            {
+              "name": "PTH111",
+              "about": "Os-path-expanduser"
+            },
+            {
+              "name": "PTH112",
+              "about": "Os-path-isdir"
+            },
+            {
+              "name": "PTH113",
+              "about": "Os-path-isfile"
+            },
+            {
+              "name": "PTH114",
+              "about": "Os-path-islink"
+            },
+            {
+              "name": "PTH115",
+              "about": "Os-readlink"
+            },
+            {
+              "name": "PTH116",
+              "about": "Os-stat"
+            },
+            {
+              "name": "PTH117",
+              "about": "Os-path-isabs"
+            },
+            {
+              "name": "PTH118",
+              "about": "Os-path-join"
+            },
+            {
+              "name": "PTH119",
+              "about": "Os-path-basename"
+            },
+            {
+              "name": "PTH120",
+              "about": "Os-path-dirname"
+            },
+            {
+              "name": "PTH121",
+              "about": "Os-path-samefile"
+            },
+            {
+              "name": "PTH122",
+              "about": "Os-path-splitext"
+            },
+            {
+              "name": "PTH123",
+              "about": "Builtin-open"
+            },
+            {
+              "name": "PTH124",
+              "about": "Py-path"
+            },
+            {
+              "name": "PTH201",
+              "about": "Path-constructor-current-directory"
+            },
+            {
+              "name": "PTH202",
+              "about": "Os-path-getsize"
+            },
+            {
+              "name": "PTH203",
+              "about": "Os-path-getatime"
+            },
+            {
+              "name": "PTH204",
+              "about": "Os-path-getmtime"
+            },
+            {
+              "name": "PTH205",
+              "about": "Os-path-getctime"
+            },
+            {
+              "name": "PTH206",
+              "about": "Os-sep-split"
+            },
+            {
+              "name": "PTH207",
+              "about": "Glob"
+            },
+            {
+              "name": "PTH208",
+              "about": "Os-listdir"
+            },
+            {
+              "name": "TD001",
+              "about": "Invalid-todo-tag"
+            },
+            {
+              "name": "TD002",
+              "about": "Missing-todo-author"
+            },
+            {
+              "name": "TD003",
+              "about": "Missing-todo-link"
+            },
+            {
+              "name": "TD004",
+              "about": "Missing-todo-colon"
+            },
+            {
+              "name": "TD005",
+              "about": "Missing-todo-description"
+            },
+            {
+              "name": "TD006",
+              "about": "Invalid-todo-capitalization"
+            },
+            {
+              "name": "TD007",
+              "about": "Missing-space-after-todo-colon"
+            },
+            {
+              "name": "FIX001",
+              "about": "Line-contains-fixme"
+            },
+            {
+              "name": "FIX002",
+              "about": "Line-contains-todo"
+            },
+            {
+              "name": "FIX003",
+              "about": "Line-contains-xxx"
+            },
+            {
+              "name": "FIX004",
+              "about": "Line-contains-hack"
+            },
+            {
+              "name": "ERA001",
+              "about": "Commented-out-code"
+            },
+            {
+              "name": "PD002",
+              "about": "Pandas-use-of-inplace-argument"
+            },
+            {
+              "name": "PD003",
+              "about": "Pandas-use-of-dot-is-null"
+            },
+            {
+              "name": "PD004",
+              "about": "Pandas-use-of-dot-not-null"
+            },
+            {
+              "name": "PD007",
+              "about": "Pandas-use-of-dot-ix"
+            },
+            {
+              "name": "PD008",
+              "about": "Pandas-use-of-dot-at"
+            },
+            {
+              "name": "PD009",
+              "about": "Pandas-use-of-dot-iat"
+            },
+            {
+              "name": "PD010",
+              "about": "Pandas-use-of-dot-pivot-or-unstack"
+            },
+            {
+              "name": "PD011",
+              "about": "Pandas-use-of-dot-values"
+            },
+            {
+              "name": "PD012",
+              "about": "Pandas-use-of-dot-read-table"
+            },
+            {
+              "name": "PD013",
+              "about": "Pandas-use-of-dot-stack"
+            },
+            {
+              "name": "PD015",
+              "about": "Pandas-use-of-pd-merge"
+            },
+            {
+              "name": "PD101",
+              "about": "Pandas-nunique-constant-series-check"
+            },
+            {
+              "name": "PD901",
+              "about": "Pandas-df-variable-name"
+            },
+            {
+              "name": "PGH001",
+              "about": "Eval"
+            },
+            {
+              "name": "PGH002",
+              "about": "Deprecated-log-warn"
+            },
+            {
+              "name": "PGH003",
+              "about": "Blanket-type-ignore"
+            },
+            {
+              "name": "PGH004",
+              "about": "Blanket-noqa"
+            },
+            {
+              "name": "PGH005",
+              "about": "Invalid-mock-access"
+            },
+            {
+              "name": "PLC0105",
+              "about": "Type-name-incorrect-variance"
+            },
+            {
+              "name": "PLC0131",
+              "about": "Type-bivariance"
+            },
+            {
+              "name": "PLC0132",
+              "about": "Type-param-name-mismatch"
+            },
+            {
+              "name": "PLC0205",
+              "about": "Single-string-slots"
+            },
+            {
+              "name": "PLC0206",
+              "about": "Dict-index-missing-items"
+            },
+            {
+              "name": "PLC0208",
+              "about": "Iteration-over-set"
+            },
+            {
+              "name": "PLC0414",
+              "about": "Useless-import-alias"
+            },
+            {
+              "name": "PLC0415",
+              "about": "Import-outside-top-level"
+            },
+            {
+              "name": "PLC1802",
+              "about": "Len-test"
+            },
+            {
+              "name": "PLC1901",
+              "about": "Compare-to-empty-string"
+            },
+            {
+              "name": "PLC2401",
+              "about": "Non-ascii-name"
+            },
+            {
+              "name": "PLC2403",
+              "about": "Non-ascii-import-name"
+            },
+            {
+              "name": "PLC2701",
+              "about": "Import-private-name"
+            },
+            {
+              "name": "PLC2801",
+              "about": "Unnecessary-dunder-call"
+            },
+            {
+              "name": "PLC3002",
+              "about": "Unnecessary-direct-lambda-call"
+            },
+            {
+              "name": "PLE0100",
+              "about": "Yield-in-init"
+            },
+            {
+              "name": "PLE0101",
+              "about": "Return-in-init"
+            },
+            {
+              "name": "PLE0115",
+              "about": "Nonlocal-and-global"
+            },
+            {
+              "name": "PLE0116",
+              "about": "Continue-in-finally"
+            },
+            {
+              "name": "PLE0117",
+              "about": "Nonlocal-without-binding"
+            },
+            {
+              "name": "PLE0118",
+              "about": "Load-before-global-declaration"
+            },
+            {
+              "name": "PLE0237",
+              "about": "Non-slot-assignment"
+            },
+            {
+              "name": "PLE0241",
+              "about": "Duplicate-bases"
+            },
+            {
+              "name": "PLE0302",
+              "about": "Unexpected-special-method-signature"
+            },
+            {
+              "name": "PLE0303",
+              "about": "Invalid-length-return-type"
+            },
+            {
+              "name": "PLE0304",
+              "about": "Invalid-bool-return-type"
+            },
+            {
+              "name": "PLE0305",
+              "about": "Invalid-index-return-type"
+            },
+            {
+              "name": "PLE0307",
+              "about": "Invalid-str-return-type"
+            },
+            {
+              "name": "PLE0308",
+              "about": "Invalid-bytes-return-type"
+            },
+            {
+              "name": "PLE0309",
+              "about": "Invalid-hash-return-type"
+            },
+            {
+              "name": "PLE0604",
+              "about": "Invalid-all-object"
+            },
+            {
+              "name": "PLE0605",
+              "about": "Invalid-all-format"
+            },
+            {
+              "name": "PLE0643",
+              "about": "Potential-index-error"
+            },
+            {
+              "name": "PLE0704",
+              "about": "Misplaced-bare-raise"
+            },
+            {
+              "name": "PLE1132",
+              "about": "Repeated-keyword-argument"
+            },
+            {
+              "name": "PLE1141",
+              "about": "Dict-iter-missing-items"
+            },
+            {
+              "name": "PLE1142",
+              "about": "Await-outside-async"
+            },
+            {
+              "name": "PLE1205",
+              "about": "Logging-too-many-args"
+            },
+            {
+              "name": "PLE1206",
+              "about": "Logging-too-few-args"
+            },
+            {
+              "name": "PLE1300",
+              "about": "Bad-string-format-character"
+            },
+            {
+              "name": "PLE1307",
+              "about": "Bad-string-format-type"
+            },
+            {
+              "name": "PLE1310",
+              "about": "Bad-str-strip-call"
+            },
+            {
+              "name": "PLE1507",
+              "about": "Invalid-envvar-value"
+            },
+            {
+              "name": "PLE1519",
+              "about": "Singledispatch-method"
+            },
+            {
+              "name": "PLE1520",
+              "about": "Singledispatchmethod-function"
+            },
+            {
+              "name": "PLE1700",
+              "about": "Yield-from-in-async-function"
+            },
+            {
+              "name": "PLE2502",
+              "about": "Bidirectional-unicode"
+            },
+            {
+              "name": "PLE2510",
+              "about": "Invalid-character-backspace"
+            },
+            {
+              "name": "PLE2512",
+              "about": "Invalid-character-sub"
+            },
+            {
+              "name": "PLE2513",
+              "about": "Invalid-character-esc"
+            },
+            {
+              "name": "PLE2514",
+              "about": "Invalid-character-nul"
+            },
+            {
+              "name": "PLE2515",
+              "about": "Invalid-character-zero-width-space"
+            },
+            {
+              "name": "PLE4703",
+              "about": "Modified-iterating-set"
+            },
+            {
+              "name": "PLR0124",
+              "about": "Comparison-with-itself"
+            },
+            {
+              "name": "PLR0133",
+              "about": "Comparison-of-constant"
+            },
+            {
+              "name": "PLR0202",
+              "about": "No-classmethod-decorator"
+            },
+            {
+              "name": "PLR0203",
+              "about": "No-staticmethod-decorator"
+            },
+            {
+              "name": "PLR0206",
+              "about": "Property-with-parameters"
+            },
+            {
+              "name": "PLR0402",
+              "about": "Manual-from-import"
+            },
+            {
+              "name": "PLR0904",
+              "about": "Too-many-public-methods"
+            },
+            {
+              "name": "PLR0911",
+              "about": "Too-many-return-statements"
+            },
+            {
+              "name": "PLR0912",
+              "about": "Too-many-branches"
+            },
+            {
+              "name": "PLR0913",
+              "about": "Too-many-arguments"
+            },
+            {
+              "name": "PLR0914",
+              "about": "Too-many-locals"
+            },
+            {
+              "name": "PLR0915",
+              "about": "Too-many-statements"
+            },
+            {
+              "name": "PLR0916",
+              "about": "Too-many-boolean-expressions"
+            },
+            {
+              "name": "PLR0917",
+              "about": "Too-many-positional-arguments"
+            },
+            {
+              "name": "PLR1701",
+              "about": "Repeated-isinstance-calls"
+            },
+            {
+              "name": "PLR1702",
+              "about": "Too-many-nested-blocks"
+            },
+            {
+              "name": "PLR1704",
+              "about": "Redefined-argument-from-local"
+            },
+            {
+              "name": "PLR1706",
+              "about": "And-or-ternary"
+            },
+            {
+              "name": "PLR1711",
+              "about": "Useless-return"
+            },
+            {
+              "name": "PLR1714",
+              "about": "Repeated-equality-comparison"
+            },
+            {
+              "name": "PLR1716",
+              "about": "Boolean-chained-comparison"
+            },
+            {
+              "name": "PLR1722",
+              "about": "Sys-exit-alias"
+            },
+            {
+              "name": "PLR1730",
+              "about": "If-stmt-min-max"
+            },
+            {
+              "name": "PLR1733",
+              "about": "Unnecessary-dict-index-lookup"
+            },
+            {
+              "name": "PLR1736",
+              "about": "Unnecessary-list-index-lookup"
+            },
+            {
+              "name": "PLR2004",
+              "about": "Magic-value-comparison"
+            },
+            {
+              "name": "PLR2044",
+              "about": "Empty-comment"
+            },
+            {
+              "name": "PLR5501",
+              "about": "Collapsible-else-if"
+            },
+            {
+              "name": "PLR6104",
+              "about": "Non-augmented-assignment"
+            },
+            {
+              "name": "PLR6201",
+              "about": "Literal-membership"
+            },
+            {
+              "name": "PLR6301",
+              "about": "No-self-use"
+            },
+            {
+              "name": "PLW0108",
+              "about": "Unnecessary-lambda"
+            },
+            {
+              "name": "PLW0120",
+              "about": "Useless-else-on-loop"
+            },
+            {
+              "name": "PLW0127",
+              "about": "Self-assigning-variable"
+            },
+            {
+              "name": "PLW0128",
+              "about": "Redeclared-assigned-name"
+            },
+            {
+              "name": "PLW0129",
+              "about": "Assert-on-string-literal"
+            },
+            {
+              "name": "PLW0131",
+              "about": "Named-expr-without-context"
+            },
+            {
+              "name": "PLW0133",
+              "about": "Useless-exception-statement"
+            },
+            {
+              "name": "PLW0177",
+              "about": "Nan-comparison"
+            },
+            {
+              "name": "PLW0211",
+              "about": "Bad-staticmethod-argument"
+            },
+            {
+              "name": "PLW0245",
+              "about": "Super-without-brackets"
+            },
+            {
+              "name": "PLW0406",
+              "about": "Import-self"
+            },
+            {
+              "name": "PLW0602",
+              "about": "Global-variable-not-assigned"
+            },
+            {
+              "name": "PLW0603",
+              "about": "Global-statement"
+            },
+            {
+              "name": "PLW0604",
+              "about": "Global-at-module-level"
+            },
+            {
+              "name": "PLW0642",
+              "about": "Self-or-cls-assignment"
+            },
+            {
+              "name": "PLW0711",
+              "about": "Binary-op-exception"
+            },
+            {
+              "name": "PLW1501",
+              "about": "Bad-open-mode"
+            },
+            {
+              "name": "PLW1507",
+              "about": "Shallow-copy-environ"
+            },
+            {
+              "name": "PLW1508",
+              "about": "Invalid-envvar-default"
+            },
+            {
+              "name": "PLW1509",
+              "about": "Subprocess-popen-preexec-fn"
+            },
+            {
+              "name": "PLW1510",
+              "about": "Subprocess-run-without-check"
+            },
+            {
+              "name": "PLW1514",
+              "about": "Unspecified-encoding"
+            },
+            {
+              "name": "PLW1641",
+              "about": "Eq-without-hash"
+            },
+            {
+              "name": "PLW2101",
+              "about": "Useless-with-lock"
+            },
+            {
+              "name": "PLW2901",
+              "about": "Redefined-loop-name"
+            },
+            {
+              "name": "PLW3201",
+              "about": "Bad-dunder-method-name"
+            },
+            {
+              "name": "PLW3301",
+              "about": "Nested-min-max"
+            },
+            {
+              "name": "TRY002",
+              "about": "Raise-vanilla-class"
+            },
+            {
+              "name": "TRY003",
+              "about": "Raise-vanilla-args"
+            },
+            {
+              "name": "TRY004",
+              "about": "Type-check-without-type-error"
+            },
+            {
+              "name": "TRY200",
+              "about": "Reraise-no-cause"
+            },
+            {
+              "name": "TRY201",
+              "about": "Verbose-raise"
+            },
+            {
+              "name": "TRY203",
+              "about": "Useless-try-except"
+            },
+            {
+              "name": "TRY300",
+              "about": "Try-consider-else"
+            },
+            {
+              "name": "TRY301",
+              "about": "Raise-within-try"
+            },
+            {
+              "name": "TRY400",
+              "about": "Error-instead-of-exception"
+            },
+            {
+              "name": "TRY401",
+              "about": "Verbose-log-message"
+            },
+            {
+              "name": "FLY002",
+              "about": "Static-join-to-f-string"
+            },
+            {
+              "name": "NPY001",
+              "about": "Numpy-deprecated-type-alias"
+            },
+            {
+              "name": "NPY002",
+              "about": "Numpy-legacy-random"
+            },
+            {
+              "name": "NPY003",
+              "about": "Numpy-deprecated-function"
+            },
+            {
+              "name": "NPY201",
+              "about": "Numpy2-deprecation"
+            },
+            {
+              "name": "FAST001",
+              "about": "Fast-api-redundant-response-model"
+            },
+            {
+              "name": "FAST002",
+              "about": "Fast-api-non-annotated-dependency"
+            },
+            {
+              "name": "FAST003",
+              "about": "Fast-api-unused-path-parameter"
+            },
+            {
+              "name": "AIR001",
+              "about": "Airflow-variable-name-task-id-mismatch"
+            },
+            {
+              "name": "AIR301",
+              "about": "Airflow-dag-no-schedule-argument"
+            },
+            {
+              "name": "AIR302",
+              "about": "Airflow3-removal"
+            },
+            {
+              "name": "PERF101",
+              "about": "Unnecessary-list-cast"
+            },
+            {
+              "name": "PERF102",
+              "about": "Incorrect-dict-iterator"
+            },
+            {
+              "name": "PERF203",
+              "about": "Try-except-in-loop"
+            },
+            {
+              "name": "PERF401",
+              "about": "Manual-list-comprehension"
+            },
+            {
+              "name": "PERF402",
+              "about": "Manual-list-copy"
+            },
+            {
+              "name": "PERF403",
+              "about": "Manual-dict-comprehension"
+            },
+            {
+              "name": "FURB101",
+              "about": "Read-whole-file"
+            },
+            {
+              "name": "FURB103",
+              "about": "Write-whole-file"
+            },
+            {
+              "name": "FURB105",
+              "about": "Print-empty-string"
+            },
+            {
+              "name": "FURB110",
+              "about": "If-exp-instead-of-or-operator"
+            },
+            {
+              "name": "FURB113",
+              "about": "Repeated-append"
+            },
+            {
+              "name": "FURB116",
+              "about": "F-string-number-format"
+            },
+            {
+              "name": "FURB118",
+              "about": "Reimplemented-operator"
+            },
+            {
+              "name": "FURB129",
+              "about": "Readlines-in-for"
+            },
+            {
+              "name": "FURB131",
+              "about": "Delete-full-slice"
+            },
+            {
+              "name": "FURB132",
+              "about": "Check-and-remove-from-set"
+            },
+            {
+              "name": "FURB136",
+              "about": "If-expr-min-max"
+            },
+            {
+              "name": "FURB140",
+              "about": "Reimplemented-starmap"
+            },
+            {
+              "name": "FURB142",
+              "about": "For-loop-set-mutations"
+            },
+            {
+              "name": "FURB145",
+              "about": "Slice-copy"
+            },
+            {
+              "name": "FURB148",
+              "about": "Unnecessary-enumerate"
+            },
+            {
+              "name": "FURB152",
+              "about": "Math-constant"
+            },
+            {
+              "name": "FURB154",
+              "about": "Repeated-global"
+            },
+            {
+              "name": "FURB156",
+              "about": "Hardcoded-string-charset"
+            },
+            {
+              "name": "FURB157",
+              "about": "Verbose-decimal-constructor"
+            },
+            {
+              "name": "FURB161",
+              "about": "Bit-count"
+            },
+            {
+              "name": "FURB163",
+              "about": "Redundant-log-base"
+            },
+            {
+              "name": "FURB164",
+              "about": "Unnecessary-from-float"
+            },
+            {
+              "name": "FURB166",
+              "about": "Int-on-sliced-str"
+            },
+            {
+              "name": "FURB167",
+              "about": "Regex-flag-alias"
+            },
+            {
+              "name": "FURB168",
+              "about": "Isinstance-type-none"
+            },
+            {
+              "name": "FURB169",
+              "about": "Type-none-comparison"
+            },
+            {
+              "name": "FURB171",
+              "about": "Single-item-membership-test"
+            },
+            {
+              "name": "FURB177",
+              "about": "Implicit-cwd"
+            },
+            {
+              "name": "FURB180",
+              "about": "Meta-class-abc-meta"
+            },
+            {
+              "name": "FURB181",
+              "about": "Hashlib-digest-hex"
+            },
+            {
+              "name": "FURB187",
+              "about": "List-reverse-copy"
+            },
+            {
+              "name": "FURB188",
+              "about": "Slice-to-remove-prefix-or-suffix"
+            },
+            {
+              "name": "FURB189",
+              "about": "Subclass-builtin"
+            },
+            {
+              "name": "FURB192",
+              "about": "Sorted-min-max"
+            },
+            {
+              "name": "DOC201",
+              "about": "Docstring-missing-returns"
+            },
+            {
+              "name": "DOC202",
+              "about": "Docstring-extraneous-returns"
+            },
+            {
+              "name": "DOC402",
+              "about": "Docstring-missing-yields"
+            },
+            {
+              "name": "DOC403",
+              "about": "Docstring-extraneous-yields"
+            },
+            {
+              "name": "DOC501",
+              "about": "Docstring-missing-exception"
+            },
+            {
+              "name": "DOC502",
+              "about": "Docstring-extraneous-exception"
+            },
+            {
+              "name": "RUF001",
+              "about": "Ambiguous-unicode-character-string"
+            },
+            {
+              "name": "RUF002",
+              "about": "Ambiguous-unicode-character-docstring"
+            },
+            {
+              "name": "RUF003",
+              "about": "Ambiguous-unicode-character-comment"
+            },
+            {
+              "name": "RUF005",
+              "about": "Collection-literal-concatenation"
+            },
+            {
+              "name": "RUF006",
+              "about": "Asyncio-dangling-task"
+            },
+            {
+              "name": "RUF007",
+              "about": "Zip-instead-of-pairwise"
+            },
+            {
+              "name": "RUF008",
+              "about": "Mutable-dataclass-default"
+            },
+            {
+              "name": "RUF009",
+              "about": "Function-call-in-dataclass-default-argument"
+            },
+            {
+              "name": "RUF010",
+              "about": "Explicit-f-string-type-conversion"
+            },
+            {
+              "name": "RUF011",
+              "about": "Ruff-static-key-dict-comprehension"
+            },
+            {
+              "name": "RUF012",
+              "about": "Mutable-class-default"
+            },
+            {
+              "name": "RUF013",
+              "about": "Implicit-optional"
+            },
+            {
+              "name": "RUF015",
+              "about": "Unnecessary-iterable-allocation-for-first-element"
+            },
+            {
+              "name": "RUF016",
+              "about": "Invalid-index-type"
+            },
+            {
+              "name": "RUF017",
+              "about": "Quadratic-list-summation"
+            },
+            {
+              "name": "RUF018",
+              "about": "Assignment-in-assert"
+            },
+            {
+              "name": "RUF019",
+              "about": "Unnecessary-key-check"
+            },
+            {
+              "name": "RUF020",
+              "about": "Never-union"
+            },
+            {
+              "name": "RUF021",
+              "about": "Parenthesize-chained-operators"
+            },
+            {
+              "name": "RUF022",
+              "about": "Unsorted-dunder-all"
+            },
+            {
+              "name": "RUF023",
+              "about": "Unsorted-dunder-slots"
+            },
+            {
+              "name": "RUF024",
+              "about": "Mutable-fromkeys-value"
+            },
+            {
+              "name": "RUF026",
+              "about": "Default-factory-kwarg"
+            },
+            {
+              "name": "RUF027",
+              "about": "Missing-f-string-syntax"
+            },
+            {
+              "name": "RUF028",
+              "about": "Invalid-formatter-suppression-comment"
+            },
+            {
+              "name": "RUF029",
+              "about": "Unused-async"
+            },
+            {
+              "name": "RUF030",
+              "about": "Assert-with-print-message"
+            },
+            {
+              "name": "RUF031",
+              "about": "Incorrectly-parenthesized-tuple-in-subscript"
+            },
+            {
+              "name": "RUF032",
+              "about": "Decimal-from-float-literal"
+            },
+            {
+              "name": "RUF033",
+              "about": "Post-init-default"
+            },
+            {
+              "name": "RUF034",
+              "about": "Useless-if-else"
+            },
+            {
+              "name": "RUF035",
+              "about": "Unsafe-markup-use"
+            },
+            {
+              "name": "RUF036",
+              "about": "None-not-at-end-of-union"
+            },
+            {
+              "name": "RUF038",
+              "about": "Redundant-bool-literal"
+            },
+            {
+              "name": "RUF039",
+              "about": "Unraw-re-pattern"
+            },
+            {
+              "name": "RUF040",
+              "about": "Invalid-assert-message-literal-argument"
+            },
+            {
+              "name": "RUF041",
+              "about": "Unnecessary-nested-literal"
+            },
+            {
+              "name": "RUF046",
+              "about": "Unnecessary-cast-to-int"
+            },
+            {
+              "name": "RUF048",
+              "about": "Map-int-version-parsing"
+            },
+            {
+              "name": "RUF052",
+              "about": "Used-dummy-variable"
+            },
+            {
+              "name": "RUF055",
+              "about": "Unnecessary-regular-expression"
+            },
+            {
+              "name": "RUF100",
+              "about": "Unused-noqa"
+            },
+            {
+              "name": "RUF101",
+              "about": "Redirected-noqa"
+            },
+            {
+              "name": "RUF200",
+              "about": "Invalid-pyproject-toml"
+            },
+            {
+              "name": "--all",
+              "about": "Explain all rules",
+              "show": "all"
+            }
+          ],
+          "values": []
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Explain all rules"
+        },
+        "--output-format": {
+          "about": "Output format [default: text]",
+          "args": [
+            {
+              "name": "output-format",
+              "choices": [
+                "text",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "config": {
+      "about": "List or describe the available configuration options",
+      "options": {
+        "--output-format": {
+          "about": "Output format [default: text]",
+          "args": [
+            {
+              "name": "output-format",
+              "choices": [
+                "text",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "linter": {
+      "about": "List all supported upstream linters",
+      "options": {
+        "--output-format": {
+          "about": "Output format",
+          "args": [
+            {
+              "name": "output-format",
+              "choices": [
+                "text",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "clean": {
+      "about": "Clear any caches in the current directory and any subdirectories"
+    },
+    "format": {
+      "about": "Run the Ruff formatter on the given files or directories",
+      "args": [
+        {
+          "name": "Path",
+          "about": "List of files or directories to format [default: .]",
+          "many": true
+        }
+      ],
+      "options": {
+        "--check": {
+          "about": "Avoid writing any formatted files back; instead, exit with a non-zero status code if any files would have been modified, and zero otherwise"
+        },
+        "--diff": {
+          "about": "Avoid writing any formatted files back; instead, exit with a non-zero status code and the difference between the current file and how the formatted file would look like"
+        },
+        "--extension": {
+          "about": "List of mappings from file extension to language (one of `python`, `ipynb`, `pyi`). For example, to treat `.ipy` files as IPython notebooks, use `--extension ipy:ipynb`",
+          "args": [
+            {
+              "name": "extension",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--target-version": {
+          "about": "The minimum Python version that should be supported",
+          "args": [
+            {
+              "name": "target_version",
+              "optional": true,
+              "choices": [
+                "py37",
+                "py38",
+                "py39",
+                "py310",
+                "py311",
+                "py312",
+                "py313"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--preview": {
+          "about": "Enable preview mode; enables unstable formatting. Use `--no-preview` to disable"
+        },
+        "-n, --no-cache": {
+          "about": "Disable cache reads (env: RUFF_NO_CACHE=)"
+        },
+        "--cache-dir": {
+          "about": "Path to the cache directory (env: RUFF_CACHE_DIR=)",
+          "args": [
+            {
+              "name": "cache_dir"
+            }
+          ]
+        },
+        "--stdin-filename": {
+          "about": "The name of the file when passing it through stdin",
+          "args": [
+            {
+              "name": "stdin_filename"
+            }
+          ]
+        },
+        "--respect-gitignore": {
+          "about": "Respect file exclusions via `.gitignore` and other standard ignore files"
+        },
+        "--exclude": {
+          "about": "List of paths, used to omit files and/or directories from analysis",
+          "args": [
+            {
+              "name": "exclude",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--force-exclude": {
+          "about": "Enforce exclusions, even for paths passed to Ruff directly on the command-line"
+        },
+        "--line-length": {
+          "about": "Set the line-length",
+          "args": [
+            {
+              "name": "line_length",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--range": {
+          "about": "When specified, Ruff will try to only format the code in the given range",
+          "args": [
+            {
+              "name": "range",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "server": {
+      "about": "Run the language server",
+      "options": {
+        "--preview": {
+          "about": "Enable preview mode. Use `--no-preview` to disable"
+        },
+        "--no-preview": {
+          "about": "Disable preview mode"
+        }
+      }
+    },
+    "analyze": {
+      "about": "Run analysis over Python source code",
+      "commands": {
+        "graph": {
+          "about": "Generate a map of Python file dependencies or dependents",
+          "args": [
+            {
+              "name": "Path",
+              "about": "The path to use for the project/script",
+              "many": true
+            }
+          ],
+          "options": {
+            "--direction": {
+              "about": "The direction of the import map. By default, generates a dependency map, i.e., a map from file to files that it depends on. Use `--direction dependents` to generate a map from file to files that depend on it",
+              "args": [
+                {
+                  "name": "DIRECTION",
+                  "choices": [
+                    "dependencies",
+                    "dependents"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--detect-string-imports": {
+              "about": "Attempt to detect imports from string literals"
+            },
+            "--preview": {
+              "about": "Enable preview mode. Use `--no-preview` to disable"
+            },
+            "--no-preview": {
+              "about": "Disable preview mode"
+            },
+            "--target-version": {
+              "about": "The minimum Python version that should be supported",
+              "args": [
+                {
+                  "name": "TARGET_VERSION",
+                  "choices": [
+                    "py37",
+                    "py38",
+                    "py39",
+                    "py310",
+                    "py311",
+                    "py312",
+                    "py313"
+                  ],
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "about": "Display Ruff's version",
+      "options": {
+        "--output-format": {
+          "about": "Output format",
+          "args": [
+            {
+              "name": "output-format",
+              "choices": [
+                "text",
+                "json"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
+    }
+  },
+  "options": {
+    "-v, --verbose": {
+      "about": "Enable verbose logging",
+      "inherited": true
+    },
+    "-q, --quiet": {
+      "about": "Print diagnostics, but nothing else",
+      "inherited": true
+    },
+    "-s, --silent": {
+      "about": "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)",
+      "inherited": true
+    },
+    "--config": {
+      "about": "Path to the `pyproject.toml` or `ruff.toml` file to use for configuration",
+      "args": [
+        {
+          "name": "config",
+          "optional": true
+        }
+      ],
+      "inherited": true
+    },
+    "--isolated": {
+      "about": "Ignore all configuration files",
+      "inherited": true
+    },
+    "--help": {
+      "about": "Print help",
+      "inherited": true
+    }
+  }
+}

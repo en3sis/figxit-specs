@@ -1,0 +1,706 @@
+{
+  "name": "rustup",
+  "about": "The Rust toolchain installer",
+  "args": [
+    {
+      "name": "toolchain",
+      "about": "Release channel (e.g. +stable) or custom toolchain to set override",
+      "optional": true,
+      "values": []
+    }
+  ],
+  "commands": {
+    "show": {
+      "about": "Show the active and installed toolchains or profiles",
+      "commands": {
+        "active-toolchain": {
+          "about": "Show the active toolchain"
+        },
+        "home": {
+          "about": "Display the computed value of RUSTUP_HOME"
+        },
+        "profile": {
+          "about": "Show the current profile"
+        },
+        "keys": {
+          "about": "Display the known PGP keys"
+        },
+        "help": {
+          "about": "Prints this message or the help of the given subcommand(s)"
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "update": {
+      "about": "Update Rust toolchains and rustup",
+      "args": [
+        {
+          "name": "toolchain",
+          "about": "Toolchain name. For more information see `rustup help toolchain`",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--force": {
+          "about": "Force an update, even if some components are missing"
+        },
+        "--force-non-host": {
+          "about": "Install toolchains that require an emulator. See https://github.com/rust-lang/rustup/wiki/Non-host-toolchains"
+        },
+        "-h, --help": {
+          "about": "Prints help information"
+        },
+        "--no-self-update": {
+          "about": "Don't perform self update when running the `rustup update` command"
+        }
+      }
+    },
+    "check": {
+      "about": "Check for updates to Rust toolchains and rustup",
+      "args": [
+        {
+          "name": "toolchain",
+          "about": "Toolchain name. For more information see `rustup help toolchain`",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "default": {
+      "about": "Sets the default toolchain to the one specified. If the toolchain is not already installed then it is installed first",
+      "args": [
+        {
+          "name": "toolchain",
+          "about": "Toolchain name",
+          "optional": true
+        }
+      ],
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "target": {
+      "about": "Modify a toolchain's supported targets",
+      "commands": {
+        "list": {
+          "about": "List installed and available targets",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "add": {
+          "about": "Add a target to a Rust toolchain",
+          "args": [
+            {
+              "name": "target",
+              "about": "Target triple"
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            },
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "toolchain",
+                  "about": "Toolchain name"
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove a target from a Rust toolchain",
+          "args": [
+            {
+              "name": "target",
+              "about": "Target triple"
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            },
+            "--toolchain": {
+              "args": [
+                {
+                  "name": "toolchain",
+                  "about": "Toolchain name"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Prints this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "toolchain": {
+      "about": "Modify or query the installed toolchains",
+      "commands": {
+        "list": {
+          "about": "List installed toolchains",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "install": {
+          "about": "Install or update a given toolchain",
+          "args": [
+            {
+              "name": "toolchain",
+              "about": "Toolchain name",
+              "many": true
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-t, --target": {
+              "about": "Add specific targets on installation",
+              "args": [
+                {
+                  "name": "targets",
+                  "many": true
+                }
+              ]
+            },
+            "-c, --component": {
+              "about": "Add specific components on installation",
+              "args": [
+                {
+                  "name": "components",
+                  "many": true,
+                  "values": []
+                }
+              ]
+            },
+            "--profile": {
+              "args": [
+                {
+                  "name": "profile",
+                  "choices": [
+                    "minimal",
+                    "default",
+                    "complete"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--allow-downgrade": {
+              "about": "Allow rustup to downgrade the toolchain to satisfy your component choice"
+            },
+            "--force": {
+              "about": "Force an update, even if some components are missing"
+            },
+            "--no-self-update": {
+              "about": "Don't perform self update when running the`rustup toolchain install` command"
+            }
+          }
+        },
+        "uninstall": {
+          "about": "Uninstall a toolchain",
+          "args": [
+            {
+              "name": "toolchain",
+              "about": "Toolchain name",
+              "many": true
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            }
+          }
+        },
+        "link": {
+          "about": "Create a custom toolchain by symlinking to a directory",
+          "args": [
+            {
+              "name": "toolchain",
+              "about": "Custom toolchain name",
+              "many": true,
+              "values": []
+            },
+            {
+              "name": "path",
+              "about": "Path to the directory",
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            }
+          }
+        },
+        "help": {
+          "about": "Prints this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand",
+              "optional": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "component": {
+      "about": "Modify a toolchain's installed components",
+      "commands": {
+        "list": {
+          "about": "List installed and available components",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "add": {
+          "about": "Add a component to a Rust toolchain",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove a component from a Rust toolchain",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "help": {
+          "about": "Prints this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand(s)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "override": {
+      "about": "Modify directory toolchain overrides",
+      "commands": {
+        "list": {
+          "about": "List directory toolchain overrides",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "set": {
+          "about": "Set the override toolchain for a directory",
+          "args": [
+            {
+              "name": "toolchain",
+              "about": "Toolchain name"
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "unset": {
+          "about": "Remove the override toolchain for a directory",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "help": {
+          "about": "Prints this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand(s)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "run": {
+      "about": "Run a command with an environment configured for a given toolchain",
+      "args": [
+        {
+          "name": "toolchain",
+          "about": "Toolchain name"
+        },
+        {
+          "name": "command",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        },
+        "--install": {
+          "about": "Install the requested toolchain if needed"
+        }
+      }
+    },
+    "which": {
+      "about": "Display which binary will be run for a given command",
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        },
+        "--toolchain": {
+          "about": "Toolchain name",
+          "args": [
+            {
+              "name": "toolchain"
+            }
+          ]
+        }
+      }
+    },
+    "doc": {
+      "about": "Open the documentation for the current toolchain",
+      "args": [
+        {
+          "name": "topic",
+          "about": "Topic such as 'core', 'fn', 'usize', 'eprintln!', 'core::arch', 'alloc::format!', 'std::fs', 'std::fs::read_dir', 'std::io::Bytes', 'std::iter::Sum', 'std::io::error::Result' etc"
+        }
+      ],
+      "options": {
+        "--alloc": {
+          "about": "The Rust core allocation and collections library"
+        },
+        "--book": {
+          "about": "The Rust Programming Language book"
+        },
+        "--cargo": {
+          "about": "The Cargo Book"
+        },
+        "--core": {
+          "about": "The Rust Core Library"
+        },
+        "--edition-guide": {
+          "about": "The Rust Edition Guide"
+        },
+        "--embedded-book": {
+          "about": "The Embedded Rust Book"
+        },
+        "-h, --help": {
+          "about": "Prints help information"
+        },
+        "--nomicon": {
+          "about": "The Dark Arts of Advanced and Unsafe Rust Programming"
+        },
+        "--path": {
+          "about": "Only print the path to the documentation"
+        },
+        "--proc_macro": {
+          "about": "A support library for macro authors when defining new macros"
+        },
+        "--reference": {
+          "about": "The Rust Reference"
+        },
+        "--rust-by-example": {
+          "about": "A collection of runnable examples that illustrate various Rust concepts and standard libraries"
+        },
+        "--rustc": {
+          "about": "The compiler for the Rust programming language"
+        },
+        "--rustdoc": {
+          "about": "Generate documentation for Rust projects"
+        },
+        "--std": {
+          "about": "Standard library API documentation"
+        },
+        "--test": {
+          "about": "Support code for rustc's built in unit-test and micro-benchmarking framework"
+        },
+        "--unstable-book": {
+          "about": "--unstable-book"
+        },
+        "--toolchain": {
+          "about": "Toolchain name",
+          "args": [
+            {
+              "name": "toolchain"
+            }
+          ]
+        }
+      }
+    },
+    "man": {
+      "about": "View the man page for a given command",
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        },
+        "--toolchain": {
+          "about": "Toolchain name",
+          "args": [
+            {
+              "name": "toolchain"
+            }
+          ]
+        }
+      }
+    },
+    "self": {
+      "about": "Modify the rustup installation",
+      "commands": {
+        "update": {
+          "about": "Download and install updates to rustup",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "uninstall": {
+          "about": "Uninstall rustup",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "upgrade-data": {
+          "about": "Upgrade the internal data format",
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "help": {
+          "about": "Prints this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "subcommand(s)",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "set": {
+      "about": "Alter rustup settings",
+      "commands": {
+        "auto-self-update": {
+          "about": "The rustup auto self update mode",
+          "args": [
+            {
+              "name": "auto-self-update-mode",
+              "optional": true,
+              "choices": [
+                "enable",
+                "disable",
+                "check-only"
+              ],
+              "values": []
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        },
+        "default-host": {
+          "args": [
+            {
+              "name": "host-triple"
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Prints help information"
+            },
+            "-V, --version": {
+              "about": "Prints version information"
+            }
+          }
+        }
+      },
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "completions": {
+      "about": "Generate tab-completion scripts for your shell",
+      "args": [
+        {
+          "name": "shell",
+          "choices": [
+            "zsh",
+            "bash",
+            "fish",
+            "powershell",
+            "elvish"
+          ],
+          "values": []
+        },
+        {
+          "name": "command",
+          "choices": [
+            "rustup",
+            "cargo"
+          ],
+          "values": []
+        }
+      ],
+      "options": {
+        "-h, --help": {
+          "about": "Prints help information"
+        }
+      }
+    },
+    "help": {
+      "about": "Prints this message or the help of the given subcommand(s)",
+      "args": [
+        {
+          "name": "subcommand",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ]
+    }
+  },
+  "options": {
+    "-h, --help": {
+      "about": "Prints help information"
+    },
+    "-V, --version": {
+      "about": "Prints version information"
+    },
+    "-q, --quiet": {
+      "about": "Disable progress output"
+    },
+    "-v, --verbose": {
+      "about": "Enable verbose output"
+    }
+  }
+}

@@ -11,6 +11,8 @@ Each folder in `tools/` has four files:
 | `source.json` | people | where to find new versions and how to read the tool |
 | `tests.json` | people | lines to type and the rows they must show |
 
+A tool without `checked` in `generated.json` was converted from Fig's collection, which stopped in May 2025, and hasn't been read since. The value `fig` in `edits.json` is a list that still comes from the Fig spec inside Figxit. Replace it with one of our own under `values`.
+
 ## Change a tool
 
 Edit `edits.json`, add a line to `tests.json`, and run:

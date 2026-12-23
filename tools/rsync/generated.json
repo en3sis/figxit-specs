@@ -1,0 +1,953 @@
+{
+  "name": "rsync",
+  "about": "Rsync is a file transfer program capable of efficient remote update via a fast differencing algorithm",
+  "args": [
+    {
+      "name": "SRC",
+      "many": true
+    },
+    {
+      "name": "DEST"
+    }
+  ],
+  "options": {
+    "-v, --verbose": {
+      "about": "Increase verbosity"
+    },
+    "--info": {
+      "about": "Fine-grained informational verbosity",
+      "args": [
+        {
+          "name": "BACKUP",
+          "about": "Mention files backed up",
+          "values": []
+        },
+        {
+          "name": "COPY",
+          "about": "Mention files copied locally on the receiving side",
+          "values": []
+        },
+        {
+          "name": "DEL",
+          "about": "Mention deletions on the receiving side",
+          "values": []
+        },
+        {
+          "name": "FLIST",
+          "about": "Mention file-list receiving/sending (levels 1-2)",
+          "values": []
+        },
+        {
+          "name": "MISC",
+          "about": "Mention miscellaneous information (levels 1-2)",
+          "values": []
+        },
+        {
+          "name": "MOUNT",
+          "about": "Mention mounts that were found or skipped",
+          "values": []
+        },
+        {
+          "name": "NAME",
+          "about": "Mention 1) updated file/dir names, 2) unchanged names",
+          "values": []
+        },
+        {
+          "name": "PROGRESS",
+          "about": "Mention 1) per-file progress or 2) total transfer progress",
+          "values": []
+        },
+        {
+          "name": "REMOVE",
+          "about": "Mention files removed on the sending side",
+          "values": []
+        },
+        {
+          "name": "SKIP",
+          "about": "Mention files that are skipped due to options used",
+          "values": []
+        },
+        {
+          "name": "STATS",
+          "about": "Mention statistics at end of run (levels 1-3)",
+          "values": []
+        },
+        {
+          "name": "SYMSAFE",
+          "about": "Mention symlinks that are unsafe",
+          "values": []
+        },
+        {
+          "name": "ALL",
+          "about": "Set all --info options (e.g. all4)",
+          "values": []
+        },
+        {
+          "name": "NONE",
+          "about": "Silence all --info options (same as all0)",
+          "values": []
+        },
+        {
+          "name": "HELP",
+          "about": "Output this help message",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--debug": {
+      "about": "Fine-grained debug verbosity",
+      "args": [
+        {
+          "name": "BACKUP",
+          "about": "Mention files backed up",
+          "values": []
+        },
+        {
+          "name": "COPY",
+          "about": "Mention files copied locally on the receiving side",
+          "values": []
+        },
+        {
+          "name": "DEL",
+          "about": "Mention deletions on the receiving side",
+          "values": []
+        },
+        {
+          "name": "FLIST",
+          "about": "Mention file-list receiving/sending (levels 1-2)",
+          "values": []
+        },
+        {
+          "name": "MISC",
+          "about": "Mention miscellaneous information (levels 1-2)",
+          "values": []
+        },
+        {
+          "name": "MOUNT",
+          "about": "Mention mounts that were found or skipped",
+          "values": []
+        },
+        {
+          "name": "NAME",
+          "about": "Mention 1) updated file/dir names, 2) unchanged names",
+          "values": []
+        },
+        {
+          "name": "PROGRESS",
+          "about": "Mention 1) per-file progress or 2) total transfer progress",
+          "values": []
+        },
+        {
+          "name": "REMOVE",
+          "about": "Mention files removed on the sending side",
+          "values": []
+        },
+        {
+          "name": "SKIP",
+          "about": "Mention files that are skipped due to options used",
+          "values": []
+        },
+        {
+          "name": "STATS",
+          "about": "Mention statistics at end of run (levels 1-3)",
+          "values": []
+        },
+        {
+          "name": "SYMSAFE",
+          "about": "Mention symlinks that are unsafe",
+          "values": []
+        },
+        {
+          "name": "ALL",
+          "about": "Set all --info options (e.g. all4)",
+          "values": []
+        },
+        {
+          "name": "NONE",
+          "about": "Silence all --info options (same as all0)",
+          "values": []
+        },
+        {
+          "name": "HELP",
+          "about": "Output this help message",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--msgs2stderr": {
+      "about": "Special output handling for debugging"
+    },
+    "--quiet, -q": {
+      "about": "Suppress non-error messages"
+    },
+    "--no-motd": {
+      "about": "Suppress daemon-mode MOTD (see manpage caveat)"
+    },
+    "--checksum, -c": {
+      "about": "Skip based on checksum, not mod-time & size"
+    },
+    "-a, --archive": {
+      "about": "Archive mode; equals -rlptgoD (no -H,-A,-X)"
+    },
+    "--no-OPTION": {
+      "about": "Turn off an implied OPTION (e.g. --no-D)"
+    },
+    "-r, --recursive": {
+      "about": "Recurse into directories"
+    },
+    "-R, --relative": {
+      "about": "Use relative path names"
+    },
+    "--no-implied-dirs": {
+      "about": "Don't send implied dirs with --relative"
+    },
+    "-b, --backup": {
+      "about": "Make backups (see --suffix & --backup-dir)"
+    },
+    "--backup-dir": {
+      "about": "Make backups into hierarchy based in DIR",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "equals": true
+    },
+    "--suffix": {
+      "about": "Set backup suffix (default ~ w/o --backup-dir)",
+      "args": [
+        {
+          "name": "SUFFIX",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-u, --update": {
+      "about": "Skip files that are newer on the receiver"
+    },
+    "--inplace": {
+      "about": "Update destination files in-place (SEE MAN PAGE)"
+    },
+    "--append": {
+      "about": "Append data onto shorter files"
+    },
+    "--append-verify": {
+      "about": "Like --append, but with old data in file checksum"
+    },
+    "-d, --dirs": {
+      "about": "Transfer directories without recursing",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ]
+    },
+    "-l, --links": {
+      "about": "Copy symlinks as symlinks"
+    },
+    "-L, --copy-links": {
+      "about": "Transform symlink into referent file/dir"
+    },
+    "--copy-unsafe-links": {
+      "about": "Only \"unsafe\" symlinks are transformed"
+    },
+    "--safe-links": {
+      "about": "Ignore symlinks that point outside the source tree"
+    },
+    "--munge-links": {
+      "about": "Munge symlinks to make them safer (but unusable)"
+    },
+    "-k, --copy-dirlinks": {
+      "about": "Transform symlink to a dir into referent dir"
+    },
+    "-K, --keep-dirlinks": {
+      "about": "Treat symlinked dir on receiver as dir"
+    },
+    "-H, --hard-links": {
+      "about": "Preserve hard links"
+    },
+    "-p, --perms": {
+      "about": "Preserve permissions"
+    },
+    "-E, --executability": {
+      "about": "Preserve the file's executability"
+    },
+    "--chmod": {
+      "about": "Affect file and/or directory permissions",
+      "args": [
+        {
+          "name": "CHMOD",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-A, --acls": {
+      "about": "Preserve ACLs (implies --perms)"
+    },
+    "-X, --xattrs": {
+      "about": "Preserve extended attributes"
+    },
+    "-o, --owner": {
+      "about": "Preserve owner (super-user only)"
+    },
+    "-g, --group": {
+      "about": "Preserve group"
+    },
+    "--devices": {
+      "about": "Preserve device files (super-user only)"
+    },
+    "--copy-devices": {
+      "about": "Copy device contents as regular file"
+    },
+    "--specials": {
+      "about": "Preserve special files"
+    },
+    "-D": {
+      "about": "Same as --devices --specials"
+    },
+    "-t, --times": {
+      "about": "Preserve modification times"
+    },
+    "-O, --omit-dir-times": {
+      "about": "Omit directories from --times",
+      "args": [
+        {
+          "name": "DIR",
+          "many": true
+        }
+      ]
+    },
+    "-J, --omit-link-times": {
+      "about": "Omit symlinks from --times"
+    },
+    "--super": {
+      "about": "Receiver attempts super-user activities"
+    },
+    "--fake-super": {
+      "about": "Store/recover privileged attrs using xattrs"
+    },
+    "-S, --sparse": {
+      "about": "Turn sequences of nulls into sparse blocks"
+    },
+    "--preallocate": {
+      "about": "Allocate dest files before writing them"
+    },
+    "-n, --dry-run": {
+      "about": "Perform a trial run with no changes made"
+    },
+    "-W, --whole-file": {
+      "about": "Copy files whole (without delta-xfer algorithm)"
+    },
+    "--checksum-choice": {
+      "about": "Choose the checksum algorithms",
+      "args": [
+        {
+          "name": "ALGORITHM",
+          "choices": [
+            "auto",
+            "md4",
+            "md5",
+            "none"
+          ],
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-x, --one-file-system": {
+      "about": "Don't cross filesystem boundaries"
+    },
+    "-B, --block-size": {
+      "about": "Force a fixed checksum block-size",
+      "args": [
+        {
+          "name": "SIZE",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-e, --rsh": {
+      "about": "Specify the remote shell to use",
+      "args": [
+        {
+          "name": "COMMAND",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--rsync-path": {
+      "about": "Specify the rsync to run on the remote machine",
+      "args": [
+        {
+          "name": "PATH",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--existing": {
+      "about": "Skip creating new files on receiver"
+    },
+    "--ignore-existing": {
+      "about": "Skip updating files that already exist on receiver"
+    },
+    "--remove-source-files": {
+      "about": "Sender removes synchronized files (non-dirs)"
+    },
+    "--delete": {
+      "about": "Delete extraneous files from destination dirs"
+    },
+    "--delete-before": {
+      "about": "Receiver deletes before transfer, not during"
+    },
+    "--delete-during, --del": {
+      "about": "Receiver deletes during the transfer"
+    },
+    "--delete-delay": {
+      "about": "Find deletions during, delete after"
+    },
+    "--delete-after": {
+      "about": "Receiver deletes after transfer, not during"
+    },
+    "--delete-excluded": {
+      "about": "Also delete excluded files from destination dirs"
+    },
+    "--ignore-missing-args": {
+      "about": "Ignore missing source args without error"
+    },
+    "--delete-missing-args": {
+      "about": "Delete missing source args from destination"
+    },
+    "--ignore-errors": {
+      "about": "Delete even if there are I/O errors"
+    },
+    "--force": {
+      "about": "Force deletion of directories even if not empty"
+    },
+    "--max-delete": {
+      "about": "Don't delete more than NUM files",
+      "args": [
+        {
+          "name": "NUM",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--max-size": {
+      "about": "Don't transfer any file larger than SIZE",
+      "args": [
+        {
+          "name": "SIZE",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--min-size": {
+      "about": "Don't transfer any file smaller than SIZE",
+      "args": [
+        {
+          "name": "SIZE",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--partial": {
+      "about": "Keep partially transferred files"
+    },
+    "--partial-dir": {
+      "about": "Put a partially transferred file into DIR",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "equals": true
+    },
+    "--delay-updates": {
+      "about": "Put all updated files into place at transfer's end"
+    },
+    "-m, --prune-empty-dirs": {
+      "about": "Prune empty directory chains from the file-list"
+    },
+    "--numeric-ids": {
+      "about": "Don't map uid/gid values by user/group name"
+    },
+    "--usermap": {
+      "about": "Custom username mapping",
+      "args": [
+        {
+          "name": "STRING",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--groupmap": {
+      "about": "Custom groupname mapping",
+      "args": [
+        {
+          "name": "STRING",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--chown": {
+      "about": "Simple username/groupname mapping",
+      "args": [
+        {
+          "name": "USER:GROUP",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--timeout": {
+      "about": "Set I/O timeout in seconds",
+      "args": [
+        {
+          "name": "SECONDS",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--contimeout": {
+      "about": "Set daemon connection timeout in seconds",
+      "args": [
+        {
+          "name": "SECONDS",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-I, --ignore-times": {
+      "about": "Don't skip files that match in size and mod-time"
+    },
+    "-M": {
+      "about": "Send OPTION to the remote side only",
+      "args": [
+        {
+          "name": "OPTION",
+          "values": []
+        }
+      ]
+    },
+    "--remote-option": {
+      "about": "Send OPTION to the remote side only",
+      "args": [
+        {
+          "name": "OPTION",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--size-only": {
+      "about": "Skip files that match in size"
+    },
+    "-@": {
+      "about": "Set the accuracy for mod-time comparisons",
+      "args": [
+        {
+          "name": "NUM",
+          "values": []
+        }
+      ]
+    },
+    "--modify-window": {
+      "about": "Set the accuracy for mod-time comparisons",
+      "args": [
+        {
+          "name": "NUM",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-T": {
+      "about": "Create temporary files in directory DIR",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ]
+    },
+    "--temp-dir": {
+      "about": "Create temporary files in directory DIR",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "equals": true
+    },
+    "-y, --fuzzy": {
+      "about": "Find similar file for basis if no dest file"
+    },
+    "--compare-dest": {
+      "about": "Also compare destination files relative to DIR",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "equals": true
+    },
+    "--copy-dest": {
+      "about": "Also compare destination files relative to DIR and include copies of unchanged files",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ]
+    },
+    "--link-dest": {
+      "about": "Hardlink to files in DIR when unchanged",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "equals": true
+    },
+    "-z, --compress": {
+      "about": "Compress file data during the transfer"
+    },
+    "--compress-level": {
+      "about": "Explicitly set compression level",
+      "args": [
+        {
+          "name": "NUM",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--skip-compress": {
+      "about": "Skip compressing files with a suffix in LIST",
+      "args": [
+        {
+          "name": "LIST",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-C, --cvs-exclude": {
+      "about": "Auto-ignore files the same way CVS does"
+    },
+    "-f": {
+      "about": "Add a file-filtering RULE",
+      "args": [
+        {
+          "name": "RULE",
+          "values": []
+        }
+      ]
+    },
+    "--filter": {
+      "about": "Add a file-filtering RULE",
+      "args": [
+        {
+          "name": "RULE",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "-F": {
+      "about": "Same as --filter='dir-merge /.rsync-filter'",
+      "args": [
+        {
+          "name": "DIR",
+          "many": true
+        }
+      ]
+    },
+    "--exclude": {
+      "about": "Exclude files matching PATTERN",
+      "args": [
+        {
+          "name": "PATTERN",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--exclude-from": {
+      "about": "Read exclude patterns from FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--include": {
+      "about": "Don't exclude files matching PATTERN",
+      "args": [
+        {
+          "name": "PATTERN",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--include-from": {
+      "about": "Read include patterns from FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--files-from": {
+      "about": "Read list of source-file names from FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "-0, --from0": {
+      "about": "All *-from/filter files are delimited by 0s"
+    },
+    "-s, --protect-args": {
+      "about": "No space-splitting; only wildcard special-chars"
+    },
+    "--address": {
+      "about": "Bind address for outgoing socket to daemon",
+      "args": [
+        {
+          "name": "ADDRESS",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--port": {
+      "about": "Specify double-colon alternate port number",
+      "args": [
+        {
+          "name": "PORT",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--sockopts": {
+      "about": "Specify custom TCP options",
+      "args": [
+        {
+          "name": "OPTIONS",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--blocking-io": {
+      "about": "Use blocking I/O for the remote shell"
+    },
+    "--stats": {
+      "about": "Give some file-transfer stats"
+    },
+    "-8, --8-bit-output": {
+      "about": "Leave high-bit chars unescaped in output"
+    },
+    "-h, --human-readable": {
+      "about": "Output numbers in a human-readable format"
+    },
+    "--progress": {
+      "about": "Show progress during transfer"
+    },
+    "-P": {
+      "about": "Same as --partial --progress"
+    },
+    "-i, --itemize-changes": {
+      "about": "Output a change-summary for all updates"
+    },
+    "--out-format": {
+      "about": "Output updates using the specified FORMAT",
+      "args": [
+        {
+          "name": "FORMAT",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--log-file": {
+      "about": "Log what we're doing to the specified FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--log-file-format": {
+      "about": "Log updates using the specified FMT",
+      "args": [
+        {
+          "name": "FMT",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--password-file": {
+      "about": "Read daemon-access password from FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--list-only": {
+      "about": "List the files instead of copying them"
+    },
+    "--bwlimit": {
+      "about": "Limit socket I/O bandwidth",
+      "args": [
+        {
+          "name": "RATE",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--stop-at": {
+      "about": "Stop rsync at year-month-dayThour:minute",
+      "args": [
+        {
+          "name": "y-m-dTh:m",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--time-limit": {
+      "about": "Stop rsync after MINS minutes have elapsed",
+      "args": [
+        {
+          "name": "MINS",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--outbuf": {
+      "about": "Set output buffering to None, Line, or Block",
+      "args": [
+        {
+          "name": "BUFFER",
+          "choices": [
+            "N",
+            "L",
+            "B"
+          ],
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--write-batch": {
+      "about": "Write a batched update to FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--only-write-batch": {
+      "about": "Like --write-batch but w/o updating destination",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--read-batch": {
+      "about": "Read a batched update from FILE",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "equals": true
+    },
+    "--protocol": {
+      "about": "Force an older protocol version to be used",
+      "args": [
+        {
+          "name": "NUM",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--iconv": {
+      "about": "Request charset conversion of filenames",
+      "args": [
+        {
+          "name": "CONVERT_SPEC",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--checksum-seed": {
+      "about": "Set block/file checksum seed (advanced)",
+      "args": [
+        {
+          "name": "NUM",
+          "values": []
+        }
+      ],
+      "equals": true
+    },
+    "--noatime": {
+      "about": "Do not alter atime when opening source files"
+    },
+    "-4, --ipv4": {
+      "about": "Prefer IPv4"
+    },
+    "-6, --ipv6": {
+      "about": "Prefer IPv6"
+    },
+    "--version": {
+      "about": "Print version number"
+    },
+    "--help": {
+      "about": "Show help for rsync (-h is --help only if used alone)"
+    }
+  }
+}

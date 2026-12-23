@@ -1,0 +1,930 @@
+{
+  "name": "simctl",
+  "commands": {
+    "addmedia": {
+      "about": "Add photos, live photos, videos, or contacts to the library of a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "path",
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "boot": {
+      "about": "Boot a device or device pair",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        }
+      ],
+      "options": {
+        "--arch": {
+          "about": "Specify the architecture to use when booting the simulator (eg: 'arm64' or 'x86_64')",
+          "equals": true,
+          "repeat": true
+        },
+        "--disabledJob": {
+          "about": "Disables the given launchd job. Multiple jobs can be disabled by passing multiple flags",
+          "equals": true,
+          "repeat": true
+        },
+        "--enabledJob": {
+          "about": "Enables the given launchd job when it would normally be disabled. Multiple jobs can be enabled by passing multiple flags",
+          "equals": true,
+          "repeat": true
+        }
+      }
+    },
+    "clone": {
+      "about": "Clone an existing device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "new name",
+          "values": []
+        },
+        {
+          "name": "destination device set",
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "create": {
+      "about": "Create a new device",
+      "args": [
+        {
+          "name": "name",
+          "values": []
+        },
+        {
+          "name": "device type id",
+          "about": "A valid available device type. Find these by running 'xcrun simctl list devicetypes'. Examples: ('iPhone X', 'com.apple.CoreSimulator.SimDeviceType.iPhone-X')",
+          "values": []
+        },
+        {
+          "name": "runtime id",
+          "about": "A valid and available runtime. Find these by running 'xcrun simctl list runtimes'. If no runtime is specified the newest runtime compatible with the device type is chosen. Examples: ('watchOS3', 'watchOS3.2', 'watchOS 3.2', 'com.apple.CoreSimulator.SimRuntime.watchOS-3-2', '/Volumes/path/to/Runtimes/watchOS 3.2.simruntime')",
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "delete": {
+      "about": "Delete specified devices, unavailable devices, or all devices",
+      "args": [
+        {
+          "name": "device",
+          "many": true,
+          "values": []
+        },
+        {
+          "name": "unavailable",
+          "about": "Specifying unavailable will delete devices that are not supported by the current Xcode SDK",
+          "values": []
+        },
+        {
+          "name": "all",
+          "values": []
+        }
+      ]
+    },
+    "diagnose": {
+      "about": "Collect diagnostic information and logs",
+      "options": {
+        "-b": {
+          "about": "Do NOT show the resulting archive in a Finder window upon completion"
+        },
+        "-X": {
+          "about": "Run all diagnostics with no timeout. It ignores the --timeout value if it is specified"
+        },
+        "--timeout": {
+          "about": "Specify a duration (in seconds) to wait for the log collection before timeout",
+          "equals": true
+        },
+        "--output": {
+          "about": "Specify the output directory. If not provided the temporary directory is used",
+          "equals": true
+        },
+        "--no-archive": {
+          "about": "Do not create an archive, leave the collected files uncompressed"
+        },
+        "--all-logs": {
+          "about": "Include all device logs, even for non-booted devices"
+        },
+        "--data-containers": {
+          "about": "Include booted device(s) data directory. Warning: May include private information, app data containers, and increases the size of the archive! Default is NOT to collect the data container"
+        },
+        "--udid": {
+          "about": "Collect diagnostics only from the specified device. This option may be specified more than once to consider multiple devices. The --all-logs option causes all --udid options to be ignored",
+          "equals": true,
+          "repeat": true
+        }
+      }
+    },
+    "erase": {
+      "about": "Erase a device's contents and settings",
+      "args": [
+        {
+          "name": "device",
+          "many": true,
+          "values": []
+        },
+        {
+          "name": "all",
+          "about": "Specifying all will erase all existing devices",
+          "values": []
+        }
+      ]
+    },
+    "get_app_container": {
+      "about": "Print the path of the installed app's container",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "app bundle identifier",
+          "values": []
+        },
+        {
+          "name": "container",
+          "about": "Optionally specify the container. Defaults to app.",
+          "optional": true,
+          "choices": [
+            {
+              "name": "app",
+              "about": "The .app bundle"
+            },
+            {
+              "name": "data",
+              "about": "The application's data container"
+            },
+            {
+              "name": "groups",
+              "about": "The App Group containers"
+            },
+            {
+              "name": "<group identifier>",
+              "about": "A specific App Group container"
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    "getenv": {
+      "about": "Print an environment variable from a running device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "variable name",
+          "values": []
+        }
+      ]
+    },
+    "help": {
+      "about": "Prints the usage for a given subcommand",
+      "like": "simctl"
+    },
+    "icloud_sync": {
+      "about": "Trigger iCloud sync on a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        }
+      ]
+    },
+    "install": {
+      "about": "Install an app on a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "path",
+          "values": []
+        }
+      ]
+    },
+    "install_app_data": {
+      "about": "Install an xcappdata package to a device, replacing the current contents of the container",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "path to xcappdata package",
+          "values": []
+        }
+      ]
+    },
+    "io": {
+      "about": "Set up a device IO operation",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        }
+      ],
+      "commands": {
+        "enumerate": {
+          "about": "Lists all available IO ports and descriptor states",
+          "options": {
+            "--poll": {
+              "about": "Poll after enumeration"
+            }
+          }
+        },
+        "poll": {
+          "about": "Polls all available IO ports for events"
+        },
+        "recordVideo": {
+          "about": "Records the display to a QuickTime movie at the specified file or url",
+          "args": [
+            {
+              "name": "file or url",
+              "values": []
+            }
+          ],
+          "options": {
+            "--codec": {
+              "about": "Specifies the codec type: 'h264' or 'hevc'. Default is 'hevc'",
+              "equals": true
+            },
+            "--display": {
+              "about": "iOS: supports 'internal' or 'external'. Default is 'internal'. tvOS: supports only 'external' watchOS: supports only 'internal'",
+              "equals": true
+            },
+            "--mask": {
+              "about": "For non-rectangular displays, handle the mask by policy: ignored: The mask is ignored and the unmasked framebuffer is saved. alpha: Not supported, but retained for compatibility; the mask is rendered black. black: The mask is rendered black",
+              "equals": true
+            },
+            "--force": {
+              "about": "Force the output file to be written to, even if the file already exists"
+            }
+          }
+        },
+        "screenshot": {
+          "about": "Saves a screenshot as a PNG to the specified file or url(use '-' for stdout)",
+          "args": [
+            {
+              "name": "file or url",
+              "values": []
+            }
+          ],
+          "options": {
+            "--type": {
+              "about": "Can be 'png', 'tiff', 'bmp', 'gif', 'jpeg'. Default is png",
+              "equals": true
+            },
+            "--display": {
+              "about": "iOS: supports 'internal' or 'external'. Default is 'internal'. tvOS: supports only 'external' watchOS: supports only 'internal'. You may also specify a port by UUID",
+              "equals": true
+            },
+            "--mask": {
+              "about": "For non-rectangular displays, handle the mask by policy: ignored: The mask is ignored and the unmasked framebuffer is saved. alpha: The mask is used as premultiplied alpha. black: The mask is rendered black",
+              "equals": true
+            }
+          }
+        }
+      }
+    },
+    "keychain": {
+      "about": "Manipulate a device's keychain",
+      "commands": {
+        "add-root-cert": {
+          "about": "Add a certificate to the trusted root store",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ]
+        },
+        "add-cert": {
+          "about": "Add a certificate to the keychain",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ]
+        },
+        "reset": {
+          "about": "Reset the keychain"
+        }
+      }
+    },
+    "launch": {
+      "about": "Launch an application by identifier on a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "app bundle identifier",
+          "values": []
+        },
+        {
+          "name": "argv",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-w, --wait-for-debugger": {},
+        "--console": {
+          "about": "Block and print the application's stdout and stderr to the current terminal. Signals received by simctl are passed through to the application. (Cannot be combined with --stdout or --stderr)"
+        },
+        "--console-pty": {
+          "about": "Block and print the application's stdout and stderr to the current terminal via a PTY. Signals received by simctl are passed through to the application. (Cannot be combined with --stdout or --stderr)"
+        },
+        "--stdout": {
+          "about": "Redirect the application's standard output to a file",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--stderr": {
+          "about": "Redirect the application's standard error to a file",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--terminate-running-process": {
+          "about": "Terminate any running copy of the application. Note: Log output is often directed to stderr, not stdout"
+        }
+      }
+    },
+    "list": {
+      "about": "List available devices, device types, runtimes, or device pairs",
+      "args": [
+        {
+          "name": "type",
+          "choices": [
+            "devices",
+            "deviceTypes",
+            "runtimes",
+            "pairs"
+          ],
+          "values": []
+        },
+        {
+          "name": "search term",
+          "choices": [
+            "available"
+          ],
+          "values": []
+        }
+      ],
+      "options": {
+        "-j, --json": {
+          "about": "Print as JSON"
+        },
+        "-e, --no-escape-slashes": {
+          "about": "Encode slashes without escapes in JSON output"
+        },
+        "-v": {
+          "about": "More verbose output"
+        }
+      }
+    },
+    "location": {
+      "about": "Control a device's simulated location",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "empty",
+          "values": []
+        }
+      ],
+      "commands": {
+        "list": {
+          "about": "List available simulation scenarios"
+        },
+        "clear": {
+          "about": "Stop any running scenario and clear any simulated location"
+        },
+        "set": {
+          "about": "Set the location to a specific latitude and longitude",
+          "args": [
+            {
+              "name": "lat,lon",
+              "values": []
+            }
+          ]
+        },
+        "run": {
+          "about": "Run a simulated location scenario (use the list action to get a list of scenarios)",
+          "args": [
+            {
+              "name": "scenario",
+              "values": []
+            }
+          ]
+        },
+        "start": {
+          "about": "Set the location to a series of waypoints specified as 'lat,lon' pairs, interpolating between them over time.",
+          "args": [
+            {
+              "name": "lat,lon",
+              "many": true,
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "logverbose": {
+      "about": "Enable or disable verbose logging for a device.",
+      "args": [
+        {
+          "name": "device",
+          "about": "The device. If not provided all booted devices are affected",
+          "values": []
+        },
+        {
+          "name": "enable/disable",
+          "about": "Enable or Disable verbose logging",
+          "choices": [
+            "enable",
+            "disable"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "openurl": {
+      "about": "Open a URL in a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "URL",
+          "values": []
+        }
+      ]
+    },
+    "pair": {
+      "about": "Create a new watch and phone pair",
+      "args": [
+        {
+          "name": "watch device",
+          "values": []
+        },
+        {
+          "name": "phone device",
+          "values": []
+        }
+      ]
+    },
+    "pair_activate": {
+      "about": "Set a given pair as active",
+      "args": [
+        {
+          "name": "pair",
+          "values": []
+        }
+      ]
+    },
+    "pbcopy": {
+      "about": "Copy standard input onto the device pasteboard",
+      "args": [
+        {
+          "name": "device of 'host'",
+          "values": []
+        }
+      ],
+      "options": {
+        "-v": {}
+      }
+    },
+    "pbpaste": {
+      "about": "Print the contents of the device's pasteboard to standard output",
+      "args": [
+        {
+          "name": "device of 'host'",
+          "values": []
+        }
+      ],
+      "options": {
+        "-v": {}
+      }
+    },
+    "pbsync": {
+      "about": "Sync the pasteboard content from one pasteboard to another",
+      "args": [
+        {
+          "name": "source device or 'host'",
+          "values": []
+        },
+        {
+          "name": "destination device or 'host'",
+          "values": []
+        }
+      ],
+      "options": {
+        "-p": {
+          "about": "Causes simctl to use promise data for secondary types.  simctl will continue to run to provide that promise data until something else replaces it on the pasteboard"
+        },
+        "-v": {}
+      }
+    },
+    "privacy": {
+      "about": "Grant, revoke, or reset privacy and permissions",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "action",
+          "choices": [
+            "grant",
+            "revoke",
+            "reset"
+          ],
+          "values": []
+        },
+        {
+          "name": "service",
+          "choices": [
+            "all",
+            "calendar",
+            "contacts-limited",
+            "contacts",
+            "location",
+            "location-always",
+            "photos-add",
+            "photos",
+            "media-library",
+            "microphone",
+            "motion",
+            "reminders",
+            "siri"
+          ],
+          "values": []
+        },
+        {
+          "name": "bundle identifier",
+          "about": "The bundle identifier of the target application",
+          "values": []
+        }
+      ]
+    },
+    "push": {
+      "about": "Send a simulated push notification",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "bundle identifier",
+          "about": "The bundle identifier of the target application If the payload file contains a 'Simulator Target Bundle' top-level key this parameter may be omitted. If both are provided this argument will override the value from the payload",
+          "values": []
+        },
+        {
+          "name": "json file",
+          "about": "Path to a JSON payload or '-' to read from stdin. The payload must:",
+          "choices": [
+            "-"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "rename": {
+      "about": "Rename a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "name",
+          "values": []
+        }
+      ]
+    },
+    "runtime": {
+      "about": "Perform operations on runtimes",
+      "commands": {
+        "add": {
+          "about": "Add a runtime disk image to the secure storage area. The image will be staged, verified, and mounted. When possible the image file will be cloned so no additional disk space will be used. If stdout is a terminal and a copy is required then progress will be reported",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "options": {
+            "-m, --move": {
+              "about": "Remove the original file if the image is added successfully. If the image cannot be staged or the add fails the original is not removed"
+            },
+            "-a, --async": {
+              "about": "Print the UUID of the new image then exit, do not wait on the results of the add operation"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a simulator runtime from the secure storage area. If runtime is a disk image any booted simulators are shutdown and the disk is unmounted first. Use the alias 'all' to delete all images",
+          "args": [
+            {
+              "name": "identifier",
+              "values": []
+            }
+          ],
+          "options": {
+            "-d, --notUsedSinceDays": {
+              "about": "Delete images not used within the past <days> days"
+            },
+            "-n, --dry-run": {
+              "about": "Print what images would be deleted without actually deleting anything"
+            }
+          }
+        },
+        "verify": {
+          "about": "Re-verify the signature of a given runtime",
+          "args": [
+            {
+              "name": "identifier",
+              "values": []
+            }
+          ]
+        },
+        "list": {
+          "options": {
+            "-v": {
+              "about": "Print more verbose output"
+            },
+            "-j, --json": {
+              "about": "Print as JSON"
+            }
+          }
+        },
+        "match list": {
+          "about": "List the SDK build to runtime build mapping rules for the selected Xcode. Preferred means the runtime was either bundled with Xcode, exactly matched your SDK version, or the downloadable index indicated a better match for your SDK Manual overrides using 'match set' have the highest priority",
+          "options": {
+            "-v": {
+              "about": "Verbose mode. Includes the full preferred build map, user override map, and known SDK names"
+            },
+            "-j, --json": {
+              "about": "Print as JSON"
+            }
+          }
+        },
+        "match set": {
+          "about": "Override the SDK to runtime build mapping. This controls which build of a given runtime Xcode will prefer for building and running when using that SDK. This matters most often during Beta releases when there are multiple builds for a given OS version. If --sdkBuild is not specified it is assumed you mean the SDK build for the currently selected Xcode.",
+          "args": [
+            {
+              "name": "sdk canonical name",
+              "values": []
+            },
+            {
+              "name": "runtime build",
+              "values": []
+            }
+          ],
+          "options": {
+            "--default": {
+              "about": "Clear the override for the given SDK and revert to default behavior"
+            },
+            "--sdkBuild": {
+              "about": "Explicitly specify the SDK build, eg for an Xcode other than the selected Xcode"
+            }
+          }
+        }
+      }
+    },
+    "shutdown": {
+      "about": "Shutdown a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "all",
+          "choices": [
+            "all"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "spawn": {
+      "about": "Spawn a process by executing a given executable on a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "path to executable",
+          "values": []
+        },
+        {
+          "name": "argv",
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "-w, --wait-for-debugger": {},
+        "-s, --standalone": {},
+        "-a, --arch": {}
+      }
+    },
+    "status_bar": {
+      "about": "Set or clear status bar overrides",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        }
+      ],
+      "commands": {
+        "list": {
+          "about": "List existing overrides"
+        },
+        "clear": {
+          "about": "Clear all existing status bar overrides"
+        },
+        "override": {
+          "about": "Set status bar override values, according to these flags. You may specify any combination of these flags (at least one is required)",
+          "options": {
+            "--time": {
+              "about": "Set the date or time to a fixed value. If the string is a valid ISO date string it will also set the date on relevant devices"
+            },
+            "--dataNetwork": {
+              "about": "If specified must be one of 'hide', 'wifi', '3g', '4g', 'lte', 'lte-a', 'lte+', '5g', '5g+', '5g-uwb', or '5g-uc'"
+            },
+            "--wifiMode": {
+              "about": "If specified must be one of 'searching', 'failed', or 'active'"
+            },
+            "--wifiBars": {
+              "about": "If specified must be 0-3"
+            },
+            "--cellularMode": {
+              "about": "If specified must be one of 'notSupported', 'searching', 'failed', or 'active'"
+            },
+            "--cellularBars": {
+              "about": "If specified must be 0-4"
+            },
+            "--operatorName": {
+              "about": "Set the cellular operator/carrier name. Use '' for the empty string"
+            },
+            "--batteryState": {
+              "about": "If specified must be one of 'charging', 'charged', or 'discharging'"
+            },
+            "--batteryLevel": {
+              "about": "If specified must be 0-100"
+            }
+          }
+        }
+      }
+    },
+    "terminate": {
+      "about": "Terminate an application by identifier on a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "app bundle identifier",
+          "values": []
+        }
+      ]
+    },
+    "ui": {
+      "about": "Get or Set UI options",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        }
+      ],
+      "commands": {
+        "appearance": {
+          "about": "When invoked without arguments prints the current user interface appearance style:",
+          "args": [
+            {
+              "optional": true,
+              "values": [],
+              "choices": [
+                "light",
+                "dark"
+              ]
+            }
+          ]
+        },
+        "increase_contrast": {
+          "about": "When invoked without arguments prints whether the Increase Contrast mode is currently enabled:",
+          "args": [
+            {
+              "optional": true,
+              "values": [],
+              "choices": [
+                "enabled",
+                "disabled"
+              ]
+            }
+          ]
+        },
+        "content_size": {
+          "about": "When invoked without arguments prints the current preferred content size category, from the following possible values:",
+          "args": [
+            {
+              "optional": true,
+              "values": [],
+              "choices": [
+                "extra-small",
+                "small",
+                "medium",
+                "large",
+                "extra-large",
+                "extra-extra-large",
+                "extra-extra-extra-large",
+                "accessibility-medium",
+                "accessibility-large",
+                "accessibility-extra-large",
+                "accessibility-extra-extra-large",
+                "accessibility-extra-extra-extra-large",
+                "unknown",
+                "unsupported"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uninstall": {
+      "about": "Uninstall an app from a device",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "app bundle identifier",
+          "values": []
+        }
+      ]
+    },
+    "unpair": {
+      "about": "Unpair a watch and phone pair",
+      "args": [
+        {
+          "name": "pair UUID",
+          "values": []
+        }
+      ]
+    },
+    "upgrade": {
+      "about": "Upgrade a device to a newer runtime",
+      "args": [
+        {
+          "name": "device",
+          "values": []
+        },
+        {
+          "name": "runtime id",
+          "values": []
+        }
+      ]
+    }
+  }
+}
