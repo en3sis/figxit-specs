@@ -1,17 +1,21 @@
 {
   "name": "ansible-lint",
-  "about": "Ansible static code analysis",
+  "checked": "26.11.1",
+  "about": "ANSIBLE_LINT_CUSTOM_RULESDIR: Used for adding another folder into the lookup path for new rules",
   "args": [
     {
       "name": "lintables",
-      "about": "Files to lint",
       "optional": true,
-      "many": true
+      "many": true,
+      "about": "Files to lint"
     }
   ],
   "options": {
     "--help, -h": {
-      "about": "Show help for ansible-lint"
+      "about": "Show this help message and exit"
+    },
+    "--list-profiles, -P": {
+      "about": "List all profiles"
     },
     "--list-rules, -L": {
       "about": "List all the rules"
@@ -20,7 +24,7 @@
       "about": "List all the tags and the rules they cover"
     },
     "--format, -f": {
-      "about": "Stdout formatting",
+      "about": "{brief,full,md,json,codeclimate,quiet,pep8,sarif} stdout formatting, json being an alias for codeclimate",
       "args": [
         {
           "name": "-f",
@@ -38,86 +42,93 @@
         }
       ]
     },
+    "--sarif-file": {
+      "args": [
+        {
+          "name": "SARIF_FILE"
+        }
+      ],
+      "about": "SARIF output file"
+    },
     "-q": {
-      "about": "Quieter, reduce verbosity, can be specified twice",
-      "repeat": true
+      "about": "Quieter, reduce verbosity, can be specified twice"
     },
-    "-p": {
-      "about": "Parseable output, same as '-f pep8'"
-    },
-    "--progressive": {
-      "about": "Return success if it detects a reduction in number of violations compared with previous git commit. This feature works only in git repositories"
+    "--profile": {
+      "about": "{min,basic,moderate,safety,shared,production} Specify which rules profile to be used"
     },
     "--project-dir": {
-      "about": "Location of project/repository, autodetected based on location of configuration file",
       "args": [
         {
           "name": "PROJECT_DIR"
         }
-      ]
+      ],
+      "about": "Location of project/repository, autodetected based on location of configuration file"
     },
     "--rules-dir, -r": {
-      "about": "Specify custom rule directories",
       "args": [
         {
           "name": "RULESDIR"
         }
-      ]
+      ],
+      "about": "Specify custom rule directories"
     },
     "-R": {
-      "about": "Keep using embedded rules when using '-r'"
+      "about": "Keep default rules when using -r"
     },
-    "--write": {
-      "about": "Allow ansible-lint to reformat YAML files and run rule transforms",
+    "--strict, -s": {
+      "about": "Return non-zero exit code on warnings as well as errors"
+    },
+    "--fix": {
       "args": [
         {
-          "name": "WRITE_LIST",
-          "about": "Limit the effective rule transforms by passing a keywords 'all' or 'none' or a comma separated list of rule ids or rule tags",
-          "choices": [
-            "all",
-            "none",
-            "rule1,rule2,..."
-          ],
-          "values": []
+          "name": "WRITE_LIST"
         }
-      ]
+      ],
+      "about": "Allow ansible-lint to perform auto-fixes, including YAML reformatting"
     },
     "--show-relpath": {
       "about": "Display path relative to CWD"
     },
     "--tags, -t": {
+      "args": [
+        {
+          "name": "TAGS"
+        }
+      ],
       "about": "Only check rules whose id/tags match these values"
     },
     "-v": {
-      "about": "Increase verbosity level (-vv for more)",
-      "repeat": true
+      "about": "Increase verbosity level (-vv for more)"
     },
     "--skip-list, -x": {
-      "about": "Only check rules whose id/tags do not match these values",
       "args": [
         {
           "name": "SKIP_LIST",
           "values": []
         }
-      ]
+      ],
+      "about": "Only check rules whose id/tags do not match these values"
+    },
+    "--generate-ignore": {
+      "about": "Generate a text file '.ansible-lint-ignore' that ignores all found violations"
     },
     "--warn-list, -w": {
-      "about": "Only warn about these rules, unless overridden in config file defaults to 'experimental'",
       "args": [
         {
           "name": "WARN_LIST",
           "values": []
         }
-      ]
+      ],
+      "about": "Only warn about these rules, unless overridden in config file"
     },
     "--enable-list": {
-      "about": "Activate optional rules by their tag name",
       "args": [
         {
           "name": "ENABLE_LIST",
           "values": []
         }
-      ]
+      ],
+      "about": "Activate optional rules by their tag name"
     },
     "--nocolor": {
       "about": "Disable colored output, same as NO_COLOR=1"
@@ -125,25 +136,35 @@
     "--force-color": {
       "about": "Force colored output, same as FORCE_COLOR=1"
     },
-    "--exclude-paths": {
-      "about": "Path to directories or files to skip. This option is repeatable",
-      "args": [
-        {
-          "name": "EXCLUDE_PATHS",
-          "many": true
-        }
-      ]
+    "--exclude": {
+      "about": "EXCLUDE_PATHS [EXCLUDE_PATHS ...] path to directories or files to skip"
     },
-    "--config-file": {
-      "about": "Specify configuration file to use. By default it will look for '.ansible-lint' or '.config/ansible-lint.yml'",
+    "--config-file, -c": {
       "args": [
         {
           "name": "CONFIG_FILE"
         }
-      ]
+      ],
+      "about": "Specify configuration file to use"
     },
-    "--offline": {
-      "about": "Disable installation of requirements.yml"
+    "--ignore-file, -i": {
+      "args": [
+        {
+          "name": "IGNORE_FILE"
+        }
+      ],
+      "about": "Specify ignore file to use"
+    },
+    "--yamllint-file": {
+      "args": [
+        {
+          "name": "YAMLLINT_FILE"
+        }
+      ],
+      "about": "Specify yamllint config file to use"
+    },
+    "--offline, --no-offline": {
+      "about": "Disable installation of requirements.yml and schema refreshing"
     },
     "--version": {
       "about": "Show version of ansible-lint"

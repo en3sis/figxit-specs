@@ -1,71 +1,75 @@
 {
   "name": "cdk8s",
-  "about": "CDK for K8s",
-  "commands": {
-    "init": {
-      "about": "Create a new, empty CDK8S project",
-      "args": [
-        {
-          "name": "type",
-          "about": "Select language you are using",
-          "choices": [
-            "go-app",
-            "java-app",
-            "python-app",
-            "typescript-app"
-          ],
-          "values": []
-        }
-      ]
+  "checked": "2.207.100",
+  "about": "Options can be specified via environment variables with the \"CDK8S_\" prefix (e.g. \"CDK8S_OUTPUT\")",
+  "options": {
+    "--version": {
+      "about": "Show version number",
+      "inherited": true
     },
-    "import": {
-      "about": "Import a CRD schema to generate generate resources",
-      "args": [
-        {
-          "name": "spec",
-          "about": "Path to the CRD schema"
-        }
-      ],
+    "--check-upgrade": {
+      "about": "Check for cdk8s-cli upgrade [default: true]",
+      "inherited": true
+    },
+    "--help": {
+      "about": "Show help",
+      "inherited": true
+    }
+  },
+  "commands": {
+    "import, gen, generate": {
+      "about": "Imports API objects to your app by generating constructs",
       "options": {
-        "--language, -l": {
-          "about": "Output programming language",
+        "--save, -s": {
+          "about": "Dont save the import URL in the 'imports' section of the cdk8s.yaml configuration file"
+        },
+        "--output, -o": {
           "args": [
-            {
-              "name": "language",
-              "choices": [
-                "typescript",
-                "python",
-                "java",
-                "go"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--class-prefix": {
-          "about": "A prefix to add to all generated class names"
-        },
-        "--no-class-prefix": {
-          "about": "Does not add a prefix to generated class names"
+            {}
+          ],
+          "about": "Output directory [default: \"imports\"]"
         },
         "--exclude": {
-          "about": "Do not import types that match these regular expressions",
           "args": [
             {
               "name": "regexp",
               "values": []
             }
-          ]
+          ],
+          "repeat": true,
+          "about": "Do not import types that match these regular expressions"
         },
-        "--output, -o": {
-          "about": "Output directory",
+        "--class-prefix": {
           "args": [
             {}
-          ]
+          ],
+          "about": "A prefix to add to all generated class names"
+        },
+        "--language, -l": {
+          "args": [
+            {
+              "choices": [
+                "csharp",
+                "typescript",
+                "python",
+                "java",
+                "go"
+              ],
+              "name": "language",
+              "values": []
+            }
+          ],
+          "about": "Output programming language"
         }
-      }
+      },
+      "args": [
+        {
+          "name": "spec",
+          "about": "Path to the CRD schema"
+        }
+      ]
     },
-    "synth": {
+    "synth, synthesize": {
       "about": "Synthesizes Kubernetes manifests for all charts in your app",
       "options": {
         "--app, -a": {
@@ -77,36 +81,37 @@
             {}
           ]
         },
-        "--stdout, -s": {
+        "--stdout, -p": {
           "about": "Write synthesized manifests to STDOUT instead of the output directory"
         },
         "--plugins-dir": {
           "about": "Directory to store cdk8s plugins"
         },
         "--validate": {
-          "about": "Apply validation plugins on the resulting manifests"
-        },
-        "--no-validate": {
-          "about": "Disable validation"
+          "about": "Apply validation plugins on the resulting manifests (use --no-validate to disable)"
         },
         "--validation-reports-output-file": {
           "about": "File to write a JSON representation of the validation reports to",
           "args": [
             {}
           ]
+        },
+        "--format": {
+          "args": [
+            {}
+          ],
+          "about": "Synthesis format for Kubernetes manifests"
+        },
+        "--chart-api-version": {
+          "args": [
+            {}
+          ],
+          "about": "Chart API version of helm chart"
+        },
+        "--chart-version": {
+          "about": "Chart version of helm chart"
         }
       }
-    }
-  },
-  "options": {
-    "--version": {
-      "about": "The current version"
-    },
-    "--help": {
-      "about": "Show help"
-    },
-    "--check-upgrade": {
-      "about": "Check for cdk8s-cli upgrade"
     }
   }
 }

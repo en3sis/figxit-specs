@@ -1,268 +1,265 @@
 {
   "name": "dart",
+  "checked": "3.14.5",
   "about": "A command-line utility for Dart development",
+  "args": [
+    {
+      "choices": [
+        "command",
+        "dart-file"
+      ]
+    },
+    {
+      "name": "arguments",
+      "optional": true
+    }
+  ],
+  "options": {
+    "--verbose, -v": {
+      "about": "Show additional command output"
+    },
+    "--version": {
+      "about": "Print the Dart SDK version"
+    },
+    "--enable-analytics": {
+      "about": "Enable analytics"
+    },
+    "--disable-analytics": {
+      "about": "Disable analytics"
+    },
+    "--suppress-analytics": {
+      "about": "Disallow analytics for this `dart *` run without changing the analytics configuration"
+    },
+    "--help, -h": {
+      "about": "Print this usage information",
+      "inherited": true
+    }
+  },
   "commands": {
-    "analyze": {
-      "about": "Analyze Dart code in a directory",
+    "install": {
+      "about": "Install or upgrade a Dart CLI tool for global use",
       "args": [
         {
-          "name": "directory",
-          "about": "Dart project directory to analyze"
+          "name": "package@descriptor"
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
+        "--overwrite": {
+          "about": "Overwrite executables from other packages with the same name"
+        }
+      }
+    },
+    "installed": {
+      "about": "List globally installed Dart CLI tools",
+      "options": {
+        "--all, -a": {
+          "about": "Also list packages which are currently not active"
         },
-        "--fatal-infos": {
-          "about": "Treat info level issues as fatal"
-        },
-        "--fatal-warnings": {
-          "about": "Treat warning level issues as fatal (defaults to on)"
-        },
-        "--no-fatal-warnings": {
-          "about": "Do not treat warning level issues as fatal (defaults to on)"
+        "--no-all": {}
+      }
+    },
+    "uninstall": {
+      "about": "Remove a globally installed Dart CLI tool",
+      "args": [
+        {
+          "name": "package"
+        }
+      ]
+    },
+    "build": {
+      "about": "Build a Dart application including code assets",
+      "args": [
+        {
+          "name": "arguments",
+          "optional": true
+        }
+      ],
+      "commands": {
+        "cli": {
+          "about": "Build a Dart application with a command line interface (CLI)",
+          "options": {
+            "--help, -h": {
+              "about": "Print this usage information"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Write the output to <output>/bundle/"
+            },
+            "--target, -t": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "The main entry-point file of the command-line application"
+            },
+            "--packages, -p": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Get package locations from the specified file instead of .dart_tool/package_config.json"
+            },
+            "--enable-asserts": {
+              "about": "Enable assert statements"
+            },
+            "--verbosity": {
+              "args": [
+                {
+                  "name": "level"
+                }
+              ],
+              "about": "Sets the verbosity level of the compilation"
+            },
+            "--depfile": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Path to an output file in Ninja depfile format containing a list of compilation dependencies"
+            },
+            "--target-sanitizer": {
+              "about": "Build with a specific target sanitizer"
+            },
+            "--target-os": {
+              "about": "Compile to a specific target operating system"
+            },
+            "--target-arch": {
+              "about": "Compile to a specific target architecture"
+            },
+            "--root-package": {
+              "args": [
+                {
+                  "name": "name"
+                }
+              ],
+              "about": "The package for which hooks are run (including its transitive dependencies)"
+            }
+          }
         }
       }
     },
     "compile": {
       "about": "Compile Dart to various formats",
+      "args": [
+        {
+          "name": "arguments",
+          "optional": true
+        }
+      ],
       "commands": {
-        "aot-snapshot": {
-          "about": "Compile Dart to an AOT snapshot",
+        "js": {
+          "about": "Compile Dart to JavaScript",
           "args": [
             {
-              "name": "dart-entry-point",
+              "name": "dart entry point",
               "about": "The Dart file containing the main function",
               "values": []
+            },
+            {
+              "name": "Print"
+            },
+            {
+              "name": "information."
+            },
+            {
+              "name": "Show"
+            },
+            {
+              "name": "options."
+            },
+            {
+              "name": "Write"
+            },
+            {
+              "name": "file name."
+            },
+            {
+              "name": "Set"
+            },
+            {
+              "name": "(defaults to -O1)."
+            },
+            {
+              "name": "No"
+            },
+            {
+              "name": "(only meant for debugging the compiler)."
+            },
+            {
+              "name": "Default"
+            },
+            {
+              "name": "(includes whole program analyses and inlining)."
+            },
+            {
+              "name": "Safe"
+            },
+            {
+              "name": "(like minification)."
+            },
+            {
+              "name": "Potentially"
+            },
+            {
+              "name": "(see -h -v for details)."
+            },
+            {
+              "name": "More"
+            },
+            {
+              "name": "(see -h -v for details)."
             }
           ],
           "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-o, --output": {
-              "about": "Write the output to <file-name>",
+            "--output, -o": {
+              "about": "Write the output to <file name>",
               "args": [
                 {
                   "name": "dart-entry-point"
                 }
               ]
             },
-            "--verbosity": {
-              "about": "Sets the verbosity level of the compilation",
-              "args": [
-                {
-                  "name": "verbosity-level",
-                  "choices": [
-                    {
-                      "name": "all",
-                      "about": "Show all messages"
-                    },
-                    {
-                      "name": "error",
-                      "about": "Show only error messages"
-                    },
-                    {
-                      "name": "info",
-                      "about": "Show error, warning, and info messages"
-                    },
-                    {
-                      "name": "warning",
-                      "about": "Show only error and warning messages"
-                    }
-                  ],
-                  "values": []
-                }
-              ]
+            "-O0": {
+              "about": "No optimizations (only meant for debugging the compiler)"
             },
-            "-D, --define": {
-              "about": "Define an environment declaration. To specify multiple declarations, use multiple options or use commas to separate key-value pairs. For example: dart compile aot-snapshot -D a=1,b=2 main.dart",
-              "args": [
-                {
-                  "name": "key-value-pairs",
-                  "about": "Key-value pairs to define in Dart script",
-                  "many": true,
-                  "values": []
-                }
-              ]
+            "-O1": {
+              "about": "Default (includes whole program analyses and inlining)"
             },
-            "--enable-asserts": {
-              "about": "Enable assert statements"
+            "-O2": {
+              "about": "Safe production-oriented optimizations (like minification)"
             },
-            "-p, --packages": {
-              "about": "Get package locations from the specified file instead of .packages. <path> can be relative or absolute",
-              "args": [
-                {
-                  "name": "args-path",
-                  "about": "The path to draw packages from"
-                }
-              ]
+            "-O3": {
+              "about": "Potentially unsafe optimizations (see -h -v for details)"
             },
-            "--no-sound-null-safety, --sound-null-safety": {
-              "about": "Respect the nullability of types at runtime"
+            "-O4": {
+              "about": "More aggressive unsafe optimizations (see -h -v for details)"
             },
-            "-S, --save-debugging-info": {
-              "about": "Remove debugging information from the output and save it separately to the specified file.. <path> can be relative or absolute",
-              "args": [
-                {
-                  "name": "debug-info-path",
-                  "about": "The path to write debugging info to"
-                }
-              ]
-            }
-          }
-        },
-        "exe": {
-          "about": "Compile Dart to a self-contained executable",
-          "args": [
-            {
-              "name": "dart-entry-point",
-              "about": "The Dart file containing the main function",
-              "values": []
-            }
-          ],
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-o, --output": {
-              "about": "Write the output to <file-name>",
-              "args": [
-                {
-                  "name": "dart-entry-point"
-                }
-              ]
-            },
-            "--verbosity": {
-              "about": "Sets the verbosity level of the compilation",
-              "args": [
-                {
-                  "name": "verbosity-level",
-                  "choices": [
-                    {
-                      "name": "all",
-                      "about": "Show all messages"
-                    },
-                    {
-                      "name": "error",
-                      "about": "Show only error messages"
-                    },
-                    {
-                      "name": "info",
-                      "about": "Show error, warning, and info messages"
-                    },
-                    {
-                      "name": "warning",
-                      "about": "Show only error and warning messages"
-                    }
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "-D, --define": {
-              "about": "Define an environment declaration. To specify multiple declarations, use multiple options or use commas to separate key-value pairs. For example: dart compile aot-snapshot -D a=1,b=2 main.dart",
-              "args": [
-                {
-                  "name": "key-value-pairs",
-                  "about": "Key-value pairs to define in Dart script",
-                  "many": true,
-                  "values": []
-                }
-              ]
-            },
-            "--enable-asserts": {
-              "about": "Enable assert statements"
-            },
-            "-p, --packages": {
-              "about": "Get package locations from the specified file instead of .packages. <path> can be relative or absolute",
-              "args": [
-                {
-                  "name": "args-path",
-                  "about": "The path to draw packages from"
-                }
-              ]
-            },
-            "--no-sound-null-safety, --sound-null-safety": {
-              "about": "Respect the nullability of types at runtime"
-            },
-            "-S, --save-debugging-info": {
-              "about": "Remove debugging information from the output and save it separately to the specified file.. <path> can be relative or absolute",
-              "args": [
-                {
-                  "name": "debug-info-path",
-                  "about": "The path to write debugging info to"
-                }
-              ]
-            }
+            "-v": {}
           }
         },
         "jit-snapshot": {
           "about": "Compile Dart to a JIT snapshot",
           "args": [
             {
-              "name": "dart-entry-point",
+              "name": "dart entry point",
               "about": "The Dart file containing the main function",
               "values": []
-            }
-          ],
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
             },
-            "-o, --output": {
-              "about": "Write the output to <file-name>",
-              "args": [
-                {
-                  "name": "dart-entry-point"
-                }
-              ]
-            },
-            "--verbosity": {
-              "about": "Sets the verbosity level of the compilation",
-              "args": [
-                {
-                  "name": "verbosity-level",
-                  "choices": [
-                    {
-                      "name": "all",
-                      "about": "Show all messages"
-                    },
-                    {
-                      "name": "error",
-                      "about": "Show only error messages"
-                    },
-                    {
-                      "name": "info",
-                      "about": "Show error, warning, and info messages"
-                    },
-                    {
-                      "name": "warning",
-                      "about": "Show only error and warning messages"
-                    }
-                  ],
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "js": {
-          "about": "Compile Dart to JavaScript",
-          "args": [
             {
-              "name": "dart-entry-point",
-              "about": "The Dart file containing the main function",
-              "values": []
+              "name": "training arguments",
+              "optional": true
             }
           ],
           "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-o, --output": {
-              "about": "Write the output to <file-name>",
+            "--output, -o": {
+              "about": "Write the output to <file name>",
               "args": [
                 {
                   "name": "dart-entry-point"
@@ -296,37 +293,40 @@
                 }
               ]
             },
-            "-m, --minified": {
-              "about": "Generate minified output"
-            },
-            "-D, --define": {
-              "about": "Define an environment declaration. To specify multiple declarations, use multiple options or use commas to separate key-value pairs. For example: dart compile aot-snapshot -D a=1,b=2 main.dart",
+            "--packages, -p": {
               "args": [
                 {
-                  "name": "key-value-pairs",
-                  "about": "Key-value pairs to define in Dart script",
-                  "many": true,
-                  "values": []
+                  "name": "path"
                 }
-              ]
+              ],
+              "about": "Get package locations from the specified file instead of .dart_tool/package_config.json"
+            },
+            "--define, -D": {
+              "args": [
+                {
+                  "name": "key=value"
+                }
+              ],
+              "about": "Define an environment declaration"
+            },
+            "--enable-asserts": {
+              "about": "Enable assert statements"
+            },
+            "--depfile": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Path to an output file in Ninja depfile format containing a list of compilation dependencies"
             }
           }
         },
         "kernel": {
           "about": "Compile Dart to a kernel snapshot",
-          "args": [
-            {
-              "name": "dart-entry-point",
-              "about": "The Dart file containing the main function",
-              "values": []
-            }
-          ],
           "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-o, --output": {
-              "about": "Write the output to <file-name>",
+            "--output, -o": {
+              "about": "Write the output to <file name>",
               "args": [
                 {
                   "name": "dart-entry-point"
@@ -359,23 +359,288 @@
                   "values": []
                 }
               ]
+            },
+            "--packages, -p": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Get package locations from the specified file instead of .dart_tool/package_config.json"
+            },
+            "--link-platform": {
+              "about": "Includes the platform kernel in the resulting kernel file"
+            },
+            "--no-link-platform": {},
+            "--embed-sources": {
+              "about": "Embed source files in the generated kernel component"
+            },
+            "--no-embed-sources": {},
+            "--define, -D": {
+              "args": [
+                {
+                  "name": "key=value"
+                }
+              ],
+              "about": "Define an environment declaration"
+            },
+            "--depfile": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Path to an output file in Ninja depfile format containing a list of compilation dependencies"
+            }
+          },
+          "args": [
+            {
+              "name": "dart-entry-point",
+              "about": "The Dart file containing the main function",
+              "values": []
+            }
+          ]
+        },
+        "exe": {
+          "about": "Compile Dart to a self-contained executable",
+          "args": [
+            {
+              "name": "dart entry point",
+              "about": "The Dart file containing the main function",
+              "values": []
+            }
+          ],
+          "options": {
+            "--output, -o": {
+              "about": "Write the output to <file name>",
+              "args": [
+                {
+                  "name": "dart-entry-point"
+                }
+              ]
+            },
+            "--verbosity": {
+              "about": "Sets the verbosity level of the compilation",
+              "args": [
+                {
+                  "name": "verbosity-level",
+                  "choices": [
+                    {
+                      "name": "all",
+                      "about": "Show all messages"
+                    },
+                    {
+                      "name": "error",
+                      "about": "Show only error messages"
+                    },
+                    {
+                      "name": "info",
+                      "about": "Show error, warning, and info messages"
+                    },
+                    {
+                      "name": "warning",
+                      "about": "Show only error and warning messages"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--define, -D": {
+              "args": [
+                {
+                  "name": "key=value",
+                  "about": "Key-value pairs to define in Dart script",
+                  "values": []
+                }
+              ],
+              "about": "Define an environment declaration"
+            },
+            "--enable-asserts": {
+              "about": "Enable assert statements"
+            },
+            "--packages, -p": {
+              "args": [
+                {
+                  "name": "path",
+                  "about": "The path to draw packages from"
+                }
+              ],
+              "about": "Get package locations from the specified file instead of .dart_tool/package_config.json"
+            },
+            "--save-debugging-info, -S": {
+              "args": [
+                {
+                  "name": "path",
+                  "about": "The path to write debugging info to"
+                }
+              ],
+              "about": "Remove debugging information from the output and save it separately to the specified file"
+            },
+            "--depfile": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Path to an output file in Ninja depfile format containing a list of compilation dependencies"
+            },
+            "--target-os": {
+              "about": "Compile to a specific target operating system"
+            },
+            "--target-arch": {
+              "about": "Compile to a specific target architecture"
+            },
+            "--target-sanitizer": {
+              "about": "Compile to a specific target sanitizer"
             }
           }
-        }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
+        },
+        "aot-snapshot": {
+          "about": "Compile Dart to an AOT snapshot",
+          "args": [
+            {
+              "name": "dart entry point",
+              "about": "The Dart file containing the main function",
+              "values": []
+            }
+          ],
+          "options": {
+            "--output, -o": {
+              "about": "Write the output to <file name>",
+              "args": [
+                {
+                  "name": "dart-entry-point"
+                }
+              ]
+            },
+            "--verbosity": {
+              "about": "Sets the verbosity level of the compilation",
+              "args": [
+                {
+                  "name": "verbosity-level",
+                  "choices": [
+                    {
+                      "name": "all",
+                      "about": "Show all messages"
+                    },
+                    {
+                      "name": "error",
+                      "about": "Show only error messages"
+                    },
+                    {
+                      "name": "info",
+                      "about": "Show error, warning, and info messages"
+                    },
+                    {
+                      "name": "warning",
+                      "about": "Show only error and warning messages"
+                    }
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--define, -D": {
+              "args": [
+                {
+                  "name": "key=value",
+                  "about": "Key-value pairs to define in Dart script",
+                  "values": []
+                }
+              ],
+              "about": "Define an environment declaration"
+            },
+            "--enable-asserts": {
+              "about": "Enable assert statements"
+            },
+            "--packages, -p": {
+              "args": [
+                {
+                  "name": "path",
+                  "about": "The path to draw packages from"
+                }
+              ],
+              "about": "Get package locations from the specified file instead of .dart_tool/package_config.json"
+            },
+            "--save-debugging-info, -S": {
+              "args": [
+                {
+                  "name": "path",
+                  "about": "The path to write debugging info to"
+                }
+              ],
+              "about": "Remove debugging information from the output and save it separately to the specified file"
+            },
+            "--depfile": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Path to an output file in Ninja depfile format containing a list of compilation dependencies"
+            },
+            "--target-os": {
+              "about": "Compile to a specific target operating system"
+            },
+            "--target-arch": {
+              "about": "Compile to a specific target architecture"
+            },
+            "--target-sanitizer": {
+              "about": "Compile to a specific target sanitizer"
+            }
+          }
+        },
+        "wasm": {
+          "about": "Compile Dart to a WebAssembly/WasmGC module",
+          "args": [
+            {
+              "name": "dart entry point"
+            }
+          ],
+          "options": {
+            "--output, -o": {
+              "about": "Write the output to <file name>"
+            },
+            "--verbose, -v": {
+              "about": "Print debug output during compilation"
+            },
+            "--enable-asserts": {
+              "about": "Enable assert statements"
+            },
+            "--source-maps": {
+              "about": "Generate a source map file"
+            },
+            "--no-source-maps": {},
+            "--define, -D": {
+              "args": [
+                {
+                  "name": "key=value"
+                }
+              ],
+              "about": "Define an environment declaration"
+            },
+            "--depfile": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Path to an output file in Ninja depfile format containing a list of compilation dependencies"
+            }
+          }
         }
       }
     },
     "create": {
       "about": "Create a new Dart project",
+      "args": [
+        {
+          "name": "directory"
+        }
+      ],
       "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
-        },
-        "-t, --template": {
+        "--template, -t": {
           "about": "The project template to use",
           "args": [
             {
@@ -403,7 +668,7 @@
           ]
         },
         "--pub": {
-          "about": "Run 'pub get' after the project has been created. Default to on"
+          "about": "Whether to run 'pub get' after the project has been created"
         },
         "--no-pub": {
           "about": "Do not run 'pub get' after the project has been created. Default to on"
@@ -413,17 +678,835 @@
         }
       }
     },
+    "pub": {
+      "about": "Work with packages",
+      "args": [
+        {
+          "name": "arguments",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--verbose, -v": {
+          "about": "Print detailed logging"
+        },
+        "--color": {
+          "about": "Use colors in terminal output"
+        },
+        "--no-color": {},
+        "--directory, -C": {
+          "args": [
+            {
+              "name": "dir"
+            }
+          ],
+          "about": "Run the subcommand in the directory<dir>"
+        }
+      },
+      "commands": {
+        "add": {
+          "about": "Add dependencies to `pubspec.yaml`",
+          "args": [
+            {
+              "name": "section:]package[@descriptor",
+              "optional": true,
+              "about": "Dart pub package name",
+              "values": []
+            },
+            {
+              "name": "section:]package2[@descriptor",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--offline": {
+              "about": "Use cached packages instead of accessing the network"
+            },
+            "--no-offline": {
+              "about": "Do not use cached packages instead of accessing the network"
+            },
+            "--dry-run, -n": {
+              "about": "Report what dependencies would change but don't change any"
+            },
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            },
+            "--example": {
+              "about": "Also update dependencies in `example/` after modifying pubspec.yaml in the root package (if it exists)"
+            },
+            "--no-example": {}
+          }
+        },
+        "bump": {
+          "about": "Increases the version number of the current package",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "major": {
+              "about": "Increment the major version number (eg",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--dry-run, -n": {
+                  "about": "Report what would change, but don't change anything"
+                }
+              }
+            },
+            "minor": {
+              "about": "Increment the minor version number (eg",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--dry-run, -n": {
+                  "about": "Report what would change, but don't change anything"
+                }
+              }
+            },
+            "patch": {
+              "about": "Increment the patch version number (eg",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--dry-run, -n": {
+                  "about": "Report what would change, but don't change anything"
+                }
+              }
+            },
+            "breaking": {
+              "about": "Increment to the next breaking version (eg",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--dry-run, -n": {
+                  "about": "Report what would change, but don't change anything"
+                }
+              }
+            }
+          }
+        },
+        "cache": {
+          "about": "Work with the system cache",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "add": {
+              "about": "Install a package",
+              "args": [
+                {
+                  "name": "package",
+                  "values": []
+                }
+              ],
+              "options": {
+                "--all": {
+                  "about": "Install all matching versions"
+                },
+                "--version, -v": {
+                  "about": "Version constraint"
+                }
+              }
+            },
+            "clean": {
+              "about": "Clears the global PUB_CACHE",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Don't ask for confirmation"
+                }
+              }
+            },
+            "repair": {
+              "about": "Reinstall cached packages",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--all": {
+                  "about": "Repair all cached packages instead of only packages in the current pubspec.lock"
+                }
+              }
+            },
+            "gc": {
+              "about": "Prunes unused packages from the system cache",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Prune cache without confirmation"
+                },
+                "--collect-recent": {
+                  "about": "Also delete recent files"
+                },
+                "--dry-run": {
+                  "about": "Print list of files that would be deleted"
+                }
+              }
+            }
+          }
+        },
+        "deps": {
+          "about": "Print package dependencies",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--style, -s": {
+              "about": "How output should be displayed",
+              "args": [
+                {
+                  "name": "style",
+                  "choices": [
+                    "compact",
+                    "tree",
+                    "list"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--dev": {
+              "about": "Whether to include dev dependencies"
+            },
+            "--no-dev": {
+              "about": "Do not include dev dependencies. (defaults to off)"
+            },
+            "--executables": {
+              "about": "List all available executables"
+            },
+            "--json": {
+              "about": "Output dependency information in a json format"
+            },
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            }
+          }
+        },
+        "downgrade": {
+          "about": "Downgrade the current package's dependencies to oldest versions",
+          "args": [
+            {
+              "name": "dependencies",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--offline": {
+              "about": "Use cached packages instead of accessing the network"
+            },
+            "--no-offline": {
+              "about": "Do not use cached packages instead of accessing the network"
+            },
+            "--dry-run, -n": {
+              "about": "Report what dependencies would change but don't change any"
+            },
+            "--example": {
+              "about": "Also run in `example/` (if it exists)"
+            },
+            "--no-example": {},
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            },
+            "--tighten": {
+              "about": "Updates lower bounds in pubspec.yaml to match the resolved version"
+            }
+          }
+        },
+        "global": {
+          "about": "Work with global packages",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "activate": {
+              "about": "Make a package's executables globally available",
+              "args": [
+                {
+                  "name": "package"
+                },
+                {
+                  "name": "version-constraint",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--source, -s": {
+                  "about": "The source used to find the package",
+                  "args": [
+                    {
+                      "name": "source",
+                      "choices": [
+                        "git",
+                        "hosted",
+                        "path"
+                      ],
+                      "values": []
+                    }
+                  ]
+                },
+                "--git-path": {
+                  "about": "Path of git package in repository"
+                },
+                "--git-ref": {
+                  "about": "Git branch or commit to be retrieved"
+                },
+                "--no-executables": {
+                  "about": "Do not put executables on PATH"
+                },
+                "--executable, -x": {
+                  "about": "Executable(s) to place on PATH"
+                },
+                "--overwrite": {
+                  "about": "Overwrite executables from other packages with the same name"
+                },
+                "--hosted-url, -u": {
+                  "about": "A custom pub server URL for the package",
+                  "args": [
+                    {
+                      "name": "url",
+                      "values": []
+                    }
+                  ]
+                }
+              }
+            },
+            "deactivate": {
+              "about": "Remove a previously activated package",
+              "args": [
+                {
+                  "name": "package"
+                }
+              ]
+            },
+            "list": {
+              "about": "List globally activated packages",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ]
+            },
+            "run": {
+              "about": "Run an executable from a globally activated package",
+              "args": [
+                {
+                  "name": "package:executable"
+                },
+                {
+                  "name": "args",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--enable-asserts": {
+                  "about": "Enable assert statements"
+                },
+                "--no-enable-asserts": {
+                  "about": "Do not enable assert statements"
+                },
+                "--enable-experiment": {
+                  "args": [
+                    {
+                      "name": "experiment",
+                      "values": []
+                    }
+                  ],
+                  "about": "Runs the executable in a VM with the given experiments enabled"
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "about": "Get the current package's dependencies",
+          "options": {
+            "--offline": {
+              "about": "Use cached packages instead of accessing the network"
+            },
+            "--no-offline": {
+              "about": "Do not use cached packages instead of accessing the network"
+            },
+            "--dry-run, -n": {
+              "about": "Report what dependencies would change but don't change any"
+            },
+            "--enforce-lockfile": {
+              "about": "Enforce pubspec.lock"
+            },
+            "--example": {
+              "about": "Also run in `example/` (if it exists)"
+            },
+            "--no-example": {},
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            }
+          }
+        },
+        "publish": {
+          "about": "Publish the current package to pub.dev",
+          "options": {
+            "--dry-run, -n": {
+              "about": "Validate but do not publish the package"
+            },
+            "--force, -f": {
+              "about": "Publish without confirmation if there are no errors"
+            },
+            "--skip-validation": {
+              "about": "Publish without validation and resolution (this will ignore errors)"
+            },
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            },
+            "--ignore-warnings": {
+              "about": "Do not treat warnings as fatal"
+            }
+          }
+        },
+        "outdated": {
+          "about": "Analyze your dependencies to find which ones can be upgraded",
+          "options": {
+            "--dependency-overrides": {
+              "about": "Show resolutions with `dependency_overrides`"
+            },
+            "--no-dependency-overrides": {
+              "about": "Do not show resolutions with 'dependency_overrides'. (defaults to on)"
+            },
+            "--dev-dependencies": {
+              "about": "Take dev dependencies into account"
+            },
+            "--no-dev-dependencies": {},
+            "--json": {
+              "about": "Output the results using a json format"
+            },
+            "--prereleases": {
+              "about": "Include prereleases in latest version"
+            },
+            "--no-prereleases": {
+              "about": "Do not include prereleases in latest version. (defaults to off in --mode=null-safety)"
+            },
+            "--show-all": {
+              "about": "Include dependencies that are already fulfilling --mode"
+            },
+            "--no-show-all": {
+              "about": "Do not include dependencies that are already fulfilling --mode"
+            },
+            "--transitive": {
+              "about": "Show transitive dependencies"
+            },
+            "--no-transitive": {
+              "about": "Show transitive dependencies. (defaults to off in --mode=null-safety"
+            },
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            }
+          }
+        },
+        "remove": {
+          "about": "Removes dependencies from `pubspec.yaml`",
+          "args": [
+            {
+              "name": "package1"
+            },
+            {
+              "name": "package2",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--offline": {
+              "about": "Use cached packages instead of accessing the network"
+            },
+            "--no-offline": {
+              "about": "Do not use cached packages instead of accessing the network"
+            },
+            "--dry-run, -n": {
+              "about": "Report what dependencies would change but don't change any"
+            },
+            "--example": {
+              "about": "Also update dependencies in `example/` (if it exists)"
+            },
+            "--no-example": {},
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            }
+          }
+        },
+        "unpack": {
+          "about": "Downloads a package and unpacks it in place",
+          "args": [
+            {
+              "name": "package-name@descriptor"
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Overwrite the target directory if it already exists"
+            },
+            "--no-force": {},
+            "--output, -o": {
+              "about": "Download and extract the package in the specified directory"
+            }
+          }
+        },
+        "upgrade": {
+          "about": "Upgrade the current package's dependencies to latest versions",
+          "args": [
+            {
+              "name": "package@constraint|@latest|@resolvable",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--offline": {
+              "about": "Use cached packages instead of accessing the network"
+            },
+            "--no-offline": {
+              "about": "Do not use cached packages instead of accessing the network"
+            },
+            "--dry-run, -n": {
+              "about": "Report what dependencies would change but don't change any"
+            },
+            "--tighten": {
+              "about": "Updates lower bounds in pubspec.yaml to match the resolved version"
+            },
+            "--unlock-transitive": {
+              "about": "Also upgrades the transitive dependencies of the listed [dependencies]"
+            },
+            "--major-versions": {
+              "about": "Upgrades packages to their latest resolvable versions, and updates pubspec.yaml"
+            },
+            "--example": {
+              "about": "Also run in `example/` (if it exists)"
+            },
+            "--no-example": {},
+            "--directory, -C": {
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ],
+              "about": "Run this in the directory <dir>"
+            }
+          }
+        },
+        "login": {
+          "about": "Log into pub.dev"
+        },
+        "logout": {
+          "about": "Log out of pub.dev",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "token": {
+          "about": "Manage authentication tokens for hosted pub repositories",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "list": {
+              "about": "List servers for which a token exists",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ]
+            },
+            "add": {
+              "about": "Add an authentication token for a package repository",
+              "args": [
+                {
+                  "name": "hosted-url"
+                }
+              ],
+              "options": {
+                "--env-var": {
+                  "args": [
+                    {
+                      "name": "VARIABLE"
+                    }
+                  ],
+                  "about": "Read the secret token from this environment variable when making requests"
+                }
+              }
+            },
+            "remove": {
+              "about": "Remove secret token for package repository at <hosted-url>",
+              "args": [
+                {
+                  "name": "hosted-url | --all"
+                }
+              ],
+              "options": {
+                "--all": {
+                  "about": "Remove all secret tokens"
+                }
+              }
+            }
+          }
+        },
+        "workspace": {
+          "about": "Work with the pub workspace",
+          "args": [
+            {
+              "name": "arguments",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "commands": {
+            "list": {
+              "about": "List all packages in the workspace, and their directory",
+              "args": [
+                {
+                  "name": "arguments",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Print this usage information"
+                },
+                "--json": {
+                  "about": "Output information in a json format"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "run": {
+      "about": "Run a Dart program from a file or a local or remote package",
+      "args": [
+        {
+          "name": "dart-file|local-package:executable"
+        }
+      ],
+      "options": {
+        "--eval, -e": {
+          "args": [
+            {
+              "name": "code"
+            }
+          ],
+          "about": "Evaluate a Dart code snippet"
+        },
+        "--package-constraint, -P": {
+          "args": [
+            {
+              "name": "package-spec"
+            }
+          ],
+          "about": "Specific constraints for resolution of a single package (e.g. \"http\", \"path:^1.8.0\")"
+        },
+        "--offline": {
+          "about": "Run offline without querying network services"
+        },
+        "--enable-asserts": {
+          "about": "Enable assert statements"
+        },
+        "--no-enable-asserts": {
+          "about": "Do not enable assert statements"
+        },
+        "--verbosity": {
+          "about": "Sets the verbosity level of the compilation",
+          "args": [
+            {
+              "name": "verbosity-level",
+              "choices": [
+                {
+                  "name": "all",
+                  "about": "Show all messages"
+                },
+                {
+                  "name": "error",
+                  "about": "Show only error messages"
+                },
+                {
+                  "name": "info",
+                  "about": "Show error, warning, and info messages"
+                },
+                {
+                  "name": "warning",
+                  "about": "Show only error and warning messages"
+                }
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "test": {
+      "about": "Run tests for a project"
+    },
+    "analyze": {
+      "about": "Analyze Dart code in a directory",
+      "args": [
+        {
+          "name": "directory",
+          "optional": true,
+          "about": "Dart project directory to analyze"
+        }
+      ],
+      "options": {
+        "--fatal-infos": {
+          "about": "Treat info level issues as fatal"
+        },
+        "--fatal-warnings": {
+          "about": "Treat warning level issues as fatal"
+        },
+        "--no-fatal-warnings": {
+          "about": "Do not treat warning level issues as fatal (defaults to on)"
+        }
+      }
+    },
+    "doc": {
+      "about": "Generate API documentation for Dart projects",
+      "args": [
+        {
+          "name": "directory",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--output, -o": {
+          "args": [
+            {
+              "name": "directory"
+            }
+          ],
+          "about": "Configure the output directory"
+        },
+        "--validate-links": {
+          "about": "Display warnings for broken links"
+        },
+        "--dry-run": {
+          "about": "Try to generate the docs without saving them"
+        }
+      }
+    },
     "fix": {
       "about": "Apply automated fixes to Dart source code",
       "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
-        },
-        "-n, --dry-run": {
+        "--dry-run, -n": {
           "about": "Preview the proposed changes but make no changes"
         },
         "--apply": {
           "about": "Apply the proposed changes"
+        },
+        "--code": {
+          "args": [
+            {
+              "name": "code1,code2,..."
+            }
+          ],
+          "about": "Apply fixes for one (or more) diagnostic codes"
         }
       }
     },
@@ -431,18 +1514,16 @@
       "about": "Idiomatically format Dart source code",
       "args": [
         {
-          "name": "files-or-directory",
+          "name": "files or directories",
+          "many": true,
           "about": "The files or directories to format"
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
-        },
-        "-v, --verbose": {
+        "--verbose, -v": {
           "about": "Show all options and flags with --help"
         },
-        "-o, --output": {
+        "--output, -o": {
           "about": "Set where to write formatted output",
           "args": [
             {
@@ -506,751 +1587,166 @@
           ]
         },
         "--set-exit-if-changed": {
-          "about": "Return exist code 1 if there are any formatting changes"
-        },
-        "--fix": {
-          "about": "Apply all style fixes"
-        },
-        "--fix-doc-comments": {
-          "about": "Use triple slash for documentation comments"
-        },
-        "--fix-function-typedefs": {
-          "about": "Use new syntax for function type typedefs"
-        },
-        "--fix-named-default-separator": {
-          "about": "Use '=' as the separator before named parameter default values"
-        },
-        "--fix-optional-const": {
-          "about": "Remove 'const' keyword inside constant context"
-        },
-        "--fix-optional-new": {
-          "about": "Remove 'new' keyword"
-        },
-        "--fix-single-cascade-statements": {
-          "about": "Remove unnecessary single cascades from expression statements"
-        },
-        "-l, --line-length": {
-          "about": "Wrap lines longer than this. Defaults to 80",
-          "args": [
-            {
-              "name": "line-length",
-              "about": "Line length to wrap",
-              "choices": [
-                "80",
-                "120"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-i, --indent": {
-          "about": "Add this many spaces of leading indentation",
-          "args": [
-            {
-              "name": "number-of-spaces",
-              "values": []
-            }
-          ]
-        },
-        "--follow-links": {
-          "about": "Follow links to files and directories. If unset, links will be ignored"
-        },
-        "--version": {
-          "about": "Show dart_style version"
-        },
-        "--selection": {
-          "about": "Track selection (given as 'start:length') through formatting"
-        },
-        "--stdin-name": {
-          "about": "Use this path in error messages when input is read from stdin. (defaults to 'stdin')",
-          "args": [
-            {
-              "name": "name",
-              "values": []
-            }
-          ]
+          "about": "Return exit code 1 if there are any formatting changes"
         }
       }
     },
     "migrate": {
-      "about": "Perform null safety migration on a project",
+      "about": "Migrate Dart packages to newer SDK versions",
       "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
+        "--target-sdk": {
+          "about": "The target Dart SDK version to migrate to (e.g., \"3.13.0\")"
         },
-        "-v, --verbose": {
-          "about": "Show additional command output"
+        "--dry-run, -n": {
+          "about": "Preview the proposed changes but make no changes"
         },
-        "--apply-changes": {
-          "about": "Apply the proposed null safety changes to the files on disk"
+        "--apply": {
+          "about": "Apply the proposed changes"
         },
-        "--ignore-errors": {
-          "about": "Attempt to perform null safety analysis even if the project has analysis errors"
-        },
-        "--skip-import-check": {
-          "about": "Go ahead with migration even if some imported files have not yet been migrated"
-        },
-        "--web-preview": {
-          "about": "Show and interactive preview of the proposed null safety changes in a browser window. (defaults to on)"
-        },
-        "--no-web-preview": {
-          "about": "Do not show and interactive preview of the proposed null safety changes in a browser window. (defaults to off)"
-        },
-        "--preview-hostname": {
-          "about": "Run the preview server on the specified hostname. If not specified, 'localhost' is used. Use 'any' to specify IPv6.any or IPv4.any. (defaults to the 'localhost')",
-          "args": [
-            {
-              "name": "host",
-              "values": []
-            }
-          ]
-        },
-        "--preview-port": {
-          "about": "Run the preview server on the specified port. If not specified, dynamically allocate a port",
-          "args": [
-            {
-              "name": "port",
-              "values": []
-            }
-          ]
-        },
-        "--summary": {
-          "about": "Output a machine-readable summary of migration changes",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--ignore-exceptions": {
-          "about": "Attempt to perform null safety analysis even if exceptions occur"
-        },
-        "--sdk-path": {
-          "about": "The path to the Dart SDK",
-          "args": [
-            {
-              "name": "sdk-path",
-              "values": []
-            }
-          ]
+        "--step": {
+          "about": "The migration steps to run"
         }
       }
     },
-    "pub": {
-      "about": "Work with packages",
-      "commands": {
-        "add": {
-          "about": "Add a dependency to pubspec.yaml",
+    "devtools": {
+      "about": "Open DevTools (optionally connecting to an existing application)",
+      "args": [
+        {
+          "name": "service",
+          "optional": true
+        },
+        {
+          "name": "protocol",
+          "optional": true
+        },
+        {
+          "name": "uri",
+          "optional": true
+        },
+        {
+          "name": "Prints"
+        },
+        {
+          "name": "DevTools"
+        },
+        {
+          "name": "version."
+        }
+      ],
+      "options": {
+        "--version": {
+          "about": "Prints the DevTools version"
+        },
+        "--verbose, -v": {
+          "about": "Output more informational messages"
+        },
+        "--host": {
           "args": [
             {
-              "name": "package",
-              "about": "Dart pub package name",
-              "values": []
+              "name": "host"
             }
           ],
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-d, --dev": {
-              "about": "Adds package to the development dependencies instead"
-            },
-            "--git-url": {
-              "about": "Git URL of the package"
-            },
-            "--git-ref": {
-              "about": "Git branch or commit to be retrieved"
-            },
-            "--git-path": {
-              "about": "Path of git package in repository"
-            },
-            "--hosted-url": {
-              "about": "URL of package host server"
-            },
-            "--path": {
-              "about": "Local path"
-            },
-            "--sdk": {
-              "about": "SDK source for package"
-            },
-            "--offline": {
-              "about": "Use cached packages instead of accessing the network"
-            },
-            "--no-offline": {
-              "about": "Do not use cached packages instead of accessing the network"
-            },
-            "-n, --dry-run": {
-              "about": "Report what dependencies would change but don't change any"
-            },
-            "--precompile": {
-              "about": "Precompile executables in immediate dependencies"
-            },
-            "--no-precompile": {
-              "about": "Do not precompile executables in immediate dependencies"
-            }
-          }
+          "about": "Hostname to serve DevTools on (defaults to localhost)"
         },
-        "cache": {
-          "about": "Work with the Pub system cache",
-          "commands": {
-            "add": {
-              "about": "Install a package",
-              "args": [
-                {
-                  "name": "package",
-                  "values": []
-                }
-              ],
-              "options": {
-                "-h, --help": {
-                  "about": "Print this usage information"
-                },
-                "--all": {
-                  "about": "Install all matching versions"
-                },
-                "-v, --version": {
-                  "about": "Version constraint"
-                }
-              }
-            },
-            "repair": {
-              "about": "Reinstall a cached package",
-              "options": {
-                "-h, --help": {
-                  "about": "Print this usage information"
-                }
-              }
+        "--port": {
+          "args": [
+            {
+              "name": "port"
             }
-          },
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
+          ],
+          "about": "Port to serve DevTools on; specify 0 to automatically use any available port"
+        },
+        "--dtd-uri": {
+          "args": [
+            {
+              "name": "uri"
             }
-          }
+          ],
+          "about": "A URI pointing to a Dart Tooling Daemon that DevTools should interface with"
         },
-        "deps": {
-          "about": "Print package dependencies",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-s, --style": {
-              "about": "How output should be displayed",
-              "args": [
-                {
-                  "name": "style",
-                  "choices": [
-                    "compact",
-                    "tree",
-                    "list"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--dev": {
-              "about": "Include dev dependencies. (defaults to on)"
-            },
-            "--no-dev": {
-              "about": "Do not include dev dependencies. (defaults to off)"
-            },
-            "--executables": {
-              "about": "List all available executables"
+        "--dtd-exposed-uri": {
+          "args": [
+            {
+              "name": "uri"
             }
-          }
+          ],
+          "about": "An optional URI for the DartTooling Daemon (--dtd-uri) that has been exposed to the front-end to support environments split across machines…"
         },
-        "downgrade": {
-          "about": "Downgrade packages in a Flutter project",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "--offline": {
-              "about": "Use cached packages instead of accessing the network"
-            },
-            "--no-offline": {
-              "about": "Do not use cached packages instead of accessing the network"
-            },
-            "-n, --dry-run": {
-              "about": "Report what dependencies would change but don't change any"
+        "--launch-browser": {
+          "about": "Launches DevTools in a browser immediately at start"
+        },
+        "--no-launch-browser": {},
+        "--machine": {
+          "about": "Sets output format to JSON for consumption in tools"
+        },
+        "--disable-service-origin-check": {
+          "about": "Disables the requirements for Host and Origin header validation for DevTools server connections"
+        },
+        "--record-memory-profile": {
+          "args": [
+            {
+              "name": "file"
             }
-          }
+          ],
+          "about": "Start devtools headlessly and write memory profiling samples to the indicated file"
         },
-        "get": {
-          "about": "Get packages in a Flutter project",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "--offline": {
-              "about": "Use cached packages instead of accessing the network"
-            },
-            "--no-offline": {
-              "about": "Do not use cached packages instead of accessing the network"
-            },
-            "-n, --dry-run": {
-              "about": "Report what dependencies would change but don't change any"
-            },
-            "--precompile": {
-              "about": "Precompile executables in immediate dependencies"
-            },
-            "--no-precompile": {
-              "about": "Do not precompile executables in immediate dependencies"
+        "--app-size-base": {
+          "args": [
+            {
+              "name": "file"
             }
-          }
+          ],
+          "about": "Path to the base app size file used for app size debugging"
         },
-        "global": {
-          "about": "Work with Pub global packages",
-          "commands": {
-            "activate": {
-              "about": "Make a package's executables globally available",
-              "options": {
-                "-h, --help": {
-                  "about": "Print this usage information"
-                },
-                "-s, --source": {
-                  "about": "The source used to find the package",
-                  "args": [
-                    {
-                      "name": "source",
-                      "choices": [
-                        "git",
-                        "hosted",
-                        "path"
-                      ],
-                      "values": []
-                    }
-                  ]
-                },
-                "--no-executables": {
-                  "about": "Do not put executables on PATH"
-                },
-                "-x, --executable": {
-                  "about": "Executable(s) to place on PATH"
-                },
-                "--overwrite": {
-                  "about": "Overwrite executables from other packages with the same name"
-                },
-                "-u, --hosted-url": {
-                  "about": "A custom pub server URL for the package. Only applies when using the 'hosted' source",
-                  "args": [
-                    {
-                      "name": "url",
-                      "values": []
-                    }
-                  ]
-                }
-              }
-            },
-            "deactivate": {
-              "about": "Remove a previously activated package",
-              "options": {
-                "-h, --help": {
-                  "about": "Print this usage information"
-                }
-              }
-            },
-            "list": {
-              "about": "List globally activated packages",
-              "options": {
-                "-h, --help": {
-                  "about": "Print this usage information"
-                }
-              }
-            },
-            "run": {
-              "about": "Run an executable from a globally activated package",
-              "options": {
-                "-h, --help": {
-                  "about": "Print this usage information"
-                },
-                "--enable-asserts": {
-                  "about": "Enable assert statements"
-                },
-                "--no-enable-asserts": {
-                  "about": "Do not enable assert statements"
-                },
-                "--enable-experiment": {
-                  "about": "Runs the executable in a VM with the given experiments enabled. (Will disable snapshotting, resulting in slower startup)",
-                  "args": [
-                    {
-                      "name": "experiment",
-                      "values": []
-                    }
-                  ]
-                },
-                "--sound-null-safety": {
-                  "about": "Override the default null safety execution mode"
-                },
-                "--no-sound-null-safety": {
-                  "about": "Do not override the default null safety execution mode"
-                }
-              }
-            }
-          },
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            }
-          }
+        "--disable-cors": {
+          "about": "Disable CORS so that the DevTools server can communicate with the DevTools front end served on a different origin"
         },
-        "login": {
-          "about": "Log into pub.dev",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            }
-          }
-        },
-        "logout": {
-          "about": "Log out of pub.dev",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            }
-          }
-        },
-        "outdated": {
-          "about": "Analyze dependencies to find which ones can be upgraded",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "--color": {
-              "about": "Color the the output. Defaults to color when connected to a terminal, and no-color otherwise"
-            },
-            "--no-color": {
-              "about": "Do not color the output. Defaults to color when connected to a terminal, and no-color otherwise"
-            },
-            "--dependency-overrides": {
-              "about": "Show resolutions with 'dependency_overrides'. (defaults to on)"
-            },
-            "--no-dependency-overrides": {
-              "about": "Do not show resolutions with 'dependency_overrides'. (defaults to on)"
-            },
-            "--json": {
-              "about": "Output the results sing a JSON format"
-            },
-            "--mode": {
-              "about": "Highlight versions with PROPERTY. Only packages missing the PROPERTY will be included unless --show-all",
-              "args": [
-                {
-                  "name": "property",
-                  "choices": [
-                    "outdated",
-                    "null-safety"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--prereleases": {
-              "about": "Include prereleases in latest version. (defaults to on in --mode=null-safety)"
-            },
-            "--no-prereleases": {
-              "about": "Do not include prereleases in latest version. (defaults to off in --mode=null-safety)"
-            },
-            "--show-all": {
-              "about": "Include dependencies that are already fulfilling --mode"
-            },
-            "--no-show-all": {
-              "about": "Do not include dependencies that are already fulfilling --mode"
-            },
-            "--transitive, --no-transitive": {
-              "about": "Show transitive dependencies. (defaults to off in --mode=null-safety"
-            }
-          }
-        },
-        "publish": {
-          "about": "Publish the current package to pub.dartlang.org",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "-n, --dry-run": {
-              "about": "Report what dependencies would change but don't change any"
-            },
-            "-f, --force": {
-              "about": "Publish without confirmation if there are no errors"
-            }
-          }
-        },
-        "remove": {
-          "about": "Removes a dependency from the current package",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "--offline": {
-              "about": "Use cached packages instead of accessing the network"
-            },
-            "--no-offline": {
-              "about": "Do not use cached packages instead of accessing the network"
-            },
-            "-n, --dry-run": {
-              "about": "Report what dependencies would change but don't change any"
-            },
-            "--precompile": {
-              "about": "Precompile executables in immediate dependencies"
-            },
-            "--no-precompile": {
-              "about": "Do not precompile executables in immediate dependencies"
-            }
-          }
-        },
-        "upgrade": {
-          "about": "Upgrade the current package's dependencies to latest versions",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "--offline": {
-              "about": "Use cached packages instead of accessing the network"
-            },
-            "--no-offline": {
-              "about": "Do not use cached packages instead of accessing the network"
-            },
-            "-n, --dry-run": {
-              "about": "Report what dependencies would change but don't change any"
-            },
-            "--precompile": {
-              "about": "Precompile executables in immediate dependencies"
-            },
-            "--no-precompile": {
-              "about": "Do not precompile executables in immediate dependencies"
-            },
-            "--null-safety": {
-              "about": "Upgrade constraints in pubspec.yaml to null-safety versions"
-            },
-            "--major-versions": {
-              "about": "Upgrades packages to their latest resolvable versions, and updates pubspec.yaml"
-            }
-          }
-        },
-        "uploader": {
-          "about": "Manage uploaders for a package on pub.dev",
-          "options": {
-            "-h, --help": {
-              "about": "Print this usage information"
-            },
-            "--package": {
-              "about": "The package whose uploaders will be modified. (defaults to the current package)"
-            }
-          }
-        }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
-        },
-        "--trace": {
-          "about": "Print debugging information when an error occurs"
-        },
-        "--no-trace": {
-          "about": "Do not print debugging information when an error occurs"
-        },
-        "-v, --verbose": {
-          "about": "Shortcut for '--verbose=all"
-        }
+        "--no-disable-cors": {}
       }
     },
-    "run": {
-      "about": "Run a Dart program",
-      "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
+    "info": {
+      "about": "Show diagnostic information about the installed tooling",
+      "args": [
+        {
+          "name": "arguments",
+          "optional": true
+        }
+      ],
+      "commands": {
+        "dump": {
+          "about": "(default) Show diagnostic information about the installed tooling",
+          "options": {
+            "--remove-file-paths": {
+              "about": "Remove file paths in displayed information"
+            },
+            "--no-remove-file-paths": {}
+          }
         },
-        "--observe": {
-          "about": "The observe flag is a convenience flag used to run a program with a set of common options. Useful for debugging",
-          "args": [
-            {
-              "name": "port-or-address",
-              "about": "Port to observe",
-              "values": []
+        "record-performance": {
+          "about": "Record performance data of running Dart tooling processes",
+          "options": {
+            "--tag": {
+              "about": "Tag to filter processes by"
+            },
+            "--record-new-processes": {
+              "about": "Record processes that start after the recorder"
+            },
+            "--record-only-new-processes": {
+              "about": "Record only processes that start after the recorder"
+            },
+            "--enable-async-spans": {
+              "about": "Enable async spans"
+            },
+            "--enable-profiler": {
+              "about": "Enable profiler"
+            },
+            "--no-enable-profiler": {},
+            "--streams": {
+              "about": "Streams to record"
             }
-          ]
-        },
-        "--enable-vm-service": {
-          "about": "Enables the VM service and listens on the specified port for connections (default port number is 8181, default dind address is localhost)",
-          "args": [
-            {
-              "name": "port-or-address",
-              "about": "Port to observe",
-              "values": []
-            }
-          ]
-        },
-        "--pause-isolates-on-exit, --no-pause-isolates-on-exit": {
-          "about": "Pause isolates on exit when running with --enable-vm-service"
-        },
-        "--pause-isolates-on-unhandled-exceptions": {
-          "about": "Pause isolates when an unhandled exception is encountered when running with --enable-vm-service"
-        },
-        "--no-pause-isolates-on-unhandled-exceptions": {
-          "about": "Do not pause isolates when an unhandled exception is encountered when running with --enable-vm-service"
-        },
-        "--warn-on-pause-with-no-debugger": {
-          "about": "Print a warning when an isolate pauses with no attahed debugger when running with --enable-vm-service"
-        },
-        "--no-warn-on-pause-with-no-debugger": {
-          "about": "Do not print a warning when an isolate pauses with no attahed debugger when running with --enable-vm-service"
-        },
-        "--pause-isolates-on-start": {
-          "about": "Pause isolates on start when running with --enable-vm-service"
-        },
-        "--no-pause-isolates-on-start": {
-          "about": "Do not pause isolates on start when running with --enable-vm-service"
-        },
-        "--enable-asserts": {
-          "about": "Enable assert statements"
-        },
-        "--no-enable-asserts": {
-          "about": "Do not enable assert statements"
-        },
-        "--verbosity": {
-          "about": "Sets the verbosity level of the compilation",
-          "args": [
-            {
-              "name": "verbosity-level",
-              "choices": [
-                {
-                  "name": "all",
-                  "about": "Show all messages"
-                },
-                {
-                  "name": "error",
-                  "about": "Show only error messages"
-                },
-                {
-                  "name": "info",
-                  "about": "Show error, warning, and info messages"
-                },
-                {
-                  "name": "warning",
-                  "about": "Show only error and warning messages"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-D, --define": {
-          "about": "Define an environment declaration. To specify multiple declarations, use multiple options or use commas to separate key-value pairs. For example: dart compile aot-snapshot -D a=1,b=2 main.dart",
-          "args": [
-            {
-              "name": "key-value-pairs",
-              "about": "Key-value pairs to define in Dart script",
-              "many": true,
-              "values": []
-            }
-          ]
-        },
-        "--disable-service-auth-codes": {
-          "about": "Disables the requirement for an authentication code to communicate with the VM service. Authentication codes help protect against CSRF attacks, so it is not recommended to disable them unless behind a firewall on a secure device"
-        },
-        "--enable-service-port-fallback": {
-          "about": "When the VM service is told to bind to a particular port, fallback to 0 if it fails to bind instead of failing to start"
-        },
-        "--namespace": {
-          "about": "The path to a directory that dart:io calls will treat as the root of the filesystem",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--root-certs-file": {
-          "about": "The The path to a file containing the trusted root certificates to use for secure socket connections",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--root-certs-cache": {
-          "about": "The path to a cache directory containing the trusted root certificates to use for secure socket connections",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--trace-loading": {
-          "about": "Enables tracing of library and script loading"
-        },
-        "--enable-experiment": {
-          "about": "Enable one or more experimental features (see dart.dev/go/experiments",
-          "args": [
-            {
-              "name": "experiment",
-              "choices": [
-                {
-                  "name": "const-functions",
-                  "about": "Allow more of the Dart language to be executed in const expressions"
-                },
-                {
-                  "name": "extension-methods",
-                  "about": "Extension methods (no-op - enabled by default)"
-                },
-                {
-                  "name": "extension-types",
-                  "about": "Extension types"
-                },
-                {
-                  "name": "generic-metadata",
-                  "about": "Allow annotations to accept type arguments; also allow generic function types as type arguments"
-                },
-                {
-                  "name": "non-nullable",
-                  "about": "Non-nullable by default. (no-op - on by default)"
-                },
-                {
-                  "name": "nonfunction-type-aliases",
-                  "about": "Type aliases define a <type>, not just <functionType>. (no-op - enabled by default)"
-                },
-                {
-                  "name": "triple-shift",
-                  "about": "Triple-shift operator"
-                },
-                {
-                  "name": "value-class",
-                  "about": "Value classes"
-                },
-                {
-                  "name": "variance",
-                  "about": "Sound variance"
-                }
-              ],
-              "values": []
-            }
-          ]
+          }
         }
       }
-    },
-    "test": {
-      "about": "Run tests for a project",
-      "options": {
-        "-h, --help": {
-          "about": "Print this usage information"
-        }
-      }
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Print this usage information"
-    },
-    "-v, --verbose": {
-      "about": "Print verbose output"
-    },
-    "--version": {
-      "about": "Current Dart version"
-    },
-    "--enable-analytics": {
-      "about": "Enables analytics"
-    },
-    "--disable-analytics": {
-      "about": "Disables analytics"
     }
   }
 }

@@ -1,82 +1,43 @@
 {
   "name": "wasm-bindgen",
-  "about": "Generate bindings between WebAssembly and JavaScript",
+  "checked": "0.2.130",
+  "about": "Command line interface of the `#[wasm_bindgen]` attribute and project",
   "args": [
     {
-      "name": "input",
+      "name": "INPUT",
       "about": "File name to output the compiled binary bindings"
     }
   ],
   "options": {
-    "--help, -h": {
-      "about": "Show help for wasm-bindgen"
-    },
-    "--version, -v": {
-      "about": "Show version for wasm-bindgen"
-    },
-    "--out-dir": {
-      "about": "Output directory",
-      "args": [
-        {
-          "name": "directory",
-          "about": "Target directory to emit JS bindings, TS definitions, .wasm binaries, etc"
-        }
-      ]
-    },
-    "--out-name": {
-      "about": "Set a custom output filename (Without extension. Defaults to crate name)",
-      "args": [
-        {
-          "name": "filename",
-          "about": "Output filename"
-        }
-      ]
-    },
     "--target": {
-      "about": "What type of output to generate",
       "args": [
         {
-          "name": "target",
+          "name": "TARGET",
           "choices": [
-            {
-              "name": "web",
-              "about": "Directly loadable in a web browser"
-            },
-            {
-              "name": "bundler",
-              "about": "Suitable for loading in bundlers like Webpack"
-            },
-            {
-              "name": "nodejs",
-              "about": "Loadable via require as a Node.js module"
-            },
-            {
-              "name": "no-modules",
-              "about": "Like web, but older and doesn't use ES modules"
-            },
-            {
-              "name": "deno",
-              "about": "Loadable using imports from Deno modules"
-            }
+            "bundler",
+            "web",
+            "nodejs",
+            "no-modules",
+            "deno",
+            "experimental-nodejs-module",
+            "module"
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "What type of output to generate [default: bundler]"
     },
-    "--no-modules-global": {
-      "about": "Name of global to assign generated bindings to",
+    "--out-dir": {
       "args": [
         {
-          "name": "name",
-          "values": []
+          "name": "DIR",
+          "about": "Target directory to emit JS bindings, TS definitions, .wasm binaries, etc"
         }
-      ]
+      ],
+      "about": "Output directory"
     },
     "--browser": {
       "about": "Hint that JS should only be compatible with a browser"
-    },
-    "--typescript": {
-      "about": "Output a TypeScript definition file (on by default)"
     },
     "--no-typescript": {
       "about": "Don't emit a *.d.ts file"
@@ -84,14 +45,29 @@
     "--omit-imports": {
       "about": "Don't emit imports in generated JavaScript"
     },
+    "--out-name": {
+      "args": [
+        {
+          "name": "VAR",
+          "about": "Output filename"
+        }
+      ],
+      "about": "Set a custom output filename (Without extension"
+    },
     "--debug": {
       "about": "Include otherwise-extraneous debug checks in output"
     },
     "--no-demangle": {
       "about": "Don't demangle Rust symbol names"
     },
-    "--keep-debug": {
-      "about": "Keep debug sections in wasm files"
+    "--no-modules-global": {
+      "args": [
+        {
+          "name": "VAR",
+          "values": []
+        }
+      ],
+      "about": "Name of the global variable to initialize"
     },
     "--remove-name-section": {
       "about": "Remove the debugging `name` section of the file"
@@ -99,43 +75,60 @@
     "--remove-producers-section": {
       "about": "Remove the telemetry `producers` section"
     },
-    "--omit-default-module-path": {
-      "about": "Don't add WebAssembly fallback imports in generated JavaScript"
+    "--keep-lld-exports": {
+      "about": "Keep exports synthesized by LLD"
     },
-    "--encode-into": {
-      "about": "Whether or not to use TextEncoder#encodeInto()",
+    "--keep-debug": {
+      "about": "Keep debug sections in Wasm files"
+    },
+    "--split-debug-info": {
+      "about": "Write DWARF debug info to a separate `*_bg.debug.wasm` file (implies `--keep-debug`)"
+    },
+    "--debug-info-url": {
       "args": [
         {
-          "name": "option",
+          "name": "URL"
+        }
+      ],
+      "about": "URL of the split debug info file, recorded in the main Wasm file (defaults to the file name of the debug info file)"
+    },
+    "--encode-into": {
+      "args": [
+        {
+          "name": "MODE",
           "choices": [
             "test",
-            {
-              "name": "always",
-              "about": "Always use TextEncoder#encodeInto()"
-            },
-            {
-              "name": "never",
-              "about": "Never use TextEncoder#encodeInto()"
-            }
+            "always",
+            "never"
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Whether or not to use TextEncoder#encodeInto"
     },
-    "--nodejs": {
-      "about": "Deprecated, use `--target nodejs`"
+    "--omit-default-module-path": {
+      "about": "Don't add WebAssembly fallback imports in generated JavaScript"
     },
-    "--web": {
-      "about": "Deprecated, use `--target web`"
+    "--split-linked-modules": {
+      "about": "Split linked modules out into their own files"
     },
-    "--no-modules": {
-      "about": "Deprecated, use `--target no-modules`"
+    "--js-string-builtins": {
+      "about": "Import `static_string` constants as JS String Builtins string constants from `wasm:js/string-constants`"
     },
-    "--weak-refs": {
-      "about": "Enable usage of the JS weak references proposal"
+    "--ts-typed-array-buffers": {
+      "about": "Emit `Uint8Array<ArrayBuffer>`-style generic typed array return types in generated TypeScript"
     },
-    "--reference-types": {
-      "about": "Enable usage of WebAssembly reference types"
+    "--experimental-reset-state-function": {
+      "about": "Generate __wbg_reset_state function for Wasm reinitialization (experimental)"
+    },
+    "--force-enable-abort-handler": {
+      "about": "Enable abort handler even if building with panic=abort"
+    },
+    "--help, -h": {
+      "about": "Print help"
+    },
+    "--version, -V": {
+      "about": "Print version"
     }
   }
 }

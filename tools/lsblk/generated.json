@@ -1,147 +1,213 @@
 {
   "name": "lsblk",
-  "about": "List block devices",
+  "checked": "2.42.4",
+  "about": "List information about block devices",
   "args": [
     {
       "name": "device",
-      "about": "Device to list",
       "optional": true,
+      "many": true,
+      "about": "Device to list",
       "values": []
     }
   ],
   "options": {
-    "--help, -h": {
-      "about": "Show help for lsblk"
-    },
-    "--version, -V": {
-      "about": "Show version for lsblk"
-    },
-    "--all, -a": {
-      "about": "Also list empty devices and RAM disk devices"
-    },
-    "--bytes, -b": {
-      "about": "Print the SIZE column in bytes"
+    "--noempty, -A": {
+      "about": "Don't print empty devices"
     },
     "--discard, -D": {
-      "about": "Print information about the discarding capabilities (TRIM, UNMAP) for each device"
-    },
-    "--nodeps, -d": {
-      "about": "Do not print holder devices or slaves"
+      "about": "Print discard capabilities"
     },
     "--dedup, -E": {
-      "about": "Use column as a de-duplication key to de-duplicate output tree",
       "args": [
         {
           "name": "column",
           "values": []
         }
-      ]
-    },
-    "--exclude, -e": {
-      "about": "Exclude the devices specified by the comma-separated list of major device numbers",
-      "args": [
-        {
-          "name": "list",
-          "values": []
-        }
-      ]
-    },
-    "--fs, -f": {
-      "about": "Output info about filesystems"
+      ],
+      "about": "De-duplicate output by <column>"
     },
     "--include, -I": {
-      "about": "Include devices specified by the comma-separated list of major device numbers",
       "args": [
         {
           "name": "list",
           "values": []
         }
-      ]
-    },
-    "--ascii, -i": {
-      "about": "Use ASCII characters for tree formatting"
+      ],
+      "about": "Show only devices with specified major numbers"
     },
     "--json, -J": {
       "about": "Use JSON output format"
     },
-    "--list, -l": {
-      "about": "Produce output in the form of a list"
-    },
     "--merge, -M": {
-      "about": "Group parents of sub-trees to provide more readable output for RAIDs and Multi-path devices"
+      "about": "Group parents of sub-trees (RAIDs, Multi-path)"
     },
-    "--perms, -m": {
-      "about": "Output info about device owner, group and mode"
+    "--output-all, -O": {
+      "about": "Output all columns"
     },
-    "--noheadings, -n": {
-      "about": "Do not print a header line"
+    "--pairs, -P": {
+      "about": "Use key=\"value\" output format"
     },
-    "--output, -o": {
-      "about": "Specify which output columns to print",
+    "--filter, -Q": {
+      "args": [
+        {
+          "name": "expr"
+        }
+      ],
+      "about": "Print only lines matching the expression"
+    },
+    "--highlight": {
+      "args": [
+        {
+          "name": "expr"
+        }
+      ],
+      "about": "Colorize lines matching the expression"
+    },
+    "--ct-filter": {
+      "args": [
+        {
+          "name": "expr"
+        }
+      ],
+      "about": "Restrict the next counter"
+    },
+    "--scsi, -S": {
+      "about": "Output info about SCSI devices"
+    },
+    "--nvme, -N": {
+      "about": "Output info about NVMe devices"
+    },
+    "--virtio, -v": {
+      "about": "Output info about virtio devices"
+    },
+    "--tree, -T": {
+      "equals": true,
+      "args": [
+        {
+          "name": "column",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "about": "Use tree format output"
+    },
+    "--all, -a": {
+      "about": "Print all devices"
+    },
+    "--bytes, -b": {
+      "about": "Print SIZE in bytes instead of a human-readable format"
+    },
+    "--nodeps, -d": {
+      "about": "Don't print slaves or holders"
+    },
+    "--exclude, -e": {
       "args": [
         {
           "name": "list",
-          "many": true,
           "values": []
         }
-      ]
+      ],
+      "about": "Exclude devices by major number (default: RAM disks)"
     },
-    "--output-all, -O": {
-      "about": "Output all available columns"
+    "--fs, -f": {
+      "about": "Output info about filesystems"
     },
-    "--pairs, -P": {
-      "about": "Produce output in the form of key-value pairs"
+    "--hyperlink": {
+      "equals": true,
+      "args": [
+        {
+          "name": "when",
+          "optional": true,
+          "choices": [
+            "always",
+            "never",
+            "auto"
+          ]
+        }
+      ],
+      "about": "Print paths as hyperlinks"
+    },
+    "--ascii, -i": {
+      "about": "Use ascii characters only"
+    },
+    "--list, -l": {
+      "about": "Use list format output"
+    },
+    "--perms, -m": {
+      "about": "Output info about permissions"
+    },
+    "--noheadings, -n": {
+      "about": "Don't print headings"
+    },
+    "--output, -o": {
+      "args": [
+        {
+          "name": "list",
+          "values": []
+        }
+      ],
+      "about": "Output columns (see --list-columns)"
+    },
+    "--paths, -p": {
+      "about": "Print complete device path"
     },
     "--raw, -r": {
-      "about": "Produce output in raw format"
-    },
-    "--scsi, -S": {
-      "about": "Output info about SCSI devices only"
+      "about": "Use raw output format"
     },
     "--inverse, -s": {
-      "about": "Print dependencies in inverse order"
-    },
-    "--tree, -T": {
-      "about": "Force tree-like output format",
-      "args": [
-        {
-          "name": "column",
-          "values": []
-        }
-      ]
+      "about": "Inverse dependencies"
     },
     "--topology, -t": {
-      "about": "Output info about block-device topology"
+      "about": "Output info about topology"
     },
     "--width, -w": {
-      "about": "Specifies output width as a number of characters",
       "args": [
         {
-          "name": "number",
+          "name": "num",
           "values": []
         }
-      ]
+      ],
+      "about": "Specifies output width as number of characters"
     },
     "--sort, -x": {
-      "about": "Sort output lines by column",
       "args": [
         {
           "name": "column",
           "values": []
         }
-      ]
+      ],
+      "about": "Sort output by <column>"
+    },
+    "--shell, -y": {
+      "about": "Use column names that can be used as shell variables"
     },
     "--zoned, -z": {
-      "about": "Print the zone model for each device"
+      "about": "Print zone related information"
     },
     "--sysroot": {
-      "about": "Gather data for a Linux instance other than the instance from which the lsblk command is issued",
       "args": [
         {
-          "name": "directory",
+          "name": "dir",
           "values": []
         }
-      ]
+      ],
+      "about": "Use specified directory as system root"
+    },
+    "--properties-by": {
+      "args": [
+        {}
+      ],
+      "about": "Methods used to gather data (default: file,udev,blkid)"
+    },
+    "--list-columns, -H": {
+      "about": "List the available columns"
+    },
+    "--help, -h": {
+      "about": "Display this help"
+    },
+    "--version, -V": {
+      "about": "Display version"
     }
   }
 }

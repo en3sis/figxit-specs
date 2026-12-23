@@ -1,34 +1,63 @@
 {
   "name": "rojo",
-  "about": "Enables professional-grade development tools for Roblox developers",
-  "commands": {
-    "help": {
-      "about": "Print this message or the help of the given subcommand(s)",
+  "checked": "7.8.1",
+  "about": "Rojo 7.8.1",
+  "options": {
+    "--color": {
       "args": [
         {
-          "name": "SUBCOMMAND",
+          "name": "COLOR",
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ],
           "values": []
         }
-      ]
+      ],
+      "about": "Set color behavior",
+      "inherited": true
     },
+    "--help, -h": {
+      "about": "Print help information",
+      "inherited": true
+    },
+    "--verbose, -v": {
+      "about": "Sets verbosity level",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version information"
+    }
+  },
+  "commands": {
     "build": {
       "about": "Generates a model or place file from the Rojo project",
       "args": [
         {
           "name": "PROJECT",
+          "optional": true,
           "about": "Path to the project to serve. Defaults to the current directory [default: ]",
           "values": []
         }
       ],
       "options": {
         "--output, -o": {
-          "about": "Where to output the result. Should end in .rbxm, .rbxl, .rbxmx, or .rbxlx",
           "args": [
             {
               "name": "OUTPUT",
               "about": "Where to output the result. Should end in .rbxm, .rbxl, .rbxmx, or .rbxlx"
             }
-          ]
+          ],
+          "about": "Where to output the result"
+        },
+        "--plugin, -p": {
+          "args": [
+            {
+              "name": "PLUGIN"
+            }
+          ],
+          "about": "Alternative to the output flag that outputs the result in the local plugins folder"
         },
         "--watch": {
           "about": "Whether to automatically rebuild when any input files change"
@@ -43,7 +72,17 @@
       "args": [
         {
           "name": "PROJECT",
+          "optional": true,
           "about": "Path to the project to format. Defaults to the current directory [default: ]",
+          "values": []
+        }
+      ]
+    },
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)",
+      "args": [
+        {
+          "name": "SUBCOMMAND",
           "values": []
         }
       ]
@@ -53,13 +92,13 @@
       "args": [
         {
           "name": "PATH",
+          "optional": true,
           "about": "Path to the place to create the project. Defaults to the current directory [default: ]",
           "values": []
         }
       ],
       "options": {
         "--kind": {
-          "about": "The kind of project to create, 'place' or 'model'. Defaults to place",
           "args": [
             {
               "name": "KIND",
@@ -70,37 +109,122 @@
               ],
               "values": []
             }
-          ]
+          ],
+          "about": "The kind of project to create, 'place', 'plugin', or 'model'"
+        },
+        "--skip-git": {
+          "about": "Skips the initialization of a git repository"
         }
       }
     },
     "plugin": {
-      "about": "Install Rojo's plugin"
+      "about": "Install Rojo's plugin",
+      "commands": {
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        },
+        "install": {
+          "about": "Install the plugin in Roblox Studio's plugins folder"
+        },
+        "uninstall": {
+          "about": "Removes the plugin if it is installed"
+        }
+      }
     },
     "serve": {
-      "about": "Expose a Rojo project to the Rojo Studio plugin"
+      "about": "Expose a Rojo project to the Rojo Studio plugin",
+      "args": [
+        {
+          "name": "PROJECT",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--address": {
+          "args": [
+            {
+              "name": "ADDRESS"
+            }
+          ],
+          "about": "The IP address to listen on"
+        },
+        "--allowed-hosts": {
+          "args": [
+            {
+              "name": "ALLOWED_HOSTS"
+            }
+          ],
+          "about": "Extra `Host`/`Origin` values the server will accept, beyond localhost and the bind address (for example a hostname like `mypc.lan`)"
+        },
+        "--port": {
+          "args": [
+            {
+              "name": "PORT"
+            }
+          ],
+          "about": "The port to listen on"
+        }
+      }
     },
     "sourcemap": {
       "about": "Generates a sourcemap file from the Rojo project",
       "args": [
         {
           "name": "PROJECT",
+          "optional": true,
           "about": "Path to the project to use for the sourcemap. Defaults to the current directory [default: ]",
           "values": []
         }
       ],
       "options": {
+        "--absolute": {
+          "about": "Whether the sourcemap should use absolute paths instead of relative paths"
+        },
         "--include-non-scripts": {
-          "about": "If non-script files should be included or not. Defaults to false"
+          "about": "If non-script files should be included or not"
         },
         "--output, -o": {
-          "about": "Where to output the sourcemap. Omit this to use stdout instead of writing to a file. Should end in .json",
           "args": [
             {
               "name": "OUTPUT",
               "about": "Where to output the sourcemap. Omit this to use stdout instead of writing to a file. Should end in .json"
             }
-          ]
+          ],
+          "about": "Where to output the sourcemap"
+        },
+        "--watch": {
+          "about": "Whether to automatically recreate a snapshot when any input files change"
+        }
+      }
+    },
+    "syncback": {
+      "about": "Performs 'syncback' for the provided project, using the `input` file given",
+      "args": [
+        {
+          "name": "INPUT"
+        },
+        {
+          "name": "PROJECT",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--dry-run": {
+          "about": "If provided, syncback will not actually write anything to the file system"
+        },
+        "--input, -i": {
+          "args": [
+            {
+              "name": "INPUT"
+            }
+          ],
+          "about": "Path to the Roblox file to pull Instances from"
+        },
+        "--list, -l": {
+          "about": "If provided, a list all of the files and directories that will be added or removed is emitted into stdout"
+        },
+        "--non-interactive, -y": {
+          "about": "If provided, the prompt for writing to the file system is skipped"
         }
       }
     },
@@ -108,80 +232,47 @@
       "about": "Builds the project and uploads it to Roblox",
       "args": [
         {
+          "name": "ASSET_ID",
           "values": []
+        },
+        {
+          "name": "PROJECT",
+          "optional": true
         }
       ],
       "options": {
         "--api-key": {
-          "about": "API key obtained from create.roblox.com/credentials. Rojo will use the Open Cloud API when this is provided. Only supports uploading to a place",
           "args": [
             {
               "name": "API_KEY",
               "about": "API key obtained from create.roblox.com/credentials. Rojo will use the Open Cloud API when this is provided. Only supports uploading to a place",
               "values": []
             }
-          ]
+          ],
+          "about": "API key obtained from create.roblox.com/dashboard/credentials"
         },
-        "--asset_id": {
-          "about": "Asset ID to upload to",
+        "--asset-id": {
           "args": [
             {
-              "name": "ASSET_ID",
-              "about": "Asset ID to upload to",
-              "values": []
+              "name": "ASSET_ID"
             }
-          ]
+          ],
+          "about": "Asset ID to upload to"
         },
         "--cookie": {
-          "about": "Authenication cookie to use. If not specified, Rojo will attempt to find one from the system automatically",
           "args": [
             {
               "name": "COOKIE",
               "about": "Authenication cookie to use. If not specified, Rojo will attempt to find one from the system automatically",
               "values": []
             }
-          ]
+          ],
+          "about": "Authenication cookie to use"
         },
-        "--universe_id": {
-          "about": "The Universe ID of the given place. Required when using the Open Cloud API",
-          "args": [
-            {
-              "name": "UNIVERSE_ID",
-              "about": "The Universe ID of the given place. Required when using the Open Cloud API",
-              "values": []
-            }
-          ]
+        "--skip-publish": {
+          "about": "If passed, publishing will be skipped for an uploaded place"
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Print help information",
-      "inherited": true
-    },
-    "--color": {
-      "about": "Set color behavior. Valid values are auto, always, and never [default: auto]",
-      "args": [
-        {
-          "name": "COLOR",
-          "choices": [
-            "auto",
-            "always",
-            "never"
-          ],
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "--verbose, -v": {
-      "about": "Sets verbosity level. Can be specified multiple times",
-      "repeat": true,
-      "inherited": true
-    },
-    "--version, -V": {
-      "about": "Print version information"
     }
   }
 }

@@ -1,256 +1,216 @@
 {
   "name": "eza",
+  "checked": "0.23.5",
   "about": "A modern replacement for ls",
   "args": [
     {
+      "name": "FILE",
+      "optional": true,
       "many": true
     }
   ],
   "options": {
-    "-?, --help": {
-      "about": "Show list of command-line options"
+    "--stdin": {
+      "about": "Read file names from stdin"
     },
-    "-v, --version": {
-      "about": "Show version of eza"
+    "--help, -?": {
+      "about": "Print help"
     },
-    "-1, --oneline": {
+    "--version, -v": {
+      "about": "Print help"
+    },
+    "--oneline, -1": {
       "about": "Display one entry per line"
     },
-    "-l, --long": {
+    "--long, -l": {
       "about": "Display extended file metadata as a table"
     },
-    "-G, --grid": {
+    "--grid, -G": {
       "about": "Display entries as a grid (default)"
     },
-    "-x, --across": {
-      "about": "Sort the grid across, rather than downward"
+    "--across, -x": {
+      "about": "Sort the grid across, rather than downwards"
     },
-    "-R, --recurse": {
+    "--recurse, -R": {
       "about": "Recurse into directories"
     },
-    "-T, --tree": {
+    "--tree, -T": {
       "about": "Recurse into directories as a tree"
     },
-    "-X, --dereference": {
+    "--level, -L": {
+      "args": [
+        {
+          "name": "DEPTH",
+          "values": []
+        }
+      ],
+      "about": "Limit the depth of recursion"
+    },
+    "--code": {
+      "equals": true,
+      "args": [
+        {
+          "name": "MODE",
+          "optional": true
+        }
+      ],
+      "about": "Summarise lines of code by language, recursing the tree or git repo"
+    },
+    "--follow-symlinks": {
+      "about": "Drill down into symbolic links that point to directories"
+    },
+    "--width, -w": {
+      "args": [
+        {
+          "name": "COLS",
+          "values": []
+        }
+      ],
+      "about": "Set screen width in columns"
+    },
+    "--classify, -F": {
+      "args": [
+        {
+          "choices": [
+            "always",
+            "auto",
+            "never"
+          ],
+          "optional": true,
+          "name": "when",
+          "values": []
+        }
+      ],
+      "about": "Display type indicator by file names"
+    },
+    "--dereference, -X": {
       "about": "Dereference symbolic links when displaying information"
     },
-    "-F, --classify": {
-      "about": "Display type indicator by file names",
+    "--absolute": {
       "args": [
         {
-          "name": "when",
           "choices": [
-            {
-              "name": "auto",
-              "about": "Display file kind indicators only when the standard output is connected to a real terminal"
-            },
-            {
-              "name": "automatic",
-              "about": "Display file kind indicators only when the standard output is connected to a real terminal"
-            },
-            {
-              "name": "always",
-              "about": "Always display file kind indicators"
-            },
-            {
-              "name": "never",
-              "about": "Disables the use of file kind indicators"
-            }
+            "on",
+            "off",
+            "follow"
           ],
+          "optional": true,
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Display entries with their absolute path"
     },
     "--color, --colour": {
-      "about": "When to use terminal colours",
       "args": [
         {
-          "name": "when",
           "choices": [
-            {
-              "name": "auto",
-              "about": "To colorize the output only when the standard output is connected to a real terminal"
-            },
-            {
-              "name": "automatic",
-              "about": "To colorize the output only when the standard output is connected to a real terminal"
-            },
-            {
-              "name": "always",
-              "about": "Always output terminal color"
-            },
-            {
-              "name": "never",
-              "about": "Disables the use of terminal color"
-            }
+            "always",
+            "auto",
+            "never"
           ],
+          "optional": true,
+          "name": "when",
           "values": []
         }
-      ]
+      ],
+      "about": "When to use colours"
     },
     "--color-scale, --colour-scale": {
-      "about": "Highlight levels of 'field' distinctly",
       "args": [
         {
-          "name": "field",
           "choices": [
             "all",
             "age",
             "size"
           ],
+          "optional": true,
+          "name": "field",
           "values": []
         }
       ],
-      "equals": true
+      "about": "] highlight value of FIELDS distinctly"
     },
     "--color-scale-mode, --colour-scale-mode": {
-      "about": "Use gradient or fixed colors in --color-scale",
       "args": [
         {
-          "name": "mode",
           "choices": [
             "fixed",
             "gradient"
           ],
+          "name": "mode",
           "values": []
         }
-      ]
+      ],
+      "about": "Mode for --color-scale [default: gradient]"
     },
     "--icons": {
-      "about": "When to display icons",
       "args": [
         {
-          "name": "when",
           "choices": [
-            {
-              "name": "auto",
-              "about": "Display icons only when the standard output is connected to a real terminal"
-            },
-            {
-              "name": "automatic",
-              "about": "Display icons only when the standard output is connected to a real terminal"
-            },
-            {
-              "name": "always",
-              "about": "Always display icons"
-            },
-            {
-              "name": "never",
-              "about": "Disables the use of icons"
-            }
+            "always",
+            "auto",
+            "never"
           ],
+          "optional": true,
+          "name": "when",
           "values": []
         }
-      ]
+      ],
+      "about": "When to display icons"
+    },
+    "--hyperlink": {
+      "args": [
+        {
+          "choices": [
+            "always",
+            "auto",
+            "never"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "When to display entries as hyperlinks"
     },
     "--no-quotes": {
       "about": "Don't quote file names with spaces"
     },
-    "--hyperlink": {
-      "about": "Display entries as hyperlinks"
+    "--short-nix": {
+      "about": "Abbreviate Nix store hashes in file names and paths"
     },
-    "--absolute": {
-      "about": "Display entries with their absolute path",
-      "args": [
-        {
-          "name": "mode",
-          "choices": [
-            "off",
-            "on",
-            "follow"
-          ],
-          "values": []
-        }
-      ]
+    "--all, -a": {
+      "repeat": true,
+      "about": "Show hidden files"
     },
-    "--follow-symlinks": {
-      "about": "Drill down into symbolic links that point to directories"
+    "--almost-all, -A": {
+      "about": "Equivalent to --all; included for compatibility with `ls -A`"
     },
-    "-w, --width": {
-      "about": "Set screen width in columns",
-      "args": [
-        {
-          "name": "columns",
-          "values": []
-        }
-      ]
+    "--treat-dirs-as-files, -d": {
+      "about": "Treat directories as files; don't list their contents"
     },
-    "-a, --all": {
-      "about": "Show hidden and 'dot' files",
-      "repeat": true
-    },
-    "-A, --almost-all": {
-      "about": "Equivalent to '--all'",
-      "repeat": true
-    },
-    "-d, --list-dirs": {
-      "about": "List directories like regular files"
-    },
-    "-D, --only-dirs": {
+    "--only-dirs, -D": {
       "about": "List only directories"
     },
-    "-f, --only-files": {
+    "--only-files, -f": {
       "about": "List only files"
     },
     "--show-symlinks": {
-      "about": "Explicitly show symbolic links"
+      "about": "Explicitly show symbolic links (with --only-dirs and --only-files)"
     },
     "--no-symlinks": {
       "about": "Do not show symbolic links"
     },
-    "-L, --level": {
-      "about": "Limit the depth of recursion",
+    "--ignore-glob, -I": {
       "args": [
         {
-          "name": "depth",
+          "name": "GLOBS",
           "values": []
         }
-      ]
+      ],
+      "about": "Glob patterns (pipe-separated) of files to ignore"
     },
-    "-r, --reverse": {
-      "about": "Reverse the sort order"
-    },
-    "-s, --sort": {
-      "about": "Which field to sort by",
-      "args": [
-        {
-          "name": "field",
-          "choices": [
-            {
-              "name": "name",
-              "about": "Lowercase precede UPERCASE"
-            },
-            {
-              "name": "Name",
-              "about": "UPERCASE precede lowercase"
-            },
-            {
-              "name": "extension",
-              "about": "Lowercase precede UPERCASE"
-            },
-            {
-              "name": "Extension",
-              "about": "UPERCASE precede lowercase"
-            },
-            "size",
-            "modified",
-            "changed",
-            "accessed",
-            "created",
-            "inode",
-            "type",
-            "none",
-            "date",
-            "time",
-            "new",
-            "newest",
-            "age",
-            "old",
-            "oldest"
-          ],
-          "values": []
-        }
-      ]
+    "--git-ignore": {
+      "about": "Ignore files mentioned in '.gitignore'"
     },
     "--group-directories-first": {
       "about": "List directories before other files"
@@ -258,56 +218,82 @@
     "--group-directories-last": {
       "about": "List directories after other files"
     },
-    "-I, --ignore-glob": {
-      "about": "Glob patterns (pipe-separated) of files to ignore",
+    "--sort, -s": {
       "args": [
         {
-          "name": "globs",
+          "name": "FIELD",
+          "choices": [
+            "name",
+            "Name",
+            ".name",
+            ".Name",
+            "ext",
+            "ext",
+            "created",
+            "date",
+            "age",
+            "accessed",
+            "changed",
+            "size",
+            "inode",
+            "type",
+            "none"
+          ],
           "values": []
         }
-      ]
+      ],
+      "about": "Which field to sort by [default: name]"
     },
-    "--git-ignore": {
-      "about": "Ignore files mentioned in '.gitignore'"
+    "--reverse, -r": {
+      "about": "Reverse the sort order"
     },
-    "-b, --binary": {
-      "about": "List file sizes with binary prefixes"
+    "--header, -h": {
+      "about": "Add a header row to each column"
     },
-    "-B, --bytes": {
-      "about": "List file sizes in bytes, without any prefixes"
+    "--inode, -i": {
+      "about": "List each file's inode number"
     },
-    "-g, --group": {
+    "--loc": {
+      "equals": true,
+      "args": [
+        {
+          "name": "MODE",
+          "optional": true
+        }
+      ],
+      "about": "Add lines-of-code and language columns [modes: lines, percent, both]"
+    },
+    "--octal-permissions, -o": {
+      "about": "List each file's permission in octal format"
+    },
+    "--links, -H": {
+      "about": "List each file's number of hard links"
+    },
+    "--binary, -b": {
+      "about": "Show file sizes with binary prefixes"
+    },
+    "--bytes, -B": {
+      "about": "Show file sizes in bytes, without any prefixes"
+    },
+    "--total-size": {
+      "about": "Show the size of a directory as the one of its content (unix only)"
+    },
+    "--blocksize, -S": {
+      "about": "List size of allocated file system blocks"
+    },
+    "--group, -g": {
       "about": "List each file's group"
     },
     "--smart-group": {
       "about": "Only show group if it has a different name from owner"
     },
-    "-h, --header": {
-      "about": "Add a header row to each column"
+    "--numeric, -n": {
+      "about": "Show user and group as their numeric IDs"
     },
-    "-H, --links": {
-      "about": "List each file's number of hard links"
-    },
-    "-i, --inode": {
-      "about": "List each file's inode number"
-    },
-    "-M, --mounts": {
-      "about": "Show mount details"
-    },
-    "-n, --numeric": {
-      "about": "List numeric user and group IDs"
-    },
-    "-O, --flags": {
-      "about": "List file flags"
-    },
-    "-S, --blocksize": {
-      "about": "Show size of allocated file system blocks"
-    },
-    "-t, --time": {
-      "about": "Which timestamp field to list",
+    "--time, -t": {
       "args": [
         {
-          "name": "field",
+          "name": "FIELD",
           "choices": [
             "modified",
             "changed",
@@ -316,25 +302,25 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Which timestamp field to show"
     },
-    "-m, --modified": {
-      "about": "Use the modified timestamp field"
+    "--modified, -m": {
+      "about": "Show the modified timestamp field (replace default field, combinable)"
     },
-    "-u, --accessed": {
-      "about": "Use the accessed timestamp field"
-    },
-    "-U, --created": {
-      "about": "Use the created timestamp field"
+    "--accessed, -u": {
+      "about": "Show the accessed timestamp field (replace default field, combinable)"
     },
     "--changed": {
-      "about": "Use the changed timestamp field"
+      "about": "Show the changed timestamp field (replace default field, combinable)"
+    },
+    "--created, -U": {
+      "about": "Show the created timestamp field (replace default field, combinable)"
     },
     "--time-style": {
-      "about": "How to format timestamps",
       "args": [
         {
-          "name": "format",
+          "name": "STYLE",
           "choices": [
             "default",
             "iso",
@@ -344,13 +330,29 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "How to format timestamps"
     },
-    "--total-size": {
-      "about": "Show the size of a directory as the size of all files and directories inside"
+    "--flags, -O": {
+      "about": "List file flags (Mac, BSD, and Windows only)"
     },
-    "-o, --octal-permissions": {
-      "about": "List each file's permission in octal format"
+    "--context, -Z": {
+      "about": "List each file's security context"
+    },
+    "--git": {
+      "about": "List each file's Git status, if tracked or ignored"
+    },
+    "--git-repos": {
+      "about": "List root of git-tree status"
+    },
+    "--git-repos-no-status": {
+      "about": "List each git-repos branch name (much faster)"
+    },
+    "--mounts, -M": {
+      "about": "Show mount details (Linux and macOS only)"
+    },
+    "--extended, -@": {
+      "about": "List each file's extended attributes and sizes"
     },
     "--no-permissions": {
       "about": "Suppress the permissions field"
@@ -364,26 +366,8 @@
     "--no-time": {
       "about": "Suppress the time field"
     },
-    "--stdin": {
-      "about": "Read file names from stdin, one per line or other separator specified in environment"
-    },
-    "--git": {
-      "about": "List each file's Git status, if tracked or ignored"
-    },
     "--no-git": {
-      "about": "Suppress Git status"
-    },
-    "--git-repos": {
-      "about": "List root of git-tree status"
-    },
-    "--git-repos-no-status": {
-      "about": "List each git-repos branch name (much faster)"
-    },
-    "-@, --extended": {
-      "about": "List each file's extended attributes and sizes"
-    },
-    "-Z, --context": {
-      "about": "List each file's security context"
+      "about": "Suppress Git fields (overrides --git, --git-repos, --git-repos-no-status)"
     }
   }
 }

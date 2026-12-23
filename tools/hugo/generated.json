@@ -1,812 +1,1617 @@
 {
   "name": "hugo",
-  "about": "Hugo builds your site",
-  "commands": {
-    "check": {
-      "about": "Contains some verification checks",
+  "checked": "0.173.0",
+  "about": "Hugo is a Fast and Flexible Static Site Generator",
+  "options": {
+    "--baseURL, -b": {
       "args": [
         {
-          "name": "command",
+          "name": "hostname and path",
           "values": []
         }
       ],
-      "commands": {
-        "ulimit": {
-          "about": "Check system ulimit settings",
-          "options": {
-            "-h, --help": {
-              "about": "help for ulimit"
-            }
-          }
+      "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+    },
+    "--buildDrafts, -D": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
         }
-      },
+      ],
+      "about": "Include content marked as draft"
+    },
+    "--buildExpired, -E": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Include expired content"
+    },
+    "--buildFuture, -F": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Include content with publishdate in the future"
+    },
+    "--cacheDir": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "Filesystem path to cache directory"
+    },
+    "--cleanDestinationDir": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Remove stale files from destination"
+    },
+    "--clock": {
+      "args": [
+        {}
+      ],
+      "about": "Set the clock used by Hugo, e.g. --clock 2021-11-06T22:30:00.00+09:00",
+      "inherited": true
+    },
+    "--config": {
+      "args": [
+        {
+          "name": "file",
+          "about": "Default is path/config.yaml|json|toml"
+        }
+      ],
+      "about": "Config file (default is hugo.yaml|json|toml)",
+      "inherited": true
+    },
+    "--configDir": {
+      "args": [
+        {
+          "name": "directory path",
+          "about": "Default is 'config'"
+        }
+      ],
+      "about": "Config dir (default \"config\")",
+      "inherited": true
+    },
+    "--contentDir, -c": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "Filesystem path to content directory"
+    },
+    "--destination, -d": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "Filesystem path to write files to",
+      "inherited": true
+    },
+    "--disableKinds": {
+      "args": [
+        {
+          "name": "kind,kind",
+          "choices": [
+            "page",
+            "home",
+            "section",
+            "taxonomy",
+            "term",
+            "RSS",
+            "sitemap",
+            "robotsTXT",
+            "404"
+          ],
+          "values": []
+        }
+      ],
+      "repeat": true,
+      "about": "Disable different kind of pages (home, RSS etc.)"
+    },
+    "--enableGitInfo": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Add Git revision, date, author, and CODEOWNERS info to the pages"
+    },
+    "--environment, -e": {
+      "args": [
+        {
+          "name": "environment",
+          "values": []
+        }
+      ],
+      "about": "Build environment",
+      "inherited": true
+    },
+    "--forceSyncStatic": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Copy all files when static is changed"
+    },
+    "--gc": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Enable to run some cleanup tasks (remove unused cache files) after the build"
+    },
+    "--help, -h": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Help for hugo"
+    },
+    "--ignoreCache": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Ignore the configured file caches"
+    },
+    "--ignoreVendorPaths": {
+      "args": [
+        {
+          "name": "glob pattern",
+          "values": []
+        }
+      ],
+      "about": "Ignores any _vendor for module paths matching the given Glob pattern",
+      "inherited": true
+    },
+    "--layoutDir, -l": {
+      "args": [
+        {
+          "name": "path"
+        }
+      ],
+      "about": "Filesystem path to layout directory"
+    },
+    "--logLevel": {
+      "args": [
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ]
+        }
+      ],
+      "about": "Log level",
+      "inherited": true
+    },
+    "--minify": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Minify any supported output format (HTML, XML etc.)"
+    },
+    "--noBuildLock": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Don't create .hugo_build.lock file",
+      "inherited": true
+    },
+    "--noChmod": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Don't sync permission mode of files"
+    },
+    "--noTimes": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Don't sync modification time of files"
+    },
+    "--panicOnWarning": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Panic on first WARNING log"
+    },
+    "--poll": {
+      "args": [
+        {
+          "name": "milliseconds",
+          "values": []
+        }
+      ],
+      "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes"
+    },
+    "--printI18nWarnings": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Print missing translations"
+    },
+    "--printMemoryUsage": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Print memory usage to screen at intervals"
+    },
+    "--printPathWarnings": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Print warnings on duplicate target paths etc"
+    },
+    "--printUnusedTemplates": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Print warnings on unused templates"
+    },
+    "--quiet": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Build in quiet mode",
+      "inherited": true
+    },
+    "--renderSegments": {
+      "args": [
+        {}
+      ],
+      "repeat": true,
+      "about": "Named segments to render (configured in the segments config)"
+    },
+    "--renderToMemory, -M": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Render to memory (mostly useful when running the server)",
+      "inherited": true
+    },
+    "--source, -s": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Filesystem path to read files relative from",
+      "inherited": true
+    },
+    "--templateMetrics": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Display metrics about template executions"
+    },
+    "--templateMetricsHints": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Calculate some improvement hints when combined with --templateMetrics"
+    },
+    "--theme, -t": {
+      "args": [
+        {
+          "name": "theme name",
+          "values": []
+        }
+      ],
+      "repeat": true,
+      "about": "Themes to use (located in /themes/THEMENAME/)"
+    },
+    "--themesDir": {
+      "args": [
+        {
+          "name": "file",
+          "about": "Default is path/config.yaml|json|toml"
+        }
+      ],
+      "about": "Filesystem path to themes directory",
+      "inherited": true
+    },
+    "--trace": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "Write trace to file (not useful in general)"
+    },
+    "--watch, -w": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true,
+          "name": "boolean",
+          "values": []
+        }
+      ],
+      "about": "Watch filesystem for changes and recreate as needed"
+    }
+  },
+  "commands": {
+    "build": {
+      "about": "Build your project",
       "options": {
-        "-h, --help": {
-          "about": "help for check"
+        "--baseURL, -b": {
+          "args": [
+            {}
+          ],
+          "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+        },
+        "--buildDrafts, -D": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include content marked as draft"
+        },
+        "--buildExpired, -E": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include expired content"
+        },
+        "--buildFuture, -F": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include content with publishdate in the future"
+        },
+        "--cacheDir": {
+          "args": [
+            {}
+          ],
+          "about": "Filesystem path to cache directory"
+        },
+        "--cleanDestinationDir": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Remove stale files from destination"
+        },
+        "--clock": {
+          "args": [
+            {}
+          ],
+          "about": "Set the clock used by Hugo, e.g. --clock 2021-11-06T22:30:00.00+09:00"
         },
         "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
           "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
+            {}
+          ],
+          "about": "Config file (default is hugo.yaml|json|toml)"
         },
         "--configDir": {
-          "about": "Config dir (default 'config')",
           "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
+            {}
+          ],
+          "about": "Config dir (default \"config\")"
         },
-        "--debug": {
-          "about": "Debug output (default false)",
+        "--contentDir, -c": {
           "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+            {}
+          ],
+          "about": "Filesystem path to content directory"
         },
-        "-e, --environment": {
-          "about": "Build environment",
+        "--destination, -d": {
           "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
+            {}
+          ],
+          "about": "Filesystem path to write files to"
         },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
+        "--disableKinds": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Disable different kind of pages (home, RSS etc.)"
+        },
+        "--enableGitInfo": {
+          "equals": true,
           "args": [
             {
-              "name": "boolean",
-              "values": []
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
             }
-          ]
+          ],
+          "about": "Add Git revision, date, author, and CODEOWNERS info to the pages"
+        },
+        "--environment, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Build environment"
+        },
+        "--forceSyncStatic": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Copy all files when static is changed"
+        },
+        "--gc": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable to run some cleanup tasks (remove unused cache files) after the build"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for build"
+        },
+        "--ignoreCache": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Ignore the configured file caches"
         },
         "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
           "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
+            {}
+          ],
+          "about": "Ignores any _vendor for module paths matching the given Glob pattern"
         },
-        "--log": {
-          "about": "Enable Logging (default false)",
+        "--layoutDir, -l": {
           "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+            {}
+          ],
+          "about": "Filesystem path to layout directory"
         },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
+        "--logLevel": {
           "args": [
             {
-              "name": "file"
+              "choices": [
+                "debug",
+                "info",
+                "warn",
+                "error"
+              ]
             }
-          ]
+          ],
+          "about": "Log level"
+        },
+        "--minify": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Minify any supported output format (HTML, XML etc.)"
+        },
+        "--noBuildLock": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Don't create .hugo_build.lock file"
+        },
+        "--noChmod": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Don't sync permission mode of files"
+        },
+        "--noTimes": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Don't sync modification time of files"
+        },
+        "--panicOnWarning": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Panic on first WARNING log"
+        },
+        "--poll": {
+          "args": [
+            {}
+          ],
+          "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes"
+        },
+        "--printI18nWarnings": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print missing translations"
+        },
+        "--printMemoryUsage": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print memory usage to screen at intervals"
+        },
+        "--printPathWarnings": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print warnings on duplicate target paths etc"
+        },
+        "--printUnusedTemplates": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print warnings on unused templates"
         },
         "--quiet": {
-          "about": "Build in quiet mode (default false)",
+          "equals": true,
           "args": [
             {
-              "name": "boolean",
-              "values": []
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
             }
-          ]
+          ],
+          "about": "Build in quiet mode"
         },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
+        "--renderSegments": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Named segments to render (configured in the segments config)"
+        },
+        "--renderToMemory, -M": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Render to memory (mostly useful when running the server)"
+        },
+        "--source, -s": {
+          "args": [
+            {}
+          ],
+          "about": "Filesystem path to read files relative from"
+        },
+        "--templateMetrics": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Display metrics about template executions"
+        },
+        "--templateMetricsHints": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Calculate some improvement hints when combined with --templateMetrics"
+        },
+        "--theme, -t": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Themes to use (located in /themes/THEMENAME/)"
+        },
+        "--themesDir": {
+          "args": [
+            {}
+          ],
+          "about": "Filesystem path to themes directory"
+        },
+        "--trace": {
           "args": [
             {
               "name": "file"
             }
-          ]
+          ],
+          "about": "Write trace to file (not useful in general)"
         },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
+        "--watch, -w": {
+          "equals": true,
           "args": [
             {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
             }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
+          ],
+          "about": "Watch filesystem for changes and recreate as needed"
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "equals": true,
           "args": [
             {
-              "name": "boolean",
-              "values": []
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
             }
-          ]
+          ],
+          "about": "Help for completion"
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for bash"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
         },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
+        "fish": {
+          "about": "Generate the autocompletion script for fish",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for fish"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
             }
-          ]
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for powershell"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for zsh"
+            },
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
         }
       }
     },
     "config": {
-      "about": "Print the site configuration",
+      "about": "Display project configuration",
+      "options": {
+        "--baseURL, -b": {
+          "args": [
+            {}
+          ],
+          "about": "Hostname (and path) to the root, e.g. https://spf13.com/",
+          "inherited": true
+        },
+        "--cacheDir": {
+          "args": [
+            {}
+          ],
+          "about": "Filesystem path to cache directory",
+          "inherited": true
+        },
+        "--contentDir, -c": {
+          "args": [
+            {}
+          ],
+          "about": "Filesystem path to content directory",
+          "inherited": true
+        },
+        "--format": {
+          "args": [
+            {}
+          ],
+          "about": "Preferred file format (toml, yaml or json) (default \"toml\")"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for config"
+        },
+        "--lang": {
+          "args": [
+            {}
+          ],
+          "about": "The language to display config for (default is the default content language)"
+        },
+        "--printZero": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include config options with zero values (e.g. false, 0, \"\") in the output"
+        },
+        "--renderSegments": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Named segments to render (configured in the segments config)",
+          "inherited": true
+        },
+        "--theme, -t": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Themes to use (located in /themes/THEMENAME/)",
+          "inherited": true
+        }
+      },
       "commands": {
         "mounts": {
           "about": "Print the configured file mounts",
           "options": {
-            "-h, --help": {
-              "about": "help for mounts"
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for mounts"
             }
           }
-        }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "help for config"
         },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
+        "command": {
+          "about": "Display project configuration, both default and custom settings",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "Preferred file format (toml, yaml or json) (default \"toml\")",
+              "inherited": true
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for config",
+              "inherited": true
+            },
+            "--lang": {
+              "args": [
+                {}
+              ],
+              "about": "The language to display config for (default is the default content language)",
+              "inherited": true
+            },
+            "--printZero": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Include config options with zero values (e.g. false, 0, \"\") in the output",
+              "inherited": true
             }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
+          },
+          "commands": {
+            "mounts": {
+              "about": "Print the configured file mounts"
             }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+          }
         }
       }
     },
     "convert": {
-      "about": "Convert your content to different formats",
-      "args": [
-        {
-          "name": "command",
-          "values": []
+      "about": "Convert front matter to another format",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for convert"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Filesystem path to write files to",
+          "inherited": true
+        },
+        "--unsafe": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable less safe operations, please backup first",
+          "inherited": true
         }
-      ],
+      },
       "commands": {
         "toJSON": {
           "about": "Convert front matter to JSON",
           "options": {
-            "-h, --help": {
-              "about": "help for toJSON"
-            },
-            "-o, --output": {
-              "about": "Filesystem path to write files to",
+            "--help, -h": {
+              "equals": true,
               "args": [
                 {
-                  "name": "path"
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
                 }
-              ]
-            },
-            "--unsafe": {
-              "about": "Enable less safe operations, please backup first"
+              ],
+              "about": "Help for toJSON"
             }
           }
         },
         "toTOML": {
           "about": "Convert front matter to TOML",
           "options": {
-            "-h, --help": {
-              "about": "help for toTOML"
-            },
-            "-o, --output": {
-              "about": "Filesystem path to write files to",
+            "--help, -h": {
+              "equals": true,
               "args": [
                 {
-                  "name": "path"
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
                 }
-              ]
-            },
-            "--unsafe": {
-              "about": "Enable less safe operations, please backup first"
+              ],
+              "about": "Help for toTOML"
             }
           }
         },
         "toYAML": {
           "about": "Convert front matter to YAML",
           "options": {
-            "-h, --help": {
-              "about": "help for toYAML"
-            },
-            "-o, --output": {
-              "about": "Filesystem path to write files to",
+            "--help, -h": {
+              "equals": true,
               "args": [
                 {
-                  "name": "path"
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
                 }
-              ]
-            },
-            "--unsafe": {
-              "about": "Enable less safe operations, please backup first"
+              ],
+              "about": "Help for toYAML"
             }
           }
         }
       },
-      "options": {
-        "-h, --help": {
-          "about": "help for convert"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "deploy": {
-      "about": "Deploy your site to a Cloud provider",
-      "options": {
-        "-h, --help": {
-          "about": "help for deploy"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--confirm": {
-          "about": "Ask for confirmation before making changes to the target"
-        },
-        "--dryRun": {
-          "about": "Dry run"
-        },
-        "--force": {
-          "about": "Force upload of all files"
-        },
-        "--invalidateCDN": {
-          "about": "Invalidate the CDN cache listed in the deployment target (default true)"
-        },
-        "--maxDeletes": {
-          "about": "Maximum # of files to delete, or -1 to disable (default 256)",
-          "args": [
-            {
-              "name": "int",
-              "values": []
-            }
-          ]
-        },
-        "--target": {
-          "about": "Target deployment from deployments section in config file; defaults to the first one",
-          "args": [
-            {
-              "name": "target",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "env": {
-      "about": "Print Hugo version and environment info",
-      "options": {
-        "-h, --help": {
-          "about": "help for env"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "gen": {
-      "about": "A collection of several useful generators",
       "args": [
         {
           "name": "command",
           "values": []
         }
-      ],
+      ]
+    },
+    "deploy": {
+      "about": "Deploy your project to a cloud provider",
+      "options": {
+        "--confirm": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Ask for confirmation before making changes to the target"
+        },
+        "--dryRun": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Dry run"
+        },
+        "--force": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Force upload of all files"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for deploy"
+        },
+        "--invalidateCDN": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Invalidate the CDN cache listed in the deployment target (default true)"
+        },
+        "--maxDeletes": {
+          "args": [
+            {
+              "name": "int",
+              "values": []
+            }
+          ],
+          "about": "Maximum # of files to delete, or -1 to disable (default 256)"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "target",
+              "values": []
+            }
+          ],
+          "about": "Target deployment from deployments section in config file; defaults to the first one"
+        },
+        "--workers": {
+          "args": [
+            {}
+          ],
+          "about": "Number of workers to transfer files"
+        }
+      }
+    },
+    "env": {
+      "about": "Display version and environment info",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for env"
+        }
+      }
+    },
+    "gen": {
+      "about": "Generate documentation and syntax highlighting styles",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for gen"
+        }
+      },
       "commands": {
-        "autocomplete": {
-          "about": "Generate shell autocompletion script for Hugo (default outputs to stdout)",
+        "doc": {
+          "about": "Generate Markdown documentation for the Hugo CLI",
           "options": {
-            "-h, --help": {
-              "about": "help for autocomplete"
-            },
-            "-f, --completionfile": {
-              "about": "Autocompletion file, defaults to stdout",
+            "--dir": {
               "args": [
                 {
-                  "name": "file"
+                  "name": "path"
                 }
-              ]
+              ],
+              "about": "The directory to write the doc"
             },
-            "-t, --type": {
-              "about": "Autocompletion type (bash, zsh, fish, or powershell) (default 'bash')",
+            "--help, -h": {
+              "equals": true,
               "args": [
                 {
-                  "name": "type",
                   "choices": [
-                    {
-                      "name": "bash",
-                      "about": "Default"
-                    },
-                    "zsh",
-                    "fish",
-                    "powershell"
+                    "true",
+                    "false"
                   ],
-                  "values": []
+                  "optional": true
                 }
-              ]
+              ],
+              "about": "Help for doc"
+            }
+          }
+        },
+        "man": {
+          "about": "Generate man pages for the Hugo CLI",
+          "options": {
+            "--dir": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "The directory to write the man pages"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for man"
             }
           }
         },
         "chromastyles": {
-          "about": "Generate CSS stylesheet for the Chroma code highlighter (default outputs to stdout)",
+          "about": "Generate CSS stylesheet for the Chroma code highlighter",
           "options": {
-            "-h, --help": {
-              "about": "help for chromastyles"
+            "--classDark": {
+              "args": [
+                {}
+              ],
+              "about": "Class name used by --modeSelector for dark styles (default \"dark\")"
+            },
+            "--classLight": {
+              "args": [
+                {}
+              ],
+              "about": "Class name used by --modeSelector for light styles (default \"light\")"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for chromastyles"
             },
             "--highlightStyle": {
-              "about": "Style used for highlighting lines (see https://github.com/alecthomas/chroma) (default 'bg:#ffffcc')",
               "args": [
                 {
                   "name": "hex triplet",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Foreground and background colors for highlighted lines, e.g. --highlightStyle \"#fff000 bg:#000fff\""
             },
-            "--linesStyle": {
-              "about": "Style used for line numbers (see https://github.com/alecthomas/chroma)",
+            "--lineNumbersInlineStyle": {
+              "args": [
+                {}
+              ],
+              "about": "Foreground and background colors for inline line numbers, e.g. --lineNumbersInlineStyle \"#fff000 bg:#000fff\""
+            },
+            "--lineNumbersTableStyle": {
+              "args": [
+                {}
+              ],
+              "about": "Foreground and background colors for table line numbers, e.g. --lineNumbersTableStyle \"#fff000 bg:#000fff\""
+            },
+            "--mode": {
+              "args": [
+                {}
+              ],
+              "about": "Style mode (\"light\", \"dark\")"
+            },
+            "--modeSelector": {
+              "equals": true,
               "args": [
                 {
-                  "name": "hex triplet",
-                  "values": []
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
                 }
-              ]
+              ],
+              "about": "Scope selectors under a top level mode class, e.g. \".dark .chroma\""
+            },
+            "--omitClassComments": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Omit CSS class comment prefixes in the generated CSS"
+            },
+            "--omitEmpty": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Omit empty CSS rules (deprecated, no longer needed)"
             },
             "--style": {
-              "about": "Highlighter style (see https://help.farbox.com/pygments.html) (default 'friendly')",
               "args": [
                 {
                   "name": "style name",
@@ -862,163 +1667,18 @@
                   ],
                   "values": []
                 }
-              ]
-            }
-          }
-        },
-        "doc": {
-          "about": "Generate Markdown documentation for the Hugo CLI (default '/tmp/hugodoc/')",
-          "options": {
-            "-h, --help": {
-              "about": "help for doc"
-            },
-            "--dir": {
-              "about": "The directory to write the doc. (default '/tmp/hugodoc/')",
-              "args": [
-                {
-                  "name": "path"
-                }
-              ]
-            }
-          }
-        },
-        "man": {
-          "about": "Generate man pages for the Hugo CLI (default 'man/')",
-          "options": {
-            "-h, --help": {
-              "about": "help for man"
-            },
-            "--dir": {
-              "about": "The directory to write the man pages. (default 'man/')",
-              "args": [
-                {
-                  "name": "path"
-                }
-              ]
+              ],
+              "about": "Highlighter style (default \"friendly\")"
             }
           }
         }
       },
-      "options": {
-        "-h, --help": {
-          "about": "help for gen"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+      "args": [
+        {
+          "name": "command",
+          "values": []
         }
-      }
+      ]
     },
     "help": {
       "about": "Help about any command",
@@ -1045,16 +1705,53 @@
       ]
     },
     "import": {
-      "about": "Import your site from others",
-      "args": [
-        {
-          "name": "command",
-          "values": []
+      "about": "Import a project from another system",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for import"
         }
-      ],
+      },
       "commands": {
         "jekyll": {
-          "about": "Import from Jekyll requires two paths, e.g. ` + `hugo import jekyll jekyll_root_path target_path`",
+          "about": "Hugo import from Jekyll",
+          "options": {
+            "--force": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Allow import into non-empty target directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for jekyll"
+            }
+          },
           "args": [
             {
               "name": "jekyll_root_path"
@@ -1062,798 +1759,735 @@
             {
               "name": "target_path"
             }
-          ],
-          "options": {
-            "-h, --help": {
-              "about": "help for jekyll"
-            },
-            "--force": {
-              "about": "Allow import into non-empty target directory"
-            }
-          }
+          ]
         }
       },
-      "options": {
-        "-h, --help": {
-          "about": "help for import"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "list": {
-      "about": "Listing out various types of content",
       "args": [
         {
           "name": "command",
           "values": []
         }
-      ],
+      ]
+    },
+    "list": {
+      "about": "List content",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for list"
+        }
+      },
       "commands": {
-        "drafts": {
-          "about": "List all drafts",
+        "all": {
+          "about": "List all content",
           "options": {
-            "-h, --help": {
-              "about": "help for drafts"
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for all"
             }
           }
         },
-        "future": {
-          "about": "List all posts dated in the future",
+        "drafts": {
+          "about": "List draft content",
           "options": {
-            "-h, --help": {
-              "about": "help for future"
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for drafts"
             }
           }
         },
         "expired": {
-          "about": "List all posts already expired",
+          "about": "List expired content",
           "options": {
-            "-h, --help": {
-              "about": "help for expired"
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for expired"
             }
           }
         },
-        "all": {
-          "about": "List all posts",
+        "future": {
+          "about": "List future content",
           "options": {
-            "-h, --help": {
-              "about": "help for all"
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for future"
+            }
+          }
+        },
+        "published": {
+          "about": "List published content",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for published"
             }
           }
         }
       },
-      "options": {
-        "-h, --help": {
-          "about": "help for list"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "mod": {
-      "about": "Various Hugo Modules helpers",
       "args": [
         {
           "name": "command",
           "values": []
         }
-      ],
+      ]
+    },
+    "mod": {
+      "about": "Manage modules",
+      "options": {
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for mod"
+        }
+      },
       "commands": {
         "clean": {
           "about": "Delete the Hugo Module cache for the current project",
           "options": {
-            "-h, --help": {
-              "about": "help for clean"
-            },
             "--all": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
               "about": "Clean entire module cache"
             },
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory"
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for clean"
+            },
             "--pattern": {
-              "about": "Pattern matching module paths to clean (all if not set)\", \"e.g. \"**hugo*\"",
               "args": [
                 {
                   "name": "path",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Pattern matching module paths to clean (all if not set), e.g. \"**hugo*\""
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)"
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)"
             }
           }
         },
         "get": {
-          "about": "Resolves dependencies in your current Hugo Project",
+          "about": "Resolves dependencies in your current Hugo project",
           "options": {
-            "-h, --help": {
-              "about": "help for get"
-            },
-            "-d": {
-              "about": "Download packages only and do not install"
-            },
-            "-f": {
-              "about": "Valid only when -u is set, forces get -u not to verify that each package has been checked out from the source control repository implied by its import path. This can be useful if the source is a local fork of the original"
-            },
-            "-fix": {
-              "about": "Run the fix tool on downloaded packages before resolving dependencies or building the code"
-            },
-            "-insecure": {
-              "about": "Permits fetching from repositories and resolving custom domains using insecure schemes such as HTTP. Use with caution"
-            },
-            "-t": {
-              "about": "Also download the packages required to build the tests for the specified packages"
-            },
-            "-u": {
-              "about": "Recursively update modules. Use network to update the named packages and their dependencies. By default, get uses the network to check out missing packages but does not use it to look for updates to existing packages"
-            },
-            "-v": {
-              "about": "Enables verbose progress and debug output"
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for get"
             }
           }
         },
         "graph": {
-          "about": "Use `hugo mod graph` from the relevant module directory and it will print the dependency graph, including vendoring, module replacement or disabled status",
+          "about": "Print a module dependency graph",
           "options": {
-            "-h, --help": {
-              "about": "help for graph"
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory"
+            },
+            "--clean": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Delete module cache for dependencies that fail verification"
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for graph"
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)"
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)"
             }
           }
         },
         "init": {
           "about": "Initialize this project as a Hugo Module",
           "options": {
-            "-h, --help": {
-              "about": "help for init"
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory"
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for init"
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)"
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)"
             }
           }
         },
         "npm": {
           "about": "Various npm helpers",
-          "commands": {
-            "pack": {
-              "about": "Experimental: Prepares and writes a composite package.json file for your project",
-              "options": {
-                "-h, --help": {
-                  "about": "help for pack"
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
                 }
-              }
+              ],
+              "about": "Help for npm"
             }
           },
-          "options": {
-            "-h, --help": {
-              "about": "help for npm"
+          "commands": {
+            "pack": {
+              "about": "Merges module Node.js dependencies into an npm workspace",
+              "options": {
+                "--baseURL, -b": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+                },
+                "--cacheDir": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Filesystem path to cache directory"
+                },
+                "--contentDir, -c": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Filesystem path to content directory"
+                },
+                "--help, -h": {
+                  "equals": true,
+                  "args": [
+                    {
+                      "choices": [
+                        "true",
+                        "false"
+                      ],
+                      "optional": true
+                    }
+                  ],
+                  "about": "Help for pack"
+                },
+                "--renderSegments": {
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true,
+                  "about": "Named segments to render (configured in the segments config)"
+                },
+                "--theme, -t": {
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true,
+                  "about": "Themes to use (located in /themes/THEMENAME/)"
+                }
+              }
+            },
+            "command": {
+              "about": "Various npm (Node package manager) helpers",
+              "options": {
+                "--help, -h": {
+                  "equals": true,
+                  "args": [
+                    {
+                      "choices": [
+                        "true",
+                        "false"
+                      ],
+                      "optional": true
+                    }
+                  ],
+                  "about": "Help for npm",
+                  "inherited": true
+                }
+              },
+              "commands": {
+                "pack": {
+                  "about": "Merges module Node.js dependencies into an npm workspace"
+                }
+              }
             }
           }
         },
         "tidy": {
           "about": "Remove unused entries in go.mod and go.sum",
           "options": {
-            "-h, --help": {
-              "about": "help for tidy"
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory"
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for tidy"
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)"
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)"
             }
           }
         },
         "vendor": {
           "about": "Vendor all module dependencies into the _vendor directory",
           "options": {
-            "-h, --help": {
-              "about": "help for vendor"
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory"
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for vendor"
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)"
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)"
             }
           }
         },
         "verify": {
           "about": "Verify dependencies",
           "options": {
-            "-h, --help": {
-              "about": "help for verify"
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory"
             },
             "--clean": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
               "about": "Delete module cache for dependencies that fail verification"
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for verify"
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)"
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)"
             }
           }
         }
       },
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
+    },
+    "new": {
+      "about": "Create new content",
       "options": {
-        "-h, --help": {
-          "about": "help for mod"
-        },
-        "-b, --baseURL": {
-          "about": "Hostname (and path) to the root, e.g. http://spf13.com/",
+        "--baseURL, -b": {
           "args": [
             {
               "name": "hostname and path",
               "values": []
             }
-          ]
-        },
-        "-D, --buildDrafts": {
-          "about": "Include content marked as draft (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-E, --buildExpired": {
-          "about": "Include expired content (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-F, --buildFuture": {
-          "about": "Include content with publishdate in the future (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+          ],
+          "about": "Hostname (and path) to the root, e.g. https://spf13.com/",
+          "inherited": true
         },
         "--cacheDir": {
-          "about": "Filesystem path to cache directory. Defaults: $TMPDIR/hugo_cache/",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--cleanDestinationDir": {
-          "about": "Remove files from destination not found in static directories (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-c, --contentDir": {
-          "about": "Filesystem path to content directory",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "-d, --destination": {
-          "about": "Filesystem path to write files to",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--disableKinds": {
-          "about": "Disable different kind of pages (home, RSS etc.)",
-          "args": [
-            {
-              "name": "kind,kind",
-              "choices": [
-                "page",
-                "home",
-                "section",
-                "taxonomy",
-                "term",
-                "RSS",
-                "sitemap",
-                "robotsTXT",
-                "404"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--enableGitInfo": {
-          "about": "Add Git revision, date and author info to the pages (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--forceSyncStatic": {
-          "about": "Copy all files when static is changed (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--gc": {
-          "about": "Enable to run some cleanup tasks (remove unused cache files) after the build (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--i18n-warnings": {
-          "about": "Print missing translations (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreCache": {
-          "about": "Ignores the cache directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-l, --layoutDir": {
-          "about": "Filesystem path to layout directory",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--minify": {
-          "about": "Minify any supported output format (HTML, XML etc.) (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--noChmod": {
-          "about": "Don't sync permission mode of files (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--noTimes": {
-          "about": "Don't sync modification time of files (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--path-warnings": {
-          "about": "Print warnings on duplicate target paths etc (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--poll": {
-          "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes",
-          "args": [
-            {
-              "name": "milliseconds",
-              "values": []
-            }
-          ]
-        },
-        "--print-mem": {
-          "about": "Print memory usage to screen at intervals (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--templateMetrics": {
-          "about": "Display metrics about template executions (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--templateMetricsHints": {
-          "about": "Calculate some improvement hints when combined with --templateMetrics (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-t, --theme": {
-          "about": "Themes to use (located in /themes/THEMENAME/)",
-          "args": [
-            {
-              "name": "theme name",
-              "values": []
-            }
-          ]
-        },
-        "--trace": {
-          "about": "Write trace to file (not useful in general)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "new": {
-      "about": "Create new content for your site",
-      "args": [
-        {
-          "name": "content-section/file-name.md",
-          "values": []
-        }
-      ],
-      "commands": {
-        "site": {
-          "about": "Create a new site (skeleton)",
           "args": [
             {
               "name": "path"
             }
           ],
+          "about": "Filesystem path to cache directory",
+          "inherited": true
+        },
+        "--contentDir, -c": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Filesystem path to content directory",
+          "inherited": true
+        },
+        "--editor": {
+          "args": [
+            {
+              "name": "editor",
+              "values": []
+            }
+          ],
+          "about": "Edit new content with this editor, if provided",
+          "inherited": true
+        },
+        "--force, -f": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Overwrite file if it already exists",
+          "inherited": true
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for content",
+          "inherited": true
+        },
+        "--kind, -k": {
+          "args": [
+            {
+              "name": "archetype|default"
+            }
+          ],
+          "about": "Content type to create",
+          "inherited": true
+        },
+        "--renderSegments": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Named segments to render (configured in the segments config)",
+          "inherited": true
+        },
+        "--theme, -t": {
+          "args": [
+            {
+              "name": "theme name",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Themes to use (located in /themes/THEMENAME/)",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "content": {},
+        "project, site": {
+          "about": "Create a new project",
           "options": {
-            "-h, --help": {
-              "about": "help for site"
-            },
-            "--force": {
+            "--force, -f": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
               "about": "Init inside non-empty directory"
             },
-            "-f, --format": {
-              "about": "Config & frontmatter format (default \"toml\")",
+            "--format": {
               "args": [
                 {
                   "name": "format",
@@ -1867,1353 +2501,1212 @@
                   ],
                   "values": []
                 }
-              ]
+              ],
+              "about": "Preferred file format (toml, yaml or json) (default \"toml\")"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for project"
             }
-          }
+          },
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
         },
         "theme": {
           "about": "Create a new theme",
+          "options": {
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "Preferred file format (toml, yaml or json) (default \"toml\")"
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for theme"
+            }
+          },
           "args": [
             {
               "name": "name",
               "values": []
             }
-          ],
-          "options": {
-            "-h, --help": {
-              "about": "help for theme"
-            }
-          }
+          ]
         }
       },
-      "options": {
-        "-h, --help": {
-          "about": "help for new"
-        },
-        "-b, --baseURL": {
-          "about": "Hostname (and path) to the root, e.g. http://spf13.com/",
-          "args": [
-            {
-              "name": "hostname and path",
-              "values": []
-            }
-          ]
-        },
-        "-D, --buildDrafts": {
-          "about": "Include content marked as draft (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-E, --buildExpired": {
-          "about": "Include expired content (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-F, --buildFuture": {
-          "about": "Include content with publishdate in the future (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--cacheDir": {
-          "about": "Filesystem path to cache directory. Defaults: $TMPDIR/hugo_cache/",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--cleanDestinationDir": {
-          "about": "Remove files from destination not found in static directories (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-c, --contentDir": {
-          "about": "Filesystem path to content directory",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "-d, --destination": {
-          "about": "Filesystem path to write files to",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--disableKinds": {
-          "about": "Disable different kind of pages (home, RSS etc.)",
-          "args": [
-            {
-              "name": "kind,kind",
-              "choices": [
-                "page",
-                "home",
-                "section",
-                "taxonomy",
-                "term",
-                "RSS",
-                "sitemap",
-                "robotsTXT",
-                "404"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--enableGitInfo": {
-          "about": "Add Git revision, date and author info to the pages (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--forceSyncStatic": {
-          "about": "Copy all files when static is changed (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--gc": {
-          "about": "Enable to run some cleanup tasks (remove unused cache files) after the build (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--i18n-warnings": {
-          "about": "Print missing translations (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreCache": {
-          "about": "Ignores the cache directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-l, --layoutDir": {
-          "about": "Filesystem path to layout directory",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--minify": {
-          "about": "Minify any supported output format (HTML, XML etc.) (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--noChmod": {
-          "about": "Don't sync permission mode of files (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--noTimes": {
-          "about": "Don't sync modification time of files (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--path-warnings": {
-          "about": "Print warnings on duplicate target paths etc (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--poll": {
-          "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes",
-          "args": [
-            {
-              "name": "milliseconds",
-              "values": []
-            }
-          ]
-        },
-        "--print-mem": {
-          "about": "Print memory usage to screen at intervals (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--templateMetrics": {
-          "about": "Display metrics about template executions (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--templateMetricsHints": {
-          "about": "Calculate some improvement hints when combined with --templateMetrics (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-t, --theme": {
-          "about": "Themes to use (located in /themes/THEMENAME/)",
-          "args": [
-            {
-              "name": "theme name",
-              "values": []
-            }
-          ]
-        },
-        "--trace": {
-          "about": "Write trace to file (not useful in general)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-k, --kind": {
-          "about": "Content type to create",
-          "args": [
-            {
-              "name": "archetype|default"
-            },
-            {
-              "name": "content-section/file-name.md",
-              "values": []
-            }
-          ]
-        },
-        "--editor": {
-          "about": "Edit new content with this editor, if provided",
-          "args": [
-            {
-              "name": "editor",
-              "values": []
-            }
-          ]
+      "args": [
+        {
+          "name": "content-section/file-name.md",
+          "values": []
         }
-      }
+      ]
     },
-    "server": {
-      "about": "A high performance webserver",
+    "server, serve": {
+      "about": "Start the embedded web server",
       "options": {
-        "-h, --help": {
-          "about": "help for server"
+        "--appendPort": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Append port to baseURL (default true)"
         },
-        "-b, --baseURL": {
-          "about": "Hostname (and path) to the root, e.g. http://spf13.com/",
+        "--baseURL, -b": {
           "args": [
             {
               "name": "hostname and path",
               "values": []
             }
-          ]
-        },
-        "-D, --buildDrafts": {
-          "about": "Include content marked as draft (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-E, --buildExpired": {
-          "about": "Include expired content (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-F, --buildFuture": {
-          "about": "Include content with publishdate in the future (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--cacheDir": {
-          "about": "Filesystem path to cache directory. Defaults: $TMPDIR/hugo_cache/",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--cleanDestinationDir": {
-          "about": "Remove files from destination not found in static directories (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-c, --contentDir": {
-          "about": "Filesystem path to content directory",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "-d, --destination": {
-          "about": "Filesystem path to write files to",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--disableKinds": {
-          "about": "Disable different kind of pages (home, RSS etc.)",
-          "args": [
-            {
-              "name": "kind,kind",
-              "choices": [
-                "page",
-                "home",
-                "section",
-                "taxonomy",
-                "term",
-                "RSS",
-                "sitemap",
-                "robotsTXT",
-                "404"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--enableGitInfo": {
-          "about": "Add Git revision, date and author info to the pages (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--forceSyncStatic": {
-          "about": "Copy all files when static is changed (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--gc": {
-          "about": "Enable to run some cleanup tasks (remove unused cache files) after the build (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--i18n-warnings": {
-          "about": "Print missing translations (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreCache": {
-          "about": "Ignores the cache directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-l, --layoutDir": {
-          "about": "Filesystem path to layout directory",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--minify": {
-          "about": "Minify any supported output format (HTML, XML etc.) (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--noChmod": {
-          "about": "Don't sync permission mode of files (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--noTimes": {
-          "about": "Don't sync modification time of files (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--path-warnings": {
-          "about": "Print warnings on duplicate target paths etc (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--poll": {
-          "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes",
-          "args": [
-            {
-              "name": "milliseconds",
-              "values": []
-            }
-          ]
-        },
-        "--print-mem": {
-          "about": "Print memory usage to screen at intervals (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--templateMetrics": {
-          "about": "Display metrics about template executions (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--templateMetricsHints": {
-          "about": "Calculate some improvement hints when combined with --templateMetrics (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-t, --theme": {
-          "about": "Themes to use (located in /themes/THEMENAME/)",
-          "args": [
-            {
-              "name": "theme name",
-              "values": []
-            }
-          ]
-        },
-        "--trace": {
-          "about": "Write trace to file (not useful in general)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-w, --watch": {
-          "about": "Watch filesystem for changes and recreate as needed (default true)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--appendPort": {
-          "about": "Append port to baseURL (default true)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+          ],
+          "about": "Hostname (and path) to the root, e.g. https://spf13.com/"
         },
         "--bind": {
-          "about": "Interface to which the server will bind (default '127.0.0.1')",
           "args": [
             {
               "name": "ip address",
               "values": []
             }
-          ]
+          ],
+          "about": "Interface to which the server will bind (default \"127.0.0.1\")"
+        },
+        "--buildDrafts, -D": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Include content marked as draft"
+        },
+        "--buildExpired, -E": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Include expired content"
+        },
+        "--buildFuture, -F": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Include content with publishdate in the future"
+        },
+        "--cacheDir": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Filesystem path to cache directory"
+        },
+        "--cleanDestinationDir": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Remove stale files from destination"
+        },
+        "--contentDir, -c": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Filesystem path to content directory"
         },
         "--disableBrowserError": {
-          "about": "Do not show build errors in the browser (default false)",
+          "equals": true,
           "args": [
             {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
               "name": "boolean",
               "values": []
             }
-          ]
+          ],
+          "about": "Do not show build errors in the browser"
         },
         "--disableFastRender": {
-          "about": "Enables full re-renders on changes (default false)",
+          "equals": true,
           "args": [
             {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
               "name": "boolean",
               "values": []
             }
-          ]
+          ],
+          "about": "Enables full re-renders on changes"
+        },
+        "--disableKinds": {
+          "args": [
+            {
+              "name": "kind,kind",
+              "choices": [
+                "page",
+                "home",
+                "section",
+                "taxonomy",
+                "term",
+                "RSS",
+                "sitemap",
+                "robotsTXT",
+                "404"
+              ],
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Disable different kind of pages (home, RSS etc.)"
         },
         "--disableLiveReload": {
-          "about": "Watch without enabling live browser reload on rebuild (default false)",
+          "equals": true,
           "args": [
             {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
               "name": "boolean",
               "values": []
             }
-          ]
+          ],
+          "about": "Watch without enabling live browser reload on rebuild"
+        },
+        "--enableGitInfo": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Add Git revision, date, author, and CODEOWNERS info to the pages"
+        },
+        "--forceSyncStatic": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Copy all files when static is changed"
+        },
+        "--gc": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Enable to run some cleanup tasks (remove unused cache files) after the build"
+        },
+        "--help, -h": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Help for server"
+        },
+        "--ignoreCache": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Ignore the configured file caches"
+        },
+        "--layoutDir, -l": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Filesystem path to layout directory"
         },
         "--liveReloadPort": {
-          "about": "Port for live reloading (i.e. 443 in HTTPS proxy situations) (default -1)",
           "args": [
             {
               "name": "port",
               "values": []
             }
-          ]
+          ],
+          "about": "Port for live reloading (i.e. 443 in HTTPS proxy situations) (default -1)"
         },
-        "--meminterval": {
-          "about": "Interval to poll memory usage (requires --memstats), valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h'. (default '100ms')",
+        "--minify": {
+          "equals": true,
           "args": [
             {
-              "name": "time unit",
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
               "values": []
             }
-          ]
+          ],
+          "about": "Minify any supported output format (HTML, XML etc.)"
         },
-        "--memstats": {
-          "about": "Log memory usage to this file",
+        "--navigateToChanged, -N": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Navigate to changed content file on live browser reload"
+        },
+        "--noChmod": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Don't sync permission mode of files"
+        },
+        "--noHTTPCache": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Disable browser caching of pages served by the embedded web server"
+        },
+        "--noTimes": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Don't sync modification time of files"
+        },
+        "--openBrowser, -O": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Open the project in a browser after server startup"
+        },
+        "--panicOnWarning": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Panic on first WARNING log"
+        },
+        "--poll": {
+          "args": [
+            {
+              "name": "milliseconds",
+              "values": []
+            }
+          ],
+          "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes"
+        },
+        "--port, -p": {
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ],
+          "about": "Port on which the server will listen (default 1313)"
+        },
+        "--pprof": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable the pprof server (port 8080)"
+        },
+        "--printI18nWarnings": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print missing translations"
+        },
+        "--printMemoryUsage": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print memory usage to screen at intervals"
+        },
+        "--printPathWarnings": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print warnings on duplicate target paths etc"
+        },
+        "--printUnusedTemplates": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print warnings on unused templates"
+        },
+        "--renderSegments": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Named segments to render (configured in the segments config)"
+        },
+        "--renderStaticToDisk": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Serve static files from disk and dynamic files from memory"
+        },
+        "--templateMetrics": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Display metrics about template executions"
+        },
+        "--templateMetricsHints": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
+              "name": "boolean",
+              "values": []
+            }
+          ],
+          "about": "Calculate some improvement hints when combined with --templateMetrics"
+        },
+        "--theme, -t": {
+          "args": [
+            {
+              "name": "theme name",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Themes to use (located in /themes/THEMENAME/)"
+        },
+        "--tlsAuto": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Generate and use locally-trusted certificates"
+        },
+        "--tlsCertFile": {
+          "args": [
+            {}
+          ],
+          "about": "Path to TLS certificate file"
+        },
+        "--tlsKeyFile": {
+          "args": [
+            {}
+          ],
+          "about": "Path to TLS key file"
+        },
+        "--trace": {
           "args": [
             {
               "name": "file"
             }
-          ]
+          ],
+          "about": "Write trace to file (not useful in general)"
         },
-        "--navigateToChanged": {
-          "about": "Navigate to changed content file on live browser reload (default false)",
+        "--watch, -w": {
+          "equals": true,
           "args": [
             {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true,
               "name": "boolean",
               "values": []
             }
-          ]
-        },
-        "--noHTTPCache": {
-          "about": "Prevent HTTP caching (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
+          ],
+          "about": "Watch filesystem for changes and recreate as needed (default true)"
+        }
+      },
+      "commands": {
+        "trust": {
+          "about": "Install the local CA in the system trust store",
+          "options": {
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for trust"
+            },
+            "--uninstall": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Uninstall the local CA (but do not delete it)"
             }
-          ]
+          }
         },
-        "-p, --port": {
-          "about": "Port on which the server will listen (default 1313)",
-          "args": [
-            {
-              "name": "port",
-              "values": []
+        "command, server, serve": {
+          "about": "Hugo provides its own webserver which builds and serves the project",
+          "options": {
+            "--appendPort": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Append port to baseURL (default true)",
+              "inherited": true
+            },
+            "--baseURL, -b": {
+              "args": [
+                {}
+              ],
+              "about": "Hostname (and path) to the root, e.g. https://spf13.com/",
+              "inherited": true
+            },
+            "--bind": {
+              "args": [
+                {}
+              ],
+              "about": "Interface to which the server will bind (default \"127.0.0.1\")",
+              "inherited": true
+            },
+            "--buildDrafts, -D": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Include content marked as draft",
+              "inherited": true
+            },
+            "--buildExpired, -E": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Include expired content",
+              "inherited": true
+            },
+            "--buildFuture, -F": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Include content with publishdate in the future",
+              "inherited": true
+            },
+            "--cacheDir": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to cache directory",
+              "inherited": true
+            },
+            "--cleanDestinationDir": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Remove stale files from destination",
+              "inherited": true
+            },
+            "--contentDir, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to content directory",
+              "inherited": true
+            },
+            "--disableBrowserError": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Do not show build errors in the browser",
+              "inherited": true
+            },
+            "--disableFastRender": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Enables full re-renders on changes",
+              "inherited": true
+            },
+            "--disableKinds": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Disable different kind of pages (home, RSS etc.)",
+              "inherited": true
+            },
+            "--disableLiveReload": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Watch without enabling live browser reload on rebuild",
+              "inherited": true
+            },
+            "--enableGitInfo": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Add Git revision, date, author, and CODEOWNERS info to the pages",
+              "inherited": true
+            },
+            "--forceSyncStatic": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Copy all files when static is changed",
+              "inherited": true
+            },
+            "--gc": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Enable to run some cleanup tasks (remove unused cache files) after the build",
+              "inherited": true
+            },
+            "--help, -h": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Help for server",
+              "inherited": true
+            },
+            "--ignoreCache": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Ignore the configured file caches",
+              "inherited": true
+            },
+            "--layoutDir, -l": {
+              "args": [
+                {}
+              ],
+              "about": "Filesystem path to layout directory",
+              "inherited": true
+            },
+            "--liveReloadPort": {
+              "args": [
+                {}
+              ],
+              "about": "Port for live reloading (i.e. 443 in HTTPS proxy situations) (default -1)",
+              "inherited": true
+            },
+            "--minify": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Minify any supported output format (HTML, XML etc.)",
+              "inherited": true
+            },
+            "--navigateToChanged, -N": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Navigate to changed content file on live browser reload",
+              "inherited": true
+            },
+            "--noChmod": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Don't sync permission mode of files",
+              "inherited": true
+            },
+            "--noHTTPCache": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable browser caching of pages served by the embedded web server",
+              "inherited": true
+            },
+            "--noTimes": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Don't sync modification time of files",
+              "inherited": true
+            },
+            "--openBrowser, -O": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Open the project in a browser after server startup",
+              "inherited": true
+            },
+            "--panicOnWarning": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Panic on first WARNING log",
+              "inherited": true
+            },
+            "--poll": {
+              "args": [
+                {}
+              ],
+              "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes",
+              "inherited": true
+            },
+            "--port, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Port on which the server will listen (default 1313)",
+              "inherited": true
+            },
+            "--pprof": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Enable the pprof server (port 8080)",
+              "inherited": true
+            },
+            "--printI18nWarnings": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print missing translations",
+              "inherited": true
+            },
+            "--printMemoryUsage": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print memory usage to screen at intervals",
+              "inherited": true
+            },
+            "--printPathWarnings": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print warnings on duplicate target paths etc",
+              "inherited": true
+            },
+            "--printUnusedTemplates": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Print warnings on unused templates",
+              "inherited": true
+            },
+            "--renderSegments": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Named segments to render (configured in the segments config)",
+              "inherited": true
+            },
+            "--renderStaticToDisk": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Serve static files from disk and dynamic files from memory",
+              "inherited": true
+            },
+            "--templateMetrics": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Display metrics about template executions",
+              "inherited": true
+            },
+            "--templateMetricsHints": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Calculate some improvement hints when combined with --templateMetrics",
+              "inherited": true
+            },
+            "--theme, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Themes to use (located in /themes/THEMENAME/)",
+              "inherited": true
+            },
+            "--tlsAuto": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Generate and use locally-trusted certificates",
+              "inherited": true
+            },
+            "--tlsCertFile": {
+              "args": [
+                {}
+              ],
+              "about": "Path to TLS certificate file",
+              "inherited": true
+            },
+            "--tlsKeyFile": {
+              "args": [
+                {}
+              ],
+              "about": "Path to TLS key file",
+              "inherited": true
+            },
+            "--trace": {
+              "args": [
+                {
+                  "name": "file"
+                }
+              ],
+              "about": "Write trace to file (not useful in general)",
+              "inherited": true
+            },
+            "--watch, -w": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Watch filesystem for changes and recreate as needed (default true)",
+              "inherited": true
             }
-          ]
-        },
-        "--renderToDisk": {
-          "about": "Render to Destination path (default is false: render to memory & serve from there)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
+          },
+          "commands": {
+            "trust, server, serve": {
+              "about": "Install the local CA in the system trust store"
             }
-          ]
+          }
         }
       }
     },
     "version": {
-      "about": "Print the version number of Hugo",
+      "about": "Display version",
       "options": {
-        "-h, --help": {
-          "about": "help for version"
-        },
-        "--config": {
-          "about": "Config file (default is path/config.yaml|json|toml)",
+        "--help, -h": {
+          "equals": true,
           "args": [
             {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
             }
-          ]
-        },
-        "--configDir": {
-          "about": "Config dir (default 'config')",
-          "args": [
-            {
-              "name": "directory path",
-              "about": "Default is 'config'"
-            }
-          ]
-        },
-        "--debug": {
-          "about": "Debug output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-e, --environment": {
-          "about": "Build environment",
-          "args": [
-            {
-              "name": "environment",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendor": {
-          "about": "Ignores any _vendor directory (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--ignoreVendorPaths": {
-          "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-          "args": [
-            {
-              "name": "glob pattern",
-              "values": []
-            }
-          ]
-        },
-        "--log": {
-          "about": "Enable Logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--logFile": {
-          "about": "Log File path (if set, logging enabled automatically)",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--quiet": {
-          "about": "Build in quiet mode (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "-s, --source": {
-          "about": "Filesystem path to read files relative from",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        },
-        "--themesDir": {
-          "about": "Filesystem path to themes directory",
-          "args": [
-            {
-              "name": "file",
-              "about": "Default is path/config.yaml|json|toml"
-            }
-          ]
-        },
-        "-v, --verbose": {
-          "about": "Verbose output (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
-        },
-        "--verboseLog": {
-          "about": "Verbose logging (default false)",
-          "args": [
-            {
-              "name": "boolean",
-              "values": []
-            }
-          ]
+          ],
+          "about": "Help for version"
         }
       }
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "help for hugo"
-    },
-    "-b, --baseURL": {
-      "about": "Hostname (and path) to the root, e.g. http://spf13.com/",
-      "args": [
-        {
-          "name": "hostname and path",
-          "values": []
-        }
-      ]
-    },
-    "-D, --buildDrafts": {
-      "about": "Include content marked as draft (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-E, --buildExpired": {
-      "about": "Include expired content (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-F, --buildFuture": {
-      "about": "Include content with publishdate in the future (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--cacheDir": {
-      "about": "Filesystem path to cache directory. Defaults: $TMPDIR/hugo_cache/",
-      "args": [
-        {
-          "name": "path"
-        }
-      ]
-    },
-    "--cleanDestinationDir": {
-      "about": "Remove files from destination not found in static directories (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-c, --contentDir": {
-      "about": "Filesystem path to content directory",
-      "args": [
-        {
-          "name": "path"
-        }
-      ]
-    },
-    "-d, --destination": {
-      "about": "Filesystem path to write files to",
-      "args": [
-        {
-          "name": "path"
-        }
-      ]
-    },
-    "--disableKinds": {
-      "about": "Disable different kind of pages (home, RSS etc.)",
-      "args": [
-        {
-          "name": "kind,kind",
-          "choices": [
-            "page",
-            "home",
-            "section",
-            "taxonomy",
-            "term",
-            "RSS",
-            "sitemap",
-            "robotsTXT",
-            "404"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "--enableGitInfo": {
-      "about": "Add Git revision, date and author info to the pages (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--forceSyncStatic": {
-      "about": "Copy all files when static is changed (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--gc": {
-      "about": "Enable to run some cleanup tasks (remove unused cache files) after the build (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--i18n-warnings": {
-      "about": "Print missing translations (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--ignoreCache": {
-      "about": "Ignores the cache directory (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-l, --layoutDir": {
-      "about": "Filesystem path to layout directory",
-      "args": [
-        {
-          "name": "path"
-        }
-      ]
-    },
-    "--minify": {
-      "about": "Minify any supported output format (HTML, XML etc.) (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--noChmod": {
-      "about": "Don't sync permission mode of files (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--noTimes": {
-      "about": "Don't sync modification time of files (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--path-warnings": {
-      "about": "Print warnings on duplicate target paths etc (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--poll": {
-      "about": "Set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes",
-      "args": [
-        {
-          "name": "milliseconds",
-          "values": []
-        }
-      ]
-    },
-    "--print-mem": {
-      "about": "Print memory usage to screen at intervals (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--templateMetrics": {
-      "about": "Display metrics about template executions (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--templateMetricsHints": {
-      "about": "Calculate some improvement hints when combined with --templateMetrics (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-t, --theme": {
-      "about": "Themes to use (located in /themes/THEMENAME/)",
-      "args": [
-        {
-          "name": "theme name",
-          "values": []
-        }
-      ]
-    },
-    "--trace": {
-      "about": "Write trace to file (not useful in general)",
-      "args": [
-        {
-          "name": "file"
-        }
-      ]
-    },
-    "--config": {
-      "about": "Config file (default is path/config.yaml|json|toml)",
-      "args": [
-        {
-          "name": "file",
-          "about": "Default is path/config.yaml|json|toml"
-        }
-      ]
-    },
-    "--configDir": {
-      "about": "Config dir (default 'config')",
-      "args": [
-        {
-          "name": "directory path",
-          "about": "Default is 'config'"
-        }
-      ]
-    },
-    "--debug": {
-      "about": "Debug output (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-e, --environment": {
-      "about": "Build environment",
-      "args": [
-        {
-          "name": "environment",
-          "values": []
-        }
-      ]
-    },
-    "--ignoreVendor": {
-      "about": "Ignores any _vendor directory (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--ignoreVendorPaths": {
-      "about": "Ignores any _vendor for module paths matching the given Glob pattern",
-      "args": [
-        {
-          "name": "glob pattern",
-          "values": []
-        }
-      ]
-    },
-    "--log": {
-      "about": "Enable Logging (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--logFile": {
-      "about": "Log File path (if set, logging enabled automatically)",
-      "args": [
-        {
-          "name": "file"
-        }
-      ]
-    },
-    "--quiet": {
-      "about": "Build in quiet mode (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-s, --source": {
-      "about": "Filesystem path to read files relative from",
-      "args": [
-        {
-          "name": "file"
-        }
-      ]
-    },
-    "--themesDir": {
-      "about": "Filesystem path to themes directory",
-      "args": [
-        {
-          "name": "file",
-          "about": "Default is path/config.yaml|json|toml"
-        }
-      ]
-    },
-    "-v, --verbose": {
-      "about": "Verbose output (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--verboseLog": {
-      "about": "Verbose logging (default false)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "-w, --watch": {
-      "about": "Watch filesystem for changes and recreate as needed (default true)",
-      "args": [
-        {
-          "name": "boolean",
-          "values": []
-        }
-      ]
-    },
-    "--renderToMemory": {
-      "about": "Render to memory (only useful for benchmark testing)"
     }
   }
 }

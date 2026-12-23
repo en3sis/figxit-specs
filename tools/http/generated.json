@@ -1,11 +1,12 @@
 {
   "name": "http",
-  "about": "HTTPie: command-line HTTP client for the API era",
+  "checked": "3.2.4",
+  "about": "HTTPie: modern, user-friendly command-line HTTP client for the API era",
   "args": [
     {
       "name": "METHOD",
-      "about": "The HTTP method to be used for the request (GET, POST, PUT, DELETE, ...)",
       "optional": true,
+      "about": "The HTTP method to be used for the request (GET, POST, PUT, DELETE, ...)",
       "choices": [
         "GET",
         "POST",
@@ -22,30 +23,43 @@
     },
     {
       "name": "REQUEST_ITEM",
-      "about": "Optional key-value pairs to be included in the request. The separator used determines the type",
       "optional": true,
       "many": true,
+      "about": "Optional key-value pairs to be included in the request. The separator used determines the type",
       "values": []
     }
   ],
   "options": {
     "--json, -j": {
-      "about": "Data items from the command line are serialized as a JSON object. The Content-Type and Accept headers are set to application/json"
+      "about": "(default) Data items from the command line are serialized as a JSON object"
     },
     "--form, -f": {
-      "about": "FData items from the command line are serialized as form fields."
+      "about": "Data items from the command line are serialized as form fields"
     },
     "--multipart": {
       "about": "Similar to --form, but always sends a multipart/form-data request (i.e., even without files)"
     },
     "--boundary": {
-      "about": "Specify a custom boundary string for multipart/form-data requests. Has effect only together with --form"
+      "args": [
+        {
+          "name": "BOUNDARY"
+        }
+      ],
+      "about": "Specify a custom boundary string for multipart/form-data requests"
+    },
+    "--raw": {
+      "args": [
+        {
+          "name": "RAW"
+        }
+      ],
+      "about": "This option allows you to pass raw request data without extra processing (as opposed to the structured request items syntax)"
     },
     "--compress, -x": {
-      "about": "Content compressed (encoded) with Deflate algorithm. The Content-Encoding header is set to deflate"
+      "about": "Content compressed (encoded) with Deflate algorithm"
     },
     "--pretty": {
-      "about": "Controls output processing. The value can be \"none\" to not prettify",
+      "about": "{all,colors,format,none} Controls output processing",
       "args": [
         {
           "choices": [
@@ -104,7 +118,8 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Output coloring style (default is \"auto\")"
     },
     "--unsorted": {
       "about": "Disables all sorting while formatting output"
@@ -112,8 +127,23 @@
     "--sorted": {
       "about": "Re-enables all sorting options while formatting output"
     },
+    "--response-charset": {
+      "args": [
+        {
+          "name": "ENCODING"
+        }
+      ],
+      "about": "Override the response encoding for terminal display purposes, e.g"
+    },
+    "--response-mime": {
+      "args": [
+        {
+          "name": "MIME_TYPE"
+        }
+      ],
+      "about": "Override the response mime type for coloring and formatting for the terminal, e.g"
+    },
     "--format-options": {
-      "about": "Controls output formatting",
       "args": [
         {
           "name": "FORMAT_OPTIONS",
@@ -126,10 +156,9 @@
           "values": []
         }
       ],
-      "repeat": true
+      "about": "Controls output formatting"
     },
     "--print, -p": {
-      "about": "String specifying what the output should contain",
       "args": [
         {
           "name": "WHAT",
@@ -153,94 +182,71 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "String specifying what the output should contain"
     },
     "--headers, -h": {
-      "about": "Print only the response headers. Shortcut for --print=h"
+      "about": "Print only the response headers"
+    },
+    "--meta, -m": {
+      "about": "Print only the response metadata"
     },
     "--body, -b": {
-      "about": "Print only the response body. Shortcut for --print=b"
+      "about": "Print only the response body"
     },
     "--verbose, -v": {
-      "about": "Verbose output. Print the whole request as well as the response. Also print"
+      "about": "Verbose output"
     },
     "--all": {
-      "about": "By default, only the final request/response is shown. Use this flag to show"
-    },
-    "--history-print, -P": {
-      "about": "The same as --print, -p but applies only to intermediary requests/responses",
-      "args": [
-        {
-          "name": "WHAT",
-          "choices": [
-            {
-              "name": "H",
-              "about": "Request headers"
-            },
-            {
-              "name": "B",
-              "about": "Request body"
-            },
-            {
-              "name": "h",
-              "about": "Response headers"
-            },
-            {
-              "name": "b",
-              "about": "Response body"
-            }
-          ],
-          "values": []
-        }
-      ]
+      "about": "By default, only the final request/response is shown"
     },
     "--stream, -S": {
       "about": "Always stream the response body by line, i.e., behave like `tail -f'"
     },
     "--output, -o": {
-      "about": "Save output to FILE instead of stdout. If --download is also set, then only",
       "args": [
         {
           "name": "FILE"
         }
-      ]
+      ],
+      "about": "Save output to FILE instead of stdout"
     },
     "--download, -d": {
-      "about": "Do not print the response body to stdout. Rather, download it and store it"
+      "about": "Do not print the response body to stdout"
     },
     "--continue, -c": {
-      "about": "Resume an interrupted download. Note that the --output option needs to be specified as well"
+      "about": "Resume an interrupted download"
     },
     "--quiet, -q": {
-      "about": "Do not print to stdout or stderr."
+      "about": "Do not print to stdout or stderr, except for errors and warnings when provided once"
     },
     "--session": {
-      "about": "Create, or reuse and update a session. Within a session, custom headers,",
       "args": [
         {
           "name": "SESSION_NAME_OR_PATH"
         }
-      ]
+      ],
+      "about": "Create, or reuse and update a session"
     },
     "--session-read-only": {
-      "about": "Create or read a session without updating it form the request/response exchange",
       "args": [
         {
           "name": "SESSION_NAME_OR_PATH"
         }
-      ]
+      ],
+      "about": "Create or read a session without updating it form the request/response exchange"
     },
     "--auth, -a": {
-      "about": "If only the username is provided (-a username), HTTPie will prompt for the password",
       "args": [
         {
-          "name": "USER[:PASS]",
+          "name": "USER[:PASS",
           "values": []
         }
-      ]
+      ],
+      "about": "] | TOKEN For username/password based authentication mechanisms (e.g basic auth or digest auth) if only the username is provided (-a…"
     },
     "--auth-type, -A": {
-      "about": "The authentication mechanism to be used. Defaults to \"basic\"",
+      "about": "{basic,bearer,digest} The authentication mechanism to be used",
       "args": [
         {
           "choices": [
@@ -264,46 +270,46 @@
       "about": "Build the request and print it but don’t actually send it"
     },
     "--proxy": {
-      "about": "String mapping protocol to the URL of the proxy",
       "args": [
         {
           "name": "PROTOCOL:PROXY_URL",
           "values": []
         }
-      ]
+      ],
+      "about": "String mapping protocol to the URL of the proxy (e.g. http:http://foo.bar:3128)"
     },
     "--follow, -F": {
       "about": "Follow 30x Location redirects"
     },
     "--max-redirects": {
-      "about": "By default, requests have a limit of 30 redirects (works with --follow)",
       "args": [
         {
           "name": "MAX_REDIRECTS",
           "values": []
         }
-      ]
+      ],
+      "about": "By default, requests have a limit of 30 redirects (works with --follow)"
     },
     "--max-headers": {
-      "about": "The maximum number of response headers to be read before giving up (default 0, i.e., no limit)",
       "args": [
         {
           "name": "MAX_HEADERS",
           "values": []
         }
-      ]
+      ],
+      "about": "The maximum number of response headers to be read before giving up (default 0, i.e., no limit)"
     },
     "--timeout": {
-      "about": "The connection timeout of the request in seconds.",
       "args": [
         {
           "name": "SECONDS",
           "values": []
         }
-      ]
+      ],
+      "about": "The connection timeout of the request in seconds"
     },
     "--check-status": {
-      "about": "By default, HTTPie exits with 0 when no network or other fatal errors"
+      "about": "By default, HTTPie exits with 0 when no network or other fatal errors occur"
     },
     "--path-as-is": {
       "about": "Bypass dot segment (/../ or /./) URL squashing"
@@ -312,7 +318,6 @@
       "about": "Enable streaming via chunked transfer encoding"
     },
     "--verify": {
-      "about": "Set to \"no\" (or \"false\") to skip checking the host's SSL certificate.",
       "args": [
         {
           "name": "VERIFY",
@@ -321,10 +326,11 @@
             "yes"
           ]
         }
-      ]
+      ],
+      "about": "Set to \"no\" (or \"false\") to skip checking the host's SSL certificate"
     },
     "--ssl": {
-      "about": "The desired protocol version to use. This will default to",
+      "about": "{ssl2.3} The desired protocol version to use",
       "args": [
         {
           "choices": [
@@ -338,30 +344,46 @@
       ]
     },
     "--ciphers": {
-      "about": "A string in the OpenSSL cipher list format",
       "args": [
         {
+          "name": "CIPHERS",
           "values": []
         }
-      ]
+      ],
+      "about": "A string in the OpenSSL cipher list format"
     },
     "--cert": {
-      "about": "You can specify a local cert to use as client side SSL certificate.",
       "args": [
-        {}
-      ]
+        {
+          "name": "CERT"
+        }
+      ],
+      "about": "You can specify a local cert to use as client side SSL certificate"
     },
     "--cert-key": {
-      "about": "The private key to use with SSL. Only needed if --cert is given and the certificate file does not contain the private key",
       "args": [
-        {}
-      ]
+        {
+          "name": "CERT_KEY"
+        }
+      ],
+      "about": "The private key to use with SSL"
+    },
+    "--cert-key-pass": {
+      "args": [
+        {
+          "name": "CERT_KEY_PASS"
+        }
+      ],
+      "about": "The passphrase to be used to with the given private key"
     },
     "--ignore-stdin, -I": {
       "about": "Do not attempt to read stdin"
     },
     "--help": {
-      "about": "Show the help message and exit"
+      "about": "Show this help message and exit"
+    },
+    "--manual": {
+      "about": "Show the full manual"
     },
     "--version": {
       "about": "Show version and exit"
@@ -370,16 +392,16 @@
       "about": "Prints the exception traceback should one occur"
     },
     "--default-scheme": {
-      "about": "The default scheme to use if not specified in the URL",
       "args": [
         {
           "name": "DEFAULT_SCHEME",
           "values": []
         }
-      ]
+      ],
+      "about": "The default scheme to use if not specified in the URL"
     },
     "--debug": {
-      "about": "Prints the exception traceback should one occur, as well as other"
+      "about": "Prints the exception traceback should one occur, as well as other information useful for debugging HTTPie itself and for reporting bugs"
     }
   }
 }

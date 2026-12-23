@@ -1,288 +1,65 @@
 {
   "name": "vsce",
-  "about": "The Visual Studio Code Extension Manager",
+  "checked": "4.1.1",
+  "about": "VS Code Extensions Manager",
+  "options": {
+    "--version, -V": {
+      "about": "Output the version number"
+    },
+    "--help, -h": {
+      "about": "Display help for command"
+    }
+  },
   "commands": {
     "ls": {
-      "about": "Lists all the files that will be published",
-      "options": {
-        "--yarn": {
-          "about": "Use yarn instead of npm (default inferred from presence of yarn.lock or .yarnrc)"
-        },
-        "--no-yarn": {
-          "about": "Use npm instead of yarn (default inferred from lack of yarn.lock or .yarnrc)"
-        },
-        "--packagedDependencies": {
-          "about": "Select packages that should be published only (includes dependencies)",
-          "args": [
-            {
-              "name": "paths",
-              "many": true
-            }
-          ]
-        },
-        "--ignoreFile": {
-          "about": "Indicate alternative .vscodeignore",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--no-dependencies": {
-          "about": "Disable dependency detection via npm or yarn"
-        }
-      }
+      "about": "Lists all the files that will be published/packaged"
     },
-    "package": {
-      "about": "Packages an extension",
-      "options": {
-        "-o, --out": {
-          "about": "Output .vsix extension file to <path> location (defaults to <name>-<version>.vsix)",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "-t, --target": {
-          "about": "Target architecture",
-          "args": [
-            {
-              "name": "target",
-              "many": true,
-              "choices": [
-                "win32-x64",
-                "win32-ia32",
-                "win32-arm64",
-                "linux-x64",
-                "linux-arm64",
-                "linux-armhf",
-                "alpine-x64",
-                "alpine-arm64",
-                "darwin-x64",
-                "darwin-arm64"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-m, --message": {
-          "about": "Commit message used when calling `npm version`",
-          "args": [
-            {
-              "name": "commit message",
-              "values": []
-            }
-          ]
-        },
-        "--no-git-tag-version": {
-          "about": "Do not create a version commit and tag when calling `npm version`. Valid only when [version] is provided"
-        },
-        "--no-update-package-json": {
-          "about": "Do not update `package.json`. Valid only when [version] is provided"
-        },
-        "--githubBranch": {
-          "about": "The GitHub branch used to infer relative links in README.md. Can be overridden by --baseContentUrl and --baseImagesUrl",
-          "args": [
-            {
-              "name": "branch"
-            }
-          ]
-        },
-        "--gitlabBranch": {
-          "about": "The GitLab branch used to infer relative links in README.md. Can be overridden by --baseContentUrl and --baseImagesUrl",
-          "args": [
-            {
-              "name": "branch"
-            }
-          ]
-        },
-        "--no-rewrite-relative-links": {
-          "about": "Skip rewriting relative links"
-        },
-        "--baseContentUrl": {
-          "about": "Prepend all relative links in README.md with this url",
-          "args": [
-            {
-              "name": "url",
-              "values": []
-            }
-          ]
-        },
-        "--baseImagesUrl": {
-          "about": "Prepend all relative image links in README.md with this url",
-          "args": [
-            {
-              "name": "url",
-              "values": []
-            }
-          ]
-        },
-        "--yarn": {
-          "about": "Use yarn instead of npm (default inferred from presence of yarn.lock or .yarnrc)"
-        },
-        "--no-yarn": {
-          "about": "Use npm instead of yarn (default inferred from lack of yarn.lock or .yarnrc)"
-        },
-        "--ignoreFile": {
-          "about": "Indicate alternative .vscodeignore",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
-        },
-        "--no-gitHubIssueLinking": {
-          "about": "Disable automatic expansion of GitHub-style issue syntax into links"
-        },
-        "--no-gitLabIssueLinking": {
-          "about": "Disable automatic expansion of GitLab-style issue syntax into links"
-        },
-        "--no-dependencies": {
-          "about": "Disable dependency detection via npm or yarn"
-        },
-        "--pre-release": {
-          "about": "Mark this package as a pre-release"
-        }
-      }
+    "package, pack": {
+      "about": "Packages an extension"
     },
     "publish": {
-      "about": "Publishes an extension",
+      "about": "Publishes an extension"
+    },
+    "unpublish": {
+      "about": "Removes an extension from the marketplace"
+    },
+    "generate-manifest": {
+      "about": "Generates the extension manifest from the provided VSIX package",
       "options": {
-        "-p, --pat": {
-          "about": "Personal Access Token (defaults to VSCE_PAT environment variable)",
-          "args": [
-            {
-              "name": "token",
-              "values": []
-            }
-          ]
-        },
-        "-t, --target": {
-          "about": "Target architecture",
-          "args": [
-            {
-              "name": "target",
-              "many": true,
-              "choices": [
-                "win32-x64",
-                "win32-ia32",
-                "win32-arm64",
-                "linux-x64",
-                "linux-arm64",
-                "linux-armhf",
-                "alpine-x64",
-                "alpine-arm64",
-                "darwin-x64",
-                "darwin-arm64"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-m, --message": {
-          "about": "Commit message used when calling `npm version`",
-          "args": [
-            {
-              "name": "commit message",
-              "values": []
-            }
-          ]
-        },
-        "--no-git-tag-version": {
-          "about": "Do not create a version commit and tag when calling `npm version`. Valid only when [version] is provided"
-        },
-        "--no-update-package-json": {
-          "about": "Do not update `package.json`. Valid only when [version] is provided"
-        },
-        "-i, --packagePath": {
-          "about": "Publish the provided VSIX packages",
-          "args": [
-            {
-              "name": "paths",
-              "many": true
-            }
-          ]
-        },
-        "--githubBranch": {
-          "about": "The GitHub branch used to infer relative links in README.md. Can be overridden by --baseContentUrl and --baseImagesUrl",
-          "args": [
-            {
-              "name": "branch"
-            }
-          ]
-        },
-        "--gitlabBranch": {
-          "about": "The GitLab branch used to infer relative links in README.md. Can be overridden by --baseContentUrl and --baseImagesUrl",
-          "args": [
-            {
-              "name": "branch"
-            }
-          ]
-        },
-        "--baseContentUrl": {
-          "about": "Prepend all relative links in README.md with this url",
-          "args": [
-            {
-              "name": "url",
-              "values": []
-            }
-          ]
-        },
-        "--baseImagesUrl": {
-          "about": "Prepend all relative image links in README.md with this url",
-          "args": [
-            {
-              "name": "url",
-              "values": []
-            }
-          ]
-        },
-        "--yarn": {
-          "about": "Use yarn instead of npm (default inferred from presence of yarn.lock or .yarnrc)"
-        },
-        "--no-yarn": {
-          "about": "Use npm instead of yarn (default inferred from lack of yarn.lock or .yarnrc)"
-        },
-        "--noVerify": {},
-        "--ignoreFile": {
-          "about": "Indicate alternative .vscodeignore",
+        "--packagePath, -i": {
           "args": [
             {
               "name": "path"
             }
-          ]
+          ],
+          "about": "Path to the VSIX package"
         },
-        "--no-dependencies": {
-          "about": "Disable dependency detection via npm or yarn"
-        },
-        "--pre-release": {
-          "about": "Mark this package as a pre-release"
-        }
-      }
-    },
-    "unpublish": {
-      "about": "Unpublishes an extension. Example extension id: microsoft.csharp",
-      "options": {
-        "-p, --pat": {
-          "about": "Personal Access Token",
+        "--out, -o": {
           "args": [
             {
-              "name": "token",
-              "values": []
+              "name": "path"
             }
-          ]
+          ],
+          "about": "Output the extension manifest to <path> location (defaults to <packagename>.manifest)"
         },
-        "-f, --force": {
-          "about": "Forces Unpublished Extension"
+        "--help, -h": {
+          "about": "Display help for command"
         }
       }
     },
+    "verify-signature": {
+      "about": "Verifies the provided signature file against the provided VSIX package and manifest"
+    },
     "ls-publishers": {
-      "about": "List all known publishers"
+      "about": "Lists all known publishers",
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      }
     },
     "delete-publisher": {
-      "about": "Deletes a publisher",
+      "about": "Deletes a publisher from marketplace",
       "args": [
         {
           "name": "publisher",
@@ -291,25 +68,7 @@
       ]
     },
     "login": {
-      "about": "Add a publisher to the known publishers list",
-      "args": [
-        {
-          "name": "publisher",
-          "values": []
-        }
-      ]
-    },
-    "logout": {
-      "about": "Remove a publisher from the known publishers list",
-      "args": [
-        {
-          "name": "publisher",
-          "values": []
-        }
-      ]
-    },
-    "verify-pat": {
-      "about": "Verify if the Personal Access Token has publish rights for the publisher",
+      "about": "Adds a publisher to the list of known publishers",
       "args": [
         {
           "name": "publisher",
@@ -317,19 +76,53 @@
         }
       ],
       "options": {
-        "-p, --pat": {
-          "about": "Personal Access Token (defaults to VSCE_PAT environment variable)",
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      }
+    },
+    "logout": {
+      "about": "Removes a publisher from the list of known publishers",
+      "args": [
+        {
+          "name": "publisher",
+          "values": []
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Display help for command"
+        }
+      }
+    },
+    "verify-pat": {
+      "about": "Verifies if the Personal Access Token or Azure identity has publish rights for the publisher",
+      "options": {
+        "--pat, -p": {
           "args": [
             {
               "name": "token",
               "values": []
             }
-          ]
+          ],
+          "about": "Personal Access Token (defaults to VSCE_PAT environment variable)"
+        },
+        "--azure-credential": {
+          "about": "Use Microsoft Entra ID for authentication"
+        },
+        "--help, -h": {
+          "about": "Display help for command"
         }
-      }
+      },
+      "args": [
+        {
+          "name": "publisher",
+          "values": []
+        }
+      ]
     },
     "show": {
-      "about": "Show extension metadata",
+      "about": "Shows an extension's metadata",
       "args": [
         {
           "name": "extensionid",
@@ -338,12 +131,15 @@
       ],
       "options": {
         "--json": {
-          "about": "Output data in json format (default: false)"
+          "about": "Outputs data in json format"
+        },
+        "--help, -h": {
+          "about": "Display help for command"
         }
       }
     },
     "search": {
-      "about": "Search extension gallery",
+      "about": "Searches extension gallery",
       "args": [
         {
           "name": "text",
@@ -352,7 +148,19 @@
       ],
       "options": {
         "--json": {
-          "about": "Output data in json format (default: false)"
+          "about": "Output results in json format"
+        },
+        "--stats": {
+          "about": "Shows extensions rating and download count"
+        },
+        "--pagesize, -p": {
+          "args": [
+            {}
+          ],
+          "about": "Number of results to return (default: \"100\")"
+        },
+        "--help, -h": {
+          "about": "Display help for command"
         }
       }
     },
@@ -377,15 +185,6 @@
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Display help for command",
-      "inherited": true
-    },
-    "-V, --version": {
-      "about": "Output the version number"
     }
   }
 }

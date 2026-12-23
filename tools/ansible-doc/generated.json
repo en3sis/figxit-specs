@@ -1,15 +1,17 @@
 {
   "name": "ansible-doc",
-  "about": "Displays information on modules installed in Ansible libraries",
+  "checked": "15.1.0",
+  "about": "Plugin documentation tool",
   "args": [
     {
       "name": "plugin",
+      "optional": true,
       "many": true
     }
   ],
   "options": {
     "--metadata-dump": {
-      "about": "For internal testing only Dump json metadata for all plugins",
+      "about": "**For internal use only** Dump json metadata for all entries, ignores other options",
       "args": [
         {
           "optional": true,
@@ -17,17 +19,20 @@
         }
       ]
     },
+    "--no-fail-on-errors": {
+      "about": "**For internal use only** Only used for --metadata- dump"
+    },
     "--playbook-dir": {
-      "about": "Sets the relative path for many features including roles/ group_vars/ etc",
       "args": [
         {
           "name": "BASEDIR",
           "about": "Base directory"
         }
-      ]
+      ],
+      "about": "Since this tool does not use playbooks, use this as a substitute playbook directory"
     },
     "--version": {
-      "about": "Shows version number, config file location, module search path, module location, executable location and exit",
+      "about": "Show program's version number, config file location, configured module search path, module location, executable location and exit",
       "args": [
         {
           "optional": true,
@@ -45,25 +50,25 @@
       ]
     },
     "--module-path, -M": {
-      "about": "Prepend colon-separated path(s) to module library",
       "args": [
         {
-          "optional": true,
+          "name": "MODULE_PATH",
           "values": []
         }
-      ]
+      ],
+      "about": "Prepend colon-separated path(s) to module library (default={{ ANSIBLE_HOME ~ \"/plugins/modules:/usr/share/ansible/plugins/modules\" }})"
     },
-    "--entry-point, -E": {
-      "about": "Select the entry point for role(s)",
+    "--entry-point, -e": {
       "args": [
         {
           "name": "ENTRY_POINT",
           "values": []
         }
-      ]
+      ],
+      "about": "Select the entry point for role(s)"
     },
     "--help, -h": {
-      "about": "Show help and exit",
+      "about": "Show this help message and exit",
       "args": [
         {
           "optional": true,
@@ -81,7 +86,7 @@
       ]
     },
     "--list, -l": {
-      "about": "List available plugins; a supplied argument will be used for filtering (can be a namespace or full collection name)",
+      "about": "List available plugins",
       "args": [
         {
           "name": "NAMESPACE|COLLECTION",
@@ -91,12 +96,12 @@
       ]
     },
     "--roles-path, -r": {
-      "about": "The path to the directory containing your roles",
       "args": [
         {
-          "name": "PATH"
+          "name": "ROLES_PATH"
         }
-      ]
+      ],
+      "about": "The path to the directory containing your roles"
     },
     "--snippet, -s": {
       "about": "Show playbook snippet for these plugin types: inventory, lookup, module",
@@ -113,7 +118,7 @@
       ]
     },
     "--type, -t": {
-      "about": "Choose which plugin type (defaults to \"module\")",
+      "about": "{become,cache,callback,cliconf,connection,httpapi,inventory,lookup,netconf,shell,vars,module,strategy,test,filter,role,keyword} Choose which…",
       "args": [
         {
           "name": "PLUGIN_TYPE",
@@ -138,24 +143,14 @@
         }
       ]
     },
-    "--verbose": {
-      "about": "Verbose mode (-vvv for more, -vvvv to enable connection debugging)",
+    "--verbose, -v": {
+      "about": "Causes Ansible to print more debug messages",
       "args": [
         {
           "optional": true,
           "values": []
         }
       ]
-    },
-    "-v": {
-      "about": "Verbose mode (-vvv for more, -vvvv to enable connection debugging)",
-      "args": [
-        {
-          "optional": true,
-          "values": []
-        }
-      ],
-      "repeat": true
     }
   }
 }

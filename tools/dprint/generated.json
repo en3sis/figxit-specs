@@ -1,57 +1,277 @@
 {
   "name": "dprint",
-  "about": "A pluggable and configurable code formatting platform written in Rust",
+  "checked": "0.67.2",
+  "about": "Copyright 2019 by David Sherret",
+  "args": [
+    {
+      "name": "files/directories/patterns",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--config, -c": {
+      "args": [
+        {
+          "name": "config",
+          "values": []
+        }
+      ],
+      "about": "Path or url to JSON configuration file",
+      "inherited": true
+    },
+    "--config-discovery": {
+      "args": [
+        {
+          "name": "BOOLEAN"
+        }
+      ],
+      "about": "Sets the config discovery mode",
+      "inherited": true
+    },
+    "--plugins": {
+      "args": [
+        {
+          "name": "urls/files"
+        }
+      ],
+      "about": "List of urls or file paths of plugins to use",
+      "inherited": true
+    },
+    "--reload": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "config",
+            "plugins"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Checks for newer versions of remote configuration files and plugins instead of using the cached ones",
+      "inherited": true
+    },
+    "--log-level, -L": {
+      "args": [
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error",
+            "silent"
+          ]
+        }
+      ],
+      "about": "Set log level [default: info]",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
   "commands": {
     "init": {
-      "about": "Initializes a configuration file in the current directory"
+      "about": "Initializes a configuration file in the current directory, or adds plugins to an existing one",
+      "options": {
+        "--global, -g": {
+          "about": "Initialize the global dprint configuration file"
+        },
+        "--yes, -y": {
+          "about": "Skip the interactive plugin prompt and accept the plugins selected based on the files in the current directory"
+        },
+        "--preferences": {
+          "about": "Change the plugins to prefer or avoid whenever initializing, along with the files and options of the preferred ones, instead of initializing…"
+        },
+        "--minimum-dependency-age": {
+          "args": [
+            {
+              "name": "AGE"
+            }
+          ],
+          "about": "Don't resolve npm plugin versions published more recently than this"
+        }
+      }
+    },
+    "add": {
+      "about": "Adds a plugin to the configuration file",
+      "args": [
+        {
+          "name": "url-or-plugin-name",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--global, -g": {
+          "about": "Add to the global dprint configuration file"
+        },
+        "--no-version": {
+          "about": "For npm: specifiers, write the unversioned form instead of pinning dist-tags.latest"
+        },
+        "--package-json": {
+          "about": "Like --no-version, and also add the package to the nearest package.json's devDependencies as a caret range"
+        },
+        "--checksum": {
+          "about": "Add a checksum to the plugin entry, even for Wasm plugins (which are otherwise added without one)"
+        },
+        "--minimum-dependency-age": {
+          "args": [
+            {
+              "name": "AGE"
+            }
+          ],
+          "about": "Don't resolve npm plugin versions published more recently than this"
+        }
+      }
+    },
+    "install": {
+      "about": "Installs the plugins in the configuration file, adding any provided plugins to it first",
+      "args": [
+        {
+          "name": "url-or-plugin-name",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--global, -g": {
+          "about": "Install the plugins in the global dprint configuration file"
+        },
+        "--no-version": {
+          "about": "For npm: specifiers, write the unversioned form instead of pinning dist-tags.latest"
+        },
+        "--package-json": {
+          "about": "Like --no-version, and also add the package to the nearest package.json's devDependencies as a caret range"
+        },
+        "--checksum": {
+          "about": "Add a checksum to the plugin entry, even for Wasm plugins (which are otherwise added without one)"
+        },
+        "--minimum-dependency-age": {
+          "args": [
+            {
+              "name": "AGE"
+            }
+          ],
+          "about": "Don't resolve npm plugin versions published more recently than this"
+        },
+        "--recursive, -r": {
+          "about": "Install the plugins of the configuration files in the current directory and all descendant directories"
+        }
+      }
     },
     "fmt": {
       "about": "Formats the source files and writes the result to the file system",
       "args": [
         {
           "name": "files",
-          "about": "List of file patterns in quotes to format. This overrides what is specified in the config file",
+          "optional": true,
           "many": true,
+          "about": "List of file patterns in quotes to format. This overrides what is specified in the config file",
           "values": []
         }
       ],
       "options": {
-        "--diff": {
-          "about": "Outputs a check-like diff of every formatted file"
+        "--stdin-files": {
+          "about": "Read a newline-separated list of file paths to format from stdin instead of from the command line arguments"
         },
-        "--stdin": {
-          "about": "Format stdin and output the result to stdout. Provide an absolute file path to apply the inclusion and exclusion rules or an extension or file name to always format the text",
+        "--includes-override": {
           "args": [
             {
-              "name": "extension/file-name/file-path"
+              "name": "patterns"
             }
-          ]
+          ],
+          "about": "List of file patterns in quotes to format"
+        },
+        "--excludes": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
+        },
+        "--excludes-override": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
+        },
+        "--allow-node-modules": {
+          "about": "Allows traversing node module directories"
+        },
+        "--no-gitignore": {
+          "about": "Disables respecting .gitignore files"
         },
         "--incremental": {
-          "about": "Only format files when they change. This may alternatively be specified in the configuration file",
+          "equals": true,
           "args": [
             {
               "name": "incremental",
               "optional": true,
               "choices": [
                 "true",
-                "false"
+                "false",
+                "content",
+                "metadata"
               ],
               "values": []
             }
-          ]
+          ],
+          "about": "Only format files when they change"
         },
-        "--excludes": {
-          "about": "List of file patterns or directories in quotes to exclude when formatting. This overrides what is specified in the config file",
+        "--stdin": {
           "args": [
             {
-              "name": "pattern"
+              "name": "extension/file-name/file-path"
             }
           ],
-          "repeat": true
+          "about": "Format stdin and output the result to stdout"
         },
-        "--allow-node-modules": {
-          "about": "Allows traversing node module directories (unstable - This flag will be renamed to be non-node specific in the future)"
+        "--diff": {
+          "about": "Outputs a check-like diff of every formatted file"
+        },
+        "--diff-format": {
+          "args": [
+            {
+              "name": "diff-format",
+              "choices": [
+                "pretty",
+                "unified"
+              ]
+            }
+          ],
+          "about": "The format to output diffs in"
+        },
+        "--lines": {
+          "args": [
+            {
+              "name": "file-path:]first-last[,first-last]..."
+            }
+          ],
+          "about": "Only format the provided 1-based and inclusive ranges of lines of a file (ex"
+        },
+        "--staged": {
+          "about": "Format only the staged files"
+        },
+        "--dirty": {
+          "about": "Format only the files with uncommitted changes in the git working directory (staged, unstaged, and untracked)"
+        },
+        "--allow-no-files": {
+          "about": "Causes dprint to exit with exit code 0 when no files are found instead of exit code 14"
+        },
+        "--skip-stable-format": {
+          "about": "Whether to skip formatting a file multiple times until the output is stable"
+        },
+        "--fail-on-change": {
+          "about": "Exit with exit code 20 if files were formatted"
         }
       }
     },
@@ -60,65 +280,234 @@
       "args": [
         {
           "name": "files",
-          "about": "List of file patterns in quotes to format. This overrides what is specified in the config file",
+          "optional": true,
           "many": true,
+          "about": "List of file patterns in quotes to format. This overrides what is specified in the config file",
           "values": []
         }
       ],
       "options": {
+        "--stdin-files": {
+          "about": "Read a newline-separated list of file paths to format from stdin instead of from the command line arguments"
+        },
+        "--includes-override": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns in quotes to format"
+        },
+        "--excludes": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
+        },
+        "--excludes-override": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
+        },
+        "--allow-node-modules": {
+          "about": "Allows traversing node module directories"
+        },
+        "--no-gitignore": {
+          "about": "Disables respecting .gitignore files"
+        },
         "--incremental": {
-          "about": "Only format files when they change. This may alternatively be specified in the configuration file",
+          "equals": true,
           "args": [
             {
               "name": "incremental",
               "optional": true,
               "choices": [
                 "true",
-                "false"
+                "false",
+                "content",
+                "metadata"
               ],
               "values": []
             }
-          ]
+          ],
+          "about": "Only format files when they change"
         },
-        "--excludes": {
-          "about": "List of file patterns or directories in quotes to exclude when formatting. This overrides what is specified in the config file",
+        "--allow-no-files": {
+          "about": "Causes dprint to exit with exit code 0 when no files are found instead of exit code 14"
+        },
+        "--staged": {
+          "about": "Format only the staged files"
+        },
+        "--dirty": {
+          "about": "Format only the files with uncommitted changes in the git working directory (staged, unstaged, and untracked)"
+        },
+        "--list-different": {
+          "about": "Only outputs file paths that aren't formatted and doesn't output diffs"
+        },
+        "--json": {
+          "about": "Outputs a JSON object per line for each file that isn't formatted"
+        },
+        "--diff-format": {
           "args": [
             {
-              "name": "pattern"
+              "name": "diff-format",
+              "choices": [
+                "pretty",
+                "unified"
+              ]
             }
           ],
-          "repeat": true
+          "about": "The format to output diffs in"
         },
-        "--allow-node-modules": {
-          "about": "Allows traversing node module directories (unstable - This flag will be renamed to be non-node specific in the future)"
+        "--fail-fast": {
+          "equals": true,
+          "args": [
+            {
+              "name": "fail-fast",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ],
+          "about": "Stop checking files and exit on the first file that isn't formatted"
         }
       }
     },
     "config": {
       "about": "Functionality related to the configuration file",
       "commands": {
+        "init": {
+          "about": "Initializes a configuration file in the current directory, or adds plugins to an existing one",
+          "options": {
+            "--global, -g": {
+              "about": "Initialize the global dprint configuration file"
+            },
+            "--yes, -y": {
+              "about": "Skip the interactive plugin prompt and accept the plugins selected based on the files in the current directory"
+            },
+            "--preferences": {
+              "about": "Change the plugins to prefer or avoid whenever initializing, along with the files and options of the preferred ones, instead of initializing…"
+            },
+            "--minimum-dependency-age": {
+              "args": [
+                {
+                  "name": "AGE"
+                }
+              ],
+              "about": "Don't resolve npm plugin versions published more recently than this"
+            }
+          }
+        },
+        "update": {
+          "about": "Updates the plugins and the npm packages it extends in the configuration file",
+          "options": {
+            "--yes, -y": {
+              "about": "Upgrade process plugins and configuration extended with a checksum without prompting to confirm checksums"
+            },
+            "--dry-run": {
+              "about": "Print the updates that would be made without modifying any files"
+            },
+            "--global, -g": {
+              "about": "Update the global dprint configuration file"
+            },
+            "--recursive, -r": {
+              "about": "Update configuration files in the current directory and all descendant directories"
+            },
+            "--minimum-dependency-age": {
+              "args": [
+                {
+                  "name": "AGE"
+                }
+              ],
+              "about": "Don't resolve npm plugin versions published more recently than this"
+            }
+          }
+        },
         "add": {
           "about": "Adds a plugin to the configuration file",
           "args": [
             {
               "name": "url-or-plugin-name",
+              "optional": true,
+              "many": true,
               "values": []
             }
-          ]
-        },
-        "init": {
-          "about": "Initializes a configuration file in the current directory"
-        },
-        "update": {
-          "about": "Updates the plugins in the configuration file",
+          ],
           "options": {
-            "-y, --yes": {
-              "about": "Upgrade process plugins without prompting to confirm checksums"
+            "--global, -g": {
+              "about": "Add to the global dprint configuration file"
+            },
+            "--no-version": {
+              "about": "For npm: specifiers, write the unversioned form instead of pinning dist-tags.latest"
+            },
+            "--package-json": {
+              "about": "Like --no-version, and also add the package to the nearest package.json's devDependencies as a caret range"
+            },
+            "--checksum": {
+              "about": "Add a checksum to the plugin entry, even for Wasm plugins (which are otherwise added without one)"
+            },
+            "--minimum-dependency-age": {
+              "args": [
+                {
+                  "name": "AGE"
+                }
+              ],
+              "about": "Don't resolve npm plugin versions published more recently than this"
+            }
+          }
+        },
+        "install": {
+          "about": "Installs the plugins in the configuration file, adding any provided plugins to it first",
+          "args": [
+            {
+              "name": "url-or-plugin-name",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--global, -g": {
+              "about": "Install the plugins in the global dprint configuration file"
+            },
+            "--no-version": {
+              "about": "For npm: specifiers, write the unversioned form instead of pinning dist-tags.latest"
+            },
+            "--package-json": {
+              "about": "Like --no-version, and also add the package to the nearest package.json's devDependencies as a caret range"
+            },
+            "--checksum": {
+              "about": "Add a checksum to the plugin entry, even for Wasm plugins (which are otherwise added without one)"
+            },
+            "--minimum-dependency-age": {
+              "args": [
+                {
+                  "name": "AGE"
+                }
+              ],
+              "about": "Don't resolve npm plugin versions published more recently than this"
+            },
+            "--recursive, -r": {
+              "about": "Install the plugins of the configuration files in the current directory and all descendant directories"
+            }
+          }
+        },
+        "edit": {
+          "about": "Opens the configuration file in an editor",
+          "options": {
+            "--global, -g": {
+              "about": "Edit the global dprint configuration file"
             }
           }
         },
         "help": {
-          "about": "Prints the help of the given subcommand(s)",
+          "about": "Print this message or the help of the given subcommand(s)",
           "args": [
             {
               "name": "SUBCOMMAND",
@@ -130,70 +519,124 @@
         }
       }
     },
-    "output-file-paths": {
+    "file-paths": {
       "about": "Prints the resolved file paths for the plugins based on the args and configuration",
       "args": [
         {
           "name": "files",
-          "about": "List of file patterns in quotes to format. This overrides what is specified in the config file",
-          "many": true,
-          "values": []
+          "optional": true,
+          "many": true
         }
       ],
       "options": {
-        "--excludes": {
-          "about": "List of file patterns or directories in quotes to exclude when formatting. This overrides what is specified in the config file",
+        "--stdin-files": {
+          "about": "Read a newline-separated list of file paths to format from stdin instead of from the command line arguments"
+        },
+        "--includes-override": {
           "args": [
             {
-              "name": "pattern"
+              "name": "patterns"
             }
           ],
-          "repeat": true
+          "about": "List of file patterns in quotes to format"
+        },
+        "--excludes": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
+        },
+        "--excludes-override": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
         },
         "--allow-node-modules": {
-          "about": "Allows traversing node module directories (unstable - This flag will be renamed to be non-node specific in the future)"
+          "about": "Allows traversing node module directories"
+        },
+        "--no-gitignore": {
+          "about": "Disables respecting .gitignore files"
+        },
+        "--staged": {
+          "about": "Format only the staged files"
+        },
+        "--dirty": {
+          "about": "Format only the files with uncommitted changes in the git working directory (staged, unstaged, and untracked)"
         }
       }
     },
-    "output-resolved-config": {
-      "about": "Prints the resolved configuration for the plugins based on the args and configuration"
+    "resolved-config": {
+      "about": "Prints the resolved configuration for the plugins based on the args and configuration",
+      "options": {
+        "--file": {
+          "args": [
+            {
+              "name": "file"
+            }
+          ],
+          "about": "Limit the output to only the plugins that would format this file"
+        }
+      }
     },
-    "output-format-times": {
-      "about": "Prints the amount of time it takes to format each file. Use this for debugging",
+    "incremental-state": {
+      "about": "Prints the state used to determine whether the incremental cache would be invalidated"
+    },
+    "format-times": {
+      "about": "Prints the amount of time it takes to format each file",
       "args": [
         {
           "name": "files",
-          "about": "List of file patterns in quotes to format. This overrides what is specified in the config file",
-          "many": true,
-          "values": []
+          "optional": true,
+          "many": true
         }
       ],
       "options": {
-        "--incremental": {
-          "about": "Only format files when they change. This may alternatively be specified in the configuration file",
-          "args": [
-            {
-              "name": "incremental",
-              "optional": true,
-              "choices": [
-                "true",
-                "false"
-              ],
-              "values": []
-            }
-          ]
+        "--stdin-files": {
+          "about": "Read a newline-separated list of file paths to format from stdin instead of from the command line arguments"
         },
-        "--excludes": {
-          "about": "List of file patterns or directories in quotes to exclude when formatting. This overrides what is specified in the config file",
+        "--includes-override": {
           "args": [
             {
-              "name": "pattern"
+              "name": "patterns"
             }
           ],
-          "repeat": true
+          "about": "List of file patterns in quotes to format"
+        },
+        "--excludes": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
+        },
+        "--excludes-override": {
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ],
+          "about": "List of file patterns or directories in quotes to exclude when formatting"
         },
         "--allow-node-modules": {
-          "about": "Allows traversing node module directories (unstable - This flag will be renamed to be non-node specific in the future)"
+          "about": "Allows traversing node module directories"
+        },
+        "--no-gitignore": {
+          "about": "Disables respecting .gitignore files"
+        },
+        "--allow-no-files": {
+          "about": "Causes dprint to exit with exit code 0 when no files are found instead of exit code 14"
+        },
+        "--staged": {
+          "about": "Format only the staged files"
+        },
+        "--dirty": {
+          "about": "Format only the files with uncommitted changes in the git working directory (staged, unstaged, and untracked)"
         }
       }
     },
@@ -201,10 +644,44 @@
       "about": "Deletes the plugin cache directory"
     },
     "upgrade": {
-      "about": "Upgrades the dprint executable"
+      "about": "Upgrades the dprint executable",
+      "args": [
+        {
+          "name": "VERSION",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--minimum-dependency-age": {
+          "args": [
+            {
+              "name": "AGE"
+            }
+          ],
+          "about": "Don't resolve npm plugin versions published more recently than this"
+        }
+      }
+    },
+    "completions": {
+      "about": "Generate shell completions script for dprint",
+      "args": [
+        {
+          "name": "shell",
+          "choices": [
+            "bash",
+            "elvish",
+            "fish",
+            "powershell",
+            "zsh"
+          ]
+        }
+      ]
     },
     "license": {
       "about": "Outputs the software license"
+    },
+    "lsp": {
+      "about": "Starts up a language server for formatting files"
     },
     "help": {
       "about": "Prints the help of the given subcommand(s)",
@@ -216,36 +693,6 @@
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "-c, --config": {
-      "about": "Path or url to JSON configuration file. Defaults to dprint.json or .dprint.json in current or ancestor directory when not provided",
-      "args": [
-        {
-          "name": "config",
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-h, --help": {
-      "about": "Prints help information",
-      "inherited": true
-    },
-    "--plugins": {
-      "about": "List of urls or file paths of plugins to use. This overrides what is specified in the config file",
-      "args": [
-        {
-          "name": "urls/files"
-        }
-      ],
-      "repeat": true,
-      "inherited": true
-    },
-    "--verbose": {
-      "about": "Prints additional diagnostic information",
-      "inherited": true
     }
   }
 }

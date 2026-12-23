@@ -182,12 +182,6 @@
               ]
             }
           ]
-        },
-        "--dump-environment-variables": {
-          "priority": 49
-        },
-        "--dump-limits": {
-          "priority": 49
         }
       }
     },
@@ -280,12 +274,637 @@
               ]
             }
           ]
+        }
+      }
+    }
+  },
+  "add": {
+    "test": {
+      "options": {
+        "-h, --help": {
+          "about": "Display this help and exit"
         },
-        "--dump-environment-variables": {
-          "priority": 49
+        "-b, --bun": {
+          "about": "Force a script or package to use Bun's runtime instead of Node.js (via symlinking node)"
         },
-        "--dump-limits": {
-          "priority": 49
+        "--cwd": {
+          "args": [
+            {
+              "name": "path",
+              "about": "Absolute path to resolve files & entry points from. This just changes the process' cwd",
+              "values": []
+            }
+          ]
+        },
+        "-c, --config": {
+          "about": "Load config (bunfig.toml)",
+          "args": [
+            {
+              "name": "path",
+              "about": "Config file to load Bun from (e.g. -c bunfig.toml)",
+              "optional": true
+            }
+          ]
+        },
+        "--extension-order": {
+          "args": [
+            {
+              "name": "order",
+              "about": "Defaults to: .tsx,.ts,.jsx,.js,.json",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--jsx-factory": {
+          "about": "Changes the function called when compiling JSX elements using the classic JSX runtime",
+          "args": [
+            {
+              "name": "name",
+              "choices": [
+                "React.createElement",
+                "h",
+                "preact.h"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--jsx-fragment": {
+          "about": "Changes the function called when compiling JSX fragments",
+          "args": [
+            {
+              "name": "string",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--jsx-import-source": {
+          "about": "Declares the module specifier to be used for importing the jsx and jsxs factory functions. Default: \"react\"",
+          "args": [
+            {
+              "name": "module",
+              "choices": [
+                "react"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--jsx-runtime": {
+          "about": "\"automatic\" (default) or \"classic\"",
+          "args": [
+            {
+              "name": "name",
+              "choices": [
+                "automatic",
+                "classic"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-r, --preload": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Import a module before other modules are loaded",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--main-fields": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Main fields to lookup in package.json. Defaults to --target dependent",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--no-summary": {
+          "about": "Don't print a summary (when generating .bun)"
+        },
+        "-v, --version": {
+          "about": "Print version and exit"
+        },
+        "--revision": {
+          "about": "Print version with revision and exit"
+        },
+        "--tsconfig-override": {
+          "args": [
+            {
+              "name": "overrides",
+              "about": "Load tsconfig from path instead of cwd/tsconfig.json",
+              "values": []
+            }
+          ]
+        },
+        "-d, --define": {
+          "args": [
+            {
+              "name": "k=v",
+              "about": "Substitute key=value while parsing, e.g. --define process.env.NODE_ENV=development",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-e, --external": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Exclude module from transpilation (can use * wildcards). ex: -e react",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-l, --loader": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Parse files with .ext:loader, e.g. --loader .js:jsx. Valid loaders: js, jsx, ts, tsx, json, toml, text, file, wasm, napi",
+              "many": true
+            }
+          ]
+        },
+        "-p, --port": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Port to serve Bun's dev server on. Default: \"3000\"",
+              "values": []
+            }
+          ]
+        },
+        "--smol": {
+          "about": "Use less memory, but run garbage collection more often"
+        },
+        "--minify": {
+          "about": "Minify (experimental)"
+        },
+        "--minify-syntax": {
+          "about": "Minify syntax and inline data (experimental)"
+        },
+        "--minify-whitespace": {
+          "about": "Minify whitespace (experimental)"
+        },
+        "--minify-identifiers": {
+          "about": "Minify identifiers"
+        },
+        "--no-macros": {
+          "about": "Disable macros from being executed in the bundler, transpiler and runtime"
+        },
+        "--target": {
+          "about": "Target environment",
+          "args": [
+            {}
+          ]
+        },
+        "--inspect": {
+          "about": "Activate Bun's debugger for a file",
+          "args": [
+            {
+              "name": "[host:]port",
+              "about": "Activate inspector on particular port and/or hostname",
+              "optional": true,
+              "choices": [
+                {
+                  "name": "3000",
+                  "about": "Serve on port 3000"
+                },
+                {
+                  "name": "8080",
+                  "about": "Serve on port 8080"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--inspect-wait": {
+          "about": "Activate Bun's Debugger, wait for a connection before executing",
+          "args": [
+            {
+              "name": "[host:]port",
+              "about": "Activate inspector on particular port and/or hostname",
+              "optional": true,
+              "choices": [
+                {
+                  "name": "3000",
+                  "about": "Serve on port 3000"
+                },
+                {
+                  "name": "8080",
+                  "about": "Serve on port 8080"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--inspect-brk": {
+          "about": "Activate Bun's Debugger, set breakpoint on first line of code and wait",
+          "args": [
+            {
+              "name": "[host:]port",
+              "about": "Activate inspector on particular port and/or hostname",
+              "optional": true,
+              "choices": [
+                {
+                  "name": "3000",
+                  "about": "Serve on port 3000"
+                },
+                {
+                  "name": "8080",
+                  "about": "Serve on port 8080"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--if-present": {
+          "about": "Exit if the entrypoint does not exist"
+        },
+        "--hot": {
+          "about": "Enable auto reload in the Bun runtime, test runner, or bundler"
+        },
+        "--watch": {
+          "about": "Automatically restart the process on file change"
+        },
+        "--no-install": {
+          "about": "Disable auto install in the Bun runtime"
+        },
+        "-i": {
+          "about": "Automatically install dependencies and use global cache in Bun's runtime, equivalent to --install=fallback"
+        },
+        "--install": {
+          "args": [
+            {
+              "name": "arg",
+              "about": "Install dependencies automatically when no node_modules are present, default: \"auto\". \"force\" to ignore node_modules, fallback to install any missing",
+              "choices": [
+                "auto",
+                "force",
+                "fallback",
+                "disable"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--prefer-offline": {
+          "about": "Skip staleness checks for packages in the Bun runtime and resolve from disk"
+        },
+        "--prefer-latest": {
+          "about": "Use the latest matching versions of packages in the Bun runtime, always checking npm"
+        },
+        "--silent": {
+          "about": "Don't repeat the command for bun run"
+        },
+        "--update-snapshots": {
+          "about": "Update snapshot files"
+        }
+      }
+    },
+    "remove": {
+      "options": {
+        "-d, --dev, -D, --development": {
+          "about": "Install as devDependency"
+        },
+        "--exact": {
+          "about": "Install exact version"
+        },
+        "--optional": {
+          "about": "Install as optionalDependency"
+        }
+      }
+    },
+    "update": {
+      "options": {
+        "--optional": {
+          "about": "Install as optionalDependency"
+        }
+      }
+    },
+    "build": {
+      "options": {
+        "-h, --help": {
+          "about": "Display this help and exit"
+        },
+        "-b, --bun": {
+          "about": "Force a script or package to use Bun's runtime instead of Node.js (via symlinking node)"
+        },
+        "--cwd": {
+          "args": [
+            {
+              "name": "path",
+              "about": "Absolute path to resolve files & entry points from. This just changes the process' cwd",
+              "values": []
+            }
+          ]
+        },
+        "-c, --config": {
+          "about": "Load config (bunfig.toml)",
+          "args": [
+            {
+              "name": "path",
+              "about": "Config file to load Bun from (e.g. -c bunfig.toml)",
+              "optional": true
+            }
+          ]
+        },
+        "--extension-order": {
+          "args": [
+            {
+              "name": "order",
+              "about": "Defaults to: .tsx,.ts,.jsx,.js,.json",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--jsx-factory": {
+          "about": "Changes the function called when compiling JSX elements using the classic JSX runtime",
+          "args": [
+            {
+              "name": "name",
+              "choices": [
+                "React.createElement",
+                "h",
+                "preact.h"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--jsx-fragment": {
+          "about": "Changes the function called when compiling JSX fragments",
+          "args": [
+            {
+              "name": "string",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--jsx-import-source": {
+          "about": "Declares the module specifier to be used for importing the jsx and jsxs factory functions. Default: \"react\"",
+          "args": [
+            {
+              "name": "module",
+              "choices": [
+                "react"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--jsx-runtime": {
+          "about": "\"automatic\" (default) or \"classic\"",
+          "args": [
+            {
+              "name": "name",
+              "choices": [
+                "automatic",
+                "classic"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-r, --preload": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Import a module before other modules are loaded",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--main-fields": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Main fields to lookup in package.json. Defaults to --target dependent",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "--no-summary": {
+          "about": "Don't print a summary (when generating .bun)"
+        },
+        "-v, --version": {
+          "about": "Print version and exit"
+        },
+        "--revision": {
+          "about": "Print version with revision and exit"
+        },
+        "--tsconfig-override": {
+          "args": [
+            {
+              "name": "overrides",
+              "about": "Load tsconfig from path instead of cwd/tsconfig.json",
+              "values": []
+            }
+          ]
+        },
+        "-d, --define": {
+          "args": [
+            {
+              "name": "k=v",
+              "about": "Substitute key=value while parsing, e.g. --define process.env.NODE_ENV=development",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-l, --loader": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Parse files with .ext:loader, e.g. --loader .js:jsx. Valid loaders: js, jsx, ts, tsx, json, toml, text, file, wasm, napi",
+              "many": true
+            }
+          ]
+        },
+        "-u, --origin": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Rewrite import URLs to start with --origin. Default: \"\"",
+              "values": []
+            }
+          ]
+        },
+        "-p, --port": {
+          "args": [
+            {
+              "name": "args",
+              "about": "Port to serve Bun's dev server on. Default: \"3000\"",
+              "values": []
+            }
+          ]
+        },
+        "--smol": {
+          "about": "Use less memory, but run garbage collection more often"
+        },
+        "--no-macros": {
+          "about": "Disable macros from being executed in the bundler, transpiler and runtime"
+        },
+        "--inspect": {
+          "about": "Activate Bun's debugger for a file",
+          "args": [
+            {
+              "name": "[host:]port",
+              "about": "Activate inspector on particular port and/or hostname",
+              "optional": true,
+              "choices": [
+                {
+                  "name": "3000",
+                  "about": "Serve on port 3000"
+                },
+                {
+                  "name": "8080",
+                  "about": "Serve on port 8080"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--inspect-wait": {
+          "about": "Activate Bun's Debugger, wait for a connection before executing",
+          "args": [
+            {
+              "name": "[host:]port",
+              "about": "Activate inspector on particular port and/or hostname",
+              "optional": true,
+              "choices": [
+                {
+                  "name": "3000",
+                  "about": "Serve on port 3000"
+                },
+                {
+                  "name": "8080",
+                  "about": "Serve on port 8080"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--inspect-brk": {
+          "about": "Activate Bun's Debugger, set breakpoint on first line of code and wait",
+          "args": [
+            {
+              "name": "[host:]port",
+              "about": "Activate inspector on particular port and/or hostname",
+              "optional": true,
+              "choices": [
+                {
+                  "name": "3000",
+                  "about": "Serve on port 3000"
+                },
+                {
+                  "name": "8080",
+                  "about": "Serve on port 8080"
+                }
+              ],
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "--if-present": {
+          "about": "Exit if the entrypoint does not exist"
+        },
+        "--hot": {
+          "about": "Enable auto reload in the Bun runtime, test runner, or bundler"
+        },
+        "--no-install": {
+          "about": "Disable auto install in the Bun runtime"
+        },
+        "-i": {
+          "about": "Automatically install dependencies and use global cache in Bun's runtime, equivalent to --install=fallback"
+        },
+        "--install": {
+          "args": [
+            {
+              "name": "arg",
+              "about": "Install dependencies automatically when no node_modules are present, default: \"auto\". \"force\" to ignore node_modules, fallback to install any missing",
+              "choices": [
+                "auto",
+                "force",
+                "fallback",
+                "disable"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--prefer-offline": {
+          "about": "Skip staleness checks for packages in the Bun runtime and resolve from disk"
+        },
+        "--prefer-latest": {
+          "about": "Use the latest matching versions of packages in the Bun runtime, always checking npm"
+        },
+        "--silent": {
+          "about": "Don't repeat the command for bun run"
+        }
+      }
+    },
+    "create": {
+      "options": {
+        "--force": {
+          "about": "Overwrite existing files"
+        },
+        "--no-install": {
+          "about": "Don't install node_modules"
+        },
+        "--no-git": {
+          "about": "Don't create a git repository"
+        },
+        "--verbose": {
+          "about": "Too many logs"
+        },
+        "--no-package-json": {
+          "about": "Disable package.json transforms"
+        },
+        "--open": {
+          "about": "On finish, start bun and open in browser"
+        }
+      }
+    },
+    "upgrade": {
+      "options": {
+        "--canary": {
+          "about": "Install the latest canary release"
+        }
+      }
+    },
+    ".": {
+      "commands": {
+        "completions": {
+          "about": "Install shell completions"
+        },
+        "discord": {
+          "about": "Open bun's Discord server"
+        },
+        "help": {
+          "about": "Print the help menu"
         }
       }
     }

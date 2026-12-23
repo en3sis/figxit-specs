@@ -1,54 +1,28 @@
 {
   "name": "assimp",
-  "about": "Open Asset Import Library",
+  "checked": "6.0.6",
   "commands": {
-    "listext": {
-      "about": "List all known file extensions available for import"
-    },
-    "listexport": {
-      "about": "List all supported export formats"
-    },
-    "knowext": {
-      "about": "List all known file extensions available for import",
-      "args": [
-        {
-          "name": "extension",
-          "about": "Check whether a particular file extension is known by us"
-        }
-      ]
-    },
-    "exportinfo": {
-      "about": "Show basic information on a specific export format",
-      "args": [
-        {
-          "name": "extension",
-          "about": "Specific file extension"
-        }
-      ]
-    },
     "info": {
-      "about": "Load a model file and print basic statistics. Full postprocessing is applied unless the `-r` switch is specified",
+      "about": "Quick file stats",
       "args": [
         {
           "name": "file",
           "about": "Print basic structure of a 3D model",
           "many": true
         }
-      ],
-      "options": {
-        "-r, --raw": {
-          "about": "No postprocessing, do a raw import"
-        },
-        "-v, --verbose": {
-          "about": "Print verbose info such as node transform data"
-        },
-        "-s, --silent": {
-          "about": "Print only minimal info"
-        },
-        "-h, --help": {
-          "about": "Detailed help on a command"
+      ]
+    },
+    "listext": {
+      "about": "List all known file extensions available for import"
+    },
+    "knowext": {
+      "about": "Check whether a file extension is recognized by Assimp",
+      "args": [
+        {
+          "name": "extension",
+          "about": "Check whether a particular file extension is known by us"
         }
-      }
+      ]
     },
     "export": {
       "about": "Export a file to one of the supported output formats",
@@ -61,22 +35,35 @@
           "name": "out",
           "about": "Relative or absolute path to write the output export to"
         }
-      ],
-      "options": {
-        "-f, --format": {
-          "about": "Export file formats supported by Assimp",
-          "args": [
-            {
-              "name": "format"
-            }
-          ]
-        },
-        "-h, --help": {
-          "about": "Detailed help on a command"
+      ]
+    },
+    "listexport": {
+      "about": "List all supported export formats"
+    },
+    "exportinfo": {
+      "about": "Show basic information on a specific export format",
+      "args": [
+        {
+          "name": "extension",
+          "about": "Specific file extension"
         }
-      }
+      ]
     },
     "extract": {
+      "options": {
+        "-ba": {
+          "about": "Writes BMP's with alpha channel"
+        },
+        "-cfast": {
+          "about": "Fast post processing preset, runs just a few important steps"
+        },
+        "-cdefault": {
+          "about": "Default post processing: runs all recommended steps"
+        },
+        "-cfull": {
+          "about": "Fires almost all post processing steps"
+        }
+      },
       "about": "Extract embedded texture images",
       "args": [
         {
@@ -88,35 +75,28 @@
           "about": "Relative or absolute path to write the output images to",
           "optional": true
         }
-      ],
+      ]
+    },
+    "dump": {
       "options": {
-        "-t, --texture": {
-          "about": "Zero-based index of the texture to be extracted",
+        "-b": {
+          "about": "Binary output"
+        },
+        "-s": {
           "args": [
             {
-              "name": "index",
-              "values": []
+              "name": "Shortened"
             }
-          ]
+          ],
+          "about": "If true, the dump is shortened to include only min/max values for all vertex components and animation channels"
         },
-        "-ba, --bmp-with-alpha": {
-          "about": "Specifies whether output BMPs contain an alpha channel or not"
-        },
-        "-f, --format": {
-          "about": "Specifies the output file format. Supported formats are BMP and TGA. The default value is BMP (if a full output filename is specified, the output file format is taken from its extension)",
+        "-z": {
           "args": [
             {
-              "name": "format",
-              "choices": [
-                "bmp",
-                "tga"
-              ],
-              "values": []
+              "name": "Compressed"
             }
-          ]
-        },
-        "-s, --nosuffix": {
-          "about": "Prevents the tool from adding the _img<n> suffix to all filenames. This option must be specified together with -t to ensure that just one image is written"
+          ],
+          "about": "If true, Compressed"
         },
         "-cfast": {
           "about": "Fast post processing preset, runs just a few important steps"
@@ -126,13 +106,8 @@
         },
         "-cfull": {
           "about": "Fires almost all post processing steps"
-        },
-        "-h, --help": {
-          "about": "Detailed help on a command"
         }
-      }
-    },
-    "dump": {
+      },
       "about": "Convert models to a binary or textual dump (ASSBIN/ASSXML)",
       "args": [
         {
@@ -144,30 +119,7 @@
           "about": "Relative or absolute path to write the output dump to. If it is omitted, the dump is written to '<model>-dump.txt'",
           "optional": true
         }
-      ],
-      "options": {
-        "-b, --binary": {
-          "about": "If true, the dump is written in binary format"
-        },
-        "-s, --short": {
-          "about": "If true, the dump is shortened to include only min/max values for all vertex components and animation channels"
-        },
-        "-z, --compressed": {
-          "about": "If true, Compressed"
-        },
-        "-cfast": {
-          "about": "Fast post processing preset, runs just a few important steps"
-        },
-        "-cdefault": {
-          "about": "Default post processing: runs all recommended steps"
-        },
-        "-cfull": {
-          "about": "Fires almost all post processing steps"
-        },
-        "-h, --help": {
-          "about": "Detailed help on a command"
-        }
-      }
+      ]
     },
     "cmpdump": {
       "about": "Compare dumps created using 'assimp dump <file> -s ...'",
@@ -180,20 +132,11 @@
           "name": "expected",
           "about": "Archived dump from some point in the past"
         }
-      ],
-      "options": {
-        "-h, --help": {
-          "about": "Detailed help on a command"
-        }
-      }
+      ]
     },
     "version": {
       "about": "Display Assimp version"
     }
   },
-  "options": {
-    "-h, --help": {
-      "about": "Display some basic help"
-    }
-  }
+  "about": "Open Asset Import Library"
 }

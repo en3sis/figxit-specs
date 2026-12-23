@@ -1,132 +1,210 @@
 {
   "name": "kind",
-  "about": "Kubernetes IN Docker - local clusters for testing Kubernetes",
+  "checked": "0.33.0",
+  "about": "Use \"kind [command] --help\" for more information about a command",
+  "options": {
+    "--help, -h": {
+      "about": "Help for kind"
+    },
+    "--quiet, -q": {
+      "about": "Silence all stderr output",
+      "inherited": true
+    },
+    "--verbosity, -v": {
+      "args": [
+        {
+          "name": "int",
+          "values": []
+        }
+      ],
+      "about": "Info log verbosity, higher value produces more output",
+      "inherited": true
+    },
+    "--version": {
+      "about": "Version for kind"
+    }
+  },
   "commands": {
-    "Build": {
+    "build": {
       "about": "Build one of [node-image]",
+      "options": {
+        "--help, -h": {
+          "about": "Help for build"
+        }
+      },
       "commands": {
         "node-image": {
-          "about": "Builds a node image",
+          "about": "Build the node image",
           "options": {
             "--arch": {
-              "about": "Architecture to build for, defaults to the host architecture",
               "args": [
-                {
-                  "name": "architecture",
-                  "about": "Architecture to build for, defaults to the host architecture",
-                  "values": []
-                }
-              ]
+                {}
+              ],
+              "about": "Architecture to build for, defaults to the host architecture"
             },
             "--base-image": {
-              "about": "Base image to use for the node image",
               "args": [
-                {
-                  "name": "base image",
-                  "about": "Name:tag of the base image to use for the build",
-                  "values": []
-                }
-              ]
+                {}
+              ],
+              "about": "Name:tag of the base image to use for the build (default \"docker.io/kindest/base:v20260820-69b56db7\")"
+            },
+            "--help, -h": {
+              "about": "Help for node-image"
             },
             "--image": {
-              "about": "Name:tag of the resulting image to be built",
               "args": [
-                {
-                  "name": "name:tag",
-                  "about": "Name:tag of the resulting image to be built",
-                  "values": []
-                }
-              ]
-            },
-            "--kube-root": {
-              "about": "Path to the Kubernetes source directory",
-              "args": [
-                {
-                  "name": "path",
-                  "about": "Path to the Kubernetes source directory",
-                  "values": []
-                }
-              ]
+                {}
+              ],
+              "about": "Name:tag of the resulting image to be built (default \"kindest/node:latest\")"
             },
             "--type": {
-              "about": "Type of node image to build",
               "args": [
-                {
-                  "name": "type",
-                  "about": "Build type, default is docker",
-                  "values": []
-                }
-              ]
-            }
-          }
-        }
-      }
-    },
-    "create": {
-      "about": "Creates a cluster",
-      "commands": {
-        "cluster": {
-          "about": "Creates a cluster",
-          "options": {
-            "--config": {
-              "about": "Path to a kind config file"
-            },
-            "--image": {
-              "about": "Node docker image to use for booting the cluster"
-            },
-            "--kubeconfig": {
-              "about": "Sets kubeconfig path instead of $KUBECONFIG or $HOME/.kube/config"
-            },
-            "--name": {
-              "about": "Cluster name"
-            },
-            "--retain": {
-              "about": "Retain nodes for debugging when cluster creation fails"
-            },
-            "--wait": {
-              "about": "Wait for control-plane node to be ready"
+                {}
+              ],
+              "about": "Optionally specify one of 'url', 'file', 'release', 'ci' or 'source' as the type of build"
             }
           }
         }
       }
     },
     "completion": {
-      "about": "Generates shell completion scripts",
+      "about": "Output shell completion code for the specified shell (bash, zsh or fish)",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        }
+      },
       "commands": {
         "bash": {
-          "about": "Output shell completions for bash"
+          "about": "Output shell completions for bash",
+          "options": {
+            "--help, -h": {
+              "about": "Help for bash"
+            }
+          }
         },
         "fish": {
-          "about": "Output shell completions for fish"
+          "about": "Output shell completions for fish",
+          "options": {
+            "--help, -h": {
+              "about": "Help for fish"
+            }
+          }
+        },
+        "powershell": {
+          "about": "Output shell completions for powershell",
+          "options": {
+            "--help, -h": {
+              "about": "Help for powershell"
+            }
+          }
         },
         "zsh": {
-          "about": "Output shell completions for zsh"
+          "about": "Output shell completions for zsh",
+          "options": {
+            "--help, -h": {
+              "about": "Help for zsh"
+            }
+          }
+        }
+      }
+    },
+    "create": {
+      "about": "Creates one of [cluster]",
+      "options": {
+        "--help, -h": {
+          "about": "Help for create"
+        }
+      },
+      "commands": {
+        "cluster": {
+          "about": "Creates a local Kubernetes cluster",
+          "options": {
+            "--config": {
+              "args": [
+                {}
+              ],
+              "about": "Path to a kind config file"
+            },
+            "--help, -h": {
+              "about": "Help for cluster"
+            },
+            "--image": {
+              "args": [
+                {}
+              ],
+              "about": "Node docker image to use for booting the cluster"
+            },
+            "--kubeconfig": {
+              "args": [
+                {}
+              ],
+              "about": "Sets kubeconfig path instead of $KUBECONFIG or $HOME/.kube/config"
+            },
+            "--name, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Cluster name, overrides KIND_CLUSTER_NAME, config (default kind)"
+            },
+            "--retain": {
+              "about": "Retain nodes for debugging when cluster creation fails"
+            },
+            "--wait": {
+              "args": [
+                {
+                  "name": "duration"
+                }
+              ],
+              "about": "The length of time to wait for control plane node to be ready (default 0s)"
+            }
+          }
         }
       }
     },
     "delete": {
-      "about": "Deletes one or more clusters",
+      "about": "Deletes one of [cluster]",
+      "options": {
+        "--help, -h": {
+          "about": "Help for delete"
+        }
+      },
       "commands": {
         "cluster": {
-          "about": "Delete Cluster",
+          "about": "Deletes a cluster",
           "options": {
-            "--name": {
-              "about": "Cluster name",
+            "--help, -h": {
+              "about": "Help for cluster"
+            },
+            "--kubeconfig": {
+              "args": [
+                {}
+              ],
+              "about": "Sets kubeconfig path instead of $KUBECONFIG or $HOME/.kube/config"
+            },
+            "--name, -n": {
               "args": [
                 {
                   "name": "cluster name"
                 }
-              ]
+              ],
+              "about": "The cluster name (default \"kind\")"
             }
           }
         },
         "clusters": {
-          "about": "Delete Clusters",
+          "about": "Deletes one or more clusters",
           "options": {
-            "-A, --all": {
+            "--all, -A": {
               "about": "Delete all clusters"
             },
+            "--help, -h": {
+              "about": "Help for clusters"
+            },
             "--kubeconfig": {
+              "args": [
+                {}
+              ],
               "about": "Sets kubeconfig path instead of $KUBECONFIG or $HOME/.kube/config"
             }
           }
@@ -134,32 +212,49 @@
       }
     },
     "export": {
-      "about": "Exports a cluster's kubeconfig",
+      "about": "Exports one of [kubeconfig, logs]",
+      "options": {
+        "--help, -h": {
+          "about": "Help for export"
+        }
+      },
       "commands": {
         "kubeconfig": {
-          "about": "Exports a cluster's kubeconfig",
+          "about": "Exports cluster kubeconfig",
           "options": {
-            "--name": {
-              "about": "Cluster name"
+            "--help, -h": {
+              "about": "Help for kubeconfig"
             },
             "--internal": {
-              "about": "Use internal address instead of externalt"
+              "about": "Use internal address instead of external"
             },
             "--kubeconfig": {
+              "args": [
+                {}
+              ],
               "about": "Sets kubeconfig path instead of $KUBECONFIG or $HOME/.kube/config"
+            },
+            "--name, -n": {
+              "args": [
+                {}
+              ],
+              "about": "The cluster context name (default \"kind\")"
             }
           }
         },
         "logs": {
           "about": "Exports logs to a tempdir or [output-dir] if specified",
           "options": {
-            "--name": {
-              "about": "Cluster name",
+            "--help, -h": {
+              "about": "Help for logs"
+            },
+            "--name, -n": {
               "args": [
                 {
                   "name": "cluster name"
                 }
-              ]
+              ],
+              "about": "The cluster context name (default \"kind\")"
             }
           }
         }
@@ -167,113 +262,141 @@
     },
     "get": {
       "about": "Gets one of [clusters, nodes, kubeconfig]",
+      "options": {
+        "--help, -h": {
+          "about": "Help for get"
+        }
+      },
       "commands": {
         "clusters": {
-          "about": "Lists existing kind clusters by their name"
+          "about": "Lists existing kind clusters by their name",
+          "options": {
+            "--help, -h": {
+              "about": "Help for clusters"
+            }
+          }
         },
         "kubeconfig": {
           "about": "Prints cluster kubeconfig",
           "options": {
-            "--name": {
-              "about": "Cluster name",
+            "--help, -h": {
+              "about": "Help for kubeconfig"
+            },
+            "--internal": {
+              "about": "Use internal address instead of external"
+            },
+            "--name, -n": {
               "args": [
                 {
                   "name": "cluster name"
                 }
-              ]
-            },
-            "--internal": {
-              "about": "Use internal address instead of external"
+              ],
+              "about": "The cluster context name (default \"kind\")"
             }
           }
         },
         "nodes": {
           "about": "Lists existing kind nodes by their name",
           "options": {
-            "-A, --all": {
-              "about": "List all nodes"
+            "--all-clusters, -A": {
+              "about": "If present, list all the available nodes across all cluster contexts"
             },
-            "--name": {
-              "about": "Cluster name",
+            "--help, -h": {
+              "about": "Help for nodes"
+            },
+            "--name, -n": {
               "args": [
                 {
                   "name": "cluster name"
                 }
-              ]
+              ],
+              "about": "The cluster context name (default \"kind\")"
             }
           }
         }
       }
     },
+    "help": {
+      "about": "Help about any command"
+    },
     "load": {
-      "about": "Loads images into node from an archive or image on host",
+      "about": "Loads images into nodes",
+      "options": {
+        "--help, -h": {
+          "about": "Help for load"
+        }
+      },
       "commands": {
         "docker-image": {
-          "about": "Loads docker images from host into all or specified nodes by name",
+          "about": "Loads docker images from host into nodes",
+          "args": [
+            {
+              "name": "IMAGE",
+              "many": true
+            }
+          ],
           "options": {
-            "--name": {
-              "about": "Cluster name",
+            "--help, -h": {
+              "about": "Help for docker-image"
+            },
+            "--name, -n": {
               "args": [
                 {
                   "name": "cluster name"
                 }
-              ]
+              ],
+              "about": "The cluster context name (default \"kind\")"
             },
             "--nodes": {
-              "about": "Comma separated list of nodes to load images into",
               "args": [
                 {
                   "name": "nodes"
                 }
-              ]
+              ],
+              "repeat": true,
+              "about": "Comma separated list of nodes to load images into"
             }
           }
         },
         "image-archive": {
-          "about": "Loads docker images from archive into all or specified nodes by name",
+          "about": "Loads docker image from archive into nodes",
+          "args": [
+            {
+              "name": "IMAGE.tar"
+            }
+          ],
           "options": {
-            "--name": {
-              "about": "Cluster name",
+            "--help, -h": {
+              "about": "Help for image-archive"
+            },
+            "--name, -n": {
               "args": [
                 {
                   "name": "cluster name"
                 }
-              ]
+              ],
+              "about": "The cluster context name (default \"kind\")"
             },
             "--nodes": {
-              "about": "Comma separated list of nodes to load images into",
               "args": [
                 {
                   "name": "nodes"
                 }
-              ]
+              ],
+              "repeat": true,
+              "about": "Comma separated list of nodes to load images into"
             }
           }
         }
       }
     },
     "version": {
-      "about": "Prints the kind CLI version"
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Help for kind",
-      "inherited": true
-    },
-    "-q, --quiet": {
-      "about": "Silence all stderr output",
-      "inherited": true
-    },
-    "-v, --verbosity": {
-      "about": "Info log verbosity, higher value produces more output",
-      "args": [
-        {
-          "name": "int",
-          "values": []
+      "about": "Prints the kind CLI version",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
         }
-      ],
-      "inherited": true
+      }
     }
   }
 }

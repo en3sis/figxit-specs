@@ -1,34 +1,53 @@
 {
   "name": "scc",
-  "about": "Sloc, Cloc and Code. Count lines of code in a directory with complexity estimation",
+  "checked": "4.1.0",
+  "about": "Sloc, Cloc and Code",
   "args": [
     {
-      "name": "files or directories",
-      "optional": true,
-      "many": true
+      "name": "files",
+      "optional": true
+    },
+    {
+      "name": "or",
+      "optional": true
+    },
+    {
+      "name": "directories",
+      "optional": true
     }
   ],
   "options": {
     "--avg-wage": {
-      "about": "Average salary value used for COCOMO calculations",
       "args": [
         {
           "name": "int",
           "values": []
         }
-      ]
+      ],
+      "about": "Average wage value used for basic COCOMO calculation (default 56286)"
     },
     "--binary": {
       "about": "Disable binary file detection"
     },
+    "--buckets": {
+      "args": [
+        {}
+      ],
+      "about": "Time-bucket resolution for the git timeline reports (default 60)"
+    },
+    "--by-author": {
+      "about": "Render the author rollup report (bus factor and last-toucher attribution over recent git history)"
+    },
     "--by-file": {
       "about": "Display output for every file"
+    },
+    "--character, -m": {
+      "about": "Calculate max and mean characters per line"
     },
     "--ci": {
       "about": "Enable CI output settings where stdout is ASCII"
     },
     "--cocomo-project-type": {
-      "about": "Change the COCOMO model type (allows custom models, eg. \"name,1,1,1,1\")",
       "args": [
         {
           "name": "string",
@@ -39,38 +58,147 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Change COCOMO model type [organic, semi-detached, embedded, \"custom,1,1,1,1\"] (default \"organic\")"
+    },
+    "--cognitive": {
+      "about": "Calculate cognitive (nesting-weighted) complexity"
+    },
+    "--config": {
+      "args": [
+        {}
+      ],
+      "about": "Load this file as the global config source; overrides SCC_CONFIG_PATH, honored even with --no-config"
+    },
+    "--cost-comparison": {
+      "about": "Show both COCOMO and LOCOMO estimates side by side"
     },
     "--count-as": {
-      "about": "Count a file extension as a language (comma-separated key:value list, eg. jst:js,tpl:Markdown)",
       "args": [
         {
           "name": "string"
         }
-      ]
+      ],
+      "about": "Count extension as language [e.g. jsp:htm,chead:\"C Header\" maps extension jsp to html and chead to C Header]"
+    },
+    "--count-as-pattern": {
+      "args": [
+        {}
+      ],
+      "repeat": true,
+      "about": "Count files matching a path pattern as a new named category backed by a base language [repeatable; pattern is glob by default, prefix with…"
+    },
+    "--count-ignore": {
+      "about": "Set to allow .gitignore and .ignore files to be counted"
+    },
+    "--count-unsupported": {
+      "about": "Count files with an unrecognised language under an \"Unknown\" category as plain text"
+    },
+    "--coupling": {
+      "about": "Render the change-coupling report (file pairs that change together over recent git history)"
+    },
+    "--coupling-for": {
+      "args": [
+        {}
+      ],
+      "about": "Blast-radius view: given a file path, show what tends to change with it over recent git history"
+    },
+    "--coupling-weighted": {
+      "about": "Weight coupling by file complexity so pairs of complex files rank above generated/data-file churn (implies --coupling)"
+    },
+    "--currency-symbol": {
+      "args": [
+        {}
+      ],
+      "about": "Set currency symbol (default \"$\")"
     },
     "--debug": {
       "about": "Enable debug output"
     },
+    "--depth": {
+      "args": [
+        {}
+      ],
+      "about": "Commit window size for git history reports; 0 means entire history (large repos may be slow) (default 1000)"
+    },
+    "--directory-walker-job-workers": {
+      "args": [
+        {}
+      ],
+      "about": "Controls the maximum number of workers which will walk the directory tree (default 8)"
+    },
+    "--dryness, -a": {
+      "about": "Calculate the DRYness of the project (implies --uloc)"
+    },
+    "--eaf": {
+      "args": [
+        {}
+      ],
+      "about": "The effort adjustment factor derived from the cost drivers (1.0 if rated nominal) (default 1)"
+    },
     "--exclude-dir": {
-      "about": "Directories to exclude",
       "args": [
         {
           "name": "strings"
         }
-      ]
+      ],
+      "repeat": true,
+      "about": "Directories to exclude (default [.git,.hg,.svn])"
+    },
+    "--exclude-ext, -x": {
+      "args": [
+        {}
+      ],
+      "repeat": true,
+      "about": "Ignore file extensions (overrides include-ext) [comma separated list: e.g. go,java,js]"
+    },
+    "--exclude-file, -n": {
+      "args": [
+        {}
+      ],
+      "repeat": true,
+      "about": "Ignore files with matching names (default [package-lock.json,Cargo.lock,yarn.lock,pubspec.lock,Podfile.lock,pnpm-lock.yaml])"
+    },
+    "--exp-per-language-counters": {
+      "about": "Experimental, may change or be removed: count with the scanner written for the file's language where there is one, currently C, C Header and…"
     },
     "--file-gc-count": {
-      "about": "Number of files to parse before turning the GC on",
       "args": [
         {
           "name": "int",
           "values": []
         }
-      ]
+      ],
+      "about": "Number of files to parse before turning the GC on (default 10000)"
     },
-    "-f, --format": {
-      "about": "Set output format",
+    "--file-list-job-workers": {
+      "args": [
+        {}
+      ],
+      "about": "Number of goroutine workers that turn a walked path into a job to be counted (default 1)"
+    },
+    "--file-list-queue-size": {
+      "args": [
+        {}
+      ],
+      "about": "The size of the queue of files found and ready to be read into memory (default 1)"
+    },
+    "--file-process-job-workers": {
+      "args": [
+        {}
+      ],
+      "about": "Number of goroutine workers that process files collecting stats (default 1)"
+    },
+    "--file-summary-job-queue-size": {
+      "args": [
+        {}
+      ],
+      "about": "The size of the queue used to hold processed file statistics before formatting (default 1)"
+    },
+    "--find-root-config": {
+      "about": "Discover the project .sccconfig by walking up to the repository root instead of using ./.sccconfig"
+    },
+    "--format, -f": {
       "args": [
         {
           "name": "string",
@@ -88,86 +216,153 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Set output format [tabular, wide, json, json2, csv, csv-stream, cloc-yaml, html, html-table, sql, sql-insert, openmetrics] (default…"
     },
     "--format-multi": {
-      "about": "Multiple outputs with different formats (comma-separated key:value list, eg. tabular:stdout,csv:scc.csv)",
       "args": [
         {
           "name": "string"
         }
-      ]
+      ],
+      "about": "Have multiple format output overriding --format [e.g. tabular:stdout,csv:file.csv,json:file.json]"
     },
     "--gen": {
       "about": "Identify generated files"
     },
     "--generated-markers": {
-      "about": "Identify generated files by the presence of a string (comma-separated list)",
       "args": [
         {
           "name": "strings",
           "values": []
         }
-      ]
+      ],
+      "repeat": true,
+      "about": "String markers in head of generated files (default [do not edit,<auto-generated />])"
     },
-    "-h, --help": {
+    "--help, -h": {
       "about": "Help for scc"
     },
-    "-i, --include-ext": {
-      "about": "Limit to these file extensions (comma-separated list)",
+    "--hotspots": {
+      "about": "Render the hotspots report (files ranked by complexity × change frequency over recent git history)"
+    },
+    "--ignore-file": {
+      "args": [
+        {}
+      ],
+      "repeat": true,
+      "about": "Path to an additional gitignore-format ignore file, applied from the scan root; repeat to add more, later files and any in-tree ignore files…"
+    },
+    "--include-ext, -i": {
       "args": [
         {
           "name": "strings"
         }
-      ]
+      ],
+      "repeat": true,
+      "about": "Limit to file extensions [comma separated list: e.g. go,java,js]"
     },
     "--include-symlinks": {
-      "about": "Count symbolic links"
+      "about": "If set will count symlink files"
     },
-    "-l, --languages": {
+    "--languages, -l": {
       "about": "Print supported languages and extensions"
     },
     "--large-byte-count": {
-      "about": "Number of bytes a file can contain before being omitted",
       "args": [
         {
           "name": "int",
           "values": []
         }
-      ]
+      ],
+      "about": "Number of bytes a file can contain before being removed from output (default 1000000)"
     },
     "--large-line-count": {
-      "about": "Number of lines a file can contain before being omitted",
       "args": [
         {
           "name": "int",
           "values": []
         }
-      ]
+      ],
+      "about": "Number of lines a file can contain before being removed from output (default 40000)"
+    },
+    "--locomo": {
+      "about": "Enable LOCOMO (LLM Output COst MOdel) cost estimation"
+    },
+    "--locomo-config": {
+      "args": [
+        {}
+      ],
+      "about": "LOCOMO power-user config \"tokensPerLine,inputPerLine,complexityWeight,iterations,iterationWeight\""
+    },
+    "--locomo-cycles": {
+      "args": [
+        {}
+      ],
+      "about": "Override estimated LLM iteration cycles (default: calculated from complexity)"
+    },
+    "--locomo-input-price": {
+      "args": [
+        {}
+      ],
+      "about": "LOCOMO cost per 1M input tokens in dollars (overrides preset)"
+    },
+    "--locomo-output-price": {
+      "args": [
+        {}
+      ],
+      "about": "LOCOMO cost per 1M output tokens in dollars (overrides preset)"
+    },
+    "--locomo-preset": {
+      "args": [
+        {}
+      ],
+      "about": "LOCOMO model preset [large, medium, small, local] (default \"medium\")"
+    },
+    "--locomo-review": {
+      "args": [
+        {}
+      ],
+      "about": "Human review minutes per line of code for LOCOMO estimate (default 0.01)"
+    },
+    "--locomo-tps": {
+      "args": [
+        {}
+      ],
+      "about": "LOCOMO output tokens per second (overrides preset)"
+    },
+    "--mcp": {
+      "about": "Start as an MCP (Model Context Protocol) server over stdio"
     },
     "--min": {
       "about": "Identify minified files"
     },
-    "-z, --min-gen": {
+    "--min-gen, -z": {
       "about": "Identify minified or generated files"
     },
     "--min-gen-line-length": {
-      "about": "Number of bytes per average line for file to be considered minified or generated",
       "args": [
         {
           "name": "int",
           "values": []
         }
-      ]
+      ],
+      "about": "Number of bytes per average line for file to be considered minified or generated (default 255)"
     },
     "--no-cocomo": {
-      "about": "Skip COCOMO calculation"
+      "about": "Remove COCOMO calculation output"
     },
-    "-c, --no-complexity": {
-      "about": "Skip code complexity calculation"
+    "--no-complexity, -c": {
+      "about": "Skip calculation of code complexity"
     },
-    "-d, --no-duplicates": {
+    "--no-config": {
+      "about": "Disable auto-discovery of the SCC_CONFIG_PATH global and the project ./.sccconfig config"
+    },
+    "--no-duplicates, -d": {
       "about": "Remove duplicate files from stats and output"
+    },
+    "--no-fold-authors": {
+      "about": "Disable the name+email-domain identity folding fallback for git author reports (mailmap still applied)"
     },
     "--no-gen": {
       "about": "Ignore generated files in output (implies --gen)"
@@ -175,11 +370,17 @@
     "--no-gitignore": {
       "about": "Disables .gitignore file logic"
     },
+    "--no-gitmodule": {
+      "about": "Disables .gitmodules file logic"
+    },
+    "--no-hborder": {
+      "about": "Remove horizontal borders between sections"
+    },
     "--no-ignore": {
       "about": "Disables .ignore file logic"
     },
     "--no-large": {
-      "about": "Ignore files over certain byte and line size set by --max-line-count and --max-byte-count"
+      "about": "Ignore files over certain byte and line size set by large-line-count and large-byte-count"
     },
     "--no-min": {
       "about": "Ignore minified files in output (implies --min)"
@@ -187,44 +388,77 @@
     "--no-min-gen": {
       "about": "Ignore minified or generated files in output (implies --min-gen)"
     },
+    "--no-scc-ignore": {
+      "about": "Disables .sccignore file logic"
+    },
     "--no-size": {
       "about": "Remove size calculation output"
     },
-    "-M, --not-match": {
-      "about": "Ignore files and directories matching regular expression",
+    "--not-match, -M": {
       "args": [
         {
           "name": "regex",
           "values": []
         }
-      ]
+      ],
+      "repeat": true,
+      "about": "Ignore files and directories matching regular expression"
     },
-    "-o, --output": {
-      "about": "Output filename (defaults to stdout if not provided)",
+    "--output, -o": {
       "args": [
         {
           "name": "string"
         }
-      ]
+      ],
+      "about": "Output filename (default stdout)"
+    },
+    "--overhead": {
+      "args": [
+        {}
+      ],
+      "about": "Set the overhead multiplier for corporate overhead (facilities, equipment, accounting, etc.) (default 2.4)"
+    },
+    "--percent, -p": {
+      "about": "Include percentage values in output"
     },
     "--remap-all": {
-      "about": "Inspect every file and set its type by checking for a string (comma-separated key:value list, eg. \"-*- C++ -*-\":\"C Header\")",
       "args": [
         {
           "name": "string"
         }
-      ]
+      ],
+      "about": "Inspect every file and remap by checking for a string and remapping the language [e.g. \"-*- C++ -*-\":\"C Header\"]"
     },
     "--remap-unknown": {
-      "about": "Inspect files of unknown type and set its type by checking for a string (comma-separated key:value list, eg. \"-*- C++ -*-\":\"C Header\")",
       "args": [
         {
           "name": "string"
         }
-      ]
+      ],
+      "about": "Inspect files of unknown type and remap by checking for a string and remapping the language [e.g. \"-*- C++ -*-\":\"C Header\"]"
+    },
+    "--report": {
+      "equals": true,
+      "args": [
+        {
+          "optional": true
+        }
+      ],
+      "about": "Write a self-contained HTML report; bare flag writes scc-report.html and prompts before overwriting, --report=path/out.html overwrites…"
+    },
+    "--report-skip": {
+      "args": [
+        {}
+      ],
+      "about": "Comma-separated sections to omit (cocomo,locomo,hotspots,coupling,authors,timeline,files,uloc,linelength,card)"
+    },
+    "--report-title": {
+      "args": [
+        {}
+      ],
+      "about": "Override the repo name shown in the report banner"
     },
     "--size-unit": {
-      "about": "Set the unit used for file size output",
       "args": [
         {
           "name": "string",
@@ -269,10 +503,13 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Set size unit [si, binary, mixed, xkcd-kb, xkcd-kelly, xkcd-imaginary, xkcd-intel, xkcd-drive, xkcd-bakers] (default \"si\")"
     },
-    "-s, --sort": {
-      "about": "Column to sort by",
+    "--sloccount-format": {
+      "about": "Print a more SLOCCount like COCOMO calculation"
+    },
+    "--sort, -s": {
       "args": [
         {
           "name": "string",
@@ -287,27 +524,34 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Column to sort by [files, name, lines, blanks, code, comments, complexity] (default \"files\")"
     },
     "--sql-project": {
-      "about": "Use supplied name as the project identifier for the current run. Only valid with the '--format sql' or '--format sql-insert' option",
       "args": [
         {
           "name": "string",
           "values": []
         }
-      ]
+      ],
+      "about": "Use supplied name as the project identifier for the current run"
     },
-    "-t, --trace": {
+    "--timeline": {
+      "about": "Render an over-time view of recent git history; with --by-author runs the author timeline, alone runs the languages timeline"
+    },
+    "--trace, -t": {
       "about": "Enable trace output (not recommended when processing multiple files)"
     },
-    "-v, --verbose": {
+    "--uloc, -u": {
+      "about": "Calculate the number of unique lines of code (ULOC) for the project"
+    },
+    "--verbose, -v": {
       "about": "Verbose output"
     },
     "--version": {
       "about": "Version for scc"
     },
-    "-w, --wide": {
+    "--wide, -w": {
       "about": "Wider output with additional statistics (implies --complexity)"
     }
   }

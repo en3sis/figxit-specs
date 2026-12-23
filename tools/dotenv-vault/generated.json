@@ -1,25 +1,49 @@
 {
   "name": "dotenv-vault",
-  "about": "CLI for dotenv-vault",
+  "checked": "1.27.0",
+  "about": "A secrets manager for .env files – from the same people that pioneered dotenv",
   "commands": {
-    "new": {
-      "about": "Create your project",
-      "args": [
-        {
-          "name": "DOTENV_VAULT",
-          "about": "Set .env.vault identifier. Defaults to generated value",
-          "optional": true,
-          "values": []
-        }
-      ],
+    "build": {
+      "about": "Build .env.vault",
       "options": {
+        "--dotenvMe, -m": {
+          "args": [
+            {}
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
+        },
         "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
+          "about": "Automatic yes to prompts"
+        }
+      }
+    },
+    "decrypt": {
+      "about": "Decrypt .env.vault locally"
+    },
+    "help": {
+      "about": "Display help for dotenv-vault"
+    },
+    "keys": {
+      "about": "List .env.vault decryption keys",
+      "options": {
+        "--dotenvMe, -m": {
+          "args": [
+            {}
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
+        },
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
         }
       }
     },
     "login": {
-      "about": "Log in to dotenv-vault",
+      "about": "Log in",
+      "options": {
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      },
       "args": [
         {
           "name": "DOTENV_ME",
@@ -27,23 +51,39 @@
           "optional": true,
           "values": []
         }
-      ],
-      "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        }
-      }
+      ]
     },
     "logout": {
-      "about": "Log out from dotenv-vault",
+      "about": "Log out",
       "options": {
         "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
+          "about": "Automatic yes to prompts"
         }
       }
+    },
+    "new": {
+      "about": "Create your project",
+      "options": {
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      },
+      "args": [
+        {
+          "name": "DOTENV_VAULT",
+          "about": "Set .env.vault identifier. Defaults to generated value",
+          "optional": true,
+          "values": []
+        }
+      ]
     },
     "open": {
-      "about": "Opens project page in a browser",
+      "about": "Open project page",
+      "options": {
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      },
       "args": [
         {
           "name": "ENVIRONMENT",
@@ -51,46 +91,25 @@
           "optional": true,
           "values": []
         }
-      ],
-      "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        }
-      }
-    },
-    "push": {
-      "about": "Push .env securely",
-      "args": [
-        {
-          "name": "ENVIRONMENT",
-          "about": "Set environment to open to. Defaults to development",
-          "optional": true,
-          "values": []
-        },
-        {
-          "name": "FILENAME",
-          "about": "Set input filename. Defaults to .env for development and .env.{environment} for other environments",
-          "optional": true
-        }
-      ],
-      "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        },
-        "-m, --dotenvMe": {
-          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)",
-          "args": [
-            {
-              "name": "DOTENV_ME",
-              "about": "Pass .env.me (DOTENV_ME) credential directly",
-              "values": []
-            }
-          ]
-        }
-      }
+      ]
     },
     "pull": {
       "about": "Pull .env securely",
+      "options": {
+        "--dotenvMe, -m": {
+          "args": [
+            {
+              "name": "DOTENV_ME",
+              "about": "Pass .env.me (DOTENV_ME) credential directly",
+              "values": []
+            }
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
+        },
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      },
       "args": [
         {
           "name": "ENVIRONMENT",
@@ -103,25 +122,98 @@
           "about": "Set input filename. Defaults to .env for development and .env.{environment} for other environments",
           "optional": true
         }
-      ],
+      ]
+    },
+    "push": {
+      "about": "Push .env securely",
       "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        },
-        "-m, --dotenvMe": {
-          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)",
+        "--dotenvMe, -m": {
           "args": [
             {
               "name": "DOTENV_ME",
               "about": "Pass .env.me (DOTENV_ME) credential directly",
               "values": []
             }
-          ]
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
+        },
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      },
+      "args": [
+        {
+          "name": "ENVIRONMENT",
+          "about": "Set environment to open to. Defaults to development",
+          "optional": true,
+          "values": []
+        },
+        {
+          "name": "FILENAME",
+          "about": "Set input filename. Defaults to .env for development and .env.{environment} for other environments",
+          "optional": true
+        }
+      ]
+    },
+    "rotatekey": {
+      "about": "Rotate a DOTENV_KEY",
+      "options": {
+        "--dotenvMe, -m": {
+          "args": [
+            {}
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
+        },
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      }
+    },
+    "status": {
+      "about": "Check dotenv.org status",
+      "options": {
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      }
+    },
+    "update": {
+      "about": "Update the dotenv-vault CLI",
+      "options": {
+        "--available, -a": {
+          "about": "Install a specific version"
+        },
+        "--interactive, -i": {
+          "about": "Interactively select version to install"
+        },
+        "--version, -v": {
+          "args": [
+            {}
+          ],
+          "about": "Install a specific version"
+        },
+        "--force": {
+          "about": "Force a re-download of the requested version"
         }
       }
     },
     "versions": {
       "about": "List version history",
+      "options": {
+        "--dotenvMe, -m": {
+          "args": [
+            {
+              "name": "DOTENV_ME",
+              "about": "Pass .env.me (DOTENV_ME) credential directly",
+              "values": []
+            }
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
+        },
+        "--yes, -y": {
+          "about": "Automatic yes to prompts"
+        }
+      },
       "args": [
         {
           "name": "ENVIRONMENT",
@@ -134,62 +226,22 @@
           "about": "Set input filename. Defaults to .env for development and .env.{environment} for other environments",
           "optional": true
         }
-      ],
-      "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        },
-        "-m, --dotenvMe": {
-          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)",
-          "args": [
-            {
-              "name": "DOTENV_ME",
-              "about": "Pass .env.me (DOTENV_ME) credential directly",
-              "values": []
-            }
-          ]
-        }
-      }
+      ]
     },
     "whoami": {
       "about": "Display the current logged in user",
       "options": {
-        "-m, --dotenvMe": {
-          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)",
+        "--dotenvMe, -m": {
           "args": [
             {
               "name": "DOTENV_ME",
               "about": "Pass .env.me (DOTENV_ME) credential directly",
               "values": []
             }
-          ]
+          ],
+          "about": "Pass .env.me (DOTENV_ME) credential directly (rather than reading from .env.me file)"
         }
       }
-    },
-    "status": {
-      "about": "Check dotenv-operational status",
-      "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        }
-      }
-    },
-    "help": {
-      "about": "Display help for dotenv-vault"
-    },
-    "update": {
-      "about": "Update the dotenv-vault CLI",
-      "options": {
-        "--yes, -y": {
-          "about": "Automatic yes to prompts. Assume yes to all prompts and run non-interactively"
-        }
-      }
-    }
-  },
-  "options": {
-    "--help": {
-      "about": "Get documentation for the command",
-      "inherited": true
     }
   }
 }

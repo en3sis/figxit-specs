@@ -1,255 +1,477 @@
 {
   "name": "mypy",
-  "about": "Mypy is a static type checker for Python",
+  "checked": "2.5.0",
+  "about": "Mypy is a program that will type check your Python code",
+  "args": [
+    {
+      "name": "more",
+      "optional": true
+    },
+    {
+      "name": "options;",
+      "optional": true
+    },
+    {
+      "name": "see",
+      "optional": true
+    },
+    {
+      "name": "below",
+      "optional": true
+    },
+    {
+      "name": "files",
+      "optional": true,
+      "many": true
+    }
+  ],
   "options": {
-    "--module": {
-      "about": "Asks mypy to type check the provided module"
+    "--enable-incomplete-feature": {
+      "about": "{InlineTypedDict,PreciseTupleTypes} Enable support of incomplete/experimental features for early preview"
     },
-    "--package": {
-      "about": "Asks mypy to type check the provided package"
+    "--no-native-parser": {
+      "about": "Do not use faster parser that parses directly to mypy AST (inverse: --native-parser)"
     },
-    "--command": {
-      "about": "Asks mypy to type check the provided string as a program"
+    "--help, -h": {
+      "about": "Show this help message and exit"
     },
-    "--exclude": {
-      "about": "A regular expression that matches file names, directory names and paths which mypy should ignore while recursively discovering files to check"
-    },
-    "--help": {
-      "about": "Show help message and exit"
-    },
-    "--verbose": {
+    "--verbose, -v": {
       "about": "More verbose messages"
     },
-    "--version": {
+    "--version, -V": {
       "about": "Show program's version number and exit"
     },
+    "--output, -O": {
+      "args": [
+        {
+          "name": "FORMAT"
+        }
+      ],
+      "about": "Set a custom output format"
+    },
     "--config-file": {
-      "about": "This flag makes mypy read configuration settings from the given file"
+      "args": [
+        {
+          "name": "CONFIG_FILE"
+        }
+      ],
+      "about": "Configuration file, must have a [mypy] section (defaults to mypy.ini, .mypy.ini, pyproject.toml, setup.cfg)"
     },
     "--warn-unused-configs": {
-      "about": "This flag makes mypy warn about unused [mypy-<pattern>] config file sections"
-    },
-    "--explicit-package-bases": {
-      "about": "This flag tells mypy that top-level packages will be based in either the current directory, or a member of the MYPYPATH environment variable"
-    },
-    "--ignore-missing-imports": {
-      "about": "This flag makes mypy ignore all missing imports"
-    },
-    "--python-executable": {
-      "about": "This flag will have mypy collect type information from PEP561 compliant packages installed for the Python executable EXECUTABLE"
-    },
-    "--no-site-packages": {
-      "about": "This flag will disable searching for PEP561 compliant packages"
-    },
-    "--no-silence-site-packages": {
-      "about": "By default, mypy will suppress any error messages generated within PEP561 compliant packages"
-    },
-    "--fast-module-lookup": {
-      "about": "The default logic used to scan through search paths to resolve imports has a quadratic worse-case behavior in some cases, which is for instance triggered by a large number of folders sharing"
+      "about": "Warn about unused '[mypy-<pattern>]' or '[[tool.mypy.overrides]]' config sections (inverse: --no-warn-unused-configs)"
     },
     "--no-namespace-packages": {
-      "about": "This flag disables import discovery of namespace packages (see PEP420)"
+      "about": "Disable support for namespace packages (PEP 420, __init__.py-less) (inverse: --namespace-packages)"
+    },
+    "--ignore-missing-imports": {
+      "about": "Silently ignore imports of missing modules"
+    },
+    "--follow-untyped-imports": {
+      "about": "Typecheck modules without stubs or py.typed marker"
+    },
+    "--follow-imports": {
+      "about": "{normal,silent,skip,error} How to treat imports (default normal)"
+    },
+    "--python-executable": {
+      "args": [
+        {
+          "name": "EXECUTABLE"
+        }
+      ],
+      "about": "Python executable used for finding PEP 561 compliant installed packages and stubs"
+    },
+    "--no-site-packages": {
+      "about": "Do not search for installed PEP 561 compliant packages"
+    },
+    "--no-silence-site-packages": {
+      "about": "Do not silence errors in PEP 561 compliant installed packages"
     },
     "--python-version": {
-      "about": "This flag will make mypy type check your code as if it were run under Python version X"
+      "args": [
+        {
+          "name": "x.y"
+        }
+      ],
+      "about": "Type check code assuming it will be running on Python x.y"
     },
     "--platform": {
-      "about": "This flag will make mypy type check your code as if it were run under the given operating system"
+      "args": [
+        {
+          "name": "PLATFORM"
+        }
+      ],
+      "about": "Type check special-cased code for the given OS platform (defaults to sys.platform)"
     },
     "--always-true": {
-      "about": "This flag will treat all variables named NAME as compile-time constants that are always true"
+      "args": [
+        {
+          "name": "NAME"
+        }
+      ],
+      "about": "Additional variable to be considered True (may be repeated)"
     },
     "--always-false": {
-      "about": "This flag will treat all variables named NAME as compile-time constants that are always false"
-    },
-    "--disallow-any-unimported": {
-      "about": "This flag disallows usage of types that come from unfollowed imports (such types become aliases for Any)"
+      "args": [
+        {
+          "name": "NAME"
+        }
+      ],
+      "about": "Additional variable to be considered False (may be repeated)"
     },
     "--disallow-any-expr": {
-      "about": "This flag disallows all expressions in the module that have type Any"
+      "about": "Disallow all expressions that have type Any"
     },
     "--disallow-any-decorated": {
-      "about": "This flag disallows functions that have Any in their signature after decorator transformation"
+      "about": "Disallow functions that have Any in their signature after decorator transformation"
     },
     "--disallow-any-explicit": {
-      "about": "This flag disallows explicit Any in type positions such as type annotations and generic type parameters"
+      "about": "Disallow explicit Any in type positions"
     },
     "--disallow-any-generics": {
-      "about": "This flag disallows usage of generic types that do not specify explicit type parameters"
+      "about": "Disallow usage of generic types that do not specify explicit type parameters (inverse: --allow-any-generics)"
+    },
+    "--disallow-any-unimported": {
+      "about": "Disallow Any types resulting from unfollowed imports (inverse: --allow-any-unimported)"
     },
     "--disallow-subclassing-any": {
-      "about": "This flag reports an error whenever a class subclasses a value of type Any"
+      "about": "Disallow subclassing values of type 'Any' when defining classes (inverse: --allow-subclassing- any)"
     },
     "--disallow-untyped-calls": {
-      "about": "This flag reports an error whenever a function with type annotations calls a function defined without annotations"
+      "about": "Disallow calling functions without type annotations from functions with type annotations (inverse: --allow-untyped-calls)"
     },
     "--untyped-calls-exclude": {
-      "about": "This flag allows to selectively disable option--disallow-untyped-calls for functions and methods defined in specific packages, modules, or classes"
+      "args": [
+        {
+          "name": "MODULE"
+        }
+      ],
+      "about": "Disable --disallow-untyped-calls for functions/methods coming from specific package, module, or class"
     },
     "--disallow-untyped-defs": {
-      "about": "This flag reports an error whenever it encounters a function definition without type annotations or with incomplete type annotations"
+      "about": "Disallow defining functions without type annotations or with incomplete type annotations (inverse: --allow-untyped-defs)"
     },
     "--disallow-incomplete-defs": {
-      "about": "This flag reports an error whenever it encounters a partly annotated function definition, while still allowing entirely unannotated definitions"
+      "about": "Disallow defining functions with incomplete type annotations (while still allowing entirely unannotated definitions) (inverse: --allow-…"
     },
     "--check-untyped-defs": {
-      "about": "This flag is less severe than the previous two options -- it type checks the body of every function, regardless of whether it has type annotations"
+      "about": "Type check the interior of functions without type annotations (inverse: --no-check-untyped-defs)"
     },
     "--disallow-untyped-decorators": {
-      "about": "This flag reports an error whenever a function with type annotations is decorated with a decorator without annotations"
+      "about": "Disallow decorating typed functions with untyped decorators (inverse: --allow-untyped-decorators)"
     },
     "--implicit-optional": {
-      "about": "This flag causes mypy to treat arguments with a None default value as having an implicit pydata~typing"
+      "about": "Assume arguments with default values of None are Optional (inverse: --no-implicit-optional)"
     },
     "--no-strict-optional": {
-      "about": "This flag disables strict checking of pydata~typing"
+      "about": "Disable strict Optional checks (inverse: --strict- optional)"
     },
     "--warn-redundant-casts": {
-      "about": "This flag will make mypy report an error whenever your code uses an unnecessary cast that can safely be removed"
+      "about": "Warn about casting an expression to its inferred type (inverse: --no-warn-redundant-casts)"
     },
     "--warn-unused-ignores": {
-      "about": "This flag will make mypy report an error whenever your code uses a # type ignore comment on a line that is not actually generating an error message"
+      "about": "Warn about unneeded '# type: ignore' comments (inverse: --no-warn-unused-ignores)"
     },
     "--no-warn-no-return": {
-      "about": "By default, mypy will generate errors when a function is missing return statements in some execution paths"
+      "about": "Do not warn about functions that end without returning (inverse: --warn-no-return)"
     },
     "--warn-return-any": {
-      "about": "This flag causes mypy to generate a warning when returning a value with type Any from a function declared with a non-Any return type"
+      "about": "Warn about returning values of type Any from non- Any typed functions (inverse: --no-warn-return- any)"
     },
     "--warn-unreachable": {
-      "about": "This flag will make mypy report an error whenever it encounters code determined to be unreachable or redundant after performing type analysis"
+      "about": "Warn about statements or expressions inferred to be unreachable (inverse: --no-warn-unreachable)"
+    },
+    "--report-deprecated-as-note": {
+      "about": "Report importing or using deprecated features as notes instead of errors (inverse: --no-report- deprecated-as-note)"
+    },
+    "--deprecated-calls-exclude": {
+      "args": [
+        {
+          "name": "MODULE"
+        }
+      ],
+      "about": "Disable deprecated warnings for functions/methods coming from specific package, module, or class"
     },
     "--allow-untyped-globals": {
-      "about": "This flag causes mypy to suppress errors caused by not being able to fully infer the types of global and class variables"
+      "about": "Suppress toplevel errors caused by missing annotations (inverse: --disallow-untyped-globals)"
     },
     "--allow-redefinition": {
-      "about": "By default, mypy won't allow a variable to be redefined with an unrelated type"
+      "about": "Allow flexible variable redefinition with a new type (inverse: --disallow-redefinition)"
     },
-    "--local-partial-types": {
-      "about": "In mypy, the most common cases for partial types are variables initialized using None, but without explicit Optional annotations"
+    "--allow-redefinition-old": {
+      "about": "Allow restricted, unconditional variable redefinition with a new type (inverse: --disallow- redefinition-old)"
+    },
+    "--allow-redefinition-new": {
+      "about": "Deprecated alias for --allow-redefinition (inverse: --disallow-redefinition-new)"
     },
     "--no-implicit-reexport": {
-      "about": "By default, imported values to a module are treated as exported and mypy allows other modules to import them"
+      "about": "Treat imports as private unless aliased (inverse: --implicit-reexport)"
     },
     "--strict-equality": {
-      "about": "By default, mypy allows always-false comparisons like 42 == 'no'"
+      "about": "Prohibit equality, identity, and container checks for non-overlapping types (except `None`) (inverse: --no-strict-equality)"
+    },
+    "--strict-equality-for-none": {
+      "about": "Extend `--strict-equality` for `None` checks (inverse: --no-strict-equality-for-none)"
+    },
+    "--no-strict-bytes": {
+      "about": "Treat bytearray and memoryview as subtypes of bytes (inverse: --strict-bytes)"
     },
     "--extra-checks": {
-      "about": "This flag enables additional checks that are technically correct but may be impractical in real code"
+      "about": "Enable additional checks that are technically correct but may be impractical in real code"
     },
     "--strict": {
-      "about": "This flag mode enables all optional error checking flags"
+      "about": "Strict mode; enables the following flags: --disallow-any-generics, --disallow-subclassing- any, --disallow-untyped-calls,…"
     },
     "--disable-error-code": {
-      "about": "This flag allows disabling one or multiple error codes globally"
+      "args": [
+        {
+          "name": "NAME"
+        }
+      ],
+      "about": "Disable a specific error code"
     },
     "--enable-error-code": {
-      "about": "This flag allows enabling one or multiple error codes globally"
+      "args": [
+        {
+          "name": "NAME"
+        }
+      ],
+      "about": "Enable a specific error code"
     },
     "--show-error-context": {
-      "about": "This flag will precede all errors with 'note' messages explaining the context of the error"
+      "about": "Precede errors with \"note:\" messages explaining context (inverse: --hide-error-context)"
     },
     "--show-column-numbers": {
-      "about": "This flag will add column offsets to error messages"
+      "about": "Show column numbers in error messages (inverse: --hide-column-numbers)"
     },
     "--show-error-end": {
-      "about": "This flag will make mypy show not just that start position where an error was detected, but also the end position of the relevant expression"
+      "about": "Show end line/end column numbers in error messages"
     },
     "--hide-error-codes": {
-      "about": "This flag will hide the error code [<code>] from error messages"
+      "about": "Hide error codes in error messages (inverse: --show-error-codes)"
+    },
+    "--show-error-code-links": {
+      "about": "Show links to error code documentation (inverse: --hide-error-code-links)"
     },
     "--pretty": {
-      "about": "Use visually nicer output in error messages use soft word wrap, show source code snippets, and show error location markers"
+      "about": "Use visually nicer output in error messages: Use soft word wrap, show source code snippets, and show error location markers (inverse:…"
     },
     "--no-color-output": {
-      "about": "This flag will disable color output in error messages, enabled by default"
+      "about": "Do not colorize error messages (inverse: --color- output)"
     },
     "--no-error-summary": {
-      "about": "This flag will disable error summary"
+      "about": "Do not show error stats summary (inverse: --error- summary)"
     },
     "--show-absolute-path": {
-      "about": "Show absolute paths to files"
-    },
-    "--soft-error-limit": {
-      "about": "This flag will adjust the limit after which mypy will (sometimes) disable reporting most additional errors"
+      "about": "Show absolute paths to files (inverse: --hide- absolute-path)"
     },
     "--no-incremental": {
-      "about": "This flag disables incremental mode mypy will no longer reference the cache when re-run"
+      "about": "Disable module cache (inverse: --incremental)"
     },
     "--cache-dir": {
-      "about": "By default, mypy stores all cache data inside of a folder named"
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "about": "Store module cache info in the given folder in incremental mode (defaults to '.mypy_cache')"
     },
     "--sqlite-cache": {
-      "about": "Use an SQLite_ database to store the cache"
+      "about": "Use a sqlite database to store the cache (inverse: --no-sqlite-cache)"
     },
     "--cache-fine-grained": {
       "about": "Include fine-grained dependency information in the cache for the mypy daemon"
     },
+    "--no-fixed-format-cache": {
+      "about": "Do not use new fixed format cache (inverse: --fixed-format-cache)"
+    },
     "--skip-version-check": {
-      "about": "By default, mypy will ignore cache data generated by a different version of mypy"
+      "about": "Allow using cache written by older mypy version"
     },
     "--skip-cache-mtime-checks": {
       "about": "Skip cache internal consistency checks based on mtime"
     },
     "--pdb": {
-      "about": "This flag will invoke the Python debugger when mypy encounters a fatal error"
+      "about": "Invoke pdb on fatal error"
     },
-    "--tb": {
-      "about": "If set, this flag will display a full traceback when mypy encounters a fatal error"
+    "--show-traceback, --tb": {
+      "about": "Show traceback on fatal error"
     },
     "--raise-exceptions": {
       "about": "Raise exception on fatal error"
     },
     "--custom-typing-module": {
-      "about": "This flag lets you use a custom module as a substitute for the pymodtyping module"
+      "args": [
+        {
+          "name": "MODULE"
+        }
+      ],
+      "about": "Use a custom typing module"
     },
     "--custom-typeshed-dir": {
-      "about": "This flag specifies the directory where mypy looks for standard library typeshed stubs, instead of the typeshed that ships with mypy"
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "about": "Use the custom typeshed in DIR"
     },
     "--warn-incomplete-stub": {
-      "about": "This flag modifies both the option--disallow-untyped-defs and option--disallow-incomplete-defs flags so they also report errors if stubs in typeshed are missing type annotations or has incomplete annotations"
+      "about": "Warn if missing type annotation in typeshed, only relevant with --disallow-untyped-defs or --disallow-incomplete-defs enabled (inverse:…"
     },
     "--shadow-file": {
-      "about": "When mypy is asked to type check SOURCE_FILE, this flag makes mypy read from and type check the contents of SHADOW_FILE instead"
+      "about": "SOURCE_FILE SHADOW_FILE When encountering SOURCE_FILE, read and type check the contents of SHADOW_FILE instead"
+    },
+    "--num-workers, -n": {
+      "args": [
+        {
+          "name": "VALUE"
+        }
+      ],
+      "about": "Number of separate mypy worker processes, or 'auto'"
     },
     "--any-exprs-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate a text file report documenting how many expressions of type Any are present within your codebase"
     },
     "--cobertura-xml-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate a Cobertura XML type checking coverage report"
     },
     "--html-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate an HTML type checking coverage report"
     },
     "--linecount-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate a text file report documenting the functions and lines that are typed and untyped within your codebase"
     },
     "--linecoverage-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate a JSON file that maps each source file's absolute filename to a list of line numbers that belong to typed functions in that file"
     },
     "--lineprecision-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate a flat text file report with per-module statistics of how many lines are typechecked etc"
     },
     "--txt-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate a text file type checking coverage report"
     },
     "--xml-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
       "about": "Causes mypy to generate an XML type checking coverage report"
     },
-    "--install-types": {
-      "about": "This flag causes mypy to install known missing stub packages for third-party libraries using pip"
+    "--xslt-html-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ]
     },
-    "--non-interactive": {
-      "about": "When used together with option--install-types <mypy --install-types>, this causes mypy to install all suggested stub packages using pip without asking for confirmation, and then continues to perform type checking using the installed stubs, if some files or modules are provided to type check"
+    "--xslt-txt-report": {
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ]
     },
     "--junit-xml": {
-      "about": "Causes mypy to generate a JUnit XML test result document with type checking results"
+      "args": [
+        {
+          "name": "JUNIT_XML_OUTPUT_FILE"
+        }
+      ],
+      "about": "Write a JUnit XML test result document with type checking results to the given file"
+    },
+    "--junit-format": {
+      "about": "{global,per_file} If --junit-xml is set, specifies format"
     },
     "--find-occurrences": {
-      "about": "This flag will make mypy print out all usages of a class member based on static type information"
+      "args": [
+        {
+          "name": "CLASS.MEMBER"
+        }
+      ],
+      "about": "Print out all usages of a class member (experimental)"
     },
     "--scripts-are-modules": {
-      "about": "This flag will give command line arguments that appear to be scripts"
+      "about": "Script x becomes module x instead of __main__"
+    },
+    "--install-types": {
+      "about": "Install detected missing library stub packages using pip (inverse: --no-install-types)"
+    },
+    "--non-interactive": {
+      "about": "Install stubs without asking for confirmation and hide errors, with --install-types (inverse: --interactive)"
+    },
+    "--explicit-package-bases": {
+      "about": "Use current directory and MYPYPATH to determine module names of files passed (inverse: --no- explicit-package-bases)"
+    },
+    "--exclude": {
+      "args": [
+        {
+          "name": "PATTERN"
+        }
+      ],
+      "about": "Regular expression to match file names, directory names or paths which mypy should ignore while recursively discovering files to check, e.g.…"
+    },
+    "--exclude-gitignore": {
+      "about": "Use .gitignore file(s) to exclude files from checking (in addition to any explicit --exclude if present) (inverse: --no-exclude-gitignore)"
+    },
+    "--module, -m": {
+      "args": [
+        {
+          "name": "MODULE"
+        }
+      ],
+      "about": "Type-check module; can repeat for more modules"
+    },
+    "--package, -p": {
+      "args": [
+        {
+          "name": "PACKAGE"
+        }
+      ],
+      "about": "Type-check package recursively; can be repeated"
+    },
+    "--command, -c": {
+      "args": [
+        {
+          "name": "PROGRAM_TEXT"
+        }
+      ],
+      "about": "Type-check program passed in as string"
     }
   }
 }

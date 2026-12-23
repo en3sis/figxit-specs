@@ -1,9 +1,17 @@
 {
   "name": "direnv",
-  "about": "Unclutter your .profile",
+  "checked": "2.38.2",
+  "about": "Available commands",
+  "args": [
+    {
+      "name": "ARGS",
+      "optional": true,
+      "many": true
+    }
+  ],
   "commands": {
-    "allow": {
-      "about": "Grants direnv to load the given .envrc",
+    "allow, permit, grant": {
+      "about": "Grants direnv permission to load the given .envrc or .env file",
       "args": [
         {
           "name": "PATH_TO_RC",
@@ -11,8 +19,8 @@
         }
       ]
     },
-    "deny": {
-      "about": "Revokes the authorization of a given .envrc",
+    "block, deny, disallow, revoke": {
+      "about": "Revokes the authorization of a given .envrc or .env file",
       "args": [
         {
           "name": "PATH_TO_RC",
@@ -21,7 +29,7 @@
       ]
     },
     "edit": {
-      "about": "Opens PATH_TO_RC or the current .envrc into an $EDITOR and allow the file to be loaded afterwards",
+      "about": "Opens PATH_TO_RC or the current .envrc or .env into an $EDITOR and allow",
       "args": [
         {
           "name": "PATH_TO_RC",
@@ -30,13 +38,29 @@
       ]
     },
     "exec": {
-      "about": "Executes a command after loading the first .envrc found in DIR",
+      "about": "Executes a command after loading the first .envrc or .env found in DIR",
       "args": [
         {
           "name": "DIR"
         },
         {
           "name": "COMMAND",
+          "values": []
+        }
+      ]
+    },
+    "export": {
+      "about": "Loads an .envrc or .env and prints the diff in terms of exports",
+      "args": [
+        {
+          "name": "SHELL",
+          "choices": [
+            "bash",
+            "zsh",
+            "fish",
+            "tcsh",
+            "elvish"
+          ],
           "values": []
         }
       ]
@@ -84,7 +108,7 @@
       ]
     },
     "prune": {
-      "about": "Removes old allowed files"
+      "about": "Removes old allowed and required files"
     },
     "reload": {
       "about": "Triggers an env reload"
@@ -93,174 +117,23 @@
       "about": "Prints some debug status information"
     },
     "stdlib": {
-      "about": "Displays the stdlib available in the .envrc execution context"
+      "about": "Displays the stdlib available in the .envrc execution context",
+      "options": {
+        "--dir": {
+          "args": [
+            {
+              "name": "*"
+            }
+          ],
+          "about": "Flox_dir=\"${1#*=}\"/.flox args+=(\"$1\") shift"
+        }
+      }
     },
     "version": {
-      "about": "Prints the version or checks that direnv is older than VERSION_AT_LEAST",
+      "about": "Prints the version or checks that direnv is no older than VERSION_AT_LEAST",
       "args": [
         {
           "name": "VERSION_AT_LEAST",
-          "optional": true,
-          "values": []
-        }
-      ]
-    },
-    "apply_dump": {
-      "about": "Accepts a filename containing `direnv dump` output and generates a series of bash export statements to apply the given env",
-      "args": [
-        {
-          "name": "FILE"
-        }
-      ]
-    },
-    "show_dump": {
-      "about": "Show the data inside of a dump for debugging purposes",
-      "args": [
-        {
-          "name": "DUMP"
-        }
-      ]
-    },
-    "dotenv": {
-      "about": "Transforms a .env file to evaluatable `export KEY=PAIR` statements",
-      "args": [
-        {
-          "name": "SHELL",
-          "optional": true,
-          "choices": [
-            "bash",
-            "zsh",
-            "fish",
-            "tcsh",
-            "elvish"
-          ],
-          "values": []
-        },
-        {
-          "name": "PATH_TO_DOTENV"
-        }
-      ]
-    },
-    "dump": {
-      "about": "Used to export the inner bash state at the end of execution",
-      "args": [
-        {
-          "name": "SHELL",
-          "optional": true,
-          "choices": [
-            "bash",
-            "zsh",
-            "fish",
-            "tcsh",
-            "elvish"
-          ],
-          "values": []
-        },
-        {
-          "name": "FILE",
-          "about": "Overwrites by dump data",
-          "optional": true
-        }
-      ]
-    },
-    "export": {
-      "about": "Loads an .envrc and prints the diff in terms of exports",
-      "args": [
-        {
-          "name": "SHELL",
-          "choices": [
-            "bash",
-            "zsh",
-            "fish",
-            "tcsh",
-            "elvish"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "watch": {
-      "about": "Adds a path to the list that direnv watches for changes",
-      "args": [
-        {
-          "name": "SHELL",
-          "choices": [
-            "bash",
-            "zsh",
-            "fish",
-            "tcsh",
-            "elvish"
-          ],
-          "values": []
-        },
-        {
-          "name": "PATH",
-          "many": true
-        }
-      ]
-    },
-    "watch-dir": {
-      "about": "Recursively adds a directory to the list that direnv watches for changes",
-      "args": [
-        {
-          "name": "SHELL",
-          "choices": [
-            "bash",
-            "zsh",
-            "fish",
-            "tcsh",
-            "elvish"
-          ],
-          "values": []
-        },
-        {
-          "name": "DIR"
-        }
-      ]
-    },
-    "watch-list": {
-      "about": "Pipe pairs of `mtime path` to stdin to build a list of files to watch",
-      "args": [
-        {
-          "name": "SHELL",
-          "optional": true,
-          "choices": [
-            "bash",
-            "zsh",
-            "fish",
-            "tcsh",
-            "elvish"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "current": {
-      "about": "Reports whether direnv's view of a file is current (or stale)",
-      "args": [
-        {
-          "name": "PATH"
-        }
-      ]
-    }
-  },
-  "options": {
-    "--version": {
-      "about": "Prints the version or checks that direnv is older than VERSION_AT_LEAST",
-      "args": [
-        {
-          "name": "VERSION_AT_LEAST",
-          "optional": true,
-          "values": []
-        }
-      ]
-    },
-    "--help": {
-      "about": "Help for direnv",
-      "args": [
-        {
-          "name": "SHOW_PRIVATE",
-          "about": "Any string",
           "optional": true,
           "values": []
         }

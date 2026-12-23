@@ -1,166 +1,183 @@
 {
   "name": "ansible",
-  "about": "Define and run a single Ansible task 'playbook' against a set of hosts",
-  "args": [
-    {
-      "name": "pattern",
-      "about": "Host pattern",
-      "values": []
-    }
-  ],
+  "checked": "15.1.0",
+  "about": "Define and run a single task 'playbook' against a set of hosts",
   "options": {
-    "--ask-vault-pass": {
-      "about": "Ask for vault password"
+    "--become-password-file, --become-pass-file": {
+      "args": [
+        {
+          "name": "BECOME_PASSWORD_FILE"
+        }
+      ],
+      "about": "Become password file"
+    },
+    "--connection-password-file, --conn-pass-file": {
+      "args": [
+        {
+          "name": "CONNECTION_PASSWORD_FILE"
+        }
+      ],
+      "about": "Connection password file"
+    },
+    "--flush-cache": {
+      "about": "Clear the fact cache for every host in inventory"
     },
     "--list-hosts": {
-      "about": "Outputs a list of matching hosts; does not execute"
+      "about": "Outputs a list of matching hosts; does not execute anything else"
     },
     "--playbook-dir": {
-      "about": "Since this tool does not use playbooks, use this as a substitute playbook directory.This sets the relative path for many features including roles/ group_vars/etc",
       "args": [
         {
-          "name": "playbook dir"
+          "name": "BASEDIR"
         }
-      ]
+      ],
+      "about": "Since this tool does not use playbooks, use this as a substitute playbook directory"
     },
-    "--syntax-check": {
-      "about": "Perform a syntax check on the playbook, but do not execute it"
+    "--task-timeout": {
+      "args": [
+        {
+          "name": "TASK_TIMEOUT"
+        }
+      ],
+      "about": "Set task timeout limit in seconds, must be positive integer"
     },
     "--vault-id": {
-      "about": "Specify the vault identity to use",
       "args": [
         {
-          "name": "vault ID",
+          "name": "VAULT_IDS",
           "values": []
         }
-      ]
+      ],
+      "about": "The vault identity to use"
     },
-    "--vault-password-file": {
-      "about": "Specify a vault password file",
+    "--vault-password-file, --vault-pass-file": {
       "args": [
         {
-          "name": "vault password file"
+          "name": "VAULT_PASSWORD_FILES"
         }
-      ]
+      ],
+      "about": "Vault password file"
     },
     "--version": {
-      "about": "Show program's version number, config file location, configured module search path, module location and executable location"
+      "about": "Show program's version number, config file location, configured module search path, module location, executable location and exit"
     },
     "--background, -B": {
-      "about": "Run asynchronously, failing after specified seconds",
       "args": [
         {
-          "name": "seconds",
+          "name": "SECONDS",
           "values": []
         }
-      ]
+      ],
+      "about": "Run asynchronously, failing after X seconds (default=N/A)"
     },
     "--check, -C": {
       "about": "Don't make any changes; instead, try to predict some of the changes that may occur"
     },
     "--diff, -D": {
-      "about": "When changing (small) files and templates, show the differences in those files"
+      "about": "When changing (small) files and templates, show the differences in those files; works great with --check"
+    },
+    "--ask-vault-password, --ask-vault-pass, -J": {
+      "about": "Ask for vault password"
+    },
+    "--ask-become-pass, -K": {
+      "about": "Ask for privilege escalation password"
     },
     "--module-path, -M": {
-      "about": "Prepend colon-separated path(s) to module library",
       "args": [
         {
-          "name": "module path"
+          "name": "MODULE_PATH"
         }
-      ]
+      ],
+      "about": "Prepend colon-separated path(s) to module library (default={{ ANSIBLE_HOME ~ \"/plugins/modules:/usr/share/ansible/plugins/modules\" }})"
     },
     "--poll, -P": {
-      "about": "Set the poll interval if using -B",
       "args": [
         {
-          "name": "poll interval",
+          "name": "POLL_INTERVAL",
           "values": []
         }
-      ]
+      ],
+      "about": "Set the poll interval if using -B (default=15)"
     },
     "--args, -a": {
-      "about": "Specify module arguments",
       "args": [
         {
-          "name": "module arguments",
+          "name": "MODULE_ARGS",
           "values": []
         }
-      ]
+      ],
+      "about": "The action's options in space separated k=v format: -a 'opt1=val1 opt2=val2' or a json string: -a '{\"opt1\": \"val1\", \"opt2\": \"val2\"}'"
     },
     "--extra-vars, -e": {
-      "about": "Set additional variables as key=value or YAML/JSON, if filename prepend with @",
       "args": [
         {
-          "name": "extra vars",
+          "name": "EXTRA_VARS",
           "values": []
         }
-      ]
+      ],
+      "about": "Set additional variables as key=value or YAML/JSON, if filename prepend with @. This argument may be specified multiple times"
     },
     "--forks, -f": {
-      "about": "Specify number of parallel processes to use",
       "args": [
         {
-          "name": "forks",
+          "name": "FORKS",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify number of parallel processes to use (default=5)"
     },
     "--help, -h": {
-      "about": "Show help for ansible"
+      "about": "Show this help message and exit"
     },
-    "--inventory, -i": {
-      "about": "Specify inventory host path or comma separated host list",
+    "--inventory, --inventory-file, -i": {
       "args": [
         {
-          "name": "inventory",
+          "name": "INVENTORY",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify inventory host path or comma separated host list"
+    },
+    "--ask-pass, -k": {
+      "about": "Ask for connection password"
     },
     "--limit, -l": {
-      "about": "Limit selected hosts to an additional pattern",
       "args": [
         {
-          "name": "subset",
+          "name": "SUBSET",
           "values": []
         }
-      ]
+      ],
+      "about": "Further limit selected hosts to an additional pattern"
     },
     "--module-name, -m": {
-      "about": "Specify the module name to execute",
       "args": [
         {
-          "name": "module name",
+          "name": "MODULE_NAME",
           "values": []
         }
-      ]
+      ],
+      "about": "Name of the action to execute (default=command)"
     },
     "--one-line, -o": {
       "about": "Condense output"
     },
     "--tree, -t": {
-      "about": "Log output to specific directory",
       "args": [
         {
-          "name": "tree",
+          "name": "TREE",
           "values": []
         }
-      ]
+      ],
+      "about": "Log output to this directory"
     },
     "--verbose, -v": {
-      "about": "Enable verbose mode"
-    },
-    "-vvv": {
-      "about": "Enable very verbose mode"
-    },
-    "-vvvv": {
-      "about": "Enable connection debug mode"
+      "about": "Causes Ansible to print more debug messages"
     },
     "--become-method": {
-      "about": "Privilege escalation method to use",
       "args": [
         {
-          "name": "become method",
+          "name": "BECOME_METHOD",
           "choices": [
             "sudo",
             "su",
@@ -174,96 +191,97 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Privilege escalation method to use (default=sudo), use `ansible-doc -t become -l` to list valid choices"
     },
     "--become-user": {
-      "about": "Privilege escalation user to use",
       "args": [
         {
-          "name": "become user",
+          "name": "BECOME_USER",
           "values": []
         }
-      ]
-    },
-    "--ask-become-pass, -K": {
-      "about": "Prompt for privilege escalation password"
+      ],
+      "about": "Run operations as this user (default=root)"
     },
     "--become, -b": {
-      "about": "Run operations with become"
+      "about": "Run operations with become (does not imply password prompting)"
     },
     "--private-key, --key-file": {
-      "about": "Use this fole to authenticate the connection",
       "args": [
         {
-          "name": "private key"
+          "name": "PRIVATE_KEY_FILE"
         }
-      ]
+      ],
+      "about": "Use this file to authenticate the connection"
     },
     "--scp-extra-args": {
-      "about": "Extra arguments to pass to (only) scp",
       "args": [
         {
-          "name": "SCP extra args",
+          "name": "SCP_EXTRA_ARGS",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify extra arguments to pass to scp only (e.g. -l)"
     },
     "--sftp-extra-args": {
-      "about": "Extra arguments to pass to (only) sftp",
       "args": [
         {
-          "name": "SFTP extra args",
+          "name": "SFTP_EXTRA_ARGS",
           "values": []
         }
-      ]
-    },
-    "-ssh-extra-args": {
-      "about": "Extra arguments to pass to (only) ssh",
-      "args": [
-        {
-          "name": "SSH extra args",
-          "values": []
-        }
-      ]
+      ],
+      "about": "Specify extra arguments to pass to sftp only (e.g. -f"
     },
     "--ssh-common-args": {
-      "about": "Extra arguments to pass to sftp/scp/ssh",
       "args": [
         {
-          "name": "SSH common args",
+          "name": "SSH_COMMON_ARGS",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify common arguments to pass to sftp/scp/ssh (e.g. ProxyCommand)"
+    },
+    "--ssh-extra-args": {
+      "args": [
+        {
+          "name": "SSH_EXTRA_ARGS"
+        }
+      ],
+      "about": "Specify extra arguments to pass to ssh only (e.g. -R)"
     },
     "--timeout, -T": {
-      "about": "Override the connection timeout in seconds",
       "args": [
         {
-          "name": "timeout",
+          "name": "TIMEOUT",
           "values": []
         }
-      ]
+      ],
+      "about": "Override the connection timeout in seconds (default depends on connection)"
     },
     "--connection, -c": {
-      "about": "Connection type to use",
       "args": [
         {
-          "name": "connection type",
+          "name": "CONNECTION",
           "values": []
         }
-      ]
-    },
-    "--ask-pass, -k": {
-      "about": "Ask for connection password"
+      ],
+      "about": "Connection type to use (default=ssh)"
     },
     "--user, -u": {
-      "about": "Connect as this user",
       "args": [
         {
-          "name": "user",
+          "name": "REMOTE_USER",
           "values": []
         }
-      ]
+      ],
+      "about": "Connect as this user (default=None)"
     }
-  }
+  },
+  "args": [
+    {
+      "name": "pattern",
+      "about": "Host pattern",
+      "values": []
+    }
+  ]
 }

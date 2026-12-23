@@ -1,62 +1,85 @@
 {
   "name": "ghq",
-  "about": "'ghq' provides a way to organize remote repository clones, like go get does. When you clone a remote repository by ghq get, ghq makes a directory under a specific root directory (by default ~/ghq) using the remote repository URL’s host and path",
+  "checked": "1.12.0",
+  "args": [
+    {
+      "name": "global",
+      "optional": true
+    }
+  ],
+  "options": {
+    "--help, -h": {
+      "about": "Show help",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Print the version"
+    }
+  },
   "commands": {
-    "get": {
-      "about": "Clone/sync with a remote repository",
+    "get, clone": {
       "args": [
         {
-          "name": "<repository URL>|<project>|<user>/<project>|<host>/<user>/<project>",
+          "name": "repository URL|project|user/project|host/user/project",
           "values": []
         }
       ],
       "options": {
-        "-u, --update": {
-          "about": "Update local repository if cloned already (default: false)"
+        "--update, -u": {
+          "about": "Update local repository if cloned already"
         },
         "-p": {
-          "about": "Clone with SSH (default: false)"
+          "about": "Clone with SSH"
         },
         "--shallow": {
-          "about": "Do a shallow clone (default: false)"
+          "about": "Do a shallow clone"
         },
-        "-l, --look": {
-          "about": "Look after get (default: false)"
+        "--look, -l": {
+          "about": "Look after get"
         },
         "--vcs": {
-          "about": "Specify vcs backend for cloning",
           "args": [
             {
               "name": "vcs",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify vcs backend for cloning"
         },
-        "-s, --silent": {
-          "about": "Clone or update silently (default: false)"
+        "--silent, -s": {
+          "about": "Clone or update silently"
         },
         "--no-recursive": {
-          "about": "Prevent recursive fetching (default: false)"
+          "about": "Prevent recursive fetching"
         },
-        "-b, --branch": {
-          "about": "Specify branch name. This flag implies --single-branch on Git",
+        "--branch, -b": {
           "args": [
             {
               "name": "branch",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify branch name"
         },
-        "-P, --parallel": {
-          "about": "Import parallelly (default: false)"
+        "--parallel, -P": {
+          "about": "Import parallelly"
         },
         "--bare": {
-          "about": "Do a bare clone (default: false)"
+          "about": "Do a bare clone"
+        },
+        "--clean-bare": {
+          "about": "Do a clean bare clone (bare gitdir as a .git subdirectory of the repo directory)"
+        },
+        "--partial": {
+          "args": [
+            {}
+          ],
+          "about": "Do a partial clone"
         }
-      }
+      },
+      "about": "Clone/sync with a remote repository"
     },
     "list": {
-      "about": "List local repositories",
       "args": [
         {
           "name": "query",
@@ -65,62 +88,97 @@
         }
       ],
       "options": {
-        "-e, --exact": {
-          "about": "Perform an exact match (default: false)"
+        "--exact, -e": {
+          "about": "Perform an exact match"
         },
         "--vcs": {
-          "about": "Specify vcs backend for matching",
           "args": [
             {
               "name": "vcs",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify vcs backend for matching"
         },
-        "-p, --full-path": {
-          "about": "Print full paths (default: false)"
+        "--full-path, -p": {
+          "about": "Print full paths"
         },
         "--unique": {
-          "about": "Print unique subpaths (default: false)"
+          "about": "Print unique subpaths"
+        },
+        "--bare": {
+          "about": "Query bare repositories"
         }
-      }
+      },
+      "about": "List local repositories"
     },
-    "root": {
-      "about": "Show repositories' root",
-      "options": {
-        "--all": {
-          "about": "Show all roots (default: false)"
-        }
-      }
-    },
-    "create": {
-      "about": "Create a new repository",
+    "rm": {
       "args": [
         {
-          "name": "<project>|<user>/<project>|<host>/<user>/<project>",
+          "name": "project|user/project|host/user/project"
+        }
+      ],
+      "options": {
+        "--dry-run": {
+          "about": "Do not remove actually"
+        },
+        "--bare": {
+          "about": "Remove a bare repository"
+        }
+      },
+      "about": "Remove local repository"
+    },
+    "root": {
+      "options": {
+        "--all": {
+          "about": "Show all roots"
+        },
+        "-all": {}
+      },
+      "about": "Show repositories' root"
+    },
+    "create": {
+      "args": [
+        {
+          "name": "project|user/project|host/user/project",
           "values": []
         }
       ],
       "options": {
         "--vcs": {
-          "about": "Specify vcs backend explicitly",
           "args": [
             {
               "name": "vcs",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify vcs backend explicitly"
+        },
+        "--bare": {
+          "about": "Create a bare repository"
         }
-      }
+      },
+      "about": "Create a new repository"
+    },
+    "migrate": {
+      "args": [
+        {
+          "name": "repository-directory"
+        }
+      ],
+      "options": {
+        "-y": {
+          "about": "Skip confirmation prompt"
+        },
+        "--dry-run": {
+          "about": "Show what would happen without moving"
+        }
+      },
+      "about": "Migrate existing repository to ghq-managed directory"
+    },
+    "help, h": {
+      "about": "Shows a list of commands or help for one command"
     }
   },
-  "options": {
-    "-h, --help": {
-      "about": "Show help",
-      "inherited": true
-    },
-    "-v, --version": {
-      "about": "Print the version"
-    }
-  }
+  "about": "'ghq' provides a way to organize remote repository clones, like go get does. When you clone a remote repository by ghq get, ghq makes a directory under a specific root directory (by default ~/ghq) using the remote repository URL’s host and path"
 }

@@ -1,25 +1,28 @@
 {
   "name": "mosh",
-  "args": [
-    {
-      "name": "user@hostname",
-      "about": "Address of remote machine to log into"
-    }
-  ],
+  "checked": "1.4.0",
+  "about": "Please report bugs to mosh-devel@mit.edu",
   "options": {
-    "--help, -h": {
-      "about": "Show help for mosh"
-    },
     "--client": {
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ],
       "about": "Mosh client on local machine (default: \"mosh-client\")"
     },
     "--server": {
+      "args": [
+        {
+          "name": "COMMAND"
+        }
+      ],
       "about": "Mosh server on remote machine (default: \"mosh-server\")"
     },
     "--predict": {
-      "about": "Local echo options",
       "args": [
         {
+          "name": "adaptive",
           "choices": [
             {
               "name": "adaptive",
@@ -40,63 +43,60 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Local echo for slower links [default]"
     },
-    "-4": {
+    "-a": {
+      "args": [
+        {
+          "name": "always"
+        }
+      ],
+      "about": "Use local echo even on fast links"
+    },
+    "-n": {
+      "args": [
+        {
+          "name": "never"
+        }
+      ],
+      "about": "Never use local echo"
+    },
+    "--predict-overwrite, -o": {
+      "about": "Prediction overwrites instead of inserting"
+    },
+    "--family, -4": {
+      "args": [
+        {
+          "name": "inet"
+        }
+      ],
       "about": "Use IPv4 only"
     },
     "-6": {
+      "args": [
+        {
+          "name": "inet6"
+        }
+      ],
       "about": "Use IPv6 only"
     },
-    "--family": {
-      "about": "Network Type",
+    "--port, -p": {
       "args": [
         {
-          "choices": [
-            {
-              "name": "inet",
-              "about": "Use IPv4 only"
-            },
-            {
-              "name": "ine6",
-              "about": "Use IPv6 only"
-            },
-            {
-              "name": "auto",
-              "about": "Autodetect network type for single-family hosts only"
-            },
-            {
-              "name": "all",
-              "about": "Try all network types"
-            },
-            {
-              "name": "prefer-inet4",
-              "about": "Use all network types, but try IPv4 first [default]"
-            },
-            {
-              "name": "prefer-inet6",
-              "about": "Use all network types, but try IPv6 first"
-            }
-          ],
-          "values": []
+          "name": "PORT[:PORT2"
         }
-      ]
-    },
-    "--port, -p": {
-      "about": "Server-side UDP port or range, (No effect on server-side SSH port)"
-    },
-    "--bind-server": {
-      "about": "{ssh|any|IP}, ask the server to reply from an IP address, (default: \"ssh\")"
+      ],
+      "about": "] server-side UDP port or range (No effect on server-side SSH port)"
     },
     "--ssh": {
-      "about": "Ssh command to run when setting up session, (example: \"ssh -p 2222\")",
       "args": [
         {
-          "name": "command",
+          "name": "COMMAND",
           "values": []
         }
       ],
-      "equals": true
+      "about": "Ssh command to run when setting up session (example: \"ssh -p 2222\") (default: \"ssh\")"
     },
     "--no-ssh-pty": {
       "about": "Do not allocate a pseudo tty on ssh connection"
@@ -108,22 +108,30 @@
       "about": "Run mosh-server locally without using ssh"
     },
     "--experimental-remote-ip": {
-      "about": "Select the method for discovering the remote IP address to use for mosh",
       "args": [
         {
-          "name": "method",
           "choices": [
             "local",
             "remote",
             "proxy"
           ],
+          "name": "method",
           "values": []
         }
       ],
-      "equals": true
+      "about": "Select the method for discovering the remote IP address to use for mosh (default: \"proxy\")"
+    },
+    "--help": {
+      "about": "This message"
     },
     "--version": {
       "about": "Version and copyright information"
     }
-  }
+  },
+  "args": [
+    {
+      "name": "user@hostname",
+      "about": "Address of remote machine to log into"
+    }
+  ]
 }

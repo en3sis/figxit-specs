@@ -1,20 +1,70 @@
 {
   "name": "ollama",
-  "about": "A command-line tool for managing and deploying machine learning models",
+  "checked": "0.40.25",
+  "about": "Large language model runner",
+  "options": {
+    "--help, -h": {
+      "about": "Help for ollama"
+    },
+    "--nowordwrap": {
+      "about": "Don't wrap words to the next line automatically"
+    },
+    "--verbose": {
+      "about": "Show timings for response"
+    },
+    "--version, -v": {
+      "about": "Show version information"
+    }
+  },
   "commands": {
-    "serve": {
-      "about": "Start ollama"
+    "serve, start": {
+      "about": "Start Ollama",
+      "options": {
+        "--help, -h": {
+          "about": "Help for serve"
+        }
+      }
     },
     "create": {
-      "about": "Create a model from a Modelfile",
+      "about": "Create a model",
+      "args": [
+        {
+          "name": "MODEL"
+        }
+      ],
       "options": {
-        "-f": {
-          "about": "Specify Modelfile",
+        "--combine": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Create a manifest list from comma-separated local models"
+        },
+        "--draft-quantize": {
+          "args": [
+            {}
+          ],
+          "about": "Quantize safetensors draft model to this level"
+        },
+        "--file, -f": {
           "args": [
             {
               "name": "filename"
             }
-          ]
+          ],
+          "about": "Name of the Modelfile (default \"Modelfile\")"
+        },
+        "--force": {
+          "about": "Continue local creation when MLX validation fails"
+        },
+        "--help, -h": {
+          "about": "Help for create"
+        },
+        "--quantize, -q": {
+          "args": [
+            {}
+          ],
+          "about": "Quantize safetensors model to this level (e.g. nvfp4)"
         }
       }
     },
@@ -22,58 +72,251 @@
       "about": "Show information for a model",
       "args": [
         {
-          "name": "model"
+          "name": "MODEL"
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for show"
+        },
+        "--license": {
+          "about": "Show license of a model"
+        },
+        "--modelfile": {
+          "about": "Show Modelfile of a model"
+        },
+        "--parameters": {
+          "about": "Show parameters of a model"
+        },
+        "--system": {
+          "about": "Show system message of a model"
+        },
+        "--template": {
+          "about": "Show template of a model"
+        },
+        "--verbose, -v": {
+          "about": "Show detailed model information"
+        }
+      }
     },
     "run": {
       "about": "Run a model",
       "args": [
         {
-          "name": "model"
+          "name": "MODEL"
+        },
+        {
+          "name": "PROMPT",
+          "optional": true
         }
       ],
       "options": {
+        "--ask": {
+          "args": [
+            {}
+          ],
+          "about": "Ask a decision model a question, answered yes or no unless --choice or --level follow"
+        },
+        "--choice": {
+          "args": [
+            {}
+          ],
+          "about": "Add a label for the preceding --ask to choose from, e.g. billing=\"Payments and refunds\""
+        },
+        "--dimensions": {
+          "args": [
+            {}
+          ],
+          "about": "Truncate output embeddings to specified dimension (embedding models only)"
+        },
+        "--format": {
+          "args": [
+            {}
+          ],
+          "about": "Response format (e.g. json)"
+        },
+        "--help, -h": {
+          "about": "Help for run"
+        },
+        "--hidethinking": {
+          "about": "Hide thinking output (if provided)"
+        },
+        "--insecure": {
+          "about": "Use an insecure registry"
+        },
+        "--keepalive": {
+          "args": [
+            {}
+          ],
+          "about": "Duration to keep a model loaded (e.g. 5m)"
+        },
+        "--level": {
+          "args": [
+            {}
+          ],
+          "about": "Add a level to score the preceding --ask on, from lowest to highest"
+        },
+        "--nowordwrap": {
+          "about": "Don't wrap words to the next line automatically"
+        },
+        "--think": {
+          "equals": true,
+          "args": [
+            {
+              "optional": true
+            }
+          ],
+          "about": "Enable thinking mode: true/false or high/medium/low for supported models"
+        },
+        "--truncate": {
+          "about": "For embedding models: truncate inputs exceeding context length (default: true)"
+        },
         "--verbose": {
-          "about": "Enable verbose output"
+          "about": "Show timings for response"
+        },
+        "--voice": {
+          "args": [
+            {}
+          ],
+          "about": "Voice to speak with (speech models only)"
         }
       }
     },
     "stop": {
-      "about": "Stop the ollama server",
+      "about": "Stop a running model",
       "args": [
         {
-          "name": "model"
+          "name": "MODEL"
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for stop"
+        }
+      }
     },
     "pull": {
-      "about": "Pull a model from a registry"
+      "about": "Pull a model from a registry",
+      "args": [
+        {
+          "name": "MODEL"
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for pull"
+        },
+        "--insecure": {
+          "about": "Use an insecure registry"
+        }
+      }
     },
     "push": {
-      "about": "Push a model to a registry"
+      "about": "Push a model to a registry",
+      "args": [
+        {
+          "name": "MODEL"
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for push"
+        },
+        "--insecure": {
+          "about": "Use an insecure registry"
+        }
+      }
+    },
+    "signin": {
+      "about": "Sign in to ollama.com",
+      "options": {
+        "--help, -h": {
+          "about": "Help for signin"
+        }
+      }
+    },
+    "signout": {
+      "about": "Sign out from ollama.com",
+      "options": {
+        "--help, -h": {
+          "about": "Help for signout"
+        }
+      }
     },
     "list, ls": {
-      "about": "List models"
+      "about": "List models",
+      "options": {
+        "--help, -h": {
+          "about": "Help for list"
+        }
+      }
     },
     "ps": {
-      "about": "List running models"
+      "about": "List running models",
+      "options": {
+        "--help, -h": {
+          "about": "Help for ps"
+        }
+      }
     },
     "cp": {
       "about": "Copy a model",
       "args": [
         {
           "name": "SOURCE"
+        },
+        {
+          "name": "DESTINATION"
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for cp"
+        }
+      }
     },
     "rm": {
       "about": "Remove a model",
       "args": [
         {
-          "name": "model"
+          "name": "MODEL",
+          "many": true
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for rm"
+        }
+      }
+    },
+    "launch": {
+      "about": "Launch the Ollama menu or an integration",
+      "args": [
+        {
+          "name": "INTEGRATION",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--config": {
+          "about": "Configure without launching"
+        },
+        "--help, -h": {
+          "about": "Help for launch"
+        },
+        "--model, -m": {
+          "args": [
+            {}
+          ],
+          "about": "Model to use"
+        },
+        "--restore": {
+          "about": "Restore an integration to its default profile"
+        },
+        "--yes, -y": {
+          "about": "Automatically answer yes to confirmation prompts"
+        }
+      }
     },
     "help": {
       "about": "Help about any command",
@@ -112,15 +355,6 @@
           "about": "Remove a model"
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for ollama",
-      "inherited": true
-    },
-    "--version, -v": {
-      "about": "Show version information"
     }
   }
 }

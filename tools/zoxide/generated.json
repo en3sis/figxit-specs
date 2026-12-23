@@ -1,61 +1,79 @@
 {
   "name": "zoxide",
-  "about": "A smarter cd command for your terminal",
+  "checked": "0.11.0",
+  "about": "Ajeet D'Souza <98ajeet@gmail.com>",
+  "options": {
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version",
+      "inherited": true
+    }
+  },
   "commands": {
     "add": {
       "about": "Add a new directory or increment its rank",
       "args": [
         {
-          "name": "paths",
+          "name": "PATHS",
           "many": true
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print help information"
-        },
-        "-V, --version": {
-          "about": "Print version information"
+        "--score, -s": {
+          "args": [
+            {
+              "name": "SCORE"
+            }
+          ],
+          "about": "The rank to increment the entry if it exists or initialize it with if it doesn't"
         }
       }
     },
+    "edit": {
+      "about": "Edit the database"
+    },
     "import": {
       "about": "Import entries from another application",
+      "options": {
+        "--merge": {
+          "about": "Merge into existing database",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "atuin": {
+          "about": "Import from atuin"
+        },
+        "autojump": {
+          "about": "Import from autojump"
+        },
+        "fasd": {
+          "about": "Import from fasd"
+        },
+        "z": {
+          "about": "Import from z"
+        },
+        "z.lua": {
+          "about": "Import from z.lua"
+        },
+        "zsh-z": {
+          "about": "Import from zsh-z"
+        }
+      },
       "args": [
         {
           "name": "path"
         }
-      ],
-      "options": {
-        "--from": {
-          "about": "Application to import from",
-          "args": [
-            {
-              "name": "from",
-              "choices": [
-                "autojump",
-                "z"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--merge": {
-          "about": "Merge into existing database"
-        },
-        "-h, --help": {
-          "about": "Print help information"
-        },
-        "-V, --version": {
-          "about": "Print version information"
-        }
-      }
+      ]
     },
     "init": {
       "about": "Generate shell configuration",
       "args": [
         {
-          "name": "shell",
+          "name": "SHELL",
           "choices": [
             "bash",
             "elvish",
@@ -63,6 +81,7 @@
             "nushell",
             "posix",
             "powershell",
+            "tcsh",
             "xonsh",
             "zsh"
           ],
@@ -70,39 +89,31 @@
         }
       ],
       "options": {
+        "--no-cmd": {
+          "about": "Prevents zoxide from defining the `z` and `zi` commands"
+        },
         "--cmd": {
-          "about": "Changes the prefix of the `z` and `zi` commands",
           "args": [
             {
-              "name": "cmd",
-              "optional": true,
+              "name": "CMD",
               "values": []
             }
-          ]
+          ],
+          "about": "Changes the prefix of the `z` and `zi` commands [default: z]"
         },
         "--hook": {
-          "about": "Changes how often zoxide increments a directory's score",
           "args": [
             {
-              "name": "hook",
-              "optional": true,
               "choices": [
                 "none",
                 "prompt",
                 "pwd"
               ],
+              "name": "hook",
               "values": []
             }
-          ]
-        },
-        "--no-cmd": {
-          "about": "Prevents zoxide from defining the `z` and `zi` commands"
-        },
-        "-h, --help": {
-          "about": "Print help information"
-        },
-        "-V, --version": {
-          "about": "Print version information"
+          ],
+          "about": "Changes how often zoxide increments a directory's score [default: pwd]"
         }
       }
     },
@@ -110,38 +121,40 @@
       "about": "Search for a directory in the database",
       "args": [
         {
-          "name": "keywords",
+          "name": "KEYWORDS",
           "optional": true,
+          "many": true,
           "values": []
         }
       ],
       "options": {
-        "--exclude": {
-          "about": "Exclude a path from results",
-          "args": [
-            {
-              "name": "exclude",
-              "optional": true
-            }
-          ]
+        "--all, -a": {
+          "about": "Show unavailable directories"
         },
-        "--all": {
-          "about": "Show deleted directories"
-        },
-        "-i, --interactive": {
+        "--interactive, -i": {
           "about": "Use interactive selection"
         },
-        "-l, --list": {
+        "--list, -l": {
           "about": "List all matching directories"
         },
-        "-s, --score": {
+        "--score, -s": {
           "about": "Print score with results"
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--exclude": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Exclude the current directory"
         },
-        "-V, --version": {
-          "about": "Print version information"
+        "--base-dir": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Only search within this directory"
         }
       }
     },
@@ -149,29 +162,11 @@
       "about": "Remove a directory from the database",
       "args": [
         {
-          "name": "paths",
-          "optional": true
+          "name": "PATHS",
+          "optional": true,
+          "many": true
         }
-      ],
-      "options": {
-        "-i, --interactive": {
-          "about": "Use interactive selection"
-        },
-        "-h, --help": {
-          "about": "Print help information"
-        },
-        "-V, --version": {
-          "about": "Print version information"
-        }
-      }
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Print help information"
-    },
-    "-V, --version": {
-      "about": "Print version information"
+      ]
     }
   }
 }

@@ -1,681 +1,101 @@
 {
   "name": "cmake",
-  "about": "Command-line interface of the cross-platform buildsystem generator CMake",
+  "checked": "4.5.2",
+  "about": "Specify a source directory to (re-)generate a build system for it in the",
   "args": [
     {
-      "name": "path-to-source | path-to-existing-build"
+      "name": "path-to-source"
     }
   ],
-  "commands": {
-    "--build": {
-      "about": "Project binary directory to be built and must be first. This is required unless a preset is specified",
-      "args": [
-        {
-          "name": "dir",
-          "optional": true,
-          "values": [
-            "folders"
-          ]
-        }
-      ],
-      "options": {
-        "--preset": {
-          "about": "Use a build preset to specify build options",
-          "args": [
-            {
-              "name": "preset",
-              "values": []
-            }
-          ]
-        },
-        "--list-presets": {
-          "about": "Lists the available presets. If no option is specified only configure presets will be listed. The current working directory must contain CMake preset files"
-        },
-        "--parallel, -j": {
-          "about": "The maximum number of concurrent processes to use when building. If <jobs> is omitted the native build tool's default number is used",
-          "args": [
-            {
-              "name": "jobs",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--target, -t": {
-          "about": "Build <tgt> instead of the default target. Multiple targets may be given, separated by spaces",
-          "args": [
-            {
-              "name": "target",
-              "many": true,
-              "values": []
-            }
-          ]
-        },
-        "--config": {
-          "about": "For multi-configuration tools, choose configuration <cfg>",
-          "args": [
-            {
-              "name": "cfg",
-              "values": []
-            }
-          ]
-        },
-        "--clean-first": {
-          "about": "Build target clean first, then build"
-        },
-        "--use-stderr": {
-          "about": "Ignored. Behavior is default in CMake >= 3.0"
-        },
-        "--verbose, -v": {
-          "about": "Enable verbose output - if supported - including the build commands to be executed"
-        },
-        "--": {
-          "about": "Pass remaining options to the native tool"
-        }
-      }
-    },
-    "--install": {
-      "about": "Project binary directory to install. This is required and must be first",
-      "args": [
-        {
-          "name": "dir",
-          "values": [
-            "folders"
-          ]
-        }
-      ],
-      "options": {
-        "--config": {
-          "about": "For multi-configuration generators",
-          "args": [
-            {
-              "name": "cfg",
-              "values": []
-            }
-          ]
-        },
-        "--component": {
-          "about": "Component-based install. Only install component specified",
-          "args": [
-            {
-              "name": "cfg",
-              "values": []
-            }
-          ]
-        },
-        "--default-directory-permissions": {
-          "about": "Default directory install permissions",
-          "args": [
-            {
-              "name": "permissions",
-              "about": "Format: <u=rwx,g=rx,o=rx>",
-              "values": []
-            }
-          ]
-        },
-        "--prefix": {
-          "about": "Override the installation prefix",
-          "args": [
-            {
-              "name": "prefix",
-              "values": []
-            }
-          ]
-        },
-        "--strip": {
-          "about": "Strip before installing"
-        },
-        "--verbose, -v": {
-          "about": "Enable verbose output"
-        }
-      }
-    },
-    "--open": {
-      "about": "Open the generated project in the associated application. This is only supported by some generators",
-      "args": [
-        {
-          "name": "dir",
-          "values": [
-            "folders"
-          ]
-        }
-      ]
-    },
-    "-P": {
-      "about": "Process the given cmake file as a script written in the CMake language. No configure or generate step is performed and the cache is not modified. If variables are defined using -D, this must be done before the -P argument",
-      "args": [
-        {
-          "name": "cmake script file",
-          "values": [
-            "files"
-          ]
-        }
-      ]
-    },
-    "-E": {
-      "about": "CMake provides builtin command-line tools through the signature",
-      "commands": {
-        "capabilities": {
-          "about": "Report cmake capabilities in JSON format. The output is a JSON object with the following keys"
-        },
-        "cat": {
-          "about": "Concatenate files and print on the standard output",
-          "args": [
-            {
-              "name": "files",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "chdir": {
-          "about": "Change the current working directory and run a command",
-          "args": [
-            {
-              "name": "dir",
-              "values": [
-                "folders"
-              ]
-            },
-            {
-              "name": "command",
-              "values": []
-            }
-          ]
-        },
-        "compare_files": {
-          "about": "Check if file1 is the same as file2. If fails are the same, then returns 0, if not returns 1. In case of invalid arguments, it returns 2",
-          "args": [
-            {
-              "name": "file1",
-              "values": [
-                "files"
-              ]
-            },
-            {
-              "name": "file2",
-              "values": [
-                "files"
-              ]
-            }
-          ],
-          "options": {
-            "--ignore-eol": {
-              "about": "Implies line-wise comparison and ignores LF/CRLF differences"
-            }
-          }
-        },
-        "copy": {
-          "about": "Copy files to <destination> (either file or directory). If multiple files are specified, the <destination> must be directory and it must exist. Wildcards are not supported. copy does follow symlinks. That means it does not copy symlinks, but the files or directories it point to",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            },
-            {
-              "name": "destination",
-              "values": [
-                "folders"
-              ]
-            }
-          ]
-        },
-        "copy_directory": {
-          "about": "Copy content of <dir>... directories to <destination> directory. If <destination> directory does not exist it will be created. copy_directory does follow symlinks",
-          "args": [
-            {
-              "name": "dir",
-              "many": true,
-              "values": [
-                "folders"
-              ]
-            },
-            {
-              "name": "destination",
-              "values": [
-                "folders"
-              ]
-            }
-          ]
-        },
-        "copy_if_different": {
-          "about": "Copy files to <destination> (either file or directory) if they have changed. If multiple files are specified, the <destination> must be directory and it must exist. copy_if_different does follow symlinks",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            },
-            {
-              "name": "destination",
-              "values": [
-                "folders"
-              ]
-            }
-          ]
-        },
-        "create_symlink": {
-          "about": "Create a symbolic link <new> naming <old>",
-          "args": [
-            {
-              "name": "old",
-              "values": []
-            },
-            {
-              "name": "new",
-              "values": []
-            }
-          ]
-        },
-        "create_hardlink": {
-          "about": "Create a hard link <new> naming <old>",
-          "args": [
-            {
-              "name": "old",
-              "values": []
-            },
-            {
-              "name": "new",
-              "values": []
-            }
-          ]
-        },
-        "echo": {
-          "about": "Displays arguments as text",
-          "args": [
-            {
-              "name": "string",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "echo_append": {
-          "about": "Displays arguments as text but no new line",
-          "args": [
-            {
-              "name": "string",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "env": {
-          "about": "Run command in a modified environment",
-          "args": [
-            {
-              "name": "key value pair",
-              "about": "Format: NAME=VALUE",
-              "optional": true,
-              "many": true,
-              "values": []
-            },
-            {
-              "name": "command",
-              "values": []
-            }
-          ],
-          "options": {
-            "--unset": {
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "environment": {
-          "about": "Display the current environment variables"
-        },
-        "false": {
-          "about": "Do nothing, with an exit code of 1"
-        },
-        "make_directory": {
-          "about": "Create <dir> directories. If necessary, create parent directories too. If a directory already exists it will be silently ignored",
-          "args": [
-            {
-              "name": "dir",
-              "many": true,
-              "values": [
-                "folders"
-              ]
-            }
-          ]
-        },
-        "md5sum": {
-          "about": "Create MD5 checksum of files in md5sum compatible format",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "sha1sum": {
-          "about": "Create SHA1 checksum of files in sha1sum compatible format",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "sha224sum": {
-          "about": "Create SHA224 checksum of files in sha224sum compatible format",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "sha226sum": {
-          "about": "Create SHA226 checksum of files in sha226sum compatible format",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "sha384sum": {
-          "about": "Create SHA384 checksum of files in sha384sum compatible format",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "sha512sum": {
-          "about": "Create SHA512 checksum of files in sha512sum compatible format",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "remove": {
-          "about": "Remove the file(s). The planned behavior was that if any of the listed files already do not exist, the command returns a non-zero exit code, but no message is logged",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ],
-          "options": {
-            "-f": {
-              "about": "The -f option changes the behavior to return a zero exit code (i.e. success) in such situations instead. remove does not follow symlinks. That means it remove only symlinks and not files it point to"
-            }
-          }
-        },
-        "remove_directory": {
-          "about": "Remove <dir> directories and their contents. If a directory does not exist it will be silently ignored. If <dir> is a symlink to a directory, just the symlink will be removed. Use rm instead",
-          "args": [
-            {
-              "name": "dir",
-              "many": true,
-              "values": [
-                "folders"
-              ]
-            }
-          ]
-        },
-        "rm": {
-          "about": "Remove the files <file> or directories dir",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            },
-            {
-              "name": "dir",
-              "many": true,
-              "values": [
-                "folders"
-              ]
-            }
-          ],
-          "options": {
-            "-r, -R": {
-              "about": "Use -r or -R to remove directories and their contents recursively. If any of the listed files/directories do not exist, the command returns a non-zero exit code, but no message is logged"
-            },
-            "-f": {
-              "about": "The -f option changes the behavior to return a zero exit code (i.e. success) in such situations instead"
-            }
-          }
-        },
-        "server": {
-          "about": "Launch cmake-server(7) mode"
-        },
-        "sleep": {
-          "about": "Sleep for given number of seconds",
-          "args": [
-            {
-              "name": "number",
-              "many": true,
-              "values": []
-            }
-          ]
-        },
-        "tar": {
-          "about": "Create or extract a tar or zip archive",
-          "args": [
-            {
-              "name": "pathname",
-              "optional": true,
-              "values": []
-            }
-          ],
-          "options": {
-            "--zstd": {
-              "about": "Compress the resulting archive with Zstandard"
-            },
-            "--files-from": {
-              "about": "Read file names from the given file, one per line. Blank lines are ignored. Lines may not start in - except for --add-file=<name> to add files whose names start in -",
-              "args": [
-                {
-                  "name": "file",
-                  "values": [
-                    "files"
-                  ]
-                }
-              ]
-            },
-            "--format": {
-              "about": "Specify the format of the archive to be created",
-              "args": [
-                {
-                  "name": "format",
-                  "choices": [
-                    "7zip",
-                    "gnutar",
-                    "pax",
-                    "paxr",
-                    "zip"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--mtime": {
-              "about": "Specify modification time recorded in tarball entries",
-              "args": [
-                {
-                  "name": "date",
-                  "values": []
-                }
-              ]
-            },
-            "--": {
-              "about": "Stop interpreting options and treat all remaining arguments as file names, even if they start with -"
-            }
-          }
-        },
-        "time": {
-          "about": "Run command and display elapsed time",
-          "args": [
-            {
-              "name": "command",
-              "values": []
-            }
-          ]
-        },
-        "touch": {
-          "about": "Creates <file> if file do not exist. If <file> exists, it is changing <file> access and modification times",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "touch_nocreate": {
-          "about": "Touch a file if it exists but do not create it. If a file does not exist it will be silently ignored",
-          "args": [
-            {
-              "name": "file",
-              "many": true,
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "true": {
-          "about": "Do nothing, with an exit code of 0"
-        }
-      }
-    }
-  },
   "options": {
     "-S": {
-      "about": "Path to root directory of the CMake project to build",
       "args": [
         {
           "name": "path-to-source"
         }
-      ]
+      ],
+      "about": "= Explicitly specify a source directory"
     },
-    "--help": {},
     "-B": {
-      "about": "Path to directory which CMake will use as the root of build directory. If the directory doesn't already exist CMake will make it",
       "args": [
         {
-          "name": "path-to-source"
+          "name": "path-to-build"
         }
-      ]
+      ],
+      "about": "= Explicitly specify a build directory"
     },
     "-C": {
-      "about": "Pre-load a script to populate the cache",
       "args": [
         {
           "name": "initial-cache"
         }
-      ]
-    },
-    "-D": {
-      "about": "Create or update a CMake CACHE entry",
-      "args": [
-        {
-          "name": "key value pair",
-          "about": "<var>:<type>=<value> or <var>=<value>",
-          "values": []
-        }
-      ]
+      ],
+      "about": "= Pre-load a script to populate the cache"
     },
     "-U": {
-      "about": "Remove matching entries from CMake CACHE",
       "args": [
         {
           "name": "globbing_expr",
           "values": []
         }
-      ]
+      ],
+      "about": "= Remove matching entries from CMake cache"
     },
     "-G": {
-      "about": "Specify a build system generator",
       "args": [
         {
           "name": "generator-name",
           "values": []
         }
-      ]
+      ],
+      "about": "= Specify a build system generator"
     },
     "-T": {
-      "about": "Toolset specification for the generator, if supported",
       "args": [
         {
-          "name": "toolset-spec",
+          "name": "toolset-name",
           "values": []
         }
-      ]
+      ],
+      "about": "= Specify toolset name if supported by generator"
     },
     "-A": {
-      "about": "Specify platform name if supported by generator",
       "args": [
         {
           "name": "platform-name",
           "values": []
         }
-      ]
+      ],
+      "about": "= Specify platform name if supported by generator"
+    },
+    "--toolchain": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Specify toolchain file [CMAKE_TOOLCHAIN_FILE]"
     },
     "--install-prefix": {
-      "about": "Specify the installation directory, used by the CMAKE_INSTALL_PREFIX variable. Must be an absolute path",
       "args": [
         {
           "name": "directory"
         }
-      ]
+      ],
+      "about": "= Specify install directory [CMAKE_INSTALL_PREFIX]"
     },
-    "-Wno-dev": {
-      "about": "Suppress developer warnings"
-    },
-    "-Wdev": {
-      "about": "Enable developer warnings"
-    },
-    "-Werror": {
-      "about": "Enable the type of warnings",
+    "--project-file": {
       "args": [
         {
-          "name": "type",
+          "name": "project-file-name"
+        }
+      ],
+      "about": "= Specify an alternate project file name"
+    },
+    "-Werror": {
+      "args": [
+        {
+          "name": "category",
           "choices": [
             {
               "name": "dev",
@@ -689,13 +109,12 @@
           "values": []
         }
       ],
-      "equals": true
+      "about": "= Make the specified category of warnings errors"
     },
     "-Wno-error": {
-      "about": "Disable the type of warnings",
       "args": [
         {
-          "name": "type",
+          "name": "category",
           "choices": [
             {
               "name": "dev",
@@ -709,126 +128,27 @@
           "values": []
         }
       ],
-      "equals": true
+      "about": "= Make the specified category of warnings not errors"
     },
-    "-Wdeprecated": {
-      "about": "Enable deprecated functionality warnings"
-    },
-    "-Wno-deprecated": {
-      "about": "Suppress deprecated functionality warnings"
-    },
-    "-L": {
-      "about": "List non-advanced cached-variables"
-    },
-    "-N": {
-      "about": "View mode only"
-    },
-    "--graphviz": {
-      "about": "Generate graphviz of dependencies",
-      "args": [
-        {
-          "name": "file",
-          "optional": true
-        }
-      ]
-    },
-    "--system-information": {
-      "about": "Dump information about this system",
-      "args": [
-        {
-          "name": "file",
-          "optional": true
-        }
-      ]
-    },
-    "--log-level": {
-      "about": "Set log-level",
-      "args": [
-        {
-          "name": "log-level",
-          "choices": [
-            "ERROR",
-            "WARNING",
-            "NOTICE",
-            "STATUS",
-            "VERBOSE",
-            "DEBUG",
-            "TRACE"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "--log-context": {
-      "about": "Enable the message() command outputting context attached to each message"
-    },
-    "--debug-trycompile": {
-      "about": "Do not delete the try_compile() build tree"
-    },
-    "--debug-output": {
-      "about": "Put cmake in a debug mode"
-    },
-    "--debug-find": {
-      "about": "Put cmake find commands in a debug mode"
-    },
-    "--trace": {
-      "about": "Put cmake in trace mode"
-    },
-    "--trace-expand": {
-      "about": "Put cmake in trace mode with variables expanded"
-    },
-    "--trace-format": {
-      "about": "Put cmake in trace mode and sets the trace output format",
-      "args": [
-        {
-          "name": "format",
-          "choices": [
-            "human",
-            "json-v1"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "--trace-source": {
-      "about": "Put cmake in trace mode, but output only lines of a specified file",
-      "args": [
-        {
-          "name": "file"
-        }
-      ]
-    },
-    "--trace-redirect": {
-      "about": "Put cmake in trace mode and redirect trace output to a file instead of stderr",
-      "args": [
-        {
-          "name": "file"
-        }
-      ]
-    },
-    "--warn-uninitialized": {
-      "about": "Warn about uninitialized values"
-    },
-    "--warn-unused-vars": {
-      "about": "Does nothing. In CMake versions 3.2 and below this enabled warnings about unused variables. In CMake versions 3.3 through 3.18 the option was broken. In CMake 3.19 and above the option has been removed"
-    },
-    "--no-warn-unused-cli": {
-      "about": "Don't warn about command line options. Don't find variables that are declared on the command line, but not used"
-    },
-    "--check-system-vars": {
-      "about": "Find problems with variable usage in system files"
-    },
-    "--preset": {
-      "about": "Reads a preset from <path-to-source>/CMakePresets.json and <path-to-source>/CMakeUserPresets.json. The preset may specify the generator and the build directory, and a list of variables and other arguments to pass to CMake. The current working directory must contain CMake preset files. The CMake GUI can also recognize CMakePresets.json and CMakeUserPresets.json files",
+    "--preset, --preset": {
       "args": [
         {
           "name": "preset",
           "values": []
         }
-      ]
+      ],
+      "about": "= Specify a configure preset"
+    },
+    "--presets-file, --presets-file": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Specify the path to a presets file"
     },
     "--list-presets": {
-      "about": "Lists the available presets",
+      "equals": true,
       "args": [
         {
           "name": "type",
@@ -841,7 +161,334 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "= List available presets"
+    },
+    "--workflow": {
+      "args": [
+        {
+          "name": "options",
+          "optional": true
+        }
+      ],
+      "about": "= Run a workflow preset"
+    },
+    "-E": {
+      "about": "= CMake command mode"
+    },
+    "--fresh": {
+      "about": "= Configure a fresh build tree, removing any existing cache file"
+    },
+    "--build": {
+      "args": [
+        {
+          "name": "dir"
+        }
+      ],
+      "about": "= Build a CMake-generated project binary tree"
+    },
+    "--install": {
+      "args": [
+        {
+          "name": "dir"
+        }
+      ],
+      "about": "= Install a CMake-generated project binary tree"
+    },
+    "--open": {
+      "args": [
+        {
+          "name": "dir"
+        }
+      ],
+      "about": "= Open generated project in the associated application"
+    },
+    "-N": {
+      "about": "= View mode only"
+    },
+    "-P": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Process script mode"
+    },
+    "--find-package": {
+      "about": "= Legacy pkg-config like mode"
+    },
+    "--graphviz": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Generate graphviz of dependencies, see CMakeGraphVizOptions.cmake for more"
+    },
+    "--system-information": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Dump information about this system"
+    },
+    "--print-config-dir": {
+      "about": "= Print CMake config directory for user-wide FileAPI queries"
+    },
+    "--log-level": {
+      "args": [
+        {
+          "choices": [
+            "ERROR",
+            "WARNING",
+            "NOTICE",
+            "STATUS",
+            "VERBOSE",
+            "DEBUG",
+            "TRACE"
+          ],
+          "name": "log-level",
+          "values": []
+        }
+      ],
+      "about": "= Set the verbosity of messages from CMake files"
+    },
+    "--log-context": {
+      "about": "= Prepend log messages with context, if given"
+    },
+    "--debug-trycompile": {
+      "about": "= Do not delete the try_compile build tree"
+    },
+    "--debug-output": {
+      "about": "= Put cmake in a debug mode"
+    },
+    "--debug-find": {
+      "about": "= Put cmake find in a debug mode"
+    },
+    "--trace": {
+      "about": "= Put cmake in trace mode"
+    },
+    "--trace-expand": {
+      "about": "= Put cmake in trace mode with variable expansion"
+    },
+    "--trace-format": {
+      "args": [
+        {
+          "choices": [
+            "human",
+            "json-v1"
+          ],
+          "name": "format",
+          "values": []
+        }
+      ],
+      "about": "= Set the output format of the trace"
+    },
+    "--trace-source": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Trace only this CMake file/module"
+    },
+    "--trace-redirect": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Redirect trace output to a file instead of stderr"
+    },
+    "--check-system-vars": {
+      "about": "= Find problems with variable usage in system files"
+    },
+    "--link-no-warning-as-error": {
+      "about": "= Ignore LINK_WARNING_AS_ERROR property and CMAKE_LINK_WARNING_AS_ERROR variable"
+    },
+    "--profiling-format": {
+      "args": [
+        {
+          "name": "fmt"
+        }
+      ],
+      "about": "= Output data for profiling CMake scripts"
+    },
+    "--profiling-output": {
+      "args": [
+        {
+          "name": "file"
+        }
+      ],
+      "about": "= Select an output path for the profiling data enabled through --profiling-format"
+    },
+    "--help": {
+      "args": [
+        {
+          "name": "keyword"
+        }
+      ],
+      "about": "[<file>] = Print help for one keyword and exit"
+    },
+    "--help-full": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print all help manuals and exit"
+    },
+    "--help-manual": {
+      "args": [
+        {
+          "name": "man"
+        }
+      ],
+      "about": "[<file>] = Print one help manual and exit"
+    },
+    "--help-manual-list": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= List help manuals available and exit"
+    },
+    "--help-command": {
+      "args": [
+        {
+          "name": "cmd"
+        }
+      ],
+      "about": "[<file>]= Print help for one command and exit"
+    },
+    "--help-command-list": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= List commands with help available and exit"
+    },
+    "--help-commands": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print cmake-commands manual and exit"
+    },
+    "--help-diagnostic": {
+      "args": [
+        {
+          "name": "diag"
+        }
+      ],
+      "about": "[<file>] = Print help for one diagnostic and exit"
+    },
+    "--help-diagnostic-list": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= List diagnostics with help available and exit"
+    },
+    "--help-diagnostics": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print cmake-diagnostics manual and exit"
+    },
+    "--help-module": {
+      "args": [
+        {
+          "name": "mod"
+        }
+      ],
+      "about": "[<file>] = Print help for one module and exit"
+    },
+    "--help-module-list": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= List modules with help available and exit"
+    },
+    "--help-modules": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print cmake-modules manual and exit"
+    },
+    "--help-policy": {
+      "args": [
+        {
+          "name": "cmp"
+        }
+      ],
+      "about": "[<file>] = Print help for one policy and exit"
+    },
+    "--help-policy-list": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= List policies with help available and exit"
+    },
+    "--help-policies": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print cmake-policies manual and exit"
+    },
+    "--help-property": {
+      "args": [
+        {
+          "name": "prop"
+        }
+      ],
+      "about": "[<file>] = Print help for one property and exit"
+    },
+    "--help-properties": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print cmake-properties manual and exit"
+    },
+    "--help-variable": {
+      "about": "Var [<file>] = Print help for one variable and exit"
+    },
+    "--help-variables": {
+      "args": [
+        {
+          "name": "file",
+          "optional": true
+        }
+      ],
+      "about": "= Print cmake-variables manual and exit"
     }
   }
 }

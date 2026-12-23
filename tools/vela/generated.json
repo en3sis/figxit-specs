@@ -1,106 +1,36 @@
 {
   "name": "vela",
+  "checked": "1.12.0",
   "about": "A Highly Extensible Platform Engine based on Kubernetes and Open Application Model",
+  "options": {
+    "--help, -h": {
+      "about": "Help for vela"
+    }
+  },
   "commands": {
-    "show": {
-      "about": "Show the reference doc for component, trait or workflow types",
-      "args": [
-        {
-          "many": true
-        }
-      ],
-      "options": {
-        "-e, --env": {
-          "about": "Specify environment name for application",
-          "args": [
-            {
-              "name": "string",
-              "values": []
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Help for show command"
-        },
-        "-n, --namespace": {
-          "about": "Specify the Kubernetes namespace to use",
-          "args": [
-            {
-              "name": "string",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "env": {
-      "about": "Manage environments for vela applications to run",
-      "commands": {
-        "delete": {
-          "about": "Delete an environment",
-          "args": [
-            {
-              "many": true
-            }
-          ]
-        },
-        "init": {
-          "about": "Delete an environment",
-          "args": [
-            {
-              "many": true
-            }
-          ],
-          "options": {
-            "--namespace": {
-              "about": "Specify K8s namespace for env",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "list, ls": {
-          "about": "List all environments for vela applications to run",
-          "args": [
-            {
-              "many": true
-            }
-          ]
-        },
-        "set, sw": {
-          "about": "Set an environment as the default one for running vela applications",
-          "args": [
-            {
-              "many": true
-            }
-          ]
-        }
-      }
-    },
     "init": {
-      "about": "Create scaffold for vela application",
+      "about": "Create scaffold for an application",
       "options": {
         "--env, -e": {
-          "about": "Specify environment name for application",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--help, -h": {
+          "about": "Help for init"
         },
         "--namespace, -n": {
-          "about": "Specify the Kubernetes namespace to use",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify the Kubernetes namespace to use"
         },
         "--render-only": {
           "about": "Rendering vela.yaml in current dir and do not deploy"
@@ -109,168 +39,1779 @@
     },
     "up": {
       "about": "Deploy one application",
-      "args": [
-        {
-          "many": true
-        }
-      ],
       "options": {
+        "--debug": {
+          "about": "Enable debug mode for application"
+        },
         "--env, -e": {
-          "about": "The environment name for the CLI request",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "The environment name for the CLI request"
         },
         "--file, -f": {
-          "about": "The file path for appfile or application. It could be a remote url",
           "args": [
             {
               "name": "path"
             }
-          ]
+          ],
+          "about": "The file path for appfile or application"
+        },
+        "--help, -h": {
+          "about": "Help for up"
         },
         "--namespace, -n": {
-          "about": "If present, the namespace scope for this CLI request",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "If present, the namespace scope for this CLI request"
         },
         "--publish-version, -v": {
-          "about": "The publish version for deploying application",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "The publish version for deploying application"
         },
         "--revision, -r": {
-          "about": "The revision to use for deploying the application, if empty, the current application configuration will be used",
           "args": [
             {
               "name": "string",
               "values": []
+            }
+          ],
+          "about": "The revision to use for deploying the application, if empty, the current application configuration will be used"
+        },
+        "--shard-id, -s": {
+          "args": [
+            {}
+          ],
+          "about": "The shard id assigned to the application"
+        },
+        "--timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Set the timout for wait app to be healthy, if not specified, the default duration is 300s"
+        },
+        "--wait, -w": {
+          "about": "Wait app to be healthy until timout, if no timeout specified, the default duration is 300s"
+        }
+      },
+      "args": [
+        {
+          "many": true
+        }
+      ]
+    },
+    "status": {
+      "about": "Show status of an application",
+      "options": {
+        "--cluster": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the endpoints or pods by cluster name"
+        },
+        "--component, -c": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the endpoints or pods by component name"
+        },
+        "--dependencies": {
+          "about": "Show what each component depends on: dependsOn, inputs, and the components its property expressions read"
+        },
+        "--detail, -d": {
+          "about": "Display more details in the application like input/output data in context"
+        },
+        "--detail-format": {
+          "args": [
+            {}
+          ],
+          "about": "The format for displaying details, must be used with --detail"
+        },
+        "--endpoint, -p": {
+          "about": "Show all service endpoints of the application"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--help, -h": {
+          "about": "Help for status"
+        },
+        "--metrics, -m": {
+          "about": "Show resource quota and consumption metrics of the application"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output format, also applies to --sources"
+        },
+        "--pod": {
+          "about": "Show pod list of the application"
+        },
+        "--sources": {
+          "about": "Show what the application read from its declared sources, and which component, trait or workflow step used each value"
+        },
+        "--svc, -s": {
+          "args": [
+            {}
+          ],
+          "about": "Service name"
+        },
+        "--tree, -t": {
+          "about": "Display the application resources into tree structure"
+        }
+      }
+    },
+    "ls, list": {
+      "about": "List applications",
+      "options": {
+        "--all-namespaces, -A": {
+          "about": "If true, check the specified action in all namespaces"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--field-selector": {
+          "args": [
+            {}
+          ],
+          "about": "Selector (field query) to filter on, supports '=', '==', and '!='.(e.g. --field-selector key1=value1,key2=value2)"
+        },
+        "--help, -h": {
+          "about": "Help for ls"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--selector, -l": {
+          "args": [
+            {}
+          ],
+          "about": "Selector (label query) to filter on, supports '=', '==', and '!='.(e.g. -l key1=value1,key2=value2)"
+        }
+      }
+    },
+    "delete": {
+      "about": "Delete an application",
+      "options": {
+        "--all": {
+          "about": "Delete all the application under the given namespace"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "The environment name for the CLI request"
+        },
+        "--force, -f": {
+          "about": "Force delete the application"
+        },
+        "--help, -h": {
+          "about": "Help for delete"
+        },
+        "--interactive, -i": {
+          "about": "Delete the application interactively"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "If present, the namespace scope for this CLI request"
+        },
+        "--orphan, -o": {
+          "about": "Delete the application and orphan managed resources"
+        },
+        "--wait, -w": {
+          "about": "Wait util the application is deleted completely (default true)"
+        }
+      }
+    },
+    "env": {
+      "about": "Manage environments for vela applications to run",
+      "options": {
+        "--help, -h": {
+          "about": "Help for env"
+        }
+      },
+      "commands": {
+        "delete": {
+          "about": "Delete an environment",
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            }
+          },
+          "args": [
+            {
+              "many": true
+            }
+          ]
+        },
+        "init": {
+          "about": "Create environment for vela applications to run",
+          "args": [
+            {
+              "name": "envName"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for init"
+            },
+            "--namespace": {
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ],
+              "about": "Specify K8s namespace for env"
+            }
+          }
+        },
+        "ls, list": {
+          "about": "List environments for vela applications to run",
+          "options": {
+            "--help, -h": {
+              "about": "Help for ls"
+            }
+          },
+          "args": [
+            {
+              "many": true
+            }
+          ]
+        },
+        "set, sw": {
+          "about": "Set an environment",
+          "options": {
+            "--help, -h": {
+              "about": "Help for set"
+            },
+            "--labels": {
+              "args": [
+                {}
+              ],
+              "about": "Set labels for namespace"
+            }
+          },
+          "args": [
+            {
+              "many": true
             }
           ]
         }
       }
     },
-    "cluster": {
-      "about": "Manage Kubernetes Clusters for Continuous Delivery",
+    "show": {
+      "about": "Show the reference doc for a component, trait, policy or workflow",
+      "options": {
+        "--address": {
+          "args": [
+            {}
+          ],
+          "about": "The address the --web doc site listens on (port 18081)"
+        },
+        "--env, -e": {
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--format": {
+          "args": [
+            {}
+          ],
+          "about": "Specify format of output data, by default it's a pretty human readable format, you can specify markdown(md)"
+        },
+        "--help, -h": {
+          "about": "Help for show"
+        },
+        "--i18n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the location for of the doc generated from definition, now supported options 'zh', 'en'"
+        },
+        "--location, -l": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the location for of the doc generated from definition, now supported options 'zh', 'en'"
+        },
+        "--namespace, -n": {
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--path, -p": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the path for of the doc generated from definition"
+        },
+        "--revision, -r": {
+          "args": [
+            {}
+          ],
+          "about": "Get the specified revision of a definition: a revision number (2, v2) or a semantic version from spec.version (1.2.3, v1.2.3)"
+        },
+        "--web": {
+          "about": "Start web doc site"
+        }
+      },
+      "args": [
+        {
+          "many": true
+        }
+      ]
+    },
+    "addon": {
+      "about": "Manage addons for extension",
+      "options": {
+        "--help, -h": {
+          "about": "Help for addon"
+        }
+      },
       "commands": {
-        "alias": {
-          "about": "Alias a named cluster"
-        },
-        "detach": {
-          "about": "Detach managed cluster",
+        "disable, uninstall": {
+          "about": "Disable an addon",
           "options": {
-            "--kubeconfig-path, -p": {
-              "about": "Specify the kubeconfig path of managed cluster. If you use ocm to manage your cluster, you must set the kubeconfig-path",
-              "args": [
-                {
-                  "name": "path"
-                }
-              ]
+            "--force, -f": {
+              "about": "Skip checking if applications are still using this addon, or other addons depend on it"
+            },
+            "--help, -h": {
+              "about": "Help for disable"
             }
           }
         },
-        "join": {
-          "about": "Join managed cluster by kubeconfig",
+        "enable, install": {
+          "about": "Enable an addon",
           "options": {
-            "--create-namespace": {
-              "about": "Specifies the namespace need to create in managedCluster (default \"vela-system\")",
+            "--acknowledge": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Accept crossing a breaking upgrade boundary the addon names; repeat for more than one"
+            },
+            "--clusters, -c": {
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify the runtime-clusters to enable"
             },
-            "--name, -n": {
-              "about": "Specify the cluster name. If empty, it will use the cluster name in config file. Default to be empty",
+            "--dry-run": {
+              "about": "Render all yaml files out without real execute it"
+            },
+            "--help, -h": {
+              "about": "Help for enable"
+            },
+            "--nodeSelector": {
               "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+                {}
+              ],
+              "repeat": true,
+              "about": "Pod nodeSelector key=value pairs (affinity trait (overlays chart values))"
+            },
+            "--override-definitions": {
+              "about": "Override existing definitions if conflict with those contained in this addon"
+            },
+            "--scheduling-file": {
+              "args": [
+                {}
+              ],
+              "about": "YAML file with Kubernetes pod scheduling fields (nodeSelector, affinity, tolerations, ...)"
+            },
+            "--skip-version-validating, -s": {
+              "about": "Skip validating system version requirement"
+            },
+            "--version, -v": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the addon version to enable"
+            },
+            "--yes, -y": {
+              "about": "Answer yes to every prompt and skip the system version check; metadata.cue requirements are still checked (skip them with -s)"
             }
           }
         },
-        "labels": {
-          "about": "Manage Kubernetes Cluster Labels",
-          "commands": {
-            "add": {
-              "about": "Add labels to managed cluster"
+        "init": {
+          "about": "Create an addon scaffold",
+          "options": {
+            "--chart": {
+              "args": [
+                {}
+              ],
+              "about": "Helm Chart name"
             },
-            "del": {
-              "about": "Delete labels for managed cluster"
+            "--chart-version": {
+              "args": [
+                {}
+              ],
+              "about": "Version of the Chart"
+            },
+            "--components": {
+              "args": [
+                {}
+              ],
+              "about": "Comma-separated list of component names to scaffold (requires --godef)"
+            },
+            "--force, -f": {
+              "about": "Overwrite existing addon files"
+            },
+            "--godef": {
+              "about": "Generate Go-based definition scaffolding in godef/ folder"
+            },
+            "--helm-repo": {
+              "args": [
+                {}
+              ],
+              "about": "URL that points to a Helm repo"
+            },
+            "--help, -h": {
+              "about": "Help for init"
+            },
+            "--no-samples": {
+              "about": "Do not generate sample files"
+            },
+            "--path, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Path to the addon directory (default is ./<addon-name>)"
+            },
+            "--policies": {
+              "args": [
+                {}
+              ],
+              "about": "Comma-separated list of policy names to scaffold (requires --godef)"
+            },
+            "--traits": {
+              "args": [
+                {}
+              ],
+              "about": "Comma-separated list of trait names to scaffold (requires --godef)"
+            },
+            "--url, -u": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Add URL resources using ref-object component"
+            },
+            "--workflowsteps": {
+              "args": [
+                {}
+              ],
+              "about": "Comma-separated list of workflow step names to scaffold (requires --godef)"
             }
           }
         },
         "list, ls": {
-          "about": "List managed clusters"
+          "about": "List addons",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--registry, -r": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the registry name to list"
+            }
+          }
         },
-        "probe": {
-          "about": "Health probe managed cluster"
+        "package": {
+          "about": "Package an addon directory",
+          "options": {
+            "--help, -h": {
+              "about": "Help for package"
+            },
+            "--offline": {
+              "about": "Lint without fetching the definition modules crate lines name; an addon naming one is refused"
+            },
+            "--skip-lint": {
+              "about": "Package the addon without linting it first"
+            }
+          }
         },
-        "rename": {
-          "about": "Rename managed cluster"
+        "plan": {
+          "about": "Plan an addon enable",
+          "options": {
+            "--help, -h": {
+              "about": "Help for plan"
+            },
+            "--offline": {
+              "about": "Plan without fetching the crates the addon imports, whose parameters are checked when the addon is enabled, or reading the parameters an…"
+            },
+            "--version, -v": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the addon version to plan, for an addon read from the registries"
+            }
+          }
+        },
+        "push": {
+          "about": "Uploads an addon package to a Helm or OCI registry",
+          "options": {
+            "--access-token": {
+              "args": [
+                {}
+              ],
+              "about": "Send a ChartMuseum token in the Authorization header"
+            },
+            "--app-version, -a": {
+              "args": [
+                {}
+              ],
+              "about": "Override app version pre-push"
+            },
+            "--auth-header": {
+              "args": [
+                {}
+              ],
+              "about": "Alternative header to use for token auth"
+            },
+            "--ca-file": {
+              "args": [
+                {}
+              ],
+              "about": "Verify certificates of HTTPS-enabled servers using this CA bundle"
+            },
+            "--cert-file": {
+              "args": [
+                {}
+              ],
+              "about": "Identify HTTPS client using this SSL certificate file"
+            },
+            "--context-path": {
+              "args": [
+                {}
+              ],
+              "about": "ChartMuseum context path"
+            },
+            "--force, -f": {
+              "about": "Force upload even if chart version exists"
+            },
+            "--help, -h": {
+              "about": "Help for push"
+            },
+            "--insecure": {
+              "about": "Connect to server with an insecure way by skipping certificate verification"
+            },
+            "--keep-chartmeta": {
+              "about": "Do not update Chart.yaml automatically according to addon metadata (only when addon dir provided)"
+            },
+            "--key-file": {
+              "args": [
+                {}
+              ],
+              "about": "Identify HTTPS client using this SSL key file"
+            },
+            "--offline": {
+              "about": "Lint without fetching the definition modules crate lines name; an addon naming one is refused"
+            },
+            "--password, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Override registry basic auth password"
+            },
+            "--password-stdin": {
+              "about": "Read the registry basic auth password from stdin"
+            },
+            "--skip-lint": {
+              "about": "Push an addon directory without linting it first"
+            },
+            "--timeout, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The duration (in seconds) vela cli will wait to get response from ChartMuseum (default 30)"
+            },
+            "--use-http": {
+              "about": "Use HTTP"
+            },
+            "--username, -u": {
+              "args": [
+                {}
+              ],
+              "about": "Override registry basic auth username"
+            },
+            "--version, -v": {
+              "args": [
+                {}
+              ],
+              "about": "Override chart version pre-push"
+            }
+          }
+        },
+        "registry": {
+          "about": "Manage addon registry",
+          "options": {
+            "--help, -h": {
+              "about": "Help for registry"
+            }
+          },
+          "commands": {
+            "add": {
+              "about": "Add an addon registry",
+              "options": {
+                "--bucket": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the OSS bucket name"
+                },
+                "--endpoint": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the addon registry endpoint"
+                },
+                "--gitToken": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the github repo token"
+                },
+                "--gitlabRepoName": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Specify the gitlab addon registry repoName, must be set when registry is gitlab"
+                },
+                "--help, -h": {
+                  "about": "Help for add"
+                },
+                "--insecureSkipTLS": {
+                  "about": "Specify the Helm addon registry skip tls verify"
+                },
+                "--password": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Specify the Helm or OCI addon registry password"
+                },
+                "--password-stdin": {
+                  "about": "Read the Helm or OCI addon registry password from stdin"
+                },
+                "--path": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the addon registry path, must be set when addons are not in root of registry"
+                },
+                "--type": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the addon registry type"
+                },
+                "--username": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Specify the Helm or OCI addon registry username"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete an addon registry",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for delete"
+                }
+              }
+            },
+            "get": {
+              "about": "Get an addon registry",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for get"
+                }
+              }
+            },
+            "list": {
+              "about": "List addon registries",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
+            },
+            "update": {
+              "about": "Update an addon registry",
+              "options": {
+                "--bucket": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the OSS bucket name"
+                },
+                "--endpoint": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the addon registry endpoint"
+                },
+                "--gitToken": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the github repo token"
+                },
+                "--gitlabRepoName": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Specify the gitlab addon registry repoName, must be set when registry is gitlab"
+                },
+                "--help, -h": {
+                  "about": "Help for update"
+                },
+                "--insecureSkipTLS": {
+                  "about": "Specify the Helm addon registry skip tls verify"
+                },
+                "--password": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Specify the Helm or OCI addon registry password"
+                },
+                "--password-stdin": {
+                  "about": "Read the Helm or OCI addon registry password from stdin"
+                },
+                "--path": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the addon registry path, must be set when addons are not in root of registry"
+                },
+                "--type": {
+                  "args": [
+                    {
+                      "name": "string",
+                      "values": []
+                    }
+                  ],
+                  "about": "Specify the addon registry type"
+                },
+                "--username": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Specify the Helm or OCI addon registry username"
+                }
+              }
+            }
+          }
+        },
+        "status": {
+          "about": "Get an addon's status",
+          "options": {
+            "--help, -h": {
+              "about": "Help for status"
+            },
+            "--verbose, -v": {
+              "about": "Show addon descriptions and parameters in addition to status"
+            }
+          }
+        },
+        "upgrade": {
+          "about": "Upgrade an addon",
+          "options": {
+            "--acknowledge": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Accept crossing a breaking upgrade boundary the addon names; repeat for more than one"
+            },
+            "--clusters, -c": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the runtime-clusters to upgrade"
+            },
+            "--help, -h": {
+              "about": "Help for upgrade"
+            },
+            "--nodeSelector": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Pod nodeSelector key=value pairs (affinity trait (overlays chart values))"
+            },
+            "--override-definitions": {
+              "about": "Override existing definitions if conflict with those contained in this addon"
+            },
+            "--scheduling-file": {
+              "args": [
+                {}
+              ],
+              "about": "YAML file with Kubernetes pod scheduling fields (nodeSelector, affinity, tolerations, ...)"
+            },
+            "--skip-version-validating, -s": {
+              "about": "Skip validating system version requirement"
+            },
+            "--version, -v": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the addon version to upgrade"
+            },
+            "--yes, -y": {
+              "about": "Answer yes to the prompt that asks before a dependency is installed from a registry other than the addon's own"
+            }
+          }
+        }
+      }
+    },
+    "dry-run": {
+      "about": "Dry Run an application, and output the K8s resources as result to stdout",
+      "options": {
+        "--allow-crate-revision-pins": {
+          "about": "Allow a crate type, <crate>/<line>/<name>, to pin a revision with @v<n>, as vela-core does with --allow-crate-revision-pins"
+        },
+        "--application-default-auto-update": {
+          "about": "Default for app.oam.dev/autoUpdate, as vela-core's --application-default-auto-update"
+        },
+        "--definition, -d": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a definition file or directory, it will only be used in dry-run rather than applied to K8s cluster"
+        },
+        "--definition-namespace, -x": {
+          "args": [
+            {}
+          ],
+          "about": "Specify which namespace the definition locates"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--file, -f": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Application related file names (default [app.yaml])"
+        },
+        "--help, -h": {
+          "about": "Help for dry-run"
+        },
+        "--legacy-cluster-scoped-reads": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps kube get and list from templates, sources and workflow steps reaching cluster-scoped objects"
+        },
+        "--legacy-cluster-scoped-writes": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps cluster-scoped writes: by definitions installed outside the system definition namespace, and by Applications outside the system…"
+        },
+        "--legacy-cross-namespace-reads": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps kube get and list calls from definition templates, sources and workflow steps reaching any namespace and other clusters"
+        },
+        "--legacy-cross-namespace-writes": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps definitions installed outside the system definition namespace writing to any namespace and to other clusters, and keeps Applications…"
+        },
+        "--legacy-platform-policy-helm": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps Application-scoped and global policies installed in the system definition namespace importing vela/helm"
+        },
+        "--legacy-workload-read-providers": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps vela/kube #Get and #List and vela/velaconfig #Read callable from component, trait and default-scope policy templates; reads stay…"
+        },
+        "--merge": {
+          "about": "Merge standalone files to produce dry-run results"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--offline": {
+          "args": [
+            {
+              "name": "dry-run"
+            }
+          ],
+          "about": "Run dry-run in offline / local mode, all validation steps will be skipped"
+        }
+      }
+    },
+    "live-diff": {
+      "about": "Compare application and revisions",
+      "options": {
+        "--context, -c": {
+          "args": [
+            {}
+          ],
+          "about": "Output number lines of context around changes, by default show all unchanged lines (default -1)"
+        },
+        "--definition, -d": {
+          "args": [
+            {}
+          ],
+          "about": "Specify a file or directory containing capability definitions, they will only be used in dry-run rather than applied to K8s cluster"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--file, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Application file name"
+        },
+        "--help, -h": {
+          "about": "Help for live-diff"
+        },
+        "--legacy-cluster-scoped-reads": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps kube get and list from templates, sources and workflow steps reaching cluster-scoped objects"
+        },
+        "--legacy-cluster-scoped-writes": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps cluster-scoped writes: by definitions installed outside the system definition namespace, and by Applications outside the system…"
+        },
+        "--legacy-cross-namespace-reads": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps kube get and list calls from definition templates, sources and workflow steps reaching any namespace and other clusters"
+        },
+        "--legacy-cross-namespace-writes": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps definitions installed outside the system definition namespace writing to any namespace and to other clusters, and keeps Applications…"
+        },
+        "--legacy-platform-policy-helm": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps Application-scoped and global policies installed in the system definition namespace importing vela/helm"
+        },
+        "--legacy-workload-read-providers": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps vela/kube #Get and #List and vela/velaconfig #Read callable from component, trait and default-scope policy templates; reads stay…"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--revision, -r": {
+          "args": [
+            {}
+          ],
+          "about": "Specify one or two application revision name(s), by default, it will compare with the latest revision"
+        }
+      }
+    },
+    "logs": {
+      "about": "Tail logs for application",
+      "options": {
+        "--cluster": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the pod by the cluster name"
+        },
+        "--component, -c": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the pod by the component name"
+        },
+        "--container": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the container name"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--help, -h": {
+          "about": "Help for logs"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output format for logs, support: [default, raw, json] (default \"default\")"
+        },
+        "--pod, -p": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the pod name"
+        }
+      }
+    },
+    "port-forward": {
+      "about": "Forward local ports to container/service port of vela application",
+      "options": {
+        "--address": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Addresses to listen on (comma separated)"
+        },
+        "--cluster": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the pod by the cluster name"
+        },
+        "--component, -c": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the pod by the component name"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--help, -h": {
+          "about": "Help for port-forward"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--pod-running-timeout": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "The length of time (like 5s, 2m, or 3h, higher than zero) to wait until at least one pod is running (default 1m0s)"
+        },
+        "--resource-name": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the resource name"
+        },
+        "--resource-type, -t": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the resource type, support the service, and pod"
+        }
+      }
+    },
+    "exec": {
+      "about": "Execute command in a container",
+      "options": {
+        "--cluster": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the pod by the cluster name"
+        },
+        "--component, -c": {
+          "args": [
+            {}
+          ],
+          "about": "Filter the pod by the component name"
+        },
+        "--container": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the container name"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--help, -h": {
+          "about": "Help for exec"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--pod, -p": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the pod name"
+        },
+        "--pod-running-timeout": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "The length of time (like 5s, 2m, or 3h, higher than zero) to wait until at least one pod is running (default 1m0s)"
+        },
+        "--stdin, -i": {
+          "about": "Pass stdin to the container (default true)"
+        },
+        "--tty, -t": {
+          "about": "Stdin is a TTY (default true)"
+        }
+      }
+    },
+    "revision": {
+      "about": "Manage Application Revisions",
+      "options": {
+        "--help, -h": {
+          "about": "Help for revision"
+        }
+      },
+      "commands": {
+        "get": {
+          "about": "Get specific revision of application",
+          "options": {
+            "--definition, -d": {
+              "args": [
+                {}
+              ],
+              "about": "Component definition"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for get"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--output, -o": {
+              "args": [
+                {}
+              ],
+              "about": "Raw Application output format"
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List application revisions",
+          "options": {
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            }
+          }
+        }
+      }
+    },
+    "debug": {
+      "about": "Debug running application",
+      "options": {
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--focus, -f": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the focus value to debug, only valid for application with workflow"
+        },
+        "--help, -h": {
+          "about": "Help for debug"
+        },
+        "--legacy-cluster-scoped-reads": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps kube get and list from templates, sources and workflow steps reaching cluster-scoped objects"
+        },
+        "--legacy-cluster-scoped-writes": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps cluster-scoped writes: by definitions installed outside the system definition namespace, and by Applications outside the system…"
+        },
+        "--legacy-cross-namespace-reads": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps kube get and list calls from definition templates, sources and workflow steps reaching any namespace and other clusters"
+        },
+        "--legacy-cross-namespace-writes": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps definitions installed outside the system definition namespace writing to any namespace and to other clusters, and keeps Applications…"
+        },
+        "--legacy-platform-policy-helm": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps Application-scoped and global policies installed in the system definition namespace importing vela/helm"
+        },
+        "--legacy-workload-read-providers": {
+          "args": [
+            {
+              "choices": [
+                "off",
+                "audit",
+                "on"
+              ]
+            }
+          ],
+          "about": "Keeps vela/kube #Get and #List and vela/velaconfig #Read callable from component, trait and default-scope policy templates; reads stay…"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        },
+        "--step, -s": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the step or component to debug"
+        }
+      }
+    },
+    "policy": {
+      "about": "Manage and debug Application-scoped policies",
+      "options": {
+        "--help, -h": {
+          "about": "Help for policy"
+        }
+      },
+      "commands": {
+        "dry-run": {
+          "about": "Preview what policies would do to an Application without applying changes",
+          "options": {
+            "--allow-namespace-global-policies": {
+              "about": "Simulate a controller run with --allow-namespace-global-policies"
+            },
+            "--allow-skip-global-policies": {
+              "about": "Simulate a controller run with --allow-skip-global-policies"
+            },
+            "--details": {
+              "about": "Include per-policy output details (context, labels, annotations, spec transforms)"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "about": "Path to a local Application YAML file"
+            },
+            "--help, -h": {
+              "about": "Help for dry-run"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--outcome": {
+              "about": "Include outcome (final spec, labels, annotations and context) in output"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "choices": [
+                    "table",
+                    "summary",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ],
+              "about": "Output format: table, summary, json, yaml (default \"table\")"
+            },
+            "--policy, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Filter output to policies matching a name or glob pattern (e.g. \"add-env-*\")"
+            }
+          }
+        },
+        "view": {
+          "about": "View applied Application-scoped policies and their effects",
+          "args": [
+            {
+              "name": "app-name"
+            }
+          ],
+          "options": {
+            "--details": {
+              "about": "Include per-policy output details (context, labels, annotations, spec transforms)"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for view"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--outcome": {
+              "about": "Include final spec, labels, annotations and context in output"
+            },
+            "--output, -o": {
+              "args": [
+                {
+                  "choices": [
+                    "table",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ],
+              "about": "Output format: table, json, yaml (default \"table\")"
+            },
+            "--policy, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Filter output to policies matching a name or glob pattern (e.g. \"add-env-*\")"
+            },
+            "--wide": {
+              "about": "Show additional columns (labels, annotations, context)"
+            }
+          }
         }
       }
     },
     "workflow": {
-      "about": "Operate the Workflow during Application Delivery",
+      "about": "Operate application delivery workflow",
+      "options": {
+        "--help, -h": {
+          "about": "Help for workflow"
+        }
+      },
       "commands": {
-        "restart": {
-          "about": "Restart an application workflow",
+        "debug": {
+          "about": "Debug workflow steps",
           "options": {
             "--env, -e": {
-              "about": "Specify environment name for application",
               "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--focus, -f": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the focus value to debug, only valid for application with workflow"
+            },
+            "--help, -h": {
+              "about": "Help for debug"
             },
             "--namespace, -n": {
-              "about": "Specify the Kubernetes namespace to use",
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--step, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the step name in the workflow"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
+            }
+          }
+        },
+        "list": {
+          "about": "List running workflows",
+          "options": {
+            "--all-namespaces, -A": {
+              "about": "If true, check the specified action in all namespaces"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            }
+          }
+        },
+        "logs": {
+          "about": "Tail logs for workflow steps",
+          "options": {
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for logs"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--output, -o": {
+              "args": [
+                {}
+              ],
+              "about": "Output format for logs, support: [default, raw, json] (default \"default\")"
+            },
+            "--step, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the step name in the workflow"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
+            }
+          }
+        },
+        "restart": {
+          "about": "Restart a workflow",
+          "options": {
+            "--env, -e": {
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for restart"
+            },
+            "--namespace, -n": {
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--step, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the step name in the workflow"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
             }
           }
         },
         "resume": {
-          "about": "Resume a suspend application workflow",
+          "about": "Resume a suspend workflow",
           "options": {
             "--env, -e": {
-              "about": "Specify environment name for application",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for resume"
             },
             "--namespace, -n": {
-              "about": "Specify the Kubernetes namespace to use",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--step, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the step name in the workflow"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
             }
           }
         },
@@ -278,542 +1819,834 @@
           "about": "Rollback an application workflow to the latest revision",
           "options": {
             "--env, -e": {
-              "about": "Specify environment name for application",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for rollback"
             },
             "--namespace, -n": {
-              "about": "Specify the Kubernetes namespace to use",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
             }
           }
         },
         "suspend": {
-          "about": "Suspend an application workflow",
+          "about": "Suspend a workflow",
           "options": {
             "--env, -e": {
-              "about": "Specify environment name for application",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for suspend"
             },
             "--namespace, -n": {
-              "about": "Specify the Kubernetes namespace to use",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--step, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the step name in the workflow"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
             }
           }
         },
         "terminate": {
-          "about": "Terminate an application workflow",
+          "about": "Terminate a workflow",
           "options": {
             "--env, -e": {
-              "about": "Specify environment name for application",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for terminate"
             },
             "--namespace, -n": {
-              "about": "Specify the Kubernetes namespace to use",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--type, -t": {
+              "args": [
+                {}
+              ],
+              "about": "The type of the resource, support: [app, workflow]"
             }
           }
         }
       }
     },
-    "addon": {
-      "about": "Manage addons for extension",
+    "adopt": {
+      "about": "Adopt resources into new application",
+      "options": {
+        "--adopt-template": {
+          "args": [
+            {}
+          ],
+          "about": "The CUE template for adoption"
+        },
+        "--all": {
+          "about": "Adopt all resources in the namespace"
+        },
+        "--allow-cross-namespace": {
+          "about": "Only for --type=helm"
+        },
+        "--app-name": {
+          "args": [
+            {}
+          ],
+          "about": "The name of application for adoption"
+        },
+        "--apply": {
+          "about": "If true, the application for adoption will be applied"
+        },
+        "--driver, -d": {
+          "args": [
+            {}
+          ],
+          "about": "The storage backend of helm adoption"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "The environment name for the CLI request"
+        },
+        "--help, -h": {
+          "about": "Help for adopt"
+        },
+        "--mode, -m": {
+          "args": [
+            {}
+          ],
+          "about": "The mode of adoption"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "If present, the namespace scope for this CLI request"
+        },
+        "--recycle": {
+          "about": "If true, when the adoption application is successfully applied, the old storage (like Helm secret) will be recycled"
+        },
+        "--resource-topology-rule": {
+          "args": [
+            {}
+          ],
+          "about": "The CUE template for specify the rule of the resource topology"
+        },
+        "--type, -t": {
+          "args": [
+            {}
+          ],
+          "about": "The type of adoption"
+        },
+        "--yes, -y": {
+          "about": "Skip confirmation prompt"
+        }
+      }
+    },
+    "top": {
+      "about": "Launch UI to display the platform overview",
+      "options": {
+        "--all-namespaces, -A": {
+          "about": "If true, check the specified action in all namespaces"
+        },
+        "--env, -e": {
+          "args": [
+            {}
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--help, -h": {
+          "about": "Help for top"
+        },
+        "--namespace, -n": {
+          "args": [
+            {}
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        }
+      }
+    },
+    "cluster": {
+      "about": "Manage Kubernetes clusters",
+      "options": {
+        "--help, -h": {
+          "about": "Help for cluster"
+        }
+      },
       "commands": {
-        "disable": {
-          "about": "Disable an addon",
+        "detach": {
+          "about": "Detach managed cluster",
+          "args": [
+            {
+              "name": "CLUSTER_NAME",
+              "optional": true
+            }
+          ],
           "options": {
-            "--force, -f": {
-              "about": "Skip checking if applications are still using this addon"
+            "--help, -h": {
+              "about": "Help for detach"
+            },
+            "--kubeconfig-path, -p": {
+              "args": [
+                {
+                  "name": "path"
+                }
+              ],
+              "about": "Specify the kubeconfig path of managed cluster"
             }
           }
         },
-        "enable": {
-          "about": "Enable an addon",
+        "join": {
+          "about": "Join managed cluster",
+          "args": [
+            {
+              "name": "KUBECONFIG",
+              "optional": true
+            }
+          ],
           "options": {
-            "--clusters, -c": {
-              "about": "Specify the runtime-clusters to enable",
+            "--create-namespace": {
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
-              ]
+              ],
+              "about": "Specifies the namespace need to create in managedCluster (default \"vela-system\")"
+            },
+            "--engine, -t": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the cluster management engine"
+            },
+            "--help, -h": {
+              "about": "Help for join"
+            },
+            "--in-cluster-boostrap": {
+              "about": "If true, the registering managed cluster will use the internal endpoint prescribed in the hub cluster's configmap \"kube-public/cluster-info…"
+            },
+            "--labels": {
+              "args": [
+                {}
+              ],
+              "about": "Specifies the labels need to create in managedCluster"
+            },
+            "--name, -n": {
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ],
+              "about": "Specify the cluster name"
+            }
+          }
+        },
+        "labels": {
+          "about": "Manage Kubernetes Cluster Labels",
+          "options": {
+            "--help, -h": {
+              "about": "Help for labels"
+            }
+          },
+          "commands": {
+            "add": {
+              "about": "Add labels to managed cluster",
+              "args": [
+                {
+                  "name": "CLUSTER_NAME"
+                },
+                {
+                  "name": "LABELS"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for add"
+                }
+              }
+            },
+            "del, delete, remove": {
+              "about": "Delete labels for managed cluster",
+              "args": [
+                {
+                  "name": "CLUSTER_NAME"
+                },
+                {
+                  "name": "LABELS"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for del"
+                }
+              }
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List managed clusters",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            }
+          }
+        },
+        "probe": {
+          "about": "Health probe managed cluster",
+          "args": [
+            {
+              "name": "CLUSTER_NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for probe"
+            }
+          }
+        },
+        "rename": {
+          "about": "Rename managed cluster",
+          "args": [
+            {
+              "name": "OLD_NAME",
+              "optional": true
+            },
+            {
+              "name": "NEW_NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for rename"
+            }
+          }
+        },
+        "alias": {
+          "about": "alias a named cluster.",
+          "args": [
+            {
+              "name": "CLUSTER_NAME"
+            },
+            {
+              "name": "ALIAS"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for alias"
+            }
+          }
+        },
+        "export-config": {
+          "about": "Export multi-cluster kubeconfig.",
+          "options": {
+            "--help, -h": {
+              "about": "Help for export-config"
+            },
+            "--selector, -l": {
+              "args": [
+                {}
+              ],
+              "about": "LabelSelector for select clusters to export"
+            }
+          }
+        }
+      }
+    },
+    "auth": {
+      "about": "Manage identity and authorizations",
+      "options": {
+        "--help, -h": {
+          "about": "Help for auth"
+        }
+      },
+      "commands": {
+        "gen-kubeconfig": {
+          "about": "Generate kubeconfig for user",
+          "options": {
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "The environment name for the CLI request"
+            },
+            "--group, -g": {
+              "about": "--user The groups of the generated kubeconfig"
+            },
+            "--help, -h": {
+              "about": "Help for gen-kubeconfig"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "The namespace of the serviceaccount"
+            },
+            "--serviceaccount": {
+              "about": "--user The serviceaccount of the generated kubeconfig"
+            },
+            "--user, -u": {
+              "args": [
+                {}
+              ],
+              "about": "The user of the generated kubeconfig"
+            }
+          }
+        },
+        "list-privileges": {
+          "about": "List privileges for user/group/serviceaccount",
+          "options": {
+            "--cluster, -c": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The cluster to list privileges"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "The environment name for the CLI request"
+            },
+            "--group, -g": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The group to list privileges"
+            },
+            "--help, -h": {
+              "about": "Help for list-privileges"
+            },
+            "--kubeconfig": {
+              "args": [
+                {}
+              ],
+              "about": "The kubeconfig to list privileges"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "The namespace of the serviceaccount"
+            },
+            "--serviceaccount": {
+              "args": [
+                {}
+              ],
+              "about": "The serviceaccount to list privileges"
+            },
+            "--user, -u": {
+              "args": [
+                {}
+              ],
+              "about": "The user to list privileges"
+            }
+          }
+        },
+        "grant-privileges": {
+          "about": "Grant privileges for user/group/serviceaccount",
+          "options": {
+            "--create-namespace": {
+              "about": "If set, non-exist namespace will be created automatically"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "The environment name for the CLI request"
+            },
+            "--for-cluster": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The clusters privileges to grant"
+            },
+            "--for-namespace": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The namespaces privileges to grant"
+            },
+            "--group, -g": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The group to grant privileges"
+            },
+            "--help, -h": {
+              "about": "Help for grant-privileges"
+            },
+            "--kubeconfig": {
+              "args": [
+                {}
+              ],
+              "about": "The kubeconfig to grant privileges"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "The namespace of the serviceaccount"
+            },
+            "--readonly": {
+              "about": "If set, only read privileges of resources will be granted"
+            },
+            "--serviceaccount": {
+              "args": [
+                {}
+              ],
+              "about": "The serviceaccount to grant privileges"
+            },
+            "--user, -u": {
+              "args": [
+                {}
+              ],
+              "about": "The user to grant privileges"
+            }
+          }
+        }
+      }
+    },
+    "config": {
+      "about": "Manage the configs",
+      "options": {
+        "--help, -h": {
+          "about": "Help for config"
+        }
+      },
+      "commands": {
+        "create, c": {
+          "about": "Create a config",
+          "options": {
+            "--alias": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the alias of the config"
+            },
+            "--description": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the description of the config"
+            },
+            "--dry-run": {
+              "about": "Dry run to apply the config"
+            },
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the file name of the config properties"
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the config (default \"vela-system\")"
+            },
+            "--target": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "This config will be distributed if this flag is set"
+            },
+            "--template, -t": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the config template name and namespace"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a config",
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the config (default \"vela-system\")"
+            },
+            "--not-recall": {
+              "about": "Means only deleting the config from the local and do not recall from targets"
+            }
+          }
+        },
+        "distribute, d": {
+          "about": "Distribute a config",
+          "options": {
+            "--help, -h": {
+              "about": "Help for distribute"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the distribution (default \"vela-system\")"
+            },
+            "--recall, -r": {
+              "about": "This field means recalling the configs from all targets"
+            },
+            "--target, -t": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Specify the targets that want to distribute,the format is: <clusterName>/<namespace>"
             }
           }
         },
         "list": {
-          "about": "List addons"
-        },
-        "registry": {
-          "about": "Manage addon registry",
-          "commands": {
-            "add": {
-              "about": "Add an addon registry",
-              "options": {
-                "--bucket": {
-                  "about": "Specify the OSS bucket name",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--endpoint": {
-                  "about": "Specify the addon registry endpoint",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--gitToken": {
-                  "about": "Specify the github repo token",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--path": {
-                  "about": "Specify the addon registry OSS path",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--type": {
-                  "about": "Specify the addon registry type",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                }
-              }
+          "about": "List the configs",
+          "options": {
+            "--all-namespaces, -A": {
+              "about": "If true, check the specified action in all namespaces"
             },
-            "delete": {
-              "about": "Delete an addon registry"
+            "--config-mode": {
+              "args": [
+                {}
+              ],
+              "about": "Show only one backend: legacy (ConfigMaps/Secrets) or crd (ConfigTemplate/Config CRs)"
             },
-            "get": {
-              "about": "Get an addon registry"
+            "--help, -h": {
+              "about": "Help for list"
             },
-            "list": {
-              "about": "List addon registries"
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the config (default \"vela-system\")"
             },
-            "update": {
-              "about": "Update an addon registry",
-              "options": {
-                "--bucket": {
-                  "about": "Specify the OSS bucket name",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--endpoint": {
-                  "about": "Specify the addon registry endpoint",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--gitToken": {
-                  "about": "Specify the github repo token",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--path": {
-                  "about": "Specify the addon registry OSS path",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                },
-                "--type": {
-                  "about": "Specify the addon registry type",
-                  "args": [
-                    {
-                      "name": "string",
-                      "values": []
-                    }
-                  ]
-                }
-              }
+            "--template, -t": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the template of the config"
             }
           }
         },
-        "status": {
-          "about": "Get addon status"
+        "migrate": {
+          "about": "Adopt a legacy config into a Config CR",
+          "options": {
+            "--all": {
+              "about": "Migrate every legacy config in the namespace"
+            },
+            "--dry-run": {
+              "about": "Print the CRs that would be created and the objects that would be adopted, and change nothing"
+            },
+            "--grandfather-unverified": {
+              "about": "Adopt the output objects a legacy config lists even where the list, or an object on it, is newer than the upgrade; objects older than the…"
+            },
+            "--help, -h": {
+              "about": "Help for migrate"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the config (default \"vela-system\")"
+            }
+          }
+        }
+      }
+    },
+    "config-template, ct": {
+      "about": "Manage the template of config",
+      "options": {
+        "--help, -h": {
+          "about": "Help for config-template"
+        }
+      },
+      "commands": {
+        "apply": {
+          "about": "Apply a config template",
+          "options": {
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the template file name"
+            },
+            "--help, -h": {
+              "about": "Help for apply"
+            },
+            "--name": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the config template name"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the template (default \"vela-system\")"
+            }
+          }
         },
-        "upgrade": {
-          "about": "Upgrade an addon"
+        "delete": {
+          "about": "Delete a config template",
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the template (default \"vela-system\")"
+            }
+          }
+        },
+        "list": {
+          "about": "List the config templates",
+          "options": {
+            "--all-namespaces, -A": {
+              "about": "If true, check the specified action in all namespaces"
+            },
+            "--config-mode": {
+              "args": [
+                {}
+              ],
+              "about": "Show only one backend: legacy (ConfigMaps/Secrets) or crd (ConfigTemplate/Config CRs)"
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the template (default \"vela-system\")"
+            }
+          }
+        },
+        "migrate": {
+          "about": "Adopt a legacy config template and its configs into ConfigTemplate and Config CRs",
+          "options": {
+            "--all": {
+              "about": "Migrate every legacy template in the namespace"
+            },
+            "--dry-run": {
+              "about": "Print the CRs that would be created and the objects that would be adopted, and change nothing"
+            },
+            "--grandfather-unverified": {
+              "about": "Take legacy configs at their word where migration has no evidence: record every binding from another namespace a legacy config claims, not…"
+            },
+            "--help, -h": {
+              "about": "Help for migrate"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the template (default \"vela-system\")"
+            }
+          }
+        },
+        "show": {
+          "about": "Show the documents of the template properties",
+          "options": {
+            "--help, -h": {
+              "about": "Help for show"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the namespace of the template (default \"vela-system\")"
+            }
+          }
         }
       }
     },
     "uischema, ui": {
       "about": "Manage UI schema for addons",
-      "commands": {
-        "apply": {
-          "about": "Apply UI schema from a file or dir"
-        }
-      }
-    },
-    "def": {
-      "about": "Manage X-Definition for addons",
-      "commands": {
-        "apply": {
-          "about": "Apply X-Definition",
-          "args": [
-            {
-              "many": true
-            }
-          ],
-          "options": {
-            "--dry-run": {
-              "about": "Only build definition from CUE into CRB object without applying it to kubernetes clusters"
-            },
-            "--namespace, -n": {
-              "about": "Specify which namespace to apply. (default \"vela-system\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "del": {
-          "about": "Delete X-Definition",
-          "args": [
-            {
-              "many": true
-            }
-          ],
-          "options": {
-            "--namespace, -n": {
-              "about": "Specify which namespace to apply. (default \"vela-system\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--type, -t": {
-              "about": "Specify the definition type of target. Valid types: workflow-step, component, trait, policy, workload, scope",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "doc-gen": {
-          "about": "Generate documentation of definitions (Only Terraform typed definitions are supported)",
-          "options": {
-            "--type, -t": {
-              "about": "Specify the definition type of target. Valid types: workflow-step, component, trait, policy, workload, scope",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "edit": {
-          "about": "Edit X-Definition",
-          "options": {
-            "--namespace, -n": {
-              "about": "Specify which namespace to apply. (default \"vela-system\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--type, -t": {
-              "about": "Specify the definition type of target. Valid types: workflow-step, component, trait, policy, workload, scope",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "get": {
-          "about": "Get X-Definition",
-          "options": {
-            "--namespace, -n": {
-              "about": "Specify which namespace to apply. (default \"vela-system\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--type, -t": {
-              "about": "Specify the definition type of target. Valid types: workflow-step, component, trait, policy, workload, scope",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "init": {
-          "about": "Init a new definition",
-          "options": {
-            "--desc, -d": {
-              "about": "Specify the description of the new definition",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--interactive, -i": {
-              "about": "Specify whether use interactive process to help generate definitions"
-            },
-            "--git": {
-              "about": "Specify which git repository the configuration(HCL) is stored in. Valid when --provider/-p is set",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--local": {
-              "about": "Specify the local path of the configuration(HCL) file. Valid when --provider/-p is set",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--output, -o": {
-              "about": "Specify the output path of the generated definition. If empty, the definition will be printed in the console",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--path": {
-              "about": "Specify which path the configuration(HCL) is stored in the Git repository. Valid when --git is set",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--provider, -p": {
-              "about": "Specify which provider the cloud resource definition belongs to. Only alibaba, `aws`, `azure` are supported",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--template-yaml, -f": {
-              "about": "Specify the template yaml file that definition will use to build the schema. If empty, a default template for the given definition type will be used",
-              "args": [
-                {
-                  "name": "path"
-                }
-              ]
-            },
-            "--type, -t": {
-              "about": "Specify the type of the new definition. Valid types: scope, workflow-step, component, trait, policy, workload",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "list": {
-          "about": "List X-Definition",
-          "options": {
-            "--namespace, -n": {
-              "about": "Specify which namespace to apply. (default \"vela-system\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--type, -t": {
-              "about": "Specify the definition type of target. Valid types: workflow-step, component, trait, policy, workload, scope",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "render": {
-          "about": "Render X-Definition",
-          "options": {
-            "--message": {
-              "about": "Specify the header message of the generated YAML file. For example, declaring author information",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--output, -o": {
-              "about": "Specify the output path of the rendered definition YAML. If empty, the definition will be printed in the console. If input is a directory, the output path is expected to be a directory as well",
-              "args": [
-                {
-                  "name": "path"
-                }
-              ]
-            }
-          }
-        },
-        "vet": {
-          "about": "Validate X-Definition",
-          "args": [
-            {
-              "many": true
-            }
-          ]
-        }
-      }
-    },
-    "registry": {
-      "about": "Manage Registry of X-Definitions for extension",
-      "commands": {
-        "config": {
-          "about": "Configure (add if not exist) a registry, default is local (built-in capabilities)",
-          "options": {
-            "--token, -t": {
-              "about": "Github Repo token",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "ls": {
-          "about": "List all configured registry"
-        },
-        "remove, rm": {
-          "about": "Remove specified registry"
-        }
-      }
-    },
-    "components, component, comp": {
-      "about": "List component types installed and discover more registry",
-      "commands": {
-        "get": {
-          "about": "Get component from type",
-          "options": {
-            "--registry": {
-              "about": "Specify the registry name (default \"default\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--token": {
-              "about": "Specify token when using --url to specify registry url",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--url": {
-              "about": "Specify the registry url",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
+      "options": {
+        "--help, -h": {
+          "about": "Help for uischema"
         }
       },
+      "commands": {
+        "apply": {
+          "about": "Apply `<ui schema file/dir path>`",
+          "options": {
+            "--help, -h": {
+              "about": "Help for apply"
+            }
+          }
+        }
+      }
+    },
+    "component, comp, components": {
+      "about": "List/get components",
       "options": {
         "--discover": {
-          "about": "Discover more registry",
+          "about": "Discover traits in registries",
           "args": [
             {
               "name": "string",
@@ -821,8 +2654,11 @@
             }
           ]
         },
+        "--help, -h": {
+          "about": "Help for component"
+        },
         "--label": {
-          "about": "A label to filter components, the format is --label type=terraform",
+          "about": "--label type=terraform a label to filter components, the format is --label type=terraform",
           "args": [
             {
               "name": "key=value",
@@ -831,148 +2667,611 @@
           ]
         },
         "--registry": {
-          "about": "Specify the registry name (default \"default\")",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify the registry name (default \"default\")",
+          "inherited": true
         },
         "--token": {
-          "about": "Specify token when using --url to specify registry url",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify token when using --url to specify registry url",
+          "inherited": true
         },
         "--url": {
-          "about": "Specify the registry url",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify the registry URL",
+          "inherited": true
         }
-      }
-    },
-    "traits, trait": {
-      "about": "List trait types installed and discover more in registry",
+      },
       "commands": {
         "get": {
-          "about": "Get trait from registry",
+          "about": "Get component from registry",
+          "args": [
+            {
+              "name": "component"
+            }
+          ],
           "options": {
-            "--registry": {
-              "about": "Specify the registry name (default \"default\")",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--token": {
-              "about": "Specify token when using --url to specify registry url",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--url": {
-              "about": "Specify the registry url",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+            "--help, -h": {
+              "about": "Help for get"
             }
           }
         }
-      },
+      }
+    },
+    "trait, traits": {
+      "about": "List/get traits",
       "options": {
         "--discover": {
           "about": "Discover traits in registries"
         },
+        "--help, -h": {
+          "about": "Help for trait"
+        },
+        "--label": {
+          "about": "--label type=terraform a label to filter components, the format is --label type=terraform"
+        },
         "--registry": {
-          "about": "Specify the registry name (default \"default\")",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify the registry name (default \"default\")",
+          "inherited": true
         },
         "--token": {
-          "about": "Specify token when using --url to specify registry url",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify token when using --url to specify registry url",
+          "inherited": true
         },
         "--url": {
-          "about": "Specify the registry url",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Specify the registry URL",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "get": {
+          "about": "Get trait from registry",
+          "args": [
+            {
+              "name": "trait"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for get"
+            }
+          }
         }
       }
     },
-    "uninstall": {
-      "about": "Uninstalls KubeVela from a Kubernetes cluster",
+    "def": {
+      "about": "Manage definitions",
       "options": {
-        "--force, -f": {
-          "about": "Force uninstall whole vela include all addons"
-        },
-        "--detail, -d": {
-          "about": "Show detail log of uninstall information"
-        },
-        "--namespace, -n": {
-          "about": "Namespace scope for installing KubeVela Core. (default \"vela-system\")",
+        "--help, -h": {
+          "about": "Help for def"
+        }
+      }
+    },
+    "crate": {
+      "about": "Manage KubeVela crates",
+      "options": {
+        "--help, -h": {
+          "about": "Help for crate"
+        }
+      },
+      "commands": {
+        "deploy": {
+          "about": "Deploy a crate",
           "args": [
             {
-              "name": "string",
-              "values": []
+              "name": "crate | dir"
             }
-          ]
+          ],
+          "options": {
+            "--allow-empty": {
+              "about": "Do not fail when --clusters or --cluster-selector selects no cluster"
+            },
+            "--cluster-selector": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Put the crate's runtime objects on the clusters with these labels, as k=v[,k=v]"
+            },
+            "--clusters": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The clusters to put the crate's runtime objects on"
+            },
+            "--dry-run": {
+              "about": "Print the Application without applying it"
+            },
+            "--env, -e": {
+              "args": [
+                {}
+              ],
+              "about": "Specify environment name for application"
+            },
+            "--help, -h": {
+              "about": "Help for deploy"
+            },
+            "--line": {
+              "args": [
+                {}
+              ],
+              "about": "Install only this API line, such as v1"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the Kubernetes namespace to use"
+            },
+            "--no-auxiliary": {
+              "about": "Install the crate's definitions without its auxiliary resources"
+            },
+            "--registry": {
+              "args": [
+                {}
+              ],
+              "about": "The crate registry to deploy from"
+            },
+            "--set": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Set a crate parameter, as key=value"
+            },
+            "--timeout": {
+              "args": [
+                {
+                  "name": "duration"
+                }
+              ],
+              "about": "How long to wait for the crate to become healthy"
+            },
+            "--version": {
+              "args": [
+                {}
+              ],
+              "about": "The crate version to install: an exact version, or a semver range (~1.2.0) that resolves to the highest matching published version"
+            }
+          }
+        },
+        "describe": {
+          "about": "Show a crate's lines and definitions",
+          "args": [
+            {
+              "name": "crate | dir"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for describe"
+            }
+          }
+        },
+        "init": {
+          "about": "Scaffold a new crate",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--go-module": {
+              "args": [
+                {}
+              ],
+              "about": "A DefKit crate's Go module path"
+            },
+            "--help, -h": {
+              "about": "Help for init"
+            },
+            "--path": {
+              "args": [
+                {}
+              ],
+              "about": "Directory to create the <name>/ crate directory under"
+            },
+            "--type": {
+              "args": [
+                {}
+              ],
+              "about": "The crate type: cue (definitions as CUE files) or defkit (each line a defkit Go package, compiled to CUE by vela crate publish)"
+            }
+          }
+        },
+        "list": {
+          "about": "List installed crates",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--show-versions": {
+              "about": "List the versions published in the crate registries"
+            }
+          }
+        },
+        "publish": {
+          "about": "Publish a crate to an OCI registry or a Helm chart repository",
+          "args": [
+            {
+              "name": "dir"
+            },
+            {
+              "name": "oci-ref",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--dry-run": {
+              "about": "Print the target reference, tag, and annotations without pushing"
+            },
+            "--force": {
+              "about": "Overwrite an already-published version"
+            },
+            "--help, -h": {
+              "about": "Help for publish"
+            },
+            "--password": {
+              "args": [
+                {}
+              ],
+              "about": "Registry password"
+            },
+            "--password-stdin": {
+              "about": "Read the registry password from stdin"
+            },
+            "--registry": {
+              "args": [
+                {}
+              ],
+              "about": "The configured crate registry to publish to"
+            },
+            "--username": {
+              "args": [
+                {}
+              ],
+              "about": "Registry username"
+            },
+            "--version": {
+              "args": [
+                {}
+              ],
+              "about": "Override the artifact tag"
+            }
+          }
+        },
+        "registry": {
+          "about": "Manage crate registries",
+          "options": {
+            "--help, -h": {
+              "about": "Help for registry"
+            }
+          },
+          "commands": {
+            "add": {
+              "about": "Add a crate registry",
+              "args": [
+                {
+                  "name": "NAME"
+                },
+                {
+                  "name": "URL | --git URL",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--git": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Https URL of a git repository to fetch crates and modules from"
+                },
+                "--help, -h": {
+                  "about": "Help for add"
+                },
+                "--password": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Password for an OCI registry or a Helm chart repository"
+                },
+                "--password-stdin": {
+                  "about": "Read the OCI registry or Helm chart repository password from stdin"
+                },
+                "--path": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Directory of a git registry holding a directory per package, or with --tag-format v{version} the crate itself; empty is the repository root"
+                },
+                "--tag-format": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "How a git registry tags a package version: \"{name}-{version}\", or \"v{version}\" when the repository's packages are released together (default…"
+                },
+                "--token": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Token for a git registry, sent over https"
+                },
+                "--token-stdin": {
+                  "about": "Read the git registry token from stdin"
+                },
+                "--type": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Registry type, \"oci\", \"helm\" or \"git\"; oci inferred from oci:// and http:// when omitted"
+                },
+                "--username": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Username for an OCI registry or a Helm chart repository"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a crate registry",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for delete"
+                }
+              }
+            },
+            "get": {
+              "about": "Get a crate registry",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for get"
+                }
+              }
+            },
+            "list": {
+              "about": "List crate registries",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
+            },
+            "update": {
+              "about": "Update a crate registry",
+              "args": [
+                {
+                  "name": "NAME"
+                },
+                {
+                  "name": "URL | --git URL",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--git": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Https URL of a git repository to fetch crates and modules from"
+                },
+                "--help, -h": {
+                  "about": "Help for update"
+                },
+                "--password": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Password for an OCI registry or a Helm chart repository"
+                },
+                "--password-stdin": {
+                  "about": "Read the OCI registry or Helm chart repository password from stdin"
+                },
+                "--path": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Directory of a git registry holding a directory per package, or with --tag-format v{version} the crate itself; empty is the repository root"
+                },
+                "--tag-format": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "How a git registry tags a package version: \"{name}-{version}\", or \"v{version}\" when the repository's packages are released together (default…"
+                },
+                "--token": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Token for a git registry, sent over https"
+                },
+                "--token-stdin": {
+                  "about": "Read the git registry token from stdin"
+                },
+                "--type": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Registry type, \"oci\", \"helm\" or \"git\"; oci inferred from oci:// and http:// when omitted"
+                },
+                "--username": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Username for an OCI registry or a Helm chart repository"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "helm": {
+      "about": "Manage Helm settings for the helmchart component",
+      "options": {
+        "--help, -h": {
+          "about": "Help for helm"
+        }
+      },
+      "commands": {
+        "registry": {
+          "about": "Manage Helm chart registries",
+          "options": {
+            "--help, -h": {
+              "about": "Help for registry"
+            }
+          },
+          "commands": {
+            "add": {
+              "about": "Add or replace a Helm chart registry",
+              "args": [
+                {
+                  "name": "NAME"
+                },
+                {
+                  "name": "URL"
+                }
+              ],
+              "options": {
+                "--all-namespaces": {
+                  "about": "Let Applications in every namespace use the registry"
+                },
+                "--help, -h": {
+                  "about": "Help for add"
+                },
+                "--insecure-skip-tls-verify": {
+                  "about": "Skip TLS certificate verification (only with --username)"
+                },
+                "--namespaces": {
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true,
+                  "about": "Application namespaces that may use the registry"
+                },
+                "--password": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Password or token for the registry; prefer --password-stdin"
+                },
+                "--password-stdin": {
+                  "about": "Read the password from stdin"
+                },
+                "--plain-http": {
+                  "about": "Use plain HTTP for an oci:// registry (only with --username)"
+                },
+                "--secret": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "An existing credentials Secret in the KubeVela system namespace, instead of --username and --password"
+                },
+                "--username": {
+                  "args": [
+                    {}
+                  ],
+                  "about": "Username for the registry; the command stores it in a new Secret"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a Helm chart registry",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for delete"
+                }
+              }
+            },
+            "list, ls": {
+              "about": "List Helm chart registries",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
+            }
+          }
         }
       }
     },
     "install": {
-      "about": "Installs KubeVela into a Kubernetes cluster",
+      "about": "Installs or Upgrades Kubevela control plane on a Kubernetes cluster",
       "options": {
+        "--detail, -d": {
+          "about": "Show detail log of installation (default true)"
+        },
         "--file, -f": {
-          "about": "Custom the chart path of KubeVela control plane",
           "args": [
             {
               "name": "path"
             }
-          ]
+          ],
+          "about": "Custom the chart path of KubeVela control plane"
         },
-        "--detail, -d": {
-          "about": "Show detail log of install information"
+        "--help, -h": {
+          "about": "Help for install"
         },
         "--namespace, -n": {
-          "about": "Namespace scope for installing KubeVela Core",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Namespace scope for installing KubeVela Core (default \"vela-system\")"
         },
         "--reuse, -r": {
-          "about": "Will re-use the user's last supplied values. (default true)",
+          "about": "Will re-use the user's last supplied values",
           "args": [
             {
               "name": "bool",
@@ -980,71 +3279,493 @@
             }
           ]
         },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Set values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)"
+        },
         "--version, -v": {
-          "about": "Specify the version of KubeVela to install",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "(default \"1.12.0\")"
         }
       }
     },
-    "completion": {
-      "about": "Output shell completion code for the specified shell (bash or zsh). The shell code must be evaluated to provide interactive completion of vela commands",
-      "commands": {
-        "bash": {
-          "about": "Output bash completion code"
-        },
-        "zsh": {
-          "about": "Output zsh completion code"
-        }
-      }
-    },
-    "export": {
-      "about": "Export deploy manifests from appfile or application",
+    "uninstall": {
+      "about": "Uninstalls KubeVela from a Kubernetes cluster",
       "options": {
-        "--file, -f": {
-          "about": "Specify the appfile path",
-          "args": [
-            {
-              "name": "path"
-            }
-          ]
+        "--detail, -d": {
+          "about": "Show detail log of installation (default true)"
         },
-        "--env, -e": {
-          "about": "Specify environment name for application",
-          "args": [
-            {
-              "name": "string",
-              "values": []
-            }
-          ]
+        "--force, -f": {
+          "about": "Force uninstall whole vela include all addons"
+        },
+        "--help, -h": {
+          "about": "Help for uninstall"
         },
         "--namespace, -n": {
-          "about": "Specify the Kubernetes namespace to use",
           "args": [
             {
               "name": "string",
               "values": []
             }
-          ]
+          ],
+          "about": "Namespace scope for installing KubeVela Core (default \"vela-system\")"
+        }
+      }
+    },
+    "system": {
+      "about": "Manage system",
+      "options": {
+        "--help, -h": {
+          "about": "Help for system"
+        }
+      },
+      "commands": {
+        "diagnose": {
+          "about": "Diagnoses system problems",
+          "options": {
+            "--help, -h": {
+              "about": "Help for diagnose"
+            }
+          }
+        },
+        "info": {
+          "about": "Print the system deployment detail information in all namespaces with label app.kubernetes.io/name=vela-core",
+          "options": {
+            "--help, -h": {
+              "about": "Help for info"
+            },
+            "--output, -o": {
+              "args": [
+                {}
+              ],
+              "about": "Specifies the output format"
+            },
+            "--specify, -s": {
+              "args": [
+                {}
+              ],
+              "about": "Specify the name of the deployment to check detail information"
+            }
+          }
         }
       }
     },
     "version": {
-      "about": "Prints the version",
+      "about": "Prints vela build version information",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
+        }
+      },
       "commands": {
         "list": {
-          "about": "List all available versions"
+          "about": "List all available versions",
+          "options": {
+            "--all, -a": {
+              "about": "List all available versions, if not, only list newer version"
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            }
+          }
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for vela"
+    },
+    "kube": {
+      "about": "Managing native Kubernetes resources across clusters",
+      "options": {
+        "--help, -h": {
+          "about": "Help for kube"
+        }
+      },
+      "commands": {
+        "apply": {
+          "about": "Apply resources in Kubernetes YAML file to clusters",
+          "options": {
+            "--cluster, -c": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The cluster to apply objects"
+            },
+            "--dry-run": {
+              "about": "Setting this flag will not apply resources in clusters"
+            },
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Files that include native Kubernetes objects to apply"
+            },
+            "--help, -h": {
+              "about": "Help for apply"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "The namespace to apply objects"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete resources in clusters",
+          "options": {
+            "--all": {
+              "about": "Setting this flag will delete all this kind of resources"
+            },
+            "--cluster, -c": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "The cluster to delete objects"
+            },
+            "--group, -g": {
+              "args": [
+                {}
+              ],
+              "about": "The resource group (e.g. apps) of the resource kind"
+            },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--namespace, -n": {
+              "args": [
+                {}
+              ],
+              "about": "The namespace to delete objects"
+            }
+          }
+        }
+      }
+    },
+    "cuex": {
+      "about": "Manage CueX engine for compile",
+      "options": {
+        "--help, -h": {
+          "about": "Help for cuex"
+        }
+      },
+      "commands": {
+        "eval": {
+          "about": "Eval cue file with CueX engine",
+          "options": {
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "about": "File for eval"
+            },
+            "--format, -o": {
+              "args": [
+                {}
+              ],
+              "about": "Format of the output (default \"cue\")"
+            },
+            "--help, -h": {
+              "about": "Help for eval"
+            },
+            "--path, -p": {
+              "args": [
+                {}
+              ],
+              "about": "Path for eval"
+            }
+          }
+        }
+      }
+    },
+    "mcp": {
+      "about": "Serve KubeVela to AI agents over the Model Context Protocol",
+      "options": {
+        "--allow-write": {
+          "about": "Register apply_application"
+        },
+        "--as": {
+          "args": [
+            {}
+          ],
+          "about": "Username to impersonate on the control plane, as kubectl --as does"
+        },
+        "--as-group": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Group to impersonate, with --as"
+        },
+        "--direct-namespace": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Allow direct mode, confirmed by the user in their client, in this namespace"
+        },
+        "--help, -h": {
+          "about": "Help for mcp"
+        },
+        "--namespace": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Restrict Application, resource and log reads to this namespace, including resources an Application manages elsewhere"
+        },
+        "--production-pattern": {
+          "args": [
+            {}
+          ],
+          "about": "Regular expression for production namespace names, which never allow direct mode"
+        },
+        "--transport": {
+          "args": [
+            {}
+          ],
+          "about": "Transport to serve on"
+        }
+      },
+      "commands": {
+        "config": {
+          "about": "Print the server entry an AI client needs to start vela mcp",
+          "options": {
+            "--allow-write": {
+              "about": "Register apply_application"
+            },
+            "--as": {
+              "args": [
+                {}
+              ],
+              "about": "Username to impersonate on the control plane, as kubectl --as does"
+            },
+            "--as-group": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Group to impersonate, with --as"
+            },
+            "--direct-namespace": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Allow direct mode, confirmed by the user in their client, in this namespace"
+            },
+            "--format": {
+              "args": [
+                {}
+              ],
+              "about": "Output format: json for an mcpServers block, or command for the server command and arguments a client's mcp add takes"
+            },
+            "--help, -h": {
+              "about": "Help for config"
+            },
+            "--name": {
+              "args": [
+                {}
+              ],
+              "about": "Server name in the JSON block"
+            },
+            "--namespace": {
+              "args": [
+                {}
+              ],
+              "repeat": true,
+              "about": "Restrict Application, resource and log reads to this namespace, including resources an Application manages elsewhere"
+            },
+            "--production-pattern": {
+              "args": [
+                {}
+              ],
+              "about": "Regular expression for production namespace names, which never allow direct mode"
+            }
+          }
+        }
+      }
+    },
+    "ql": {
+      "about": "Show result of executing velaQL",
+      "options": {
+        "--file, -f": {
+          "args": [
+            {}
+          ],
+          "about": "The CUE file path for VelaQL, it could be a remote url"
+        },
+        "--help, -h": {
+          "about": "Help for ql"
+        },
+        "--query, -q": {
+          "args": [
+            {}
+          ],
+          "about": "The query statement for VelaQL"
+        }
+      },
+      "commands": {
+        "apply": {
+          "about": "Create and store a VelaQL view",
+          "options": {
+            "--file, -f": {
+              "args": [
+                {}
+              ],
+              "about": "CUE file that stores the view, can be local path, URL, or stdin (-)"
+            },
+            "--help, -h": {
+              "about": "Help for apply"
+            }
+          }
+        }
+      }
+    },
+    "completion": {
+      "about": "Output shell completion code for the specified shell (bash or zsh)",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generate autocompletions script for bash",
+          "options": {
+            "--help, -h": {
+              "about": "Help for bash"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate autocompletions script for zsh",
+          "options": {
+            "--help, -h": {
+              "about": "Help for zsh"
+            }
+          }
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command"
+    },
+    "export": {
+      "about": "Export deploy manifests from appfile",
+      "options": {
+        "--env, -e": {
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ],
+          "about": "Specify environment name for application"
+        },
+        "--file, -f": {
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "about": "Specify file path for appfile"
+        },
+        "--help, -h": {
+          "about": "Help for export"
+        },
+        "--namespace, -n": {
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ],
+          "about": "Specify the Kubernetes namespace to use"
+        }
+      }
+    },
+    "provider": {
+      "about": "Authenticate terraform cloud providers.",
+      "options": {
+        "--help, -h": {
+          "about": "Help for provider"
+        }
+      },
+      "commands": {
+        "list, ls": {
+          "about": "List Terraform Cloud Providers",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            }
+          }
+        }
+      }
+    },
+    "registry": {
+      "about": "Manage Registry",
+      "options": {
+        "--help, -h": {
+          "about": "Help for registry"
+        }
+      },
+      "commands": {
+        "config": {
+          "about": "Configure (add if not exist) a registry, default is local (built-in capabilities)",
+          "args": [
+            {
+              "name": "registryName"
+            },
+            {
+              "name": "centerURL"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for config"
+            },
+            "--token, -t": {
+              "args": [
+                {
+                  "name": "string",
+                  "values": []
+                }
+              ],
+              "about": "Github Repo token"
+            }
+          }
+        },
+        "ls, list": {
+          "about": "List all registry",
+          "options": {
+            "--help, -h": {
+              "about": "Help for ls"
+            }
+          }
+        },
+        "remove, rm": {
+          "about": "Remove specified registry",
+          "args": [
+            {
+              "name": "centerName"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for remove"
+            }
+          }
+        }
+      }
     }
   }
 }

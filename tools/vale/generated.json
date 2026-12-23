@@ -1,44 +1,83 @@
 {
   "name": "vale",
-  "about": "A syntax-aware linter for prose built with speed and extensibility in mind",
+  "checked": "3.33.1",
+  "about": "Vale is a syntax-aware linter for prose built with speed and extensibility in",
   "args": [
     {
+      "name": "input",
+      "optional": true,
       "many": true
     }
   ],
-  "commands": {
-    "ls-config": {
-      "about": "Print the current configuration to stdout"
-    },
-    "ls-metrics": {
-      "about": "Print the given file's internal metrics to stdout",
+  "options": {
+    "--config": {
+      "about": "A file path (--config='some/file/path/.vale.ini')",
       "args": [
         {
-          "name": "file",
-          "about": "The path to a file you want to analyze",
+          "name": "path",
           "values": []
         }
       ]
-    }
-  },
-  "options": {
+    },
+    "--output": {
+      "about": "An output style (\"line\", \"JSON\", or a template file)",
+      "args": [
+        {
+          "name": "style",
+          "choices": [
+            "line",
+            "JSON"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--minAlertLevel": {
+      "about": "The minimum level to display (--minAlertLevel=error)",
+      "args": [
+        {
+          "name": "level",
+          "choices": [
+            "suggestion",
+            "warning",
+            "error"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "--glob": {
+      "about": "A glob pattern (--glob='*.{md,txt}')",
+      "args": [
+        {
+          "name": "glob",
+          "values": []
+        }
+      ]
+    },
+    "--filter": {
+      "about": "An expression to filter rules by"
+    },
     "--help, -h": {
-      "about": "Show help for vale"
+      "about": "Print this help message"
     },
     "--version, -v": {
       "about": "Print the current version"
     },
-    "--ignore-syntax": {
-      "about": "Lint all files line-by-line"
+    "--baseline": {
+      "about": "With `vale audit --sample`: an earlier copy of the style to compare with"
     },
-    "--no-exit": {
-      "about": "Don't return a nonzero exit code on errors"
+    "--cache": {
+      "about": "Keep each file's alerts and lint only the files that changed (in $VALE_CACHE_DIR, or the user's cache folder)"
     },
-    "--no-wrap": {
-      "about": "Don't wrap CLI output"
+    "--checks": {
+      "about": "With `vale audit`: the kinds to report (--checks=upgrade,correctness)"
+    },
+    "--coverage": {
+      "about": "With `vale test`: fail when a rule produced no alert in any case"
     },
     "--ext": {
-      "about": "An extension to associate with stdin",
+      "about": "An extension to associate with stdin (--ext=.md)",
       "args": [
         {
           "name": "ext",
@@ -50,57 +89,98 @@
           ],
           "values": []
         }
-      ],
-      "equals": true
+      ]
     },
-    "--glob": {
-      "about": "A glob pattern",
-      "args": [
-        {
-          "name": "glob",
-          "values": []
-        }
-      ],
-      "equals": true
+    "--if-needed": {
+      "about": "With `vale sync`: skip the sync when nothing has changed since the last one"
     },
-    "--minAlertLevel": {
-      "about": "The minimum level to display",
-      "args": [
-        {
-          "name": "level",
-          "choices": [
-            "suggestion",
-            "warning",
-            "error"
-          ],
-          "values": []
-        }
-      ],
-      "equals": true
+    "--ignore-syntax": {
+      "about": "Lint all files line-by-line"
     },
-    "--output": {
-      "about": "The alert output style to use",
-      "args": [
-        {
-          "name": "style",
-          "choices": [
-            "line",
-            "JSON"
-          ],
-          "values": []
-        }
-      ],
-      "equals": true
+    "--no-color": {
+      "about": "Don't colorize CLI output"
     },
-    "--config": {
-      "about": "A path to a .vale.ini file",
+    "--no-exit": {
+      "about": "Don't return a nonzero exit code on errors"
+    },
+    "--no-global": {
+      "about": "Don't load the global configuration"
+    },
+    "--no-skip": {
+      "about": "Fail when a rule can't run, or a setting names something that isn't there"
+    },
+    "--no-wrap": {
+      "about": "Don't wrap CLI output"
+    },
+    "--path": {
+      "about": "A file path to associate with stdin (--path=docs/example.md)"
+    },
+    "--plain-progress": {
+      "about": "Log each step instead of drawing a progress bar"
+    },
+    "--sample": {
+      "about": "With `vale audit`: a document to time each rule over"
+    }
+  },
+  "commands": {
+    "audit": {
+      "about": "Audit a style for defects, cost, and what a newer Vale does for it",
       "args": [
         {
           "name": "path",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "completion": {
+      "about": "Print a shell's completion script",
+      "args": [
+        {
+          "choices": [
+            "bash",
+            "zsh",
+            "fish",
+            "powershell"
+          ]
+        }
+      ]
+    },
+    "ls-config": {
+      "about": "Print the current configuration to stdout"
+    },
+    "ls-dirs": {
+      "about": "Print the default configuration directories to stdout"
+    },
+    "ls-metrics": {
+      "about": "Print the metrics of the given files to stdout",
+      "args": [
+        {
+          "name": "path",
+          "many": true,
+          "about": "The path to a file you want to analyze",
           "values": []
         }
-      ],
-      "equals": true
+      ]
+    },
+    "ls-vars": {
+      "about": "Print the supported environment variables to stdout"
+    },
+    "mcp": {
+      "about": "Run a Model Context Protocol server for linting and writing rules"
+    },
+    "sync": {
+      "about": "Download and install external configuration sources"
+    },
+    "test": {
+      "about": "Run the test cases kept beside a configuration's rules",
+      "args": [
+        {
+          "name": "path",
+          "optional": true,
+          "many": true
+        }
+      ]
     }
   }
 }

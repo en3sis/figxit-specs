@@ -1,9 +1,15 @@
 {
   "name": "asdf",
-  "about": "Extendable version manager with support for Ruby, Node.js, Elixir, Erlang & more",
+  "checked": "0.20.2",
+  "about": "Version: 0.20.2 (revision unknown)",
   "commands": {
     "plugin": {
-      "about": "Plugin management sub-commands",
+      "options": {
+        "--help, -h": {
+          "about": "Show help",
+          "inherited": true
+        }
+      },
       "commands": {
         "add": {
           "about": "Add a plugin from the plugin repo OR, add a Git repo as a plugin by specifying the name and repo url",
@@ -19,20 +25,27 @@
           ]
         },
         "list": {
-          "about": "List installed plugins. Optionally show git urls and git-ref",
+          "options": {
+            "--urls": {
+              "about": "Show URLs",
+              "inherited": true
+            },
+            "--refs": {
+              "about": "Show Refs",
+              "inherited": true
+            }
+          },
           "commands": {
             "all": {
+              "options": {
+                "--help, -h": {
+                  "about": "Show help"
+                }
+              },
               "about": "List plugins registered on asdf-plugins repository with URLs"
             }
           },
-          "options": {
-            "--urls": {
-              "about": "Show git urls"
-            },
-            "--refs": {
-              "about": "Show git refs"
-            }
-          }
+          "about": "List installed plugins. Optionally show git urls and git-ref"
         },
         "remove": {
           "about": "Remove plugin and package versions",
@@ -43,6 +56,11 @@
           ]
         },
         "update": {
+          "options": {
+            "--all": {
+              "about": "Update all installed plugins"
+            }
+          },
           "about": "Update a plugin to latest commit on default branch or a particular git-ref",
           "args": [
             {
@@ -55,207 +73,40 @@
               "optional": true,
               "values": []
             }
-          ],
+          ]
+        },
+        "test": {
           "options": {
-            "--all": {
-              "about": "Update all plugins to latest commit on default branch"
+            "--asdf-tool-version": {
+              "args": [
+                {}
+              ],
+              "about": "The tool version to use during testing"
+            },
+            "--asdf-plugin-gitref": {
+              "args": [
+                {}
+              ],
+              "about": "The plugin Git ref to test"
             }
           }
         }
-      }
-    },
-    "plugin-add": {
-      "about": "Add a plugin from the plugin repo OR, add a Git repo as a plugin by specifying the name and repo url",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "git-url",
-          "optional": true,
-          "values": []
-        }
-      ]
-    },
-    "plugin-list": {
-      "about": "List installed plugins. Optionally show git urls and git-ref",
-      "commands": {
-        "all": {
-          "about": "List plugins registered on asdf-plugins repository with URLs"
-        }
       },
-      "options": {
-        "--urls": {
-          "about": "Show git urls"
-        },
-        "--refs": {
-          "about": "Show git refs"
-        }
-      }
-    },
-    "plugin-list-all": {
-      "about": "List plugins registered on asdf-plugins repository with URLs"
-    },
-    "plugin-remove": {
-      "about": "Remove plugin and package versions",
-      "args": [
-        {
-          "name": "name"
-        }
-      ]
-    },
-    "plugin-update": {
-      "about": "Update a plugin to latest commit on default branch or a particular git-ref",
-      "args": [
-        {
-          "name": "name",
-          "optional": true,
-          "values": []
-        },
-        {
-          "name": "git-ref",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--all": {
-          "about": "Update all plugins to latest commit on default branch"
-        }
-      }
-    },
-    "install": {
-      "about": "Install plugin at stated version, or all from .tools-versions",
-      "args": [
-        {
-          "name": "name",
-          "optional": true
-        },
-        {
-          "name": "version",
-          "optional": true,
-          "choices": [
-            "latest"
-          ]
-        }
-      ]
-    },
-    "uninstall": {
-      "about": "Remove a specific version of a package",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version",
-          "optional": true
-        }
-      ]
+      "about": "Plugin management sub-commands"
     },
     "current": {
-      "about": "Display current versions for named package (else all)",
+      "options": {
+        "--no-header": {
+          "about": "Whether or not to print a header line"
+        },
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Display current version set or being used for all packages",
       "args": [
         {
           "name": "name",
-          "optional": true
-        }
-      ]
-    },
-    "where": {
-      "about": "Display install path for given package at optional specified version",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version",
-          "optional": true
-        }
-      ]
-    },
-    "which": {
-      "about": "Display path to an executable",
-      "args": [
-        {
-          "name": "command"
-        }
-      ]
-    },
-    "local": {
-      "about": "Set package local version",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version"
-        }
-      ]
-    },
-    "global": {
-      "about": "Set package global version",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version"
-        }
-      ]
-    },
-    "shell": {
-      "about": "Set the package version to ASDF_${LANG}_VERSION` in the current shell",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version"
-        }
-      ]
-    },
-    "latest": {
-      "about": "Display latest version available to install for a named package",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version",
-          "optional": true
-        }
-      ]
-    },
-    "list": {
-      "about": "List installed versions of a package",
-      "args": [
-        {
-          "name": "name"
-        }
-      ],
-      "commands": {
-        "all": {
-          "about": "List all available (remote) versions of a package",
-          "args": [
-            {
-              "name": "name"
-            },
-            {
-              "name": "version",
-              "optional": true
-            }
-          ]
-        }
-      }
-    },
-    "list-all": {
-      "about": "List all available (remote) versions of a package",
-      "args": [
-        {
-          "name": "name"
-        },
-        {
-          "name": "version",
           "optional": true
         }
       ]
@@ -272,8 +123,112 @@
         }
       ]
     },
+    "install": {
+      "options": {
+        "--keep-download": {
+          "about": "Whether or not to keep download directory after successful install"
+        },
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Install all the package versions listed in the .tool-versions file",
+      "args": [
+        {
+          "name": "name",
+          "optional": true
+        },
+        {
+          "name": "version",
+          "optional": true,
+          "choices": [
+            "latest"
+          ]
+        }
+      ]
+    },
+    "latest": {
+      "options": {
+        "--all": {
+          "about": "Show latest version of all tools"
+        },
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Show latest stable version of a package",
+      "args": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "version",
+          "optional": true
+        }
+      ]
+    },
+    "list": {
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "List installed versions of a package and optionally filter the versions",
+      "args": [
+        {
+          "name": "name"
+        }
+      ]
+    },
+    "uninstall": {
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Remove a specific version of a package",
+      "args": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "version",
+          "optional": true
+        }
+      ]
+    },
+    "where": {
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Display install path for an installed or current version",
+      "args": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "version",
+          "optional": true
+        }
+      ]
+    },
+    "which": {
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Display the path to an executable",
+      "args": [
+        {
+          "name": "command"
+        }
+      ]
+    },
     "exec": {
-      "about": "Executes the command shim for the current version",
+      "about": "Executes the command shim for current version",
       "args": [
         {
           "name": "command"
@@ -281,7 +236,12 @@
       ]
     },
     "env": {
-      "about": "Prints or runs an executable under a command environment",
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Runs util (default: `env`) inside the environment used for command shim execution",
       "args": [
         {
           "name": "command"
@@ -289,9 +249,27 @@
       ]
     },
     "info": {
-      "about": "Print os, shell and asdf debug information"
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Print OS, Shell and ASDF debug information"
+    },
+    "version": {
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "about": "Print the currently installed version of ASDF"
     },
     "reshim": {
+      "options": {
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
       "about": "Recreate shims for version of a package",
       "args": [
         {
@@ -304,45 +282,13 @@
         }
       ]
     },
-    "shim": {
-      "about": "Shim management sub-commands",
-      "commands": {
-        "versions": {
-          "about": "List for given command which plugins and versions provide it",
-          "args": [
-            {
-              "name": "command"
-            }
-          ]
-        }
-      }
-    },
-    "shim-versions": {
-      "about": "List for given command which plugins and versions provide it",
-      "args": [
-        {
-          "name": "command"
-        }
-      ]
-    },
-    "update": {
-      "about": "Update ASDF to the latest stable release (unless --head)",
+    "shimversions": {
       "options": {
-        "--head": {
-          "about": "Using HEAD commit"
+        "--help, -h": {
+          "about": "Show help"
         }
-      }
-    },
-    "version": {
-      "about": "Version for asdf"
-    }
-  },
-  "options": {
-    "--version": {
-      "about": "Version for asdf"
-    },
-    "-h, --help": {
-      "about": "Help for asdf"
+      },
+      "about": "List the plugins and versions that provide a command"
     }
   }
 }

@@ -1,149 +1,159 @@
 {
   "name": "hyperfine",
+  "checked": "2.0.0",
   "about": "A command-line benchmarking tool",
-  "args": [
-    {
-      "name": "CMD",
-      "about": "Command to benchmark",
-      "values": []
-    }
-  ],
   "options": {
+    "--metrics": {
+      "args": [
+        {
+          "name": "PRESET|METRIC[:UNIT],…"
+        }
+      ],
+      "about": "Performance metrics to measure, in order"
+    },
     "--warmup, -w": {
-      "about": "Perform warmupruns (number) before the actual benchmarking starts",
       "args": [
         {
           "name": "NUM",
           "values": []
         }
-      ]
+      ],
+      "about": "Perform NUM warmup runs before the actual benchmark"
     },
     "--min-runs, -m": {
-      "about": "Perform at least NUM runs for each command",
       "args": [
         {
           "name": "NUM",
           "values": []
         }
-      ]
+      ],
+      "about": "Perform at least NUM runs for each command (default: 10)"
     },
     "--max-runs, -M": {
-      "about": "Perform at most NUM runs for each command. Default: no limit",
       "args": [
         {
           "name": "NUM",
           "values": []
         }
-      ]
+      ],
+      "about": "Perform at most NUM runs for each command"
     },
     "--runs, -r": {
-      "about": "Perform exactly NUM runs for each command",
       "args": [
         {
           "name": "NUM",
           "values": []
         }
-      ]
+      ],
+      "about": "Perform exactly NUM runs for each command"
+    },
+    "--env": {
+      "args": [
+        {
+          "name": "ASSIGNMENTS"
+        }
+      ],
+      "about": "Set environment variables for benchmark commands and their respective setup, prepare, conclude, and cleanup commands"
     },
     "--setup, -s": {
-      "about": "Execute cmd once before each set of timing runs",
       "args": [
         {
           "name": "CMD",
           "values": []
         }
-      ]
+      ],
+      "about": "Execute CMD before each set of benchmark runs"
     },
     "--prepare, -p": {
-      "about": "Execute cmd before each timing run. This is useful for clearing disk caches, for example",
-      "args": [
-        {
-          "name": "CMD ...",
-          "values": []
-        }
-      ]
-    },
-    "--cleanup, -c": {
-      "about": "Execute cmd after the completion of all benchmarking runs for each individual command to be benchmarked",
       "args": [
         {
           "name": "CMD",
           "values": []
         }
-      ]
+      ],
+      "about": "Execute CMD before each benchmark run"
+    },
+    "--conclude, -C": {
+      "args": [
+        {
+          "name": "CMD"
+        }
+      ],
+      "about": "Execute CMD after each benchmark run"
+    },
+    "--cleanup, -c": {
+      "args": [
+        {
+          "name": "CMD",
+          "values": []
+        }
+      ],
+      "about": "Execute CMD after the completion of all benchmarking runs for each individual command to be benchmarked"
     },
     "--parameter-scan, -P": {
-      "about": "Perform benchmark runs for each value in the range min..max",
       "args": [
         {
           "name": "VAR",
           "values": []
-        },
-        {
-          "name": "MIN",
-          "values": []
-        },
-        {
-          "name": "MAX",
-          "values": []
         }
-      ]
+      ],
+      "about": "<MIN> <MAX> Perform benchmark runs for each value in the range MIN..MAX"
     },
     "--parameter-step-size, -D": {
-      "about": "This argument requires --parameter-scan to be specified as well. Traverse the range min..max in steps of delta",
       "args": [
         {
-          "name": "delta",
+          "name": "DELTA",
           "values": []
         }
-      ]
+      ],
+      "about": "This argument requires --parameter-scan to be specified as well"
     },
     "--parameter-list, -L": {
-      "about": "Perform benchmark runs for each value in the comma-separated list of values",
       "args": [
         {
           "name": "VAR",
           "values": []
-        },
-        {
-          "name": "VALS",
-          "values": []
         }
-      ]
+      ],
+      "about": "<VALUES> Perform benchmark runs for each value in the comma-separated list VALUES"
     },
-    "--style": {
-      "about": "Set output style type",
+    "--shell": {
       "args": [
         {
-          "name": "STYLE",
+          "name": "SHELL",
           "choices": [
             {
-              "name": "basic",
-              "about": "Disable output coloring and interactive elements"
+              "name": "bash",
+              "about": "Use bash as the shell"
             },
             {
-              "name": "full",
-              "about": "Enable all effects even if no interactive terminal was detected"
+              "name": "zsh",
+              "about": "Use zsh as the shell"
             },
             {
-              "name": "nocolor",
-              "about": "Keep the interactive output without any colors"
+              "name": "sh",
+              "about": "Use sh as the shell"
             },
             {
-              "name": "color",
-              "about": "Keep the colors without any interactive output"
+              "name": "fish",
+              "about": "Use fish as the shell"
             },
             {
-              "name": "none",
-              "about": "Disable all the output of the tool"
+              "name": "pwsh",
+              "about": "Use pwsh as the shell"
+            },
+            {
+              "name": "powershell",
+              "about": "Use powershell as the shell"
             }
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Set the shell to use for executing benchmarked commands, including warmup runs (default: none)"
     },
-    "--shell, -S": {
-      "about": "Set the shell to use for executing benchmarked commands",
+    "-S": {
+      "about": "An alias for '--shell=default' (sh on Unix, cmd.exe on Windows)",
       "args": [
         {
           "name": "SHELL",
@@ -177,71 +187,130 @@
         }
       ]
     },
-    "--ignore-failure, -i": {
-      "about": "Ignore non-zero exit codes of the benchmarked commands"
+    "-N": {
+      "about": "An alias for '--shell=none'"
     },
-    "--time-unit, -u": {
-      "about": "Set the time unit to use for the benchmark results",
+    "--ignore-failure, -i": {
+      "equals": true,
       "args": [
         {
-          "name": "UNIT",
+          "name": "MODE",
+          "optional": true
+        }
+      ],
+      "about": "Ignore failures of the benchmarked programs"
+    },
+    "--style": {
+      "args": [
+        {
+          "name": "TYPE",
           "choices": [
-            "millisecond",
-            "second"
+            {
+              "name": "basic",
+              "about": "Disable output coloring and interactive elements"
+            },
+            {
+              "name": "full",
+              "about": "Enable all effects even if no interactive terminal was detected"
+            },
+            {
+              "name": "nocolor",
+              "about": "Keep the interactive output without any colors"
+            },
+            {
+              "name": "color",
+              "about": "Keep the colors without any interactive output"
+            },
+            {
+              "name": "none",
+              "about": "Disable all the output of the tool"
+            }
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Set output style type (default: auto)"
     },
     "--export-asciidoc": {
-      "about": "Export the timing summary statistics as an AsciiDoc table to the given file",
       "args": [
         {
           "name": "FILE"
         }
-      ]
+      ],
+      "about": "Export the primary metric summary statistics as an AsciiDoc table to the given FILE"
     },
     "--export-csv": {
-      "about": "Export the timing summary statistics as CSV to the given file",
       "args": [
         {
           "name": "FILE"
         }
-      ]
+      ],
+      "about": "Export summary statistics for all selected metrics as CSV to the given FILE"
     },
     "--export-json": {
-      "about": "Export the timing summary statistics and timings of individual runs as JSON to the given file",
       "args": [
         {
           "name": "FILE"
         }
-      ]
+      ],
+      "about": "Export all collected metrics and individual runs as JSON to the given FILE"
     },
     "--export-markdown": {
-      "about": "Export the timing summary statistics as a Markdown table to the given file",
       "args": [
         {
           "name": "FILE"
         }
-      ]
+      ],
+      "about": "Export the primary metric summary statistics as a Markdown table to the given FILE"
+    },
+    "--export-orgmode": {
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "about": "Export the primary metric summary statistics as an Emacs org-mode table to the given FILE"
     },
     "--show-output": {
       "about": "Print the stdout and stderr of the benchmark instead of suppressing it"
     },
-    "--command-name": {
-      "about": "Identify a command with the given name",
+    "--output": {
+      "args": [
+        {
+          "name": "WHERE"
+        }
+      ],
+      "about": "Control where the output of the benchmark is redirected"
+    },
+    "--input": {
+      "args": [
+        {
+          "name": "WHERE"
+        }
+      ],
+      "about": "Control where the input of the benchmark comes from"
+    },
+    "--command-name, -n": {
       "args": [
         {
           "name": "NAME",
           "values": []
         }
-      ]
+      ],
+      "about": "Give a meaningful name to a command"
     },
-    "--help": {
-      "about": "Prints help message"
+    "--help, -h": {
+      "about": "Print help"
     },
-    "--version": {
-      "about": "Shows version information"
+    "--version, -V": {
+      "about": "Print version"
     }
-  }
+  },
+  "args": [
+    {
+      "name": "CMD",
+      "about": "Command to benchmark",
+      "values": []
+    }
+  ]
 }

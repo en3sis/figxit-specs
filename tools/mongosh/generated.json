@@ -1,98 +1,138 @@
 {
   "name": "mongosh",
-  "about": "The MongoDB Shell, mongosh  is a fully functional JavaScript and Node.js 14.x REPL environment for interacting with MongoDB deployments",
-  "args": [
-    {
-      "name": "Connection String",
-      "optional": true,
-      "choices": [
+  "checked": "2.14.4",
+  "options": {
+    "--help, -h": {
+      "about": "Show this usage information"
+    },
+    "--file, -f": {
+      "args": [
         {
-          "name": "mongodb://localhost:27017",
-          "about": "Default Connection String; Equivalent to running mongosh without any commands"
-        },
-        {
-          "name": "mongodb+srv://cluster0.example.mongodb.net/sample_geospatial",
-          "about": "Atlas Connection String Example",
-          "priority": 35
+          "name": "arg"
         }
       ],
-      "values": []
-    }
-  ],
-  "options": {
-    "-v, --version": {
-      "about": "View your current mongosh version"
+      "about": "Load the specified mongosh script"
+    },
+    "--host": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Server to connect to"
+    },
+    "--port": {
+      "args": [
+        {
+          "name": "arg",
+          "choices": [
+            {
+              "name": "27017",
+              "about": "Default-port"
+            }
+          ],
+          "values": []
+        }
+      ],
+      "about": "Port to connect to"
+    },
+    "--build-info": {
+      "about": "Show build information"
+    },
+    "--version": {
+      "about": "Show version information"
+    },
+    "--quiet": {
+      "about": "Silence output from the shell during the connection process"
     },
     "--shell": {
-      "about": "Enables the shell interface. If you invoke the mongosh command and specify a JavaScript file as an argument, or use --eval to specify JavaScript on the command line, the --shell option provides the user with a shell prompt after the file finishes executing"
+      "about": "Run the shell after executing files"
+    },
+    "--nodb": {
+      "about": "Don't connect to mongod on startup - no 'db address' [arg] expected"
+    },
+    "--norc": {
+      "about": "Will not run the '.mongoshrc.js' file on start up"
     },
     "--eval": {
-      "about": "Evaluates a JavaScript expression that is specified as an argument. mongosh does not load its own environment when evaluating code. As a result many options of the shell environment are not available. The result of evaluating a JavaScript argument is printed to your command line",
       "args": [
         {
-          "name": "javascript",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Evaluate javascript"
     },
-    "--help, -h": {
-      "about": "Returns information on the options and use of the MongoDB Shell"
-    },
-    "--authenticationDatabase": {
-      "about": "Specifies the authentication database where the specified --username has been created. See Authentication Database",
+    "--json": {
+      "equals": true,
       "args": [
         {
-          "name": "dbname",
-          "values": []
+          "choices": [
+            "canonical",
+            "relaxed"
+          ],
+          "optional": true
         }
-      ]
-    },
-    "--gssapiHostName": {
-      "about": "Specify the hostname of a service using GSSAPI/Kerberos. Only required if the hostname of a machine does not match the hostname resolved by DNS",
-      "args": [
-        {
-          "name": "hostname",
-          "about": "This option is available only in MongoDB Enterprise",
-          "values": []
-        }
-      ]
-    },
-    "--gssapiServiceName": {
-      "about": "Specify the name of the service using GSSAPI/Kerberos. Only required if the service does not use the default name of mongodb",
-      "args": [
-        {
-          "name": "saslServiceName",
-          "about": "GssapiServiceName defaults to mongodb for all clients and MongoDB instances. If you change saslServiceName setting on a MongoDB instance, you must set gssapiServiceName to match that setting",
-          "values": []
-        }
-      ]
-    },
-    "--password, -p": {
-      "about": "Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the --username and --authenticationDatabase options",
-      "args": [
-        {
-          "name": "password",
-          "values": []
-        }
-      ]
-    },
-    "--username, -u": {
-      "about": "Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the --password and --authenticationDatabase options",
-      "args": [
-        {
-          "name": "username",
-          "values": []
-        }
-      ]
+      ],
+      "about": "Print result of --eval as Extended JSON, including errors"
     },
     "--retryWrites": {
-      "about": "Enables retryable writes as the default for sessions in the MongoDB Shell"
-    },
-    "--authenticationMechanism": {
-      "about": "Specifies the authentication mechanism the MongoDB Shell uses to authenticate to the mongod or mongos",
+      "equals": true,
       "args": [
         {
-          "name": "authentication mechanism",
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Automatically retry write operations upon transient network errors (Default: true)"
+    },
+    "--deep-inspect": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Force full depth inspection of server results (default: true if in interactive mode)"
+    },
+    "--username, -u": {
+      "args": [
+        {
+          "name": "arg",
+          "values": []
+        }
+      ],
+      "about": "Username for authentication"
+    },
+    "--password, -p": {
+      "args": [
+        {
+          "name": "arg",
+          "values": []
+        }
+      ],
+      "about": "Password for authentication"
+    },
+    "--authenticationDatabase": {
+      "args": [
+        {
+          "name": "arg",
+          "values": []
+        }
+      ],
+      "about": "User source (defaults to dbname)"
+    },
+    "--authenticationMechanism": {
+      "args": [
+        {
+          "name": "arg",
           "choices": [
             {
               "name": "SCRAM-SHA-1",
@@ -117,49 +157,96 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Authentication mechanism"
     },
-    "--nodb": {
-      "about": "Prevents the shell from connecting to any database instances"
-    },
-    "--norc": {
-      "about": "Prevents the shell from sourcing and evaluating ~/.mongoshrc.js on startup"
-    },
-    "--quiet": {
-      "about": "Skips all messages during startup (such as welcome messages and startup warnings) and goes directly to the prompt"
-    },
-    "--verbose": {
-      "about": "Increases the verbosity of the shell output during the connection process and when running commands"
-    },
-    "--port": {
-      "about": "Specifies the port where the mongod or mongos instance is listening. If --port is not specified, the MongoDB Shell attempts to connect to port 27017",
+    "--awsIamSessionToken": {
       "args": [
         {
-          "name": "port",
-          "choices": [
-            {
-              "name": "27017",
-              "about": "Default-port"
-            }
-          ],
+          "name": "arg"
+        }
+      ],
+      "about": "AWS IAM Temporary Session Token ID"
+    },
+    "--gssapiServiceName": {
+      "args": [
+        {
+          "name": "arg",
+          "about": "GssapiServiceName defaults to mongodb for all clients and MongoDB instances. If you change saslServiceName setting on a MongoDB instance, you must set gssapiServiceName to match that setting",
           "values": []
         }
-      ]
+      ],
+      "about": "Service name to use when authenticating using GSSAPI/Kerberos"
     },
-    "--tls": {
-      "about": "Enables connection to a mongod or mongos that has TLS SSL support enabled"
-    },
-    "--tlsAllowInvalidHostnames": {
-      "about": "Disables the validation of the hostnames in the certificate presented by the mongod/mongos instance. Allows the MongoDB Shell to connect to MongoDB instances even if the hostname in the server certificates do not match the server's host"
-    },
-    "--tlsAllowInvalidCertificates": {
-      "about": "Bypasses the validation checks for the certificates presented by the mongod/mongos instance and allows connections to servers that present invalid certificates"
-    },
-    "--tlsDisabledProtocols": {
-      "about": "Disables the specified TLS protocols",
+    "--sspiHostnameCanonicalization": {
       "args": [
         {
-          "name": "protocols",
+          "name": "arg"
+        }
+      ],
+      "about": "Specify the SSPI hostname canonicalization (none or forward, available on Windows)"
+    },
+    "--sspiRealmOverride": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Specify the SSPI server realm (available on Windows)"
+    },
+    "--tls": {
+      "about": "Use TLS for all connections"
+    },
+    "--tlsCertificateKeyFile": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "PEM certificate/key file for TLS"
+    },
+    "--tlsCertificateKeyFilePassword": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Password for key in PEM file for TLS"
+    },
+    "--tlsCAFile": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Certificate Authority file for TLS"
+    },
+    "--tlsAllowInvalidHostnames": {
+      "about": "Allow connections to servers with non-matching hostnames"
+    },
+    "--tlsAllowInvalidCertificates": {
+      "about": "Allow connections to servers with invalid certificates"
+    },
+    "--tlsCertificateSelector": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "TLS Certificate in system store (Windows and macOS only)"
+    },
+    "--tlsCRLFile": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Specifies the .pem file that contains the Certificate Revocation List"
+    },
+    "--tlsDisabledProtocols": {
+      "args": [
+        {
+          "name": "arg",
           "choices": [
             "TLS1_0",
             "TLS1_1",
@@ -171,31 +258,123 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Comma separated list of TLS protocols to disable [TLS1_0,TLS1_1,TLS1_2]"
     },
-    "--tlsCAFile": {
-      "about": "Specifies the .pem file that contains the root certificate chain from the Certificate Authority. This file is used to validate the certificate presented by the mongod/mongos instance",
+    "--tlsFIPSMode": {
+      "about": "Enable the system TLS library's FIPS mode"
+    },
+    "--apiVersion": {
       "args": [
         {
-          "name": "filePath"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Specifies the API version to connect with"
     },
-    "--tlsCRLFile": {
-      "about": "Specifies the .pem file that contains the root certificate chain from the Certificate Authority. This file is used to validate the certificate presented by the mongod/mongos instance",
+    "--apiStrict": {
+      "about": "Use strict API version mode"
+    },
+    "--apiDeprecationErrors": {
+      "about": "Fail deprecated commands for the specified API version"
+    },
+    "--awsAccessKeyId": {
       "args": [
         {
-          "name": "filePath"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "AWS Access Key for FLE Amazon KMS"
     },
-    "--tlsCertificateKeyFile": {
-      "about": "Enables connection to a mongod or mongos that has TLS SSL support enabled",
+    "--awsSecretAccessKey": {
       "args": [
         {
-          "name": "filePath"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "AWS Secret Key for FLE Amazon KMS"
+    },
+    "--awsSessionToken": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Optional AWS Session Token ID"
+    },
+    "--keyVaultNamespace": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Database.collection to store encrypted FLE parameters"
+    },
+    "--kmsURL": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "Test parameter to override the URL of the KMS endpoint"
+    },
+    "--oidcFlows": {
+      "equals": true,
+      "args": [
+        {
+          "name": "auth-code,device-auth",
+          "optional": true
+        }
+      ],
+      "about": "Supported OIDC auth flows"
+    },
+    "--oidcRedirectUri": {
+      "equals": true,
+      "args": [
+        {
+          "name": "url",
+          "optional": true
+        }
+      ],
+      "about": "Local auth code flow redirect URL [http://localhost:27097/redirect]"
+    },
+    "--oidcTrustedEndpoint": {
+      "about": "Treat the cluster/database mongosh as a trusted endpoint"
+    },
+    "--oidcIdTokenAsAccessToken": {
+      "about": "Use ID tokens in place of access tokens for auth"
+    },
+    "--oidcDumpTokens": {
+      "equals": true,
+      "args": [
+        {
+          "name": "mode",
+          "optional": true
+        }
+      ],
+      "about": "Debug OIDC by printing tokens to mongosh's output [redacted|include-secrets]"
+    },
+    "--oidcNoNonce": {
+      "about": "Don't send a nonce argument in the OIDC auth request"
     }
-  }
+  },
+  "about": "The MongoDB Shell, mongosh  is a fully functional JavaScript and Node.js 14.x REPL environment for interacting with MongoDB deployments",
+  "args": [
+    {
+      "name": "Connection String",
+      "optional": true,
+      "choices": [
+        {
+          "name": "mongodb://localhost:27017",
+          "about": "Default Connection String; Equivalent to running mongosh without any commands"
+        },
+        {
+          "name": "mongodb+srv://cluster0.example.mongodb.net/sample_geospatial",
+          "about": "Atlas Connection String Example",
+          "priority": 35
+        }
+      ],
+      "values": []
+    }
+  ]
 }

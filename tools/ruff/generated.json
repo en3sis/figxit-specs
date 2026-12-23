@@ -1,14 +1,64 @@
 {
   "name": "ruff",
-  "about": "Ruff: An extremely fast Python linter",
+  "checked": "0.17.8",
+  "about": "Ruff: An extremely fast Python linter and code formatter",
+  "options": {
+    "--help, -h": {
+      "about": "Print help (see more with '--help')",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    },
+    "--verbose, -v": {
+      "about": "Enable verbose logging",
+      "inherited": true
+    },
+    "--quiet, -q": {
+      "about": "Print diagnostics, but nothing else",
+      "inherited": true
+    },
+    "--silent, -s": {
+      "about": "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)",
+      "inherited": true
+    },
+    "--config": {
+      "args": [
+        {
+          "name": "CONFIG_OPTION"
+        }
+      ],
+      "about": "Either a path to a TOML configuration file (`pyproject.toml` or `ruff.toml`), or a TOML `<KEY> = <VALUE>` pair (such as you might find in a…",
+      "inherited": true
+    },
+    "--isolated": {
+      "about": "Ignore all configuration files",
+      "inherited": true
+    },
+    "--color": {
+      "args": [
+        {
+          "name": "WHEN",
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ]
+        }
+      ],
+      "about": "Control when colored output is used",
+      "inherited": true
+    }
+  },
   "commands": {
     "check": {
       "about": "Run Ruff on the given files or directories",
       "args": [
         {
-          "name": "Path",
-          "about": "The path to use for the project/script",
-          "many": true
+          "name": "FILES",
+          "optional": true,
+          "many": true,
+          "about": "The path to use for the project/script"
         }
       ],
       "options": {
@@ -22,23 +72,21 @@
           "about": "Show an enumeration of all fixed lint violations"
         },
         "--diff": {
-          "about": "Avoid writing any fixed files back; instead, output a diff for each changed file to stdout, and exit 0 if there are no diffs. Implies `--fix-only`"
+          "about": "Avoid writing any fixed files back; instead, output a diff for each changed file to stdout, and exit 0 if there are no diffs"
         },
-        "-w, --watch": {
+        "--watch, -w": {
           "about": "Run in watch mode by re-running whenever files change"
         },
         "--fix-only": {
-          "about": "Apply fixes to resolve lint violations, but don't report on, or exit non-zero for, leftover violations. Implies `--fix`"
+          "about": "Apply fixes to resolve lint violations, but don't report on, or exit non-zero for, leftover violations"
         },
         "--ignore-noqa": {
           "about": "Ignore any `# noqa` comments"
         },
         "--output-format": {
-          "about": "Output serialization format for violations. The default serialization format is 'full'",
           "args": [
             {
-              "name": "output_format",
-              "optional": true,
+              "name": "OUTPUT_FORMAT",
               "choices": [
                 "concise",
                 "full",
@@ -55,23 +103,21 @@
               ],
               "values": []
             }
-          ]
+          ],
+          "about": "Output serialization format for violations"
         },
-        "-o, --output-file": {
-          "about": "Specify file to write the linter output to (default: stdout)",
+        "--output-file, -o": {
           "args": [
             {
-              "name": "output_file",
-              "optional": true
+              "name": "OUTPUT_FILE"
             }
-          ]
+          ],
+          "about": "Specify file to write the linter output to (default: stdout) [env: RUFF_OUTPUT_FILE=]"
         },
         "--target-version": {
-          "about": "The minimum Python version that should be supported",
           "args": [
             {
-              "name": "target_version",
-              "optional": true,
+              "name": "TARGET_VERSION",
               "choices": [
                 "py37",
                 "py38",
@@ -79,30 +125,49 @@
                 "py310",
                 "py311",
                 "py312",
-                "py313"
+                "py313",
+                "py314",
+                "py315"
               ],
               "values": []
             }
-          ]
+          ],
+          "about": "The minimum Python version that should be supported"
         },
         "--preview": {
           "about": "Enable preview mode; checks will include unstable rules and fixes"
         },
         "--extension": {
-          "about": "List of mappings from file extension to language (one of `python`, `ipynb`, `pyi`). For example, to treat `.ipy` files as IPython notebooks, use `--extension ipy:ipynb`",
           "args": [
             {
-              "name": "extension",
-              "optional": true,
+              "name": "EXTENSION",
               "values": []
             }
-          ]
+          ],
+          "about": "List of mappings from file extension to language (one of `python`, `ipynb`, `pyi`)"
         },
         "--statistics": {
           "about": "Show counts for every rule with at least one violation"
         },
         "--add-noqa": {
+          "equals": true,
+          "args": [
+            {
+              "name": "REASON",
+              "optional": true
+            }
+          ],
           "about": "Enable automatic additions of `noqa` directives to failing lines"
+        },
+        "--add-ignore": {
+          "equals": true,
+          "args": [
+            {
+              "name": "REASON",
+              "optional": true
+            }
+          ],
+          "about": "Enable automatic additions of `ruff: ignore` comments to failing lines"
         },
         "--show-files": {
           "about": "See the files Ruff will be run against with the current settings"
@@ -110,108 +175,95 @@
         "--show-settings": {
           "about": "See the settings Ruff will use to lint a given Python file"
         },
-        "-h, --help": {
-          "about": "Print help"
-        },
         "--select": {
-          "about": "Comma-separated list of rule codes to enable (or ALL, to enable all rules)",
           "args": [
             {
-              "name": "select",
-              "optional": true,
+              "name": "RULE_CODE",
               "values": []
             }
-          ]
+          ],
+          "about": "Comma-separated list of rule codes to enable (or ALL, to enable all rules)"
         },
         "--ignore": {
-          "about": "Comma-separated list of rule codes to disable",
           "args": [
             {
-              "name": "ignore",
-              "optional": true,
+              "name": "RULE_CODE",
               "values": []
             }
-          ]
+          ],
+          "about": "Comma-separated list of rule codes to disable"
         },
         "--extend-select": {
-          "about": "Like --select, but adds additional rule codes on top of the selected ones",
           "args": [
             {
-              "name": "extend_select",
-              "optional": true,
+              "name": "RULE_CODE",
               "values": []
             }
-          ]
+          ],
+          "about": "Like --select, but adds additional rule codes on top of those already specified"
         },
         "--per-file-ignores": {
-          "about": "List of mappings from file pattern to code to exclude",
           "args": [
             {
-              "name": "per_file_ignores",
-              "optional": true,
+              "name": "PER_FILE_IGNORES",
               "values": []
             }
-          ]
+          ],
+          "about": "List of mappings from file pattern to code to exclude"
         },
         "--extend-per-file-ignores": {
-          "about": "Like `--per-file-ignores`, but adds additional ignores on top of those already specified",
           "args": [
             {
-              "name": "extend_per_file_ignores",
-              "optional": true,
+              "name": "EXTEND_PER_FILE_IGNORES",
               "values": []
             }
-          ]
+          ],
+          "about": "Like `--per-file-ignores`, but adds additional ignores on top of those already specified"
         },
         "--fixable": {
-          "about": "List of rule codes to treat as eligible for fix. Only applicable when fix itself is enabled (e.g., via `--fix`)",
           "args": [
             {
-              "name": "fixable",
-              "optional": true,
+              "name": "RULE_CODE",
               "values": []
             }
-          ]
+          ],
+          "about": "List of rule codes to treat as eligible for fix"
         },
         "--unfixable": {
-          "about": "List of rule codes to treat as ineligible for fix. Only applicable when fix itself is enabled (e.g., via `--fix`)",
           "args": [
             {
-              "name": "unfixable",
-              "optional": true,
+              "name": "RULE_CODE",
               "values": []
             }
-          ]
+          ],
+          "about": "List of rule codes to treat as ineligible for fix"
         },
         "--extend-fixable": {
-          "about": "Like --fixable, but adds additional rule codes on top of those already specified",
           "args": [
             {
-              "name": "extend_fixable",
-              "optional": true,
+              "name": "RULE_CODE",
               "values": []
             }
-          ]
+          ],
+          "about": "Like --fixable, but adds additional rule codes on top of those already specified"
         },
         "--exclude": {
-          "about": "List of paths, used to omit files and/or directories from analysis",
           "args": [
             {
-              "name": "exclude",
-              "optional": true,
+              "name": "FILE_PATTERN",
               "values": []
             }
-          ]
+          ],
+          "about": "List of paths, used to omit files and/or directories from analysis"
         },
         "--extend-exclude": {
-          "about": "Like --exclude, but adds additional files and directories on top of those already excluded",
           "args": [
             {
-              "name": "extend_exclude",
-              "optional": true,
+              "name": "FILE_PATTERN",
               "values": []
             }
-          ]
+          ],
+          "about": "Like --exclude, but adds additional files and directories on top of those already excluded"
         },
         "--respect-gitignore": {
           "about": "Respect file exclusions via `.gitignore` and other standard ignore files"
@@ -219,28 +271,26 @@
         "--force-exclude": {
           "about": "Enforce exclusions, even for paths passed to Ruff directly on the command-line"
         },
-        "-n, --no-cache": {
-          "about": "Disable cache reads"
+        "--no-cache, -n": {
+          "about": "Disable cache reads [env: RUFF_NO_CACHE=]"
         },
         "--cache-dir": {
-          "about": "Path to the cache directory",
           "args": [
             {
-              "name": "cache_dir",
-              "optional": true
+              "name": "CACHE_DIR"
             }
-          ]
+          ],
+          "about": "Path to the cache directory [env: RUFF_CACHE_DIR=]"
         },
         "--stdin-filename": {
-          "about": "The name of the file when passing it through stdin",
           "args": [
             {
-              "name": "stdin_filename",
-              "optional": true
+              "name": "STDIN_FILENAME"
             }
-          ]
+          ],
+          "about": "The name of the file when passing it through stdin"
         },
-        "-e, --exit-zero": {
+        "--exit-zero, -e": {
           "about": "Exit with status code \"0\", even upon detecting lint violations"
         },
         "--exit-non-zero-on-fix": {
@@ -252,7 +302,8 @@
       "about": "Explain a rule (or all rules)",
       "args": [
         {
-          "name": "rule",
+          "name": "RULE",
+          "optional": true,
           "about": "Rule(s) to explain",
           "choices": [
             {
@@ -3801,17 +3852,17 @@
           "about": "Explain all rules"
         },
         "--output-format": {
-          "about": "Output format [default: text]",
           "args": [
             {
-              "name": "output-format",
               "choices": [
                 "text",
                 "json"
               ],
+              "name": "output-format",
               "values": []
             }
-          ]
+          ],
+          "about": "Output format [default: text]"
         }
       }
     },
@@ -3819,17 +3870,17 @@
       "about": "List or describe the available configuration options",
       "options": {
         "--output-format": {
-          "about": "Output format [default: text]",
           "args": [
             {
-              "name": "output-format",
               "choices": [
                 "text",
                 "json"
               ],
+              "name": "output-format",
               "values": []
             }
-          ]
+          ],
+          "about": "Output format [default: text]"
         }
       }
     },
@@ -3837,17 +3888,17 @@
       "about": "List all supported upstream linters",
       "options": {
         "--output-format": {
-          "about": "Output format",
           "args": [
             {
-              "name": "output-format",
               "choices": [
                 "text",
                 "json"
               ],
+              "name": "output-format",
               "values": []
             }
-          ]
+          ],
+          "about": "Output format [default: text]"
         }
       }
     },
@@ -3858,9 +3909,10 @@
       "about": "Run the Ruff formatter on the given files or directories",
       "args": [
         {
-          "name": "Path",
-          "about": "List of files or directories to format [default: .]",
-          "many": true
+          "name": "FILES",
+          "optional": true,
+          "many": true,
+          "about": "List of files or directories to format [default: .]"
         }
       ],
       "options": {
@@ -3868,24 +3920,21 @@
           "about": "Avoid writing any formatted files back; instead, exit with a non-zero status code if any files would have been modified, and zero otherwise"
         },
         "--diff": {
-          "about": "Avoid writing any formatted files back; instead, exit with a non-zero status code and the difference between the current file and how the formatted file would look like"
+          "about": "Avoid writing any formatted files back; instead, exit with a non-zero status code and the difference between the current file and how the…"
         },
         "--extension": {
-          "about": "List of mappings from file extension to language (one of `python`, `ipynb`, `pyi`). For example, to treat `.ipy` files as IPython notebooks, use `--extension ipy:ipynb`",
           "args": [
             {
-              "name": "extension",
-              "optional": true,
+              "name": "EXTENSION",
               "values": []
             }
-          ]
+          ],
+          "about": "List of mappings from file extension to language (one of `python`, `ipynb`, `pyi`)"
         },
         "--target-version": {
-          "about": "The minimum Python version that should be supported",
           "args": [
             {
-              "name": "target_version",
-              "optional": true,
+              "name": "TARGET_VERSION",
               "choices": [
                 "py37",
                 "py38",
@@ -3893,80 +3942,113 @@
                 "py310",
                 "py311",
                 "py312",
-                "py313"
+                "py313",
+                "py314",
+                "py315"
               ],
               "values": []
             }
-          ]
+          ],
+          "about": "The minimum Python version that should be supported"
         },
         "--preview": {
-          "about": "Enable preview mode; enables unstable formatting. Use `--no-preview` to disable"
+          "about": "Enable preview mode; enables unstable formatting"
         },
-        "-n, --no-cache": {
-          "about": "Disable cache reads (env: RUFF_NO_CACHE=)"
+        "--output-format": {
+          "args": [
+            {
+              "name": "OUTPUT_FORMAT",
+              "choices": [
+                "concise",
+                "full",
+                "json",
+                "json-lines",
+                "junit",
+                "grouped",
+                "github",
+                "gitlab",
+                "pylint",
+                "rdjson",
+                "azure",
+                "sarif"
+              ]
+            }
+          ],
+          "about": "Output serialization format for violations, when used with `--check`"
+        },
+        "--no-cache, -n": {
+          "about": "Disable cache reads [env: RUFF_NO_CACHE=]"
         },
         "--cache-dir": {
-          "about": "Path to the cache directory (env: RUFF_CACHE_DIR=)",
           "args": [
             {
-              "name": "cache_dir"
+              "name": "CACHE_DIR"
             }
-          ]
+          ],
+          "about": "Path to the cache directory [env: RUFF_CACHE_DIR=]"
         },
         "--stdin-filename": {
-          "about": "The name of the file when passing it through stdin",
           "args": [
             {
-              "name": "stdin_filename"
+              "name": "STDIN_FILENAME"
             }
-          ]
+          ],
+          "about": "The name of the file when passing it through stdin"
+        },
+        "--exit-non-zero-on-format": {
+          "about": "Exit with a non-zero status code if any files were modified via format, even if all files were formatted successfully"
         },
         "--respect-gitignore": {
           "about": "Respect file exclusions via `.gitignore` and other standard ignore files"
         },
         "--exclude": {
-          "about": "List of paths, used to omit files and/or directories from analysis",
           "args": [
             {
-              "name": "exclude",
-              "optional": true,
+              "name": "FILE_PATTERN",
               "values": []
             }
-          ]
+          ],
+          "about": "List of paths, used to omit files and/or directories from analysis"
+        },
+        "--extend-exclude": {
+          "args": [
+            {
+              "name": "FILE_PATTERN"
+            }
+          ],
+          "about": "Like --exclude, but adds additional files and directories on top of those already excluded"
         },
         "--force-exclude": {
           "about": "Enforce exclusions, even for paths passed to Ruff directly on the command-line"
         },
         "--line-length": {
-          "about": "Set the line-length",
           "args": [
             {
-              "name": "line_length",
-              "optional": true,
+              "name": "LINE_LENGTH",
               "values": []
             }
-          ]
+          ],
+          "about": "Set the line-length"
         },
         "--range": {
-          "about": "When specified, Ruff will try to only format the code in the given range",
           "args": [
             {
-              "name": "range",
-              "optional": true,
+              "name": "RANGE",
               "values": []
             }
-          ]
+          ],
+          "about": "When specified, Ruff will try to only format the code in the given range"
         }
       }
     },
     "server": {
       "about": "Run the language server",
       "options": {
-        "--preview": {
-          "about": "Enable preview mode. Use `--no-preview` to disable"
+        "--untrusted-workspace": {
+          "about": "Treat all workspaces as untrusted, disabling the uv formatter backend"
         },
-        "--no-preview": {
-          "about": "Disable preview mode"
+        "--preview": {
+          "about": "Enable preview mode"
         }
       }
     },
@@ -3977,14 +4059,14 @@
           "about": "Generate a map of Python file dependencies or dependents",
           "args": [
             {
-              "name": "Path",
-              "about": "The path to use for the project/script",
-              "many": true
+              "name": "FILES",
+              "optional": true,
+              "many": true,
+              "about": "The path to use for the project/script"
             }
           ],
           "options": {
             "--direction": {
-              "about": "The direction of the import map. By default, generates a dependency map, i.e., a map from file to files that it depends on. Use `--direction dependents` to generate a map from file to files that depend on it",
               "args": [
                 {
                   "name": "DIRECTION",
@@ -3994,19 +4076,24 @@
                   ],
                   "values": []
                 }
-              ]
+              ],
+              "about": "The direction of the import map"
             },
             "--detect-string-imports": {
               "about": "Attempt to detect imports from string literals"
             },
-            "--preview": {
-              "about": "Enable preview mode. Use `--no-preview` to disable"
+            "--min-dots": {
+              "args": [
+                {
+                  "name": "MIN_DOTS"
+                }
+              ],
+              "about": "The minimum number of dots in a string import to consider it a valid import"
             },
-            "--no-preview": {
-              "about": "Disable preview mode"
+            "--preview": {
+              "about": "Enable preview mode"
             },
             "--target-version": {
-              "about": "The minimum Python version that should be supported",
               "args": [
                 {
                   "name": "TARGET_VERSION",
@@ -4017,13 +4104,42 @@
                     "py310",
                     "py311",
                     "py312",
-                    "py313"
+                    "py313",
+                    "py314",
+                    "py315"
                   ],
                   "values": []
                 }
-              ]
+              ],
+              "about": "The minimum Python version that should be supported"
+            },
+            "--python": {
+              "args": [
+                {
+                  "name": "PYTHON"
+                }
+              ],
+              "about": "Path to a virtual environment to use for resolving additional dependencies"
+            },
+            "--type-checking-imports": {
+              "about": "Include imports that are only used for type checking (i.e., imports within `if TYPE_CHECKING:` blocks)"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            },
+            "--verbose, -v": {
+              "about": "Enable verbose logging"
+            },
+            "--quiet, -q": {
+              "about": "Print diagnostics, but nothing else"
+            },
+            "--silent, -s": {
+              "about": "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)"
             }
           }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
@@ -4031,54 +4147,22 @@
       "about": "Display Ruff's version",
       "options": {
         "--output-format": {
-          "about": "Output format",
           "args": [
             {
-              "name": "output-format",
               "choices": [
                 "text",
                 "json"
               ],
+              "name": "output-format",
               "values": []
             }
-          ]
+          ],
+          "about": "[default: text]"
         }
       }
     },
     "help": {
       "about": "Print this message or the help of the given subcommand(s)"
-    }
-  },
-  "options": {
-    "-v, --verbose": {
-      "about": "Enable verbose logging",
-      "inherited": true
-    },
-    "-q, --quiet": {
-      "about": "Print diagnostics, but nothing else",
-      "inherited": true
-    },
-    "-s, --silent": {
-      "about": "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)",
-      "inherited": true
-    },
-    "--config": {
-      "about": "Path to the `pyproject.toml` or `ruff.toml` file to use for configuration",
-      "args": [
-        {
-          "name": "config",
-          "optional": true
-        }
-      ],
-      "inherited": true
-    },
-    "--isolated": {
-      "about": "Ignore all configuration files",
-      "inherited": true
-    },
-    "--help": {
-      "about": "Print help",
-      "inherited": true
     }
   }
 }

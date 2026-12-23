@@ -1,208 +1,2882 @@
 {
   "name": "helmfile",
-  "about": "Deploy helm charts",
-  "commands": {
-    "apply": {
-      "about": "Apply all resources from state file only when there are changes"
-    },
-    "build": {
-      "about": "Build all resources from state file"
-    },
-    "cache": {
-      "about": "Cache management"
-    },
-    "charts": {
-      "about": "DEPRECATED: sync releases from state file (helm upgrade --install)"
-    },
-    "completion": {
-      "about": "Generate the autocompletion script for the specified shell"
-    },
-    "delete": {
-      "about": "The helmfile delete sub-command deletes all the releases defined in the manifests"
-    },
-    "deps": {
-      "about": "Update charts based on their requirements, it locks your helmfile state and local charts dependencies"
-    },
-    "destroy": {
-      "about": "Destroys and then purges releases"
-    },
-    "diff": {
-      "about": "Diff releases defined in state file, it executes the helm-diff plugin across all of the charts/releases defined in the manifest"
-    },
-    "fetch": {
-      "about": "Fetch charts from state file, it downloads or copies local charts to a local directory for debug purpose"
-    },
-    "help": {
-      "about": "Help about any command"
-    },
-    "init": {
-      "about": "Initialize the helmfile, includes version checking and installation of helm and plug-ins"
-    },
-    "lint": {
-      "about": "Lint charts from state file (helm lint)"
-    },
-    "list": {
-      "about": "List releases defined in state file"
-    },
-    "repos": {
-      "about": "Repos releases defined in state file"
-    },
-    "secrets": {
-      "about": "Causes the helm-secrets plugin to be executed to decrypt the file"
-    },
-    "status": {
-      "about": "Retrieve status of releases in state file"
-    },
-    "sync": {
-      "about": "Sync releases defined in state file"
-    },
-    "template": {
-      "about": "Template releases defined in state file"
-    },
-    "test": {
-      "about": "Test charts from state file (helm test)"
-    },
-    "version": {
-      "about": "Print the CLI version"
-    },
-    "write-values": {
-      "about": "Write values files for releases. Similar to `helmfile template`, write values files instead of manifests"
-    }
-  },
+  "checked": "1.9.0",
+  "about": "Declaratively deploy your Kubernetes manifests, Kustomize configs, and Charts as Helm releases in one shot",
   "options": {
-    "--help, -h": {
-      "about": "Do not exit with an error code if the provided selector has no matching releases",
+    "--allow-failed-releases": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Continue preparing charts for other releases when chart preparation fails for a release; failed releases are skipped and all failures are…",
       "inherited": true
     },
     "--allow-no-matching-release": {
-      "about": "Show help for helmfile",
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Do not exit with an error code if the provided selector has no matching releases",
       "inherited": true
     },
     "--chart, -c": {
-      "about": "Set chart. Uses the chart set in release by default, and is available in template as {{ .Chart }}",
       "args": [
         {
           "name": "string",
           "values": []
         }
       ],
+      "about": "Set chart",
       "inherited": true
     },
     "--color": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
       "about": "Output with color",
       "inherited": true
     },
     "--debug": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
       "about": "Enable verbose output for Helm and set log-level to debug, this disables --quiet/-q effect",
       "inherited": true
     },
+    "--disable-force-update": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Do not force helm repos to update when executing \"helm repo add\" (Helm 3 only)",
+      "inherited": true
+    },
     "--enable-live-output": {
-      "about": "Show live output from the Helm binary Stdout/Stderr into Helmfile own Stdout/Stderr. It only applies for the Helm CLI commands, Stdout/Stderr for Hooks are still displayed only when it's execution finishes",
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Show live output from the Helm binary Stdout/Stderr into Helmfile own Stdout/Stderr",
+      "inherited": true
+    },
+    "--enforce-plugin-verification": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Fail plugin installation if verification is not supported (for security purposes)",
       "inherited": true
     },
     "--environment, -e": {
-      "about": "Specify the environment name. defaults to default",
       "args": [
         {
           "name": "environment",
           "values": []
         }
       ],
+      "about": "Specify the environment name",
       "inherited": true
     },
     "--file, -f": {
-      "about": "Load config from file or directory. defaults to helmfile.yaml or `helmfile.d`(means `helmfile.d/*.yaml`) in this preference",
       "args": [
         {
-          "name": "file"
+          "name": "helmfile.yaml"
         }
       ],
+      "about": "Load config from file or directory",
       "inherited": true
     },
     "--helm-binary, -b": {
-      "about": "Path to the helm binary (default \"helm\")",
       "args": [
         {
           "name": "binary",
           "values": []
         }
       ],
+      "about": "Path to the helm binary",
+      "inherited": true
+    },
+    "--help, -h": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Help for helmfile",
       "inherited": true
     },
     "--interactive, -i": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
       "about": "Request confirmation before attempting to modify clusters",
       "inherited": true
     },
     "--kube-context": {
-      "about": "Set kubectl context. Uses current context by default",
       "args": [
         {
           "name": "kube-context",
           "values": []
         }
       ],
+      "about": "Set kubectl context",
+      "inherited": true
+    },
+    "--kubeconfig": {
+      "args": [
+        {}
+      ],
+      "about": "Use a particular kubeconfig file",
+      "inherited": true
+    },
+    "--kustomize-binary, -k": {
+      "args": [
+        {}
+      ],
+      "about": "Path to the kustomize binary",
       "inherited": true
     },
     "--log-level": {
-      "about": "Set log level, default info (default info)",
       "args": [
         {
           "name": "log-level",
           "values": []
         }
       ],
+      "about": "Set log level",
       "inherited": true
     },
     "--namespace, -n": {
-      "about": "Set namespace. Uses the namespace set in the context by default, and is available in templates as {{ .Namespace }}",
       "args": [
         {
           "name": "namespace",
           "values": []
         }
       ],
+      "about": "Set namespace",
       "inherited": true
     },
     "--no-color": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
       "about": "Output without color",
       "inherited": true
     },
+    "--oci-plain-http": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Use plain HTTP for OCI registries (required for local/insecure registries in Helm 4)",
+      "inherited": true
+    },
+    "--otel-tracing": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Enable OpenTelemetry tracing and metrics (experimental)",
+      "inherited": true
+    },
     "--quiet, -q": {
-      "about": "Silence output. Equivalent to log-level warn",
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Silence output",
+      "inherited": true
+    },
+    "--repo-retries": {
+      "args": [
+        {}
+      ],
+      "about": "Number of times to retry \"helm repo add/update\" and \"helm registry login\" on failure, with exponential backoff (1s, 2s, 4s, ..., capped at…",
       "inherited": true
     },
     "--selector, -l": {
-      "about": "Only run using the releases that match labels. Labels can take the form of foo=bar or foo!=bar",
       "args": [
         {
           "name": "selector",
           "values": []
         }
       ],
+      "repeat": true,
+      "about": "Only run using the releases that match labels",
+      "inherited": true
+    },
+    "--sequential-helmfiles": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Process helmfile.d files sequentially in alphabetical order instead of in parallel",
+      "inherited": true
+    },
+    "--skip-deps": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Skip running \"helm repo update\" and \"helm dependency build\"",
+      "inherited": true
+    },
+    "--skip-refresh": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Skip running \"helm repo update\"",
       "inherited": true
     },
     "--state-values-file": {
-      "about": "Specify state values in a YAML file",
       "args": [
         {
           "name": "state-values-file"
         }
       ],
+      "repeat": true,
+      "about": "Specify state values in a YAML file",
       "inherited": true
     },
     "--state-values-set": {
-      "about": "Set state values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)",
       "args": [
         {
           "name": "state-values-=set",
           "values": []
         }
       ],
+      "repeat": true,
+      "about": "Set state values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2; escape a comma in a value…",
+      "inherited": true
+    },
+    "--state-values-set-string": {
+      "args": [
+        {}
+      ],
+      "repeat": true,
+      "about": "Set state STRING values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2; escape a comma in a…",
+      "inherited": true
+    },
+    "--strip-args-values-on-exit-error": {
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Strip the potential secret values of the helm command args contained in a helmfile error message (default true)",
       "inherited": true
     },
     "--version, -v": {
-      "about": "Version for helmfile",
-      "inherited": true
+      "equals": true,
+      "args": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "optional": true
+        }
+      ],
+      "about": "Version for helmfile"
+    }
+  },
+  "commands": {
+    "apply": {
+      "about": "Apply all resources from state file only when there are changes",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--cascade": {
+          "args": [
+            {}
+          ],
+          "about": "Pass cascade to helm exec, default: background"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--context": {
+          "args": [
+            {}
+          ],
+          "about": "Output NUM lines of context around changes"
+        },
+        "--description": {
+          "args": [
+            {}
+          ],
+          "about": "Set description for all releases"
+        },
+        "--detailed-exitcode": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Return a non-zero exit code 2 instead of 0 when there were changes detected AND the changes are synced successfully"
+        },
+        "--diff-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm-diff"
+        },
+        "--enforce-needs-are-installed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enforce that all 'needs' dependencies are installable before applying changes"
+        },
+        "--helm-stuck-grace": {
+          "args": [
+            {}
+          ],
+          "about": "When using --track-mode kubedog: if the cluster confirms all tracked resources have converged but the helm subprocess is still running, wait…"
+        },
+        "--hide-notes": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Add --hide-notes flag to helm"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-tests": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable the diffing of the helm test hooks"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--no-hooks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not diff changes made by hooks"
+        },
+        "--output": {
+          "args": [
+            {}
+          ],
+          "about": "Output format for diff plugin"
+        },
+        "--post-renderer": {
+          "args": [
+            {}
+          ],
+          "about": "Pass --post-renderer to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--post-renderer-args": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Pass --post-renderer-args to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--reset-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm upgrade --install --reset-values\""
+        },
+        "--reuse-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm upgrade --install --reuse-values\""
+        },
+        "--server-side": {
+          "args": [
+            {}
+          ],
+          "about": "Add --server-side flag to helm upgrade (Helm 4 only)"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--show-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not redact secret values in the diff output"
+        },
+        "--skip-cleanup": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Stop cleaning up temporary values generated by helmfile and helm-secrets"
+        },
+        "--skip-crds": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "If set, no CRDs will be installed on sync"
+        },
+        "--skip-diff-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skips running helm-diff on releases being newly installed on this apply"
+        },
+        "--skip-diff-validation-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disables K8s API validation (--disable-validation) when running helm-diff on releases being newly installed"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--skip-schema-validation": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Pass --skip-schema-validation to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--strip-trailing-cr": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Strip trailing carriage return on input"
+        },
+        "--suppress": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Suppress specified Kubernetes objects in the diff output"
+        },
+        "--suppress-diff": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress diff in the output"
+        },
+        "--suppress-output-line-regex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "A list of regex patterns to suppress output lines from diff output"
+        },
+        "--suppress-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress secrets in the diff output"
+        },
+        "--sync-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm upgrade"
+        },
+        "--sync-release-labels": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Sync release labels to the target release"
+        },
+        "--take-ownership": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Add --take-ownership flag to helm"
+        },
+        "--template-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass extra args to the helm template run by chartify during chart preparation and to helm-diff rendering (e.g.…"
+        },
+        "--timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Override helmDefaults.timeout in seconds for \"helm upgrade --install --timeout\" (default 0, which uses helmDefaults.timeout or helm's…"
+        },
+        "--track-fail-on-error": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Fail with non-zero exit code when kubedog tracking fails"
+        },
+        "--track-failed-logs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable log streaming with kubedog tracking, but only emit logs for pods that enter a failed state"
+        },
+        "--track-logs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable log streaming with kubedog tracking (all pods)"
+        },
+        "--track-logs-interval": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Interval between kubedog log output updates (minimum 1s); overrides trackLogsInterval (default 10s)"
+        },
+        "--track-logs-until-ready": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Stop pod log streaming when each pod becomes ready (requires --track-logs)"
+        },
+        "--track-mode": {
+          "args": [
+            {}
+          ],
+          "about": "Track mode for releases: 'helm' (default), 'helm-legacy' (Helm v4 only), or 'kubedog'"
+        },
+        "--track-timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Timeout in seconds for kubedog tracking (0 to use default 300s timeout)"
+        },
+        "--validate": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Validate your manifests against the Kubernetes cluster you are currently pointing at"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        },
+        "--wait": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.wait setting \"helm upgrade --install --wait\""
+        },
+        "--wait-for-jobs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.waitForJobs setting \"helm upgrade --install --wait-for-jobs\""
+        }
+      }
+    },
+    "build": {
+      "about": "Build all resources from state file",
+      "options": {
+        "--embed-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Read all the values files for every release and embed into the output helmfile.yaml"
+        }
+      }
+    },
+    "cache": {
+      "about": "Cache management",
+      "commands": {
+        "cleanup": {
+          "about": "Clean up cache directory"
+        },
+        "info": {
+          "about": "Cache info"
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate the autocompletion script for the specified shell",
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash",
+          "options": {
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "fish": {
+          "about": "Generate the autocompletion script for fish",
+          "options": {
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell",
+          "options": {
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh",
+          "options": {
+            "--no-descriptions": {
+              "equals": true,
+              "args": [
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ],
+                  "optional": true
+                }
+              ],
+              "about": "Disable completion descriptions"
+            }
+          }
+        }
+      }
+    },
+    "create": {
+      "about": "Create a helmfile deployment project scaffold",
+      "args": [
+        {
+          "name": "NAME",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--force": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Overwrite existing scaffold files (helmfile.yaml, environments/default.yaml, values/.gitkeep)"
+        },
+        "--output-dir, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output directory (default: NAME or current directory)"
+        }
+      }
+    },
+    "deps": {
+      "about": "Update charts based on their requirements",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--skip-repos": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip running \"helm repo update\" and \"helm dependency build\""
+        }
+      }
+    },
+    "destroy": {
+      "about": "Destroys and then purges releases",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--cascade": {
+          "args": [
+            {}
+          ],
+          "about": "Pass cascade to helm exec, default: background"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--deleteTimeout": {
+          "args": [
+            {}
+          ],
+          "about": "Time in seconds to wait for helm uninstall, default: 300 (default 300)"
+        },
+        "--deleteWait": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.wait setting \"helm uninstall --wait\""
+        },
+        "--skip-charts": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Don't prepare charts when destroying releases"
+        }
+      }
+    },
+    "diff": {
+      "about": "Diff releases defined in state file",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm diff"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--context": {
+          "args": [
+            {}
+          ],
+          "about": "Output NUM lines of context around changes"
+        },
+        "--detailed-exitcode": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Return a detailed exit code"
+        },
+        "--diff-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm-diff"
+        },
+        "--enforce-needs-are-installed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enforce that all 'needs' dependencies are installable before applying changes"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-tests": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable the diffing of the helm test hooks"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--no-hooks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not diff changes made by hooks"
+        },
+        "--output": {
+          "args": [
+            {}
+          ],
+          "about": "Output format for diff plugin"
+        },
+        "--post-renderer": {
+          "args": [
+            {}
+          ],
+          "about": "Pass --post-renderer to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--post-renderer-args": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Pass --post-renderer-args to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--reset-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm diff upgrade --install --reset-values\""
+        },
+        "--reuse-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm diff upgrade --install --reuse-values\""
+        },
+        "--server-side": {
+          "args": [
+            {}
+          ],
+          "about": "Add --server-side flag to helm diff upgrade (Helm 4 only)"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--show-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not redact secret values in the output"
+        },
+        "--skip-diff-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skips running helm-diff on releases being newly installed on this apply"
+        },
+        "--skip-diff-validation-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disables K8s API validation (--disable-validation) when running helm-diff on releases being newly installed"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--strip-trailing-cr": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Strip trailing carriage return on input"
+        },
+        "--summary": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Print a table of the selected releases with their namespace, chart, desired and installed versions, and the action apply would take:…"
+        },
+        "--suppress": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Suppress specified Kubernetes objects in the output"
+        },
+        "--suppress-diff": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress diff in the output"
+        },
+        "--suppress-output-line-regex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "A list of regex patterns to suppress output lines from the diff output"
+        },
+        "--suppress-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress secrets in the output"
+        },
+        "--take-ownership": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Add --take-ownership flag to helm"
+        },
+        "--template-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass extra args to the helm template/diff rendering (e.g. --template-args=\"--dry-run=server\" to enable the helm lookup function)"
+        },
+        "--validate": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Validate your manifests against the Kubernetes cluster you are currently pointing at"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        }
+      }
+    },
+    "doctor": {
+      "about": "AI-assisted diff analysis: summarize changes and flag risks",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm diff"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--context": {
+          "args": [
+            {}
+          ],
+          "about": "Output NUM lines of context around changes"
+        },
+        "--detailed-exitcode": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Return a detailed exit code (note: doctor swallows the 'detected changes' code-2 since it is the whole point of running it)"
+        },
+        "--diff-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm-diff"
+        },
+        "--diff-output": {
+          "args": [
+            {}
+          ],
+          "about": "Output format for diff plugin (helm-diff --output)"
+        },
+        "--enforce-needs-are-installed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enforce that all 'needs' dependencies are installable before applying changes"
+        },
+        "--force": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip the high-risk exit-code-2 gate"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-tests": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable the diffing of the helm test hooks"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--llm-api-key": {
+          "args": [
+            {}
+          ],
+          "about": "API key for the LLM endpoint"
+        },
+        "--llm-base-url": {
+          "args": [
+            {}
+          ],
+          "about": "OpenAI-compatible Chat Completions endpoint base URL, e.g. \"https://api.openai.com/v1\" or \"https://one-api.internal/v1\""
+        },
+        "--llm-max-tokens": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum tokens for the LLM completion"
+        },
+        "--llm-model": {
+          "args": [
+            {}
+          ],
+          "about": "Chat completion model identifier, e.g. \"gpt-4o\" or \"claude-3-5-sonnet\" (via gateway)"
+        },
+        "--llm-timeout": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Per-request timeout for the LLM call"
+        },
+        "--no-hooks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not diff changes made by hooks"
+        },
+        "--output": {
+          "args": [
+            {}
+          ],
+          "about": "Doctor report format: \"text\" (markdown, default) or \"json\" (structured)"
+        },
+        "--post-renderer": {
+          "args": [
+            {}
+          ],
+          "about": "Pass --post-renderer to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--post-renderer-args": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Pass --post-renderer-args to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--reset-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm diff upgrade --install --reset-values\""
+        },
+        "--reuse-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm diff upgrade --install --reuse-values\""
+        },
+        "--server-side": {
+          "args": [
+            {}
+          ],
+          "about": "Add --server-side flag to helm diff upgrade (Helm 4 only)"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--show-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Ignored by doctor"
+        },
+        "--skip-diff-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skips running helm-diff on releases being newly installed on this apply"
+        },
+        "--skip-diff-validation-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disables K8s API validation (--disable-validation) when running helm-diff on releases being newly installed"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--strip-trailing-cr": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Strip trailing carriage return on input"
+        },
+        "--suppress": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Suppress specified Kubernetes objects in the output"
+        },
+        "--suppress-output-line-regex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "A list of regex patterns to suppress output lines from the diff output"
+        },
+        "--suppress-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress secrets in the output"
+        },
+        "--take-ownership": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Add --take-ownership flag to helm"
+        },
+        "--template-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass extra args to the helm template/diff rendering (e.g. --template-args=\"--dry-run=server\" to enable the helm lookup function)"
+        },
+        "--validate": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Validate your manifests against the Kubernetes cluster you are currently pointing at"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        }
+      }
+    },
+    "fetch": {
+      "about": "Fetch charts from state file",
+      "options": {
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--output-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Directory to store charts (default: temporary directory which is deleted when the command terminates)"
+        },
+        "--output-dir-template": {
+          "args": [
+            {}
+          ],
+          "about": "Go text template for generating the output directory"
+        },
+        "--write-output": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Write a helmfile.yaml to stdout with chart references updated to local chart paths; requires --output-dir and a single helmfile (use -f)"
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command"
+    },
+    "init": {
+      "about": "Initialize the helmfile, includes version checking and installation of helm and plug-ins",
+      "options": {
+        "--force": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not prompt, install dependencies required by helmfile"
+        }
+      }
+    },
+    "lint": {
+      "about": "Lint charts from state file (helm lint)",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        }
+      }
+    },
+    "list": {
+      "about": "List releases defined in state file",
+      "options": {
+        "--keep-temp-dir": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Keep temporary directory"
+        },
+        "--output": {
+          "args": [
+            {}
+          ],
+          "about": "Output releases list as a json string"
+        },
+        "--skip-charts": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Don't prepare charts when listing releases"
+        }
+      }
+    },
+    "print-env": {
+      "about": "Print parsed environment configuration",
+      "options": {
+        "--output": {
+          "args": [
+            {}
+          ],
+          "about": "Output format: yaml or json (default \"yaml\")"
+        }
+      }
+    },
+    "repos": {
+      "about": "Add chart repositories defined in state file",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        }
+      }
+    },
+    "show-dag": {
+      "about": "It prints a table with 3 columns, GROUP, RELEASE, and DEPENDENCIES"
+    },
+    "status": {
+      "about": "Retrieve status of releases in state file",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        }
+      }
+    },
+    "sync": {
+      "about": "Sync releases defined in state file",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm sync"
+        },
+        "--cascade": {
+          "args": [
+            {}
+          ],
+          "about": "Pass cascade to helm exec, default: background"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--context": {
+          "args": [
+            {}
+          ],
+          "about": "Output NUM lines of context around changes (interactive preview only)"
+        },
+        "--description": {
+          "args": [
+            {}
+          ],
+          "about": "Set description for all releases"
+        },
+        "--detailed-exitcode": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Return a non-zero exit code 2 instead of 0 when releases are synced (use --interactive to also see a diff preview)"
+        },
+        "--diff-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm-diff (interactive preview only)"
+        },
+        "--enforce-needs-are-installed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enforce that all 'needs' dependencies are installable before applying changes"
+        },
+        "--helm-stuck-grace": {
+          "args": [
+            {}
+          ],
+          "about": "When using --track-mode kubedog: if the cluster confirms all tracked resources have converged but the helm subprocess is still running, wait…"
+        },
+        "--hide-notes": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Add --hide-notes flag to helm"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-tests": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable the diffing of the helm test hooks (interactive preview only)"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--no-hooks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not diff changes made by hooks (interactive preview only)"
+        },
+        "--output": {
+          "args": [
+            {}
+          ],
+          "about": "Output format for diff plugin (interactive preview only)"
+        },
+        "--post-renderer": {
+          "args": [
+            {}
+          ],
+          "about": "Pass --post-renderer to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--post-renderer-args": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Pass --post-renderer-args to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--reset-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm upgrade --install --reset-values\""
+        },
+        "--reuse-values": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.reuseValues \"helm upgrade --install --reuse-values\""
+        },
+        "--server-side": {
+          "args": [
+            {}
+          ],
+          "about": "Add --server-side flag to helm upgrade (Helm 4 only)"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--show-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not redact secret values in the diff output (interactive preview only)"
+        },
+        "--skip-crds": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "If set, no CRDs will be installed on sync"
+        },
+        "--skip-diff-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skips running helm-diff on releases being newly installed on this sync (interactive preview only)"
+        },
+        "--skip-diff-validation-on-install": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Disables K8s API validation (--disable-validation) when running helm-diff on releases being newly installed (interactive preview only)"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--skip-schema-validation": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Pass --skip-schema-validation to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--strip-trailing-cr": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Strip trailing carriage return on input (interactive preview only)"
+        },
+        "--suppress": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Suppress specified Kubernetes objects in the diff output (interactive preview only)"
+        },
+        "--suppress-diff": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress diff in the output (interactive preview only)"
+        },
+        "--suppress-output-line-regex": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "A list of regex patterns to suppress output lines from diff output (interactive preview only)"
+        },
+        "--suppress-secrets": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Suppress secrets in the diff output (interactive preview only)"
+        },
+        "--sync-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm upgrade"
+        },
+        "--sync-release-labels": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Sync release labels to the target release"
+        },
+        "--take-ownership": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Add --take-ownership flag to helm"
+        },
+        "--template-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass extra args to the helm template run by chartify during chart preparation (e.g. --template-args=\"--dry-run=server\" to enable the helm…"
+        },
+        "--timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Override helmDefaults.timeout in seconds for \"helm upgrade --install --timeout\" (default 0, which uses helmDefaults.timeout or helm's…"
+        },
+        "--track-fail-on-error": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Fail with non-zero exit code when kubedog tracking fails"
+        },
+        "--track-failed-logs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable log streaming with kubedog tracking, but only emit logs for pods that enter a failed state"
+        },
+        "--track-logs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable log streaming with kubedog tracking (all pods)"
+        },
+        "--track-logs-interval": {
+          "args": [
+            {
+              "name": "duration"
+            }
+          ],
+          "about": "Interval between kubedog log output updates (minimum 1s); overrides trackLogsInterval (default 10s)"
+        },
+        "--track-logs-until-ready": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Stop pod log streaming when each pod becomes ready (requires --track-logs)"
+        },
+        "--track-mode": {
+          "args": [
+            {}
+          ],
+          "about": "Track mode for releases: 'helm' (default), 'helm-legacy' (Helm v4 only), or 'kubedog'"
+        },
+        "--track-timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Timeout in seconds for kubedog tracking (0 to use default 300s timeout)"
+        },
+        "--validate": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Validate your manifests against the Kubernetes cluster you are currently pointing at"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        },
+        "--wait": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.wait setting \"helm upgrade --install --wait\""
+        },
+        "--wait-for-jobs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Override helmDefaults.waitForJobs setting \"helm upgrade --install --wait-for-jobs\""
+        }
+      }
+    },
+    "template": {
+      "about": "Template releases defined in state file",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm template"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--enforce-needs-are-installed": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enforce that all 'needs' dependencies are installable before applying changes"
+        },
+        "--include-crds": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Include CRDs in the templated output"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--kube-version": {
+          "args": [
+            {}
+          ],
+          "about": "Pass --kube-version to \"helm template\""
+        },
+        "--no-hooks": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not template files made by hooks"
+        },
+        "--output-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Output directory to pass to helm template (helm template --output-dir)"
+        },
+        "--output-dir-template": {
+          "args": [
+            {}
+          ],
+          "about": "Go text template for generating the output directory"
+        },
+        "--post-renderer": {
+          "args": [
+            {}
+          ],
+          "about": "Pass --post-renderer to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--post-renderer-args": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Pass --post-renderer-args to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--show-only": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Pass --show-only to \"helm template\""
+        },
+        "--skip-cleanup": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Stop cleaning up temporary values generated by helmfile and helm-secrets"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--skip-schema-validation": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Pass skip-schema-validation to \"helm template\" or \"helm upgrade --install\""
+        },
+        "--skip-tests": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Skip tests from templated output"
+        },
+        "--template-args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass extra args to \"helm template\" (e.g. --template-args=\"--dry-run=server\" to enable the helm lookup function)"
+        },
+        "--validate": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Validate your manifests against the Kubernetes cluster you are currently pointing at"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        }
+      }
+    },
+    "test": {
+      "about": "Test charts from state file (helm test)",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--cleanup": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Delete test pods upon completion"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--logs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Dump the logs from test pods (this runs after all tests are complete, but before any cleanup)"
+        },
+        "--timeout": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum time for tests to run before being considered failed (default 300)"
+        }
+      }
+    },
+    "unittest": {
+      "about": "Unit test charts from state file using helm-unittest plugin",
+      "options": {
+        "--args": {
+          "args": [
+            {}
+          ],
+          "about": "Pass args to helm exec"
+        },
+        "--color": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enforce colored output even when stdout is not a tty (ignored on Helm 4 due to flag parsing issues)"
+        },
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--debug-plugin": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Enable verbose output from the helm-unittest plugin"
+        },
+        "--fail-fast": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Fail fast on the first test failure"
+        },
+        "--include-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--include-transitive-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Like --include-needs, but also includes transitive needs (needs of needs)"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--skip-needs": {
+          "equals": true,
+          "args": [
+            {
+              "choices": [
+                "true",
+                "false"
+              ],
+              "optional": true
+            }
+          ],
+          "about": "Do not automatically include releases from the target release's \"needs\" when --selector/-l flag is provided"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        }
+      }
+    },
+    "version, ver": {
+      "about": "Print the CLI version",
+      "options": {
+        "--output, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Output format"
+        }
+      }
+    },
+    "write-values": {
+      "about": "Write values files for releases. Similar to `helmfile template`, write values files instead of manifests.",
+      "options": {
+        "--concurrency": {
+          "args": [
+            {}
+          ],
+          "about": "Maximum number of concurrent helm processes to run, 0 is unlimited"
+        },
+        "--output-file-template": {
+          "args": [
+            {}
+          ],
+          "about": "Go text template for generating the output file"
+        },
+        "--set": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional values to be merged into the helm command --set flag"
+        },
+        "--values": {
+          "args": [
+            {}
+          ],
+          "repeat": true,
+          "about": "Additional value files to be merged into the helm command --values flag"
+        }
+      }
     }
   }
 }

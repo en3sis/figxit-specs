@@ -1,11 +1,12 @@
 {
   "name": "shred",
-  "about": "Overwrite a file to hide its contents, and optionally delete it",
+  "checked": "9.12",
+  "about": "Overwrite the specified FILE(s) repeatedly, in order to make it harder",
   "args": [
     {
       "name": "FILE",
-      "about": "File(s) to shred",
-      "many": true
+      "many": true,
+      "about": "File(s) to shred"
     }
   ],
   "options": {
@@ -13,7 +14,6 @@
       "about": "Change permissions to allow writing if necessary"
     },
     "--iterations, -n": {
-      "about": "Overwrite N times instead of the default (3)",
       "args": [
         {
           "name": "N",
@@ -24,10 +24,10 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Overwrite N times instead of the default (3)"
     },
     "--random-source": {
-      "about": "Get random bytes from FILE",
       "args": [
         {
           "name": "FILE",
@@ -36,10 +36,10 @@
             "/dev/random"
           ]
         }
-      ]
+      ],
+      "about": "Get random bytes from FILE"
     },
     "--size, -s": {
-      "about": "Shred this many bytes (suffixes like K, M, G accepted)",
       "args": [
         {
           "name": "N",
@@ -50,13 +50,18 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Shred this many bytes (suffixes like K, M, G accepted)"
+    },
+    "-u": {
+      "about": "Deallocate and remove file after overwriting"
     },
     "--remove": {
-      "about": "Like -u but give control on HOW to delete",
+      "equals": true,
       "args": [
         {
           "name": "HOW",
+          "optional": true,
           "about": "'unlink' => use a standard unlink call, 'wipe' => also first obfuscate bytes in the name, 'wipesync' => also sync each obfuscated byte to the device",
           "choices": [
             "unlink",
@@ -65,10 +70,11 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Like -u but give control on HOW to delete; See below"
     },
     "--verbose, -v": {
-      "about": "Show progress"
+      "about": "Show details of data and metadata operations performed"
     },
     "--exact, -x": {
       "about": "Do not round file sizes up to the next full block; this is the default for non-regular files"

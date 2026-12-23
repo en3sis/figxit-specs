@@ -1,125 +1,129 @@
 {
   "name": "mkdocs",
-  "about": "Project documentation with Markdown",
+  "checked": "1.6.1",
+  "args": [
+    {
+      "name": "ARGS",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--version, -V": {
+      "about": "Show the version and exit"
+    },
+    "--quiet, -q": {
+      "about": "Silence warnings",
+      "inherited": true
+    },
+    "--verbose, -v": {
+      "about": "Enable verbose output",
+      "inherited": true
+    },
+    "--color, --no-color": {
+      "about": "Force enable or disable color and wrapping for the output"
+    },
+    "--help, -h": {
+      "about": "Show this message and exit",
+      "inherited": true
+    }
+  },
   "commands": {
     "build": {
-      "about": "Build the MkDocs documentation",
       "options": {
-        "-h, --help": {
-          "about": "help for build"
+        "--clean, --dirty, -c": {
+          "about": "Remove old files from the site_dir before building (the default)"
         },
-        "-q, --quiet": {
-          "about": "Silence warnings"
-        },
-        "-v, --verbose": {
-          "about": "Enable verbose output"
-        },
-        "-f, --config-file": {
-          "about": "Provide a specific MkDocs config",
-          "args": [
-            {}
-          ]
-        },
-        "-s, --strict": {
-          "about": "Enable strict mode. This will cause MkDocs to abort the build on any warnings"
-        },
-        "-t, --theme": {
-          "about": "The theme to use when building your documentation",
+        "--config-file, -f": {
           "args": [
             {
+              "name": "FILENAME"
+            }
+          ],
+          "about": "Provide a specific MkDocs config"
+        },
+        "--strict, --no-strict, -s": {
+          "about": "Enable strict mode"
+        },
+        "--theme, -t": {
+          "args": [
+            {
+              "choices": [
+                "mkdocs",
+                "readthedocs"
+              ],
               "name": "theme",
               "values": []
             }
-          ]
+          ],
+          "about": "The theme to use when building your documentation"
         },
-        "--use-directory-urls": {
+        "--use-directory-urls, --no-directory-urls": {
           "about": "Use directory URLs when building pages (the default)"
         },
-        "--no-directory-urls": {
-          "about": "Don't use directory URLs when building pages"
-        },
-        "-c, --clean": {
-          "about": "Remove old files from the site directory before building (the default)"
-        },
-        "--dirty": {
-          "about": "Only rebuild pages that have been modified since last build"
-        },
-        "-d, --site-dir": {
-          "about": "The directory to output the result of the documentation build",
+        "--site-dir, -d": {
           "args": [
-            {}
-          ]
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "The directory to output the result of the documentation build"
         }
-      }
+      },
+      "about": "Build the MkDocs documentation"
+    },
+    "get-deps": {
+      "options": {
+        "--config-file, -f": {
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ],
+          "about": "Provide a specific MkDocs config"
+        },
+        "--projects-file, -p": {
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ],
+          "about": "URL or local path of the registry file that declares all known MkDocs-related projects"
+        }
+      },
+      "about": "Show required PyPI packages inferred from plugins in"
     },
     "gh-deploy": {
-      "about": "Deploy your documentation to GitHub Pages",
       "options": {
-        "-h, --help": {
-          "about": "help for gh-deploy"
+        "--clean, --dirty, -c": {
+          "about": "Remove old files from the site_dir before building (the default)"
         },
-        "-q, --quiet": {
-          "about": "Silence warnings"
-        },
-        "-v, --verbose": {
-          "about": "Enable verbose output"
-        },
-        "-f, --config-file": {
-          "about": "Provide a specific MkDocs config",
-          "args": [
-            {}
-          ]
-        },
-        "-s, --strict": {
-          "about": "Enable strict mode. This will cause MkDocs to abort the build on any warnings"
-        },
-        "-t, --theme": {
-          "about": "The theme to use when building your documentation",
+        "--message, -m": {
           "args": [
             {
-              "name": "theme",
+              "name": "TEXT",
               "values": []
             }
-          ]
+          ],
+          "about": "A commit message to use when committing to the GitHub Pages remote branch"
         },
-        "--use-directory-urls": {
-          "about": "Use directory URLs when building pages (the default)"
-        },
-        "--no-directory-urls": {
-          "about": "Don't use directory URLs when building pages"
-        },
-        "-c, --clean": {
-          "about": "Remove old files from the site directory before building (the default)"
-        },
-        "--dirty": {
-          "about": "Only rebuild pages that have been modified since last build"
-        },
-        "-m, --message": {
-          "about": "A commit message to use when committing to the GitHub Pages remote branch. Commit {sha} and MkDocs {version} are available as expansions",
+        "--remote-branch, -b": {
           "args": [
             {
-              "name": "message",
+              "name": "TEXT",
               "values": []
             }
-          ]
+          ],
+          "about": "The remote branch to commit to for GitHub Pages"
         },
-        "-b, --remote-branch": {
-          "about": "The remote branch to commit to for GitHub Pages. This overrides the value specified in config",
+        "--remote-name, -r": {
           "args": [
             {
-              "name": "branch name",
+              "name": "TEXT",
               "values": []
             }
-          ]
-        },
-        "-r, --remote-name": {
-          "about": "The remote name to commit to for GitHub Pages. This overrides the value specified in config",
-          "args": [
-            {
-              "name": "remote name",
-              "values": []
-            }
-          ]
+          ],
+          "about": "The remote name to commit to for GitHub Pages"
         },
         "--force": {
           "about": "Force the push to the repository"
@@ -132,98 +136,117 @@
         },
         "--shell": {
           "about": "Use the shell when invoking Git"
-        }
-      }
-    },
-    "new": {
-      "about": "Create a new MkDocs project",
-      "args": [
-        {}
-      ],
-      "options": {
-        "-h, --help": {
-          "about": "help for new"
         },
-        "-q, --quiet": {
-          "about": "Silence warnings"
-        },
-        "-v, --verbose": {
-          "about": "Enable verbose output"
-        }
-      }
-    },
-    "serve": {
-      "about": "Run the builtin development server",
-      "options": {
-        "-h, --help": {
-          "about": "help for serve"
-        },
-        "-q, --quiet": {
-          "about": "Silence warnings"
-        },
-        "-v, --verbose": {
-          "about": "Enable verbose output"
-        },
-        "-f, --config-file": {
-          "about": "Provide a specific MkDocs config",
-          "args": [
-            {}
-          ]
-        },
-        "-s, --strict": {
-          "about": "Enable strict mode. This will cause MkDocs to abort the build on any warnings"
-        },
-        "-t, --theme": {
-          "about": "The theme to use when building your documentation",
+        "--config-file, -f": {
           "args": [
             {
+              "name": "FILENAME"
+            }
+          ],
+          "about": "Provide a specific MkDocs config"
+        },
+        "--strict, --no-strict, -s": {
+          "about": "Enable strict mode"
+        },
+        "--theme, -t": {
+          "args": [
+            {
+              "choices": [
+                "mkdocs",
+                "readthedocs"
+              ],
               "name": "theme",
               "values": []
             }
-          ]
+          ],
+          "about": "The theme to use when building your documentation"
         },
-        "--use-directory-urls": {
+        "--use-directory-urls, --no-directory-urls": {
           "about": "Use directory URLs when building pages (the default)"
         },
-        "--no-directory-urls": {
-          "about": "Don't use directory URLs when building pages"
-        },
-        "-a, --dev-addr": {
-          "about": "IP address and port to serve documentation locally (default: localhost:8000)",
+        "--site-dir, -d": {
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "The directory to output the result of the documentation build"
+        }
+      },
+      "about": "Deploy your documentation to GitHub Pages"
+    },
+    "new": {
+      "args": [
+        {
+          "name": "PROJECT_DIRECTORY"
+        }
+      ],
+      "about": "Create a new MkDocs project"
+    },
+    "serve": {
+      "options": {
+        "--dev-addr, -a": {
           "args": [
             {
               "name": "IP:PORT",
               "values": []
             }
-          ]
+          ],
+          "about": "IP address and port to serve documentation locally (default: localhost:8000)"
         },
-        "--live-reload": {
-          "about": "Enable the live reloading in the development server (this is the default)"
+        "--open, -o": {
+          "about": "Open the website in a Web browser after the initial build finishes"
         },
-        "--no-reload": {
+        "--no-livereload": {
           "about": "Disable the live reloading in the development server"
         },
-        "--dirtyreload": {
-          "about": "Enable the live reloading in the development server, but only re-build files that have changed"
+        "--dirty": {
+          "about": "Only re-build files that have changed"
+        },
+        "--clean, -c": {
+          "about": "Build the site without any effects of `mkdocs serve` - pure `mkdocs build`, then serve"
         },
         "--watch-theme": {
-          "about": "Include the theme in list of files to watch for live reloading. Ignored when live reload is not used"
+          "about": "Include the theme in list of files to watch for live reloading"
         },
-        "-w, --watch": {
-          "about": "A directory or file to watch for live reloading. Can be supplied multiple times",
+        "--watch, -w": {
           "args": [
-            {}
-          ]
+            {
+              "name": "PATH"
+            }
+          ],
+          "about": "A directory or file to watch for live reloading"
+        },
+        "--config-file, -f": {
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ],
+          "about": "Provide a specific MkDocs config"
+        },
+        "--strict, --no-strict, -s": {
+          "about": "Enable strict mode"
+        },
+        "--theme, -t": {
+          "args": [
+            {
+              "choices": [
+                "mkdocs",
+                "readthedocs"
+              ],
+              "name": "theme",
+              "values": []
+            }
+          ],
+          "about": "The theme to use when building your documentation"
+        },
+        "--use-directory-urls, --no-directory-urls": {
+          "about": "Use directory URLs when building pages (the default)"
         }
-      }
+      },
+      "about": "Run the builtin development server"
     }
   },
-  "options": {
-    "-h, --help": {
-      "about": "Show help message and exit"
-    },
-    "-V, --version": {
-      "about": "Show the version and exit"
-    }
-  }
+  "about": "Project documentation with Markdown"
 }

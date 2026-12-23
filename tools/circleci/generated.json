@@ -1,87 +1,566 @@
 {
   "name": "circleci",
+  "checked": "1.23.0",
   "about": "CircleCI CLI",
+  "options": {
+    "--debug": {
+      "about": "Enable debug logging"
+    },
+    "--no-color": {
+      "about": "Disable ANSI color output (same as setting NO_COLOR)"
+    }
+  },
   "commands": {
-    "completion": {
-      "about": "Generate shell completion scripts",
-      "commands": {
-        "bash": {
-          "about": "Generate bash completion scripts"
-        },
-        "zsh": {
-          "about": "Generate zsh completion scripts"
+    "artifact": {
+      "about": "List and download a job's artifact files",
+      "args": [
+        {
+          "name": "job-id"
+        }
+      ],
+      "options": {
+        "--json": {
+          "about": "Output as JSON"
         }
       }
     },
     "config": {
-      "about": "Operate on build config files",
+      "about": "Generate, validate, process and pack config YAML",
       "commands": {
+        "generate": {
+          "about": "Print a prompt for your coding agent to write .circleci/config.yml",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--template": {
+              "about": "Write a starter config from a local template instead of printing a prompt"
+            }
+          }
+        },
         "pack": {
-          "about": "Pack CircleCI config files into a single file"
+          "about": "Bundle split config files into a single YAML document",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
         },
         "process": {
-          "about": "Validate and display extended config"
+          "about": "Compile and expand a pipeline config file",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
         },
         "validate": {
-          "about": "Checks that config is valid"
+          "about": "Validate a pipeline config file",
+          "args": [
+            {
+              "name": "path",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "function": {
+      "about": "Discover and declare CircleCI functions",
+      "commands": {
+        "add": {
+          "about": "Declare a function in the pipeline config",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "get": {
+          "about": "Show a function's versions and arguments",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "list": {
+          "about": "List published CircleCI functions",
+          "options": {
+            "--include-pseudo": {
+              "about": "Include builds in each function's versions"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--pinned": {
+              "about": "List the functions declared in the local config"
+            }
+          }
+        },
+        "update": {
+          "about": "Change the version a declared function is pinned to",
+          "args": [
+            {
+              "name": "alias"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "job": {
+      "about": "Inspect a job's details, output and artifacts",
+      "commands": {
+        "artifact": {
+          "about": "List or download artifacts for a job",
+          "args": [
+            {
+              "name": "job-id"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "get": {
+          "about": "Get job details",
+          "args": [
+            {
+              "name": "job-id"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "open": {
+          "about": "Open job in browser",
+          "args": [
+            {
+              "name": "job-id"
+            }
+          ]
+        },
+        "output": {
+          "about": "Work with job step output",
+          "commands": {
+            "get": {
+              "about": "Get the output of a job step"
+            },
+            "list": {
+              "about": "List a job's steps with their output",
+              "args": [
+                {
+                  "name": "job-id"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            }
+          }
+        },
+        "resource-usage": {
+          "about": "Work with a job's CPU and memory usage",
+          "commands": {
+            "get": {
+              "about": "Chart a job's CPU and memory usage",
+              "args": [
+                {
+                  "name": "job-id"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pipeline": {
+      "about": "Manage the pipeline definitions a run executes",
+      "commands": {
+        "create": {
+          "about": "Create a pipeline definition",
+          "options": {
+            "--allow-nonstandard-path": {
+              "about": "Allow a github-actions config file outside .github/workflows/"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "list": {
+          "about": "List pipeline definitions for a project",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "run": {
+          "about": "Trigger a new run of a pipeline",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "preflight": {
+      "about": "Run uncommitted changes through CI before you commit",
+      "commands": {
+        "cleanup": {
+          "about": "Delete preflight branches left on the remote",
+          "options": {
+            "--include-running": {
+              "about": "Also delete branches whose run has not ended"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "run": {
+          "about": "Push the working tree to a temporary branch and watch its run",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--no-cleanup": {
+              "about": "Keep the branch, and the run going, when the preflight stops"
+            },
+            "--no-failfast": {
+              "about": "Wait for the whole run instead of stopping at the first failed job"
+            },
+            "--no-watch": {
+              "about": "Return once the run starts, keeping the branch"
+            }
+          }
+        }
+      }
+    },
+    "run": {
+      "about": "Trigger, watch, approve and cancel runs, and list artifacts",
+      "commands": {
+        "list": {
+          "about": "List recent runs for a project",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "approve": {
+          "about": "Approve an approval job that is on hold",
+          "args": [
+            {
+              "name": "run-number-or-id"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "artifacts": {
+          "about": "List and download the artifacts of every job in a run",
+          "args": [
+            {
+              "name": "run-id",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "cancel": {
+          "about": "Cancel a run",
+          "args": [
+            {
+              "name": "run-number-or-id"
+            }
+          ]
+        },
+        "get": {
+          "about": "Get a run's status",
+          "args": [
+            {
+              "name": "run-id",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--failure-report": {
+              "about": "Print condensed output for every failed step; intended for agent consumption"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--no-interactive": {
+              "about": "Skip the interactive picker and resolve the latest run directly"
+            },
+            "--timing": {
+              "about": "Print every job's duration, slowest first; intended for agent consumption"
+            }
+          }
+        },
+        "open": {
+          "about": "Open the current project's runs page in the browser"
+        },
+        "trigger": {
+          "about": "Trigger a new run of a pipeline",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "watch": {
+          "about": "Watch a run until it completes",
+          "args": [
+            {
+              "name": "run-id",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--failfast": {
+              "about": "Exit as soon as any job fails, without waiting for the rest of the run"
+            }
+          }
+        }
+      }
+    },
+    "testresult": {
+      "about": "Inspect test results and flaky tests",
+      "commands": {
+        "flaky": {
+          "about": "List flaky tests detected across a project's runs",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "list": {
+          "about": "List test results for a job",
+          "args": [
+            {
+              "name": "job-id"
+            }
+          ],
+          "options": {
+            "--all": {
+              "about": "Show all results (passing, failed and skipped), not just failures"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "get": {
+          "about": "Get a single test result by name",
+          "args": [
+            {
+              "name": "job-id"
+            },
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--plain": {
+              "about": "Print only the raw test message, verbatim and unformatted"
+            }
+          }
+        }
+      }
+    },
+    "workflow": {
+      "about": "Inspect, rerun and cancel workflows (job graphs)",
+      "commands": {
+        "list": {
+          "about": "List workflows for a run or recent runs",
+          "args": [
+            {
+              "name": "run-id",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "cancel": {
+          "about": "Cancel a running workflow",
+          "args": [
+            {
+              "name": "workflow-id"
+            }
+          ]
+        },
+        "get": {
+          "about": "Get workflow details",
+          "args": [
+            {
+              "name": "workflow-id"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "open": {
+          "about": "Open workflow in browser",
+          "args": [
+            {
+              "name": "workflow-id"
+            }
+          ]
+        },
+        "rerun": {
+          "about": "Rerun a workflow",
+          "args": [
+            {
+              "name": "workflow-id"
+            }
+          ],
+          "options": {
+            "--from-failed": {
+              "about": "Rerun only failed jobs"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--no-wait": {
+              "about": "With --ssh, return without waiting for the ssh command"
+            },
+            "--ssh": {
+              "about": "Enable SSH access to the rerun jobs (requires --job)"
+            }
+          }
+        }
+      }
+    },
+    "certificate": {
+      "about": "Manage iOS code signing certificates",
+      "commands": {
+        "list": {
+          "about": "List uploaded iOS certificates",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete an iOS certificate",
+          "args": [
+            {
+              "name": "cert-id"
+            }
+          ]
+        },
+        "upload": {
+          "about": "Upload a .p12 certificate",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "component-version": {
+      "about": "Manage deploy component versions",
+      "commands": {
+        "list": {
+          "about": "List versions of a deploy component",
+          "args": [
+            {
+              "name": "component-id"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
         }
       }
     },
     "context": {
-      "about": "Secure and share environment variables across projects",
+      "about": "Manage secret env vars shared across pipelines",
       "commands": {
         "create": {
           "about": "Create a new context",
           "args": [
             {
-              "name": "vcs-type",
-              "about": "Your VCS provider, can be either 'github' or 'bitbucket'",
-              "optional": true,
-              "choices": [
-                "github",
-                "bitbucket"
-              ],
-              "values": []
-            },
-            {
-              "name": "org-name",
-              "about": "The name of your organization",
-              "optional": true,
-              "values": []
-            },
-            {
-              "name": "context-name",
-              "about": "The name for your context",
-              "values": []
-            }
-          ]
-        },
-        "delete": {
-          "about": "Delete the named context",
-          "args": [
-            {
-              "name": "vcs-type",
+              "name": "name",
               "about": "Your VCS provider, can be either 'github' or 'bitbucket'",
               "choices": [
                 "github",
                 "bitbucket"
               ],
               "values": []
-            },
-            {
-              "name": "org-name",
-              "about": "The name of your organization",
-              "values": []
-            },
-            {
-              "name": "context-name",
-              "about": "The name for your context",
-              "values": []
             }
-          ]
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
         },
         "list": {
-          "about": "List all contexts",
+          "about": "List contexts for an organization",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          },
           "args": [
             {
               "name": "vcs-type",
@@ -99,138 +578,407 @@
             }
           ]
         },
-        "remove-secret": {
-          "about": "Remove environment variable from a context",
+        "open": {
+          "about": "Open the contexts settings page in the browser"
+        },
+        "delete": {
+          "about": "Delete a context",
           "args": [
             {
+              "choices": [
+                "context-id",
+                "context-name"
+              ],
               "name": "vcs-type",
               "about": "Your VCS provider, can be either 'github' or 'bitbucket'",
-              "choices": [
-                "github",
-                "bitbucket"
-              ],
-              "values": []
-            },
-            {
-              "name": "org-name",
-              "about": "The name of your organization",
-              "values": []
-            },
-            {
-              "name": "context-name",
-              "about": "The name for your context",
-              "values": []
-            },
-            {
-              "name": "secret name",
-              "about": "The name of the env variable to remove",
               "values": []
             }
           ]
         },
-        "show": {
-          "about": "Show a context",
+        "get": {
+          "about": "Get details of a context",
           "args": [
             {
-              "name": "vcs-type",
-              "about": "Your VCS provider, can be either 'github' or 'bitbucket'",
               "choices": [
-                "github",
-                "bitbucket"
+                "context-id",
+                "context-name"
+              ]
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "restriction": {
+          "about": "Manage context restrictions",
+          "commands": {
+            "create": {
+              "about": "Add a restriction to a context",
+              "args": [
+                {
+                  "choices": [
+                    "context-id",
+                    "context-name"
+                  ]
+                }
               ],
-              "values": []
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
             },
-            {
-              "name": "org-name",
-              "about": "The name of your organization",
-              "values": []
+            "delete": {
+              "about": "Delete a restriction from a context",
+              "args": [
+                {
+                  "choices": [
+                    "context-id",
+                    "context-name"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "secret": {
+          "about": "Manage context environment variables",
+          "commands": {
+            "delete": {
+              "about": "Delete an environment variable from a context",
+              "args": [
+                {
+                  "choices": [
+                    "context-id",
+                    "context-name"
+                  ]
+                }
+              ]
             },
+            "list": {
+              "about": "List environment variables in a context",
+              "args": [
+                {
+                  "choices": [
+                    "context-id",
+                    "context-name"
+                  ]
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            },
+            "set": {
+              "about": "Set an environment variable in a context",
+              "args": [
+                {
+                  "choices": [
+                    "context-id",
+                    "context-name"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "deploy": {
+      "about": "Track released components and versions",
+      "commands": {
+        "init": {
+          "about": "Instrument your config for deploy tracking"
+        },
+        "list": {
+          "about": "List recent deploys",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--org-wide": {
+              "about": "List deploys across all projects in the org"
+            }
+          }
+        },
+        "open": {
+          "about": "Open the deploys page in the browser"
+        },
+        "rollback": {
+          "about": "Roll back a deployed component to an earlier version",
+          "args": [
             {
-              "name": "context-name",
-              "about": "The name for your context",
-              "values": []
+              "name": "target-version"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "settings": {
+          "about": "Get deploy settings for a project",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "environment": {
+          "about": "Manage deploy environments",
+          "commands": {
+            "get": {
+              "about": "Get a deploy environment",
+              "args": [
+                {
+                  "name": "environment-id"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            },
+            "list": {
+              "about": "List deploy environments",
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            }
+          }
+        },
+        "component": {
+          "about": "Manage deploy components",
+          "commands": {
+            "get": {
+              "about": "Get a deploy component",
+              "args": [
+                {
+                  "name": "component-id"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            },
+            "list": {
+              "about": "List deploy components",
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            }
+          }
+        },
+        "version": {
+          "about": "Manage deploy component versions",
+          "commands": {
+            "list": {
+              "about": "List versions of a deploy component",
+              "args": [
+                {
+                  "name": "component-id"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dlc": {
+      "about": "Purge a project's Docker layer cache (DLC)",
+      "commands": {
+        "purge": {
+          "about": "Purge the Docker Layer Cache for a project",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "envvar": {
+      "about": "List, set and delete a project's environment variables",
+      "commands": {
+        "list": {
+          "about": "List project environment variables",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a project environment variable",
+          "args": [
+            {
+              "name": "name"
             }
           ]
         },
-        "store-secret": {
-          "about": "Store environment variables",
+        "set": {
+          "about": "Set a project environment variable",
           "args": [
             {
-              "name": "vcs-type",
-              "about": "Your VCS provider, can be either 'github' or 'bitbucket'",
-              "choices": [
-                "github",
-                "bitbucket"
-              ],
-              "values": []
+              "name": "name"
             },
             {
-              "name": "org-name",
-              "about": "The name of your organization",
-              "values": []
-            },
-            {
-              "name": "context-name",
-              "about": "The name for your context",
-              "values": []
-            },
-            {
-              "name": "secret name",
-              "about": "The name of the env variable to store",
-              "values": []
+              "name": "value"
             }
           ]
         }
       }
     },
-    "diagnostic": {
-      "about": "Check the status of your CircleCI CLI"
-    },
-    "follow": {
-      "about": "Attempt to follow the project for the current git repo"
-    },
-    "help": {
-      "about": "Help about any command"
-    },
-    "local": {
-      "about": "Debug jobs on the local machine",
+    "migrate": {
+      "about": "Migrate workflows from other CI platforms to CircleCI",
       "commands": {
-        "execute": {
-          "about": "Run a job in a container on the local machine"
+        "actions": {
+          "about": "Copy a GitHub Actions workflow into .circleci/workflows/",
+          "args": [
+            {
+              "name": "workflow-file"
+            }
+          ],
+          "options": {
+            "--force": {
+              "about": "Overwrite the destination file if it already exists"
+            }
+          }
         }
       }
     },
     "namespace": {
-      "about": "Operate on namespaces",
+      "about": "Manage the org namespace orbs publish under",
       "commands": {
         "create": {
-          "about": "Create a namespace"
-        }
-      }
-    },
-    "open": {
-      "about": "Open the current project in the browser"
-    },
-    "orb": {
-      "about": "Operate on orbs",
-      "commands": {
-        "add-to-category": {
-          "about": "Add an orb to a category",
+          "about": "Create a namespace",
           "args": [
             {
-              "name": "namespace/orb",
-              "about": "The namespace and orb to add to a category",
-              "values": []
+              "name": "name"
             },
             {
-              "name": "category name",
-              "about": "The name of the category to add the orb to, in quotes",
-              "values": []
+              "name": "org"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--org": {
+              "args": [
+                {
+                  "name": "org"
+                }
+              ]
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a namespace and all its orbs",
+          "args": [
+            {
+              "name": "name"
             }
           ]
         },
+        "get": {
+          "about": "Get details of a namespace",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "rename": {
+          "about": "Rename a namespace",
+          "args": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "new-name"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "notification": {
+      "about": "Configure where CircleCI sends notifications",
+      "commands": {
+        "slack": {
+          "about": "Send a project's notifications to a Slack channel",
+          "commands": {
+            "delete": {
+              "about": "Remove a project's Slack channel"
+            },
+            "get": {
+              "about": "Show a project's Slack channel and Slack preferences",
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            },
+            "set": {
+              "about": "Set, enable or disable a project's Slack channel",
+              "options": {
+                "--disable": {
+                  "about": "Pause Slack notifications, keeping the configured channel"
+                },
+                "--enable": {
+                  "about": "Resume Slack notifications for the configured channel"
+                },
+                "--json": {
+                  "about": "Output as JSON"
+                },
+                "--channel": {
+                  "args": [
+                    {
+                      "choices": [
+                        "name",
+                        "ID"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "orb": {
+      "about": "Create, publish and inspect orbs (reusable config)",
+      "commands": {
         "create": {
-          "about": "Create an orb in a namespace",
+          "about": "Reserve an orb name in a namespace",
           "args": [
             {
               "name": "namespace/orb",
@@ -239,23 +987,16 @@
             }
           ],
           "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
             "--private": {
-              "about": "Specify that this orb is for private use within your org, unlisted from the public registry"
+              "about": "Create as a private orb"
             }
           }
         },
-        "info": {
-          "about": "Show metadata of an orb",
-          "args": [
-            {
-              "name": "orb",
-              "about": "The namespace and orb to show metadata for",
-              "values": []
-            }
-          ]
-        },
         "init": {
-          "about": "Initialize a new orb",
+          "about": "Initialize a new orb project",
           "args": [
             {
               "name": "path",
@@ -265,46 +1006,48 @@
           ],
           "options": {
             "--private": {
-              "about": "Specify that this orb is for private use within your org, unlisted from the public registry"
+              "about": "Initialize a private orb"
+            },
+            "--skip-git": {
+              "about": "Skip local git repository setup"
+            },
+            "--template-only": {
+              "about": "Download the template only; skip all setup"
             }
           }
         },
         "list": {
-          "about": "List orbs",
+          "about": "List orbs in the registry",
           "args": [
             {
               "name": "namespace",
+              "optional": true,
               "about": "The namespace used for the orb (i.e. circleci)",
               "values": []
             }
           ],
           "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
             "--private": {
-              "about": "Specify that this orb is for private use within your org, unlisted from the public registry"
+              "about": "Only list private orbs (requires namespace)"
             },
-            "--sort": {
-              "about": "Specify the sorting",
-              "args": [
-                {
-                  "choices": [
-                    "builds",
-                    "projects",
-                    "orgs"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "-u, --uncertified": {
+            "--uncertified": {
               "about": "Include uncertified orbs"
             }
           }
         },
         "list-categories": {
-          "about": "List orb categories"
+          "about": "List orb registry categories",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
         },
         "pack": {
-          "about": "Pack an orb with local scripts",
+          "about": "Pack a multi-file orb directory into a single YAML",
           "args": [
             {
               "name": "path",
@@ -314,7 +1057,7 @@
           ]
         },
         "process": {
-          "about": "Validate an orb and print its form after all pre-registration processing is complete",
+          "about": "Validate and print expanded orb YAML",
           "args": [
             {
               "name": "path",
@@ -323,8 +1066,84 @@
             }
           ]
         },
+        "validate": {
+          "about": "Validate an orb YAML file",
+          "args": [
+            {
+              "name": "path",
+              "about": "The /path/to/myProject-orb",
+              "values": []
+            }
+          ]
+        },
+        "add-to-category": {
+          "about": "Add an orb to a registry category",
+          "args": [
+            {
+              "name": "namespace/orb",
+              "about": "The namespace and orb to add to a category",
+              "values": []
+            },
+            {
+              "name": "category",
+              "about": "The name of the category to add the orb to, in quotes",
+              "values": []
+            }
+          ]
+        },
+        "diff": {
+          "about": "Show a unified diff between two orb versions",
+          "args": [
+            {
+              "name": "namespace/orb"
+            },
+            {
+              "name": "v1"
+            },
+            {
+              "name": "v2"
+            }
+          ],
+          "options": {
+            "--from": {
+              "args": [
+                {
+                  "name": "v1"
+                }
+              ]
+            },
+            "--to": {
+              "args": [
+                {
+                  "name": "v2"
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get orb metadata and statistics",
+          "args": [
+            {
+              "name": "namespace/orb@version/orb-id"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
         "publish": {
-          "about": "Publish an orb to the registry",
+          "about": "Publish orb versions",
+          "commands": {
+            "increment": {
+              "about": "Increment and publish a new orb version"
+            },
+            "promote": {
+              "about": "Promote a dev orb version to a stable semver"
+            }
+          },
           "args": [
             {
               "name": "path",
@@ -339,7 +1158,7 @@
           ]
         },
         "remove-from-category": {
-          "about": "Remove an orb from a category",
+          "about": "Remove an orb from a registry category",
           "args": [
             {
               "name": "namespace/orb",
@@ -347,58 +1166,167 @@
               "values": []
             },
             {
-              "name": "category name",
+              "name": "category",
               "about": "The name of the category to add the orb to, in quotes",
               "values": []
             }
           ]
         },
         "source": {
-          "about": "Show source code of an orb",
+          "about": "Print the YAML source of an orb version",
           "args": [
             {
-              "name": "orb",
+              "name": "namespace/orb@version",
               "about": "A fully-qualified reference to an orb, i.e. namespace/orb@version",
               "values": []
             }
           ]
         },
         "unlist": {
-          "about": "Disable/enable an orb's listing in the registry",
+          "about": "Hide or restore an orb in the registry",
           "args": [
             {
               "name": "namespace/orb",
               "about": "The namespace and orb to unlist/list from the registry",
               "values": []
-            },
-            {
-              "name": "condition",
-              "about": "Use either true|false",
-              "choices": [
-                "true",
-                "false"
-              ],
-              "values": []
             }
-          ]
+          ],
+          "options": {
+            "--restore": {
+              "about": "Restore the orb's visibility instead of hiding it"
+            }
+          }
         },
-        "validate": {
-          "about": "Validate an orb.yml",
+        "version": {
+          "about": "Get details of a single orb version",
           "args": [
             {
-              "name": "path",
-              "about": "The /path/to/myProject-orb",
-              "values": []
+              "name": "namespace/orb@version | version-id"
             }
-          ]
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "org": {
+      "about": "Manage CircleCI organizations",
+      "commands": {
+        "create": {
+          "about": "Create an organization",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "get": {
+          "about": "Show organization details and your role in it",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "list": {
+          "about": "List organizations you belong to",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "setting": {
+          "about": "View and update org advanced settings",
+          "commands": {
+            "get": {
+              "about": "Get the current value of an org setting",
+              "args": [
+                {
+                  "name": "setting"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            },
+            "list": {
+              "about": "List all advanced settings for an org"
+            },
+            "set": {
+              "about": "Set an org setting",
+              "args": [
+                {
+                  "name": "setting"
+                },
+                {
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            }
+          }
         }
       }
     },
     "policy": {
-      "about": "Manage security policies",
+      "about": "Govern config with Rego security policies",
       "commands": {
         "decide": {
-          "about": "Make a decision",
+          "about": "Evaluate a config against remote policies",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--strict": {
+              "about": "Exit non-zero for HARD_FAIL or ERROR decisions"
+            }
+          },
+          "args": [
+            {
+              "name": "path",
+              "about": "Policy file or directory path",
+              "values": []
+            }
+          ]
+        },
+        "eval": {
+          "about": "Evaluate a raw OPA query against policies locally",
+          "args": [
+            {
+              "name": "policy-path",
+              "about": "Policy file or directory path",
+              "values": []
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--no-compile": {
+              "about": "Evaluate the raw config without compiling it first"
+            }
+          }
+        },
+        "push": {
+          "about": "Push a policy bundle to CircleCI",
           "args": [
             {
               "name": "path",
@@ -407,334 +1335,485 @@
             }
           ],
           "options": {
-            "--input": {
-              "about": "Path to input file, i.e. ./.circleci/config.yml",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+            "--json": {
+              "about": "Output as JSON"
             },
-            "--metafile": {
-              "about": "Path to decision metadata file",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+            "--no-prompt": {
+              "about": "Skip confirmation prompt"
+            }
+          }
+        },
+        "test": {
+          "about": "Run policy tests",
+          "args": [
+            {
+              "name": "path"
+            }
+          ],
+          "options": {
+            "--all": {
+              "about": "Show all tests, not just failures"
             },
-            "--owner-id": {
-              "about": "The id of the policy's owner",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+            "--explain": {
+              "about": "Print each test's full evaluation context (implies --all)"
             },
-            "--strict": {
-              "about": "Return non-zero status code for decision resulting in HARD_FAIL"
+            "--json": {
+              "about": "Output as JSON"
             },
-            "--context": {
-              "about": "Policy context for decision, default is 'config'",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+            "--junit": {
+              "about": "Output results as JUnit XML"
             }
           }
         },
         "diff": {
-          "about": "Get diff between local and remote policy bundles",
+          "about": "Show diff between local and remote policy bundles",
           "args": [
             {
-              "name": "policy_dir_path",
+              "name": "path",
               "about": "Policy file or directory path",
               "values": []
             }
           ],
           "options": {
-            "--context": {
-              "about": "Policy context for decision, default is 'config'",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--owner-id": {
-              "about": "The id of the policy's owner",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "eval": {
-          "about": "Perform raw opa evaluation locally",
-          "args": [
-            {
-              "name": "policy_dir_path",
-              "about": "Policy file or directory path",
-              "values": []
-            }
-          ],
-          "options": {
-            "--input": {
-              "about": "Path to input file, i.e. ./.circleci/config.yml",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--metafile": {
-              "about": "Path to decision metadata file",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--query": {
-              "about": "Policy decision query, default is 'data'",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
+            "--json": {
+              "about": "Output as JSON"
             }
           }
         },
         "fetch": {
-          "about": "Fetch policy bundle (or a single policy)",
+          "about": "Download the remote policy bundle",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          },
           "args": [
             {
               "name": "policy name",
               "about": "Name of policy to fetch",
               "values": []
             }
-          ],
-          "options": {
-            "--context": {
-              "about": "Policy context for decision, default is 'config'",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--owner-id": {
-              "about": "The id of the policy's owner"
-            }
-          }
+          ]
         },
         "logs": {
-          "about": "Get policy decision logs / decision log (or policy bundle) by decision ID",
+          "about": "Get policy decision logs",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--policy-bundle": {
+              "about": "Retrieve the policy bundle snapshot for the given decision ID"
+            }
+          },
           "args": [
             {
               "name": "decision ID",
               "about": "Decision ID to get logs for",
               "values": []
             }
-          ],
-          "options": {
-            "--after": {
-              "about": "Filter decision logs triggered AFTER this datetime",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--before": {
-              "about": "Filter decision logs triggered BEFORE this datetime",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--branch": {
-              "about": "Filter decision logs based on branch name",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--context": {
-              "about": "Policy context for decision, default is 'config'",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--owner-id": {
-              "about": "The id of the policy's owner",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--out": {
-              "about": "Specify output file name",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--policy-bundle": {
-              "about": "Get only the policy bundle for given decisionID"
-            },
-            "--project-id": {
-              "about": "Filter decision logs based on project-id",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--status": {
-              "about": "Filter decision logs based on their status",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "push": {
-          "about": "Push policy bundle (or a single policy)",
-          "args": [
-            {
-              "name": "policy_dir_path",
-              "about": "Policy file or directory path",
-              "values": []
-            }
-          ],
-          "options": {
-            "--context": {
-              "about": "Policy context for decision, default is 'config'",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--owner-id": {
-              "about": "The id of the policy's owner",
-              "args": [
-                {
-                  "name": "string",
-                  "values": []
-                }
-              ]
-            },
-            "--no-prompt": {
-              "about": "Removes the prompt"
-            }
-          }
+          ]
         },
         "settings": {
-          "about": "Get/set policy decision settings (To read settings: run command without any settings flags)",
-          "options": {
-            "--context": {
-              "about": "Policy context for decision, default is 'config'"
-            },
-            "--enabled": {
-              "about": "Enable/disable policy decision evaluation in build pipeline",
-              "args": [
-                {
-                  "name": "boolean",
-                  "optional": true,
-                  "choices": [
-                    "true",
-                    "false"
-                  ],
-                  "values": []
+          "about": "Manage policy enforcement settings",
+          "commands": {
+            "get": {
+              "about": "Get policy enforcement settings",
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
                 }
-              ],
-              "equals": true
+              }
             },
-            "--owner-id": {
-              "about": "The id of the policy's owner",
+            "set": {
+              "about": "Update policy enforcement settings"
+            }
+          }
+        }
+      }
+    },
+    "project": {
+      "about": "List, follow and configure CircleCI projects",
+      "commands": {
+        "create": {
+          "about": "Create a new project",
+          "args": [
+            {
+              "name": "vcs/org-slug"
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            },
+            "--org": {
               "args": [
                 {
-                  "name": "string",
-                  "values": []
+                  "name": "vcs/org-slug"
                 }
               ]
             }
           }
+        },
+        "list": {
+          "about": "List projects",
+          "options": {
+            "--following": {
+              "about": "Only projects you follow (default when no other filter is given)"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "open": {
+          "about": "Open the project page in the browser"
+        },
+        "follow": {
+          "about": "Follow a project"
+        },
+        "get": {
+          "about": "Show project details"
+        },
+        "link": {
+          "about": "Bind this checkout to a CircleCI project"
+        },
+        "unfollow": {
+          "about": "Unfollow a project"
+        },
+        "dlc": {
+          "about": "Purge a project's Docker layer cache (DLC)"
+        },
+        "envvar": {
+          "about": "List, set and delete a project's environment variables"
+        },
+        "setting": {
+          "about": "View and update project advanced settings"
+        },
+        "trigger": {
+          "about": "Manage project triggers"
         }
       }
     },
     "runner": {
-      "about": "Operate on runners",
+      "about": "Manage self-hosted runners",
       "commands": {
+        "init": {
+          "about": "Set up a self-hosted runner, step by step",
+          "args": [
+            {
+              "name": "namespace/name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "open": {
+          "about": "Open the runners inventory page in the browser"
+        },
+        "config": {
+          "about": "Generate configuration for a self-hosted runner",
+          "args": [
+            {
+              "name": "resource-class"
+            }
+          ]
+        },
+        "fleet": {
+          "about": "View runner fleets",
+          "commands": {
+            "list": {
+              "about": "List runner fleets"
+            },
+            "get": {
+              "about": "Show a runner fleet"
+            }
+          }
+        },
         "instance": {
-          "about": "Operate on runner instances"
+          "about": "Manage runner instances",
+          "commands": {
+            "list": {
+              "about": "List connected runner instances"
+            }
+          }
         },
         "resource-class": {
-          "about": "Operate on runner resource-classes"
+          "about": "Manage runner resource classes",
+          "commands": {
+            "create": {
+              "about": "Create a runner resource class"
+            },
+            "list": {
+              "about": "List runner resource classes"
+            },
+            "delete": {
+              "about": "Delete a runner resource class",
+              "args": [
+                {
+                  "name": "resource-class"
+                }
+              ],
+              "options": {
+                "--json": {
+                  "about": "Output as JSON"
+                }
+              }
+            },
+            "update": {
+              "about": "Update a runner resource class"
+            }
+          }
+        },
+        "terms": {
+          "about": "Accept the self-hosted runner terms",
+          "commands": {
+            "accept": {
+              "about": "Accept the self-hosted runner terms for an organization"
+            }
+          }
         },
         "token": {
-          "about": "Operate on runner tokens"
+          "about": "Manage runner tokens",
+          "commands": {
+            "create": {
+              "about": "Create a token for a resource class"
+            },
+            "list": {
+              "about": "List tokens for a resource class"
+            },
+            "delete": {
+              "about": "Delete a runner token"
+            }
+          }
         }
       }
     },
-    "setup": {
-      "about": "Setup CLI with your credentials"
-    },
-    "update": {
-      "about": "Update and switch to new CLI version",
+    "signing-config": {
+      "about": "Manage iOS signing configs",
       "commands": {
-        "check": {
-          "about": "Check for new CLI version"
+        "create": {
+          "about": "Create an iOS signing config",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
         },
+        "list": {
+          "about": "List iOS signing configs",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete an iOS signing config",
+          "args": [
+            {
+              "name": "signing-config-id"
+            }
+          ]
+        },
+        "profile": {
+          "about": "Add or remove provisioning profiles on a signing config"
+        }
+      }
+    },
+    "auth": {
+      "about": "Log in, sign up and check your CircleCI identity",
+      "commands": {
+        "id": {
+          "about": "Show the device ID for this CLI installation"
+        },
+        "login": {
+          "about": "Log in to a CircleCI account"
+        },
+        "logout": {
+          "about": "Log out of a CircleCI account"
+        },
+        "me": {
+          "about": "Display active account information",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "signup": {
+          "about": "Sign-up for a new CircleCI account",
+          "options": {
+            "--no-browser": {
+              "about": "Print the authorize URL instead of opening a browser"
+            }
+          }
+        }
+      }
+    },
+    "completion": {
+      "about": "Install, remove or print shell completions",
+      "commands": {
         "install": {
-          "about": "Install new CLI version"
+          "about": "Install shell completion into your shell profile"
+        },
+        "uninstall": {
+          "about": "Remove shell completion from your shell profile"
+        }
+      }
+    },
+    "feedback": {
+      "about": "Send feedback about the CLI to CircleCI",
+      "args": [
+        {
+          "name": "message"
+        }
+      ],
+      "options": {
+        "--json": {
+          "about": "Output as JSON"
+        }
+      }
+    },
+    "mcp": {
+      "about": "Run the CLI as an MCP server for AI tools",
+      "commands": {
+        "claude": {
+          "about": "Manage Claude Desktop MCP servers",
+          "commands": {
+            "disable": {
+              "about": "Remove server from Claude config"
+            },
+            "enable": {
+              "about": "Add server to Claude config"
+            },
+            "list": {
+              "about": "Show Claude MCP servers"
+            }
+          }
+        },
+        "cursor": {
+          "about": "Manage Cursor MCP servers"
+        },
+        "start": {
+          "about": "Start the MCP server"
+        },
+        "stream": {
+          "about": "Stream the MCP server over HTTP"
+        },
+        "tools": {
+          "about": "Export tools as JSON"
+        },
+        "vscode": {
+          "about": "Manage VSCode MCP servers"
+        }
+      }
+    },
+    "my": {
+      "about": "Show resources for the authenticated user",
+      "commands": {
+        "runs": {
+          "about": "List your recent runs grouped by project",
+          "options": {
+            "--failure-report": {
+              "about": "Print the failure report for your newest failed run"
+            },
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        }
+      }
+    },
+    "onboard": {
+      "about": "Guided onboarding: generate config, sign up, connect project",
+      "options": {
+        "--no-browser": {
+          "about": "Print the signup URL instead of opening a browser"
+        },
+        "--scan": {
+          "about": "Skip prompt: set up this repo on CircleCI"
+        },
+        "--signup": {
+          "about": "Skip prompt: sign up for CircleCI"
+        }
+      }
+    },
+    "setting": {
+      "about": "Configure the CLI itself (token, host, defaults)",
+      "commands": {
+        "list": {
+          "about": "List current CLI settings",
+          "options": {
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
+        },
+        "set": {
+          "about": "Set a CLI setting",
+          "args": [
+            {
+              "name": "key"
+            },
+            {
+              "name": "value"
+            }
+          ]
+        },
+        "unset": {
+          "about": "Remove a stored CLI setting"
+        }
+      }
+    },
+    "extension": {
+      "about": "Manage CLI extensions",
+      "commands": {
+        "install": {
+          "about": "Install an extension",
+          "args": [
+            {
+              "name": "extension"
+            }
+          ]
+        },
+        "remove": {
+          "about": "Remove an installed extension"
+        }
+      }
+    },
+    "testsuite": {
+      "about": "Extension (circleci-testsuite)"
+    },
+    "api": {
+      "about": "Call the CircleCI REST API directly",
+      "args": [
+        {
+          "name": "path"
+        }
+      ]
+    },
+    "env": {
+      "about": "Work with environment variables",
+      "commands": {
+        "subst": {
+          "about": "Substitute environment variables in a string"
         }
       }
     },
     "version": {
-      "about": "Display CircleCI CLI version"
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for CircleCI",
-      "inherited": true
+      "about": "Print version information",
+      "options": {
+        "--json": {
+          "about": "Output as JSON (fields: version, commit, modified, latest, outdated, upgrade_command)"
+        }
+      }
     },
-    "--skip-update-check": {
-      "about": "Skip update check before every command",
-      "inherited": true
+    "help": {
+      "about": "Help about any command"
     }
   }
 }

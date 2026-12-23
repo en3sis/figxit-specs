@@ -1,11 +1,11 @@
 {
   "name": "mvn",
-  "about": "Maven - a Java based project management and comprehension tool",
+  "checked": "3.10.3",
   "args": [
     {
-      "name": "goal/phase",
+      "name": "goal(s)",
+      "optional": true,
       "about": "Goal or phase to execute",
-      "many": true,
       "choices": [
         "pre-clean",
         "clean",
@@ -39,38 +39,49 @@
         "site-deploy"
       ],
       "values": []
+    },
+    {
+      "name": "phase(s)",
+      "optional": true
     }
   ],
   "options": {
     "--also-make, -am": {
-      "about": "Also build projects required by project list"
+      "about": "If project list is specified, also build projects required by the list"
     },
     "--also-make-dependents, -amd": {
-      "about": "Also build projects that depend on projects in the project list"
+      "about": "If project list is specified, also build projects that depend on projects on the list"
+    },
+    "--artifacts-update-policy": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "The update policy to apply onto artifacts ('always', 'daily', 'never'); The -UA option overrides this option with 'always'"
     },
     "--batch-mode, -B": {
-      "about": "Run in non-interactive (batch)"
+      "about": "Run in non-interactive (batch) mode (disables output color)"
     },
     "--builder, -b": {
-      "about": "Specify the build strategy to use",
       "args": [
         {
-          "name": "id of build strategy",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "The id of the build strategy to use"
     },
     "--strict-checksums, -C": {
-      "about": "Fail if checksums do not match"
+      "about": "Fail the build if checksums don't match"
     },
     "--lax-checksums, -c": {
-      "about": "Warn if checksums do not match"
+      "about": "Warn if checksums don't match"
     },
     "--color": {
-      "about": "Specify the color mode of the output",
       "args": [
         {
-          "name": "color mode",
+          "name": "arg",
           "choices": [
             "always",
             "never",
@@ -78,48 +89,49 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Defines the color mode of the output"
     },
     "--check-plugin-updates, -cpu": {
-      "about": "Ineffective. Only kept for backward compatibility"
+      "about": "Ineffective, only kept for backward compatibility"
     },
     "--define, -D": {
-      "about": "Define a system property",
       "args": [
         {
-          "name": "system property",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Define a user property"
     },
     "--errors, -e": {
       "about": "Produce execution error messages"
     },
     "--encrypt-master-password, -emp": {
-      "about": "Encrypt the master security password",
       "args": [
         {
-          "name": "master password",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Encrypt master security password"
     },
     "--encrypt-password, -ep": {
-      "about": "Encrypt the server password",
       "args": [
         {
-          "name": "server password",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Encrypt server password"
     },
     "--file, -f": {
-      "about": "Force the use of an alternate POM file (or directory with pom.xml)",
       "args": [
         {
-          "name": "path"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Force the use of an alternate POM file (or directory with pom.xml)"
     },
     "--fail-at-end, -fae": {
       "about": "Only fail the build afterwards; allow all non-impacted builds to continue"
@@ -128,46 +140,57 @@
       "about": "Stop at first failure in reactorized builds"
     },
     "--fail-never, -fn": {
-      "about": "Never fail the build, regardless of project result"
+      "about": "NEVER fail the build, regardless of project result"
     },
     "--global-settings, -gs": {
-      "about": "Specify the global settings file to use",
       "args": [
         {
-          "name": "path"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Alternate path for the global settings file"
     },
     "--global-toolchains, -gt": {
-      "about": "Specify the global toolchains file to use",
       "args": [
         {
-          "name": "path"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Alternate path for the global toolchains file"
     },
     "--help, -h": {
       "about": "Display help information"
     },
+    "--ignore-transitive-repositories, -itr": {
+      "about": "If set, Maven will ignore remote repositories introduced by transitive dependencies"
+    },
     "--log-file, -l": {
-      "about": "Specify the file to log to",
       "args": [
         {
-          "name": "path"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Log file where all build output will go (disables output color)"
     },
     "--legacy-local-repository, -llr": {
-      "about": "Use the Maven2 legacy local repository behaviour"
+      "about": "UNSUPPORTED: Use of this option will make Maven invocation fail"
+    },
+    "--metadata-update-policy": {
+      "args": [
+        {
+          "name": "arg"
+        }
+      ],
+      "about": "The update policy to apply onto metadata ('always', 'daily', 'never'); The -UM option overrides this option with 'always'"
     },
     "--non-recursive, -N": {
       "about": "Do not recurse into sub-projects"
     },
     "--no-plugin-registry, -npr": {
-      "about": "Ineffective. Only kept for backward compatibility"
+      "about": "Ineffective, only kept for backward compatibility"
     },
     "--no-plugin-updates, -npu": {
-      "about": "Ineffective. Only kept for backward compatibility"
+      "about": "Ineffective, only kept for backward compatibility"
     },
     "--no-snapshot-updates, -nsu": {
       "about": "Suppress SNAPSHOT updates"
@@ -179,74 +202,84 @@
       "about": "Work offline"
     },
     "--activate-profiles, -P": {
-      "about": "Activate the specified profiles (comma delimited)",
       "args": [
         {
-          "name": "profiles",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Comma-delimited list of profiles to activate"
     },
     "--projects, -pl": {
-      "about": "Specify the projects to build",
       "args": [
         {
-          "name": "project list",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Comma-delimited list of specified reactor projects to build instead of all projects"
     },
     "--quiet, -q": {
-      "about": "Quiet output - only shows errors"
+      "about": "Quiet output - only show errors"
+    },
+    "--raw-streams": {
+      "about": "Ignored (Maven4 option)"
     },
     "--resume-from, -rf": {
-      "about": "Resume from the specified project",
       "args": [
         {
-          "name": "project",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Resume reactor from specified project"
     },
     "--settings, -s": {
-      "about": "Specify the user settings file to use",
       "args": [
         {
-          "name": "path"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Alternate path for the user settings file"
     },
     "--toolchains, -t": {
-      "about": "Specify the toolchains file to use",
       "args": [
         {
-          "name": "path"
+          "name": "arg"
         }
-      ]
+      ],
+      "about": "Alternate path for the user toolchains file"
     },
     "--threads, -T": {
-      "about": "Specify the number of threads to use",
       "args": [
         {
-          "name": "threads",
+          "name": "arg",
           "values": []
         }
-      ]
+      ],
+      "about": "Thread count, for instance 4 (int) or 2C/2.5C (int/float) where C is core multiplied"
     },
     "--update-snapshots, -U": {
       "about": "Forces a check for missing releases and updated snapshots on remote repositories"
     },
+    "--update-artifacts, -UA": {
+      "about": "Forces checks for missing artifacts (retries cached retrieval errors)"
+    },
+    "--update-metadata, -UM": {
+      "about": "Forces updates of remote repository metadata (updates plugin prefixes, version ranges and snapshots)"
+    },
     "--update-plugins, -up": {
-      "about": "Ineffective. Only kept for backward compatibility"
+      "about": "Ineffective, only kept for backward compatibility"
     },
     "--version, -v": {
       "about": "Display version information"
     },
     "--show-version, -V": {
-      "about": "Display version information"
+      "about": "Display version information WITHOUT stopping build"
     },
     "--debug, -X": {
       "about": "Produce execution debug output"
     }
-  }
+  },
+  "about": "Maven - a Java based project management and comprehension tool"
 }

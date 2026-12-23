@@ -1,15 +1,115 @@
 {
   "name": "fvm",
+  "checked": "4.3.3",
   "about": "Flutter Version Management: A cli to manage Flutter SDK versions",
+  "args": [
+    {
+      "name": "arguments",
+      "optional": true
+    }
+  ],
+  "options": {
+    "--help, -h": {
+      "about": "Print this usage information"
+    },
+    "--verbose": {
+      "about": "Print verbose output"
+    },
+    "--version, -v": {
+      "about": "Print the current version"
+    }
+  },
   "commands": {
-    "config": {
-      "about": "Set configuration for FVM",
+    "api": {
+      "about": "Provides JSON API access to FVM data for integrations and tooling",
       "options": {
-        "-h, --help": {
+        "--help, -h": {
+          "about": "Print this usage information",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "cleanup": {
+          "about": "Returns cached patch upgrades, unused SDK names, and removable SDKs as JSON",
+          "options": {
+            "--compress, -c": {
+              "about": "Outputs compact JSON without formatting or whitespace"
+            }
+          }
+        },
+        "context": {
+          "about": "Returns FVM environment and configuration information as JSON",
+          "options": {
+            "--compress, -c": {
+              "about": "Outputs compact JSON without formatting or whitespace"
+            }
+          }
+        },
+        "list": {
+          "about": "Returns installed Flutter SDK versions as JSON",
+          "options": {
+            "--compress, -c": {
+              "about": "Outputs compact JSON without formatting or whitespace"
+            },
+            "--skip-size-calculation, -s": {
+              "about": "Skips calculating cache sizes for faster response (useful for large caches)"
+            }
+          }
+        },
+        "project": {
+          "about": "Returns Flutter project configuration and settings as JSON",
+          "options": {
+            "--compress, -c": {
+              "about": "Outputs compact JSON without formatting or whitespace"
+            },
+            "--path, -p": {
+              "about": "Path to Flutter project (defaults to current directory)"
+            }
+          }
+        },
+        "releases": {
+          "about": "Returns available Flutter SDK releases as JSON",
+          "options": {
+            "--compress, -c": {
+              "about": "Outputs compact JSON without formatting or whitespace"
+            },
+            "--limit": {
+              "args": [
+                {
+                  "name": "number"
+                }
+              ],
+              "about": "Limits the number of releases returned"
+            },
+            "--filter-channel": {
+              "about": "Filters releases by channel (stable, beta, dev) [stable, beta, dev]"
+            }
+          }
+        }
+      }
+    },
+    "cleanup": {
+      "about": "Shows cache cleanup and same-line patch upgrade recommendations",
+      "options": {
+        "--help, -h": {
           "about": "Print this usage information"
         },
-        "-c, --cache-path": {
-          "about": "Set the path which FVM will cache the version. Priority over FVM_HOME",
+        "--remove-unused": {
+          "about": "Removes unused FVM-managed SDKs, except patches recommended as upgrade targets"
+        },
+        "--yes, -y": {
+          "about": "Skips confirmation when removing unused SDKs"
+        }
+      }
+    },
+    "config": {
+      "about": "Configure global FVM settings and preferences",
+      "options": {
+        "--help, -h": {
+          "about": "Print this usage information"
+        },
+        "--cache-path": {
+          "about": "Path where fvm will cache versions",
           "args": [
             {
               "name": "path",
@@ -17,49 +117,106 @@
             }
           ]
         },
-        "-s, --skip-setup, --no-skip-setup": {
-          "about": "Skip setup after a version install"
+        "--use-git-cache": {
+          "about": "Enable/Disable git cache globally, which is used for faster version installs"
         },
-        "-g, --git-cache, --no-git-cache": {
-          "about": "ADVANCED: Will cache a local version of Flutter repo for faster version install"
-        }
+        "--no-use-git-cache": {},
+        "--git-cache-path": {
+          "about": "Path where local Git reference cache is stored"
+        },
+        "--flutter-url": {
+          "about": "Flutter repository Git URL to clone from"
+        },
+        "--update-check": {
+          "about": "Enables or disables automatic update checking for FVM (defaults to on)"
+        },
+        "--no-update-check": {}
       }
     },
     "dart": {
-      "about": "Proxies Dart commands"
+      "about": "Runs Dart commands using the project's configured Flutter SDK"
+    },
+    "destroy": {
+      "about": "Completely removes the FVM cache and all cached Flutter SDK versions",
+      "options": {
+        "--help, -h": {
+          "about": "Print this usage information"
+        },
+        "--force, -f": {
+          "about": "Bypass confirmation prompt (use with caution)"
+        }
+      }
     },
     "doctor": {
-      "about": "Shows information about environment, and project configuration"
+      "about": "Shows detailed information about the FVM environment and project configuration",
+      "options": {
+        "--help, -h": {
+          "about": "Print this usage information"
+        }
+      }
+    },
+    "exec": {
+      "about": "Executes commands with the project's configured Flutter SDK in the environment"
     },
     "flavor": {
-      "about": "Switches between different project flavors",
+      "about": "Executes Flutter commands using the SDK version configured for a specific project flavor",
       "args": [
         {
-          "name": "flavor-name",
+          "name": "flavor",
           "about": "The flavor to switch to",
           "values": []
         }
       ]
     },
     "flutter": {
-      "about": "Proxies Flutter commands",
-      "like": "flutter"
+      "about": "Runs Flutter commands using the project's configured SDK version"
+    },
+    "fork": {
+      "about": "Manage Flutter fork aliases",
+      "options": {
+        "--help, -h": {
+          "about": "Print this usage information",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "add": {
+          "about": "Adds a new Flutter fork alias for custom repositories"
+        },
+        "list": {
+          "about": "Lists all configured Flutter fork aliases"
+        },
+        "remove": {
+          "about": "Removes a configured Flutter fork alias"
+        }
+      }
     },
     "global": {
-      "about": "Sets Flutter SDK version as global",
+      "about": "Sets a Flutter SDK version as the global default",
       "args": [
         {
           "name": "version",
           "about": "Flutter SDK to set for global flutter command",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Print this usage information"
+        },
+        "--unlink, -u": {
+          "about": "Removes the global Flutter SDK version setting"
+        },
+        "--force, -f": {
+          "about": "Bypasses Flutter SDK validation checks"
+        }
+      }
     },
     "install": {
-      "about": "Installs Flutter SDK version",
+      "about": "Installs a Flutter SDK version and caches it for future use",
       "args": [
         {
-          "name": "version",
+          "name": "version,",
           "choices": [
             {
               "name": "stable",
@@ -77,35 +234,48 @@
               "priority": 98
             }
           ]
+        },
+        {
+          "name": "version"
+        },
+        {
+          "name": "project."
         }
       ],
       "options": {
-        "-h, --help": {
+        "--help, -h": {
           "about": "Print this usage information"
         },
-        "-s, --skip-setup": {
-          "about": "Skips Flutter setup after install"
+        "--setup, -s": {
+          "about": "Downloads SDK dependencies after install (default: true) (defaults to on)"
+        },
+        "--no-setup": {},
+        "--skip-pub-get": {
+          "about": "Skip resolving dependencies after switching Flutter SDK"
         }
       }
     },
     "list": {
-      "about": "Lists installed Flutter SDK versions",
+      "about": "Lists all Flutter SDK versions installed by FVM",
       "options": {
-        "-h, --help": {
+        "--help, -h": {
           "about": "Print this usage information"
         }
       }
     },
     "releases": {
-      "about": "View all Flutter SDK releases available for install",
+      "about": "Lists all Flutter SDK releases available for installation",
       "options": {
-        "-h, --help": {
+        "--help, -h": {
           "about": "Print this usage information"
+        },
+        "--channel, -c": {
+          "about": "Filter releases by channel (stable, beta, dev, all) [stable (default), beta, dev, all]"
         }
       }
     },
     "remove": {
-      "about": "Removes Flutter SDK version",
+      "about": "Removes Flutter SDK versions from the cache",
       "args": [
         {
           "name": "version",
@@ -114,16 +284,16 @@
         }
       ],
       "options": {
-        "-h, --help": {
+        "--help, -h": {
           "about": "Print this usage information"
         },
-        "--force": {
-          "about": "Skips version global check"
+        "--all, -a": {
+          "about": "Removes all cached Flutter SDK versions"
         }
       }
     },
     "spawn": {
-      "about": "Spawn a Flutter SDK version command",
+      "about": "Executes Flutter commands using a specific SDK version",
       "args": [
         {
           "name": "version",
@@ -133,7 +303,7 @@
       ]
     },
     "use": {
-      "about": "Sets a Flutter SDK version to be used in a project",
+      "about": "Sets the Flutter SDK version for the current project",
       "args": [
         {
           "name": "version",
@@ -142,30 +312,25 @@
         }
       ],
       "options": {
-        "-h, --help": {
+        "--help, -h": {
           "about": "Print this usage information"
         },
-        "-f, --force": {
-          "about": "Skips command guards that does Flutter project checks"
+        "--force, -f": {
+          "about": "Bypasses Flutter project validation checks"
         },
-        "-p, --pin": {
-          "about": "If version provided is a channel. Will pin the latest release of the channel"
+        "--pin, -p": {
+          "about": "Pins the latest release of a channel instead of using the channel directly"
         },
         "--flavor": {
-          "about": "Sets version for a project flavor"
+          "about": "Sets the Flutter SDK version for a specific project flavor"
+        },
+        "--skip-pub-get": {
+          "about": "Skips running \"flutter pub get\" after switching SDK versions"
+        },
+        "--skip-setup, -s": {
+          "about": "Skips downloading SDK dependencies after switching versions"
         }
       }
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Print this usage information"
-    },
-    "--verbose": {
-      "about": "Print verbose output"
-    },
-    "--version": {
-      "about": "Current FVM version"
     }
   }
 }

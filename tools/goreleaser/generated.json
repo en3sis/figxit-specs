@@ -1,12 +1,27 @@
 {
   "name": "goreleaser",
-  "about": "Deliver Go binaries as fast and easily as possible",
+  "checked": "2.20.7",
+  "options": {
+    "--help, -h": {
+      "about": "Help for goreleaser"
+    },
+    "--verbose": {
+      "about": "Enable verbose mode",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Version for goreleaser"
+    },
+    "--flags": {}
+  },
   "commands": {
     "build, b": {
-      "about": "Builds the current project",
       "options": {
+        "--auto-snapshot": {
+          "about": "Automatically sets --snapshot if the repository is dirty"
+        },
         "--clean": {
-          "about": "Remove the dist folder before building"
+          "about": "Removes the 'dist' directory before building"
         },
         "--config, -f": {
           "about": "Load configuration from file",
@@ -16,8 +31,8 @@
             }
           ]
         },
-        "--deprecated": {
-          "about": "Force print the deprecation message - tests only"
+        "--help, -h": {
+          "about": "Help for build"
         },
         "--id": {
           "about": "Builds only the specified build ids",
@@ -26,11 +41,10 @@
               "name": "id",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
         },
         "--output, -o": {
-          "about": "Copy the binary to the path after the build. Only taken into account when using --single-target and a single id (either with --id or if configuration only has one build)",
+          "about": "Copy the binary to the path after the build",
           "args": [
             {
               "name": "output"
@@ -38,16 +52,13 @@
           ]
         },
         "--parallelism, -p": {
-          "about": "Amount tasks to run concurrently (default: number of CPUs)",
+          "about": "Number of tasks to run concurrently (default: number of CPUs)",
           "args": [
             {
               "name": "parallelism",
               "values": []
             }
           ]
-        },
-        "--rm-dist": {
-          "about": "Remove the dist folder before building"
         },
         "--single-target": {
           "about": "Builds only for current GOOS and GOARCH, regardless of what's set in the configuration file"
@@ -59,90 +70,106 @@
               "name": "skip",
               "values": []
             }
-          ],
-          "repeat": true
-        },
-        "--skip-before": {
-          "about": "Skips global before hooks"
-        },
-        "--skip-post-hooks": {
-          "about": "Skips all post-build hooks"
-        },
-        "--skip-validate": {
-          "about": "Skips several sanity checks"
+          ]
         },
         "--snapshot": {
           "about": "Generate an unversioned snapshot build, skipping all validations"
         },
         "--timeout": {
-          "about": "Timeout to the entire build process",
+          "about": "Timeout to the entire build process (1h0m0s)",
           "args": [
             {
               "name": "timeout",
               "values": []
             }
           ]
-        }
-      }
+        },
+        "--flags": {}
+      },
+      "about": "Builds the current project"
     },
     "check, c": {
-      "about": "Checks if configuration is valid",
-      "options": {
-        "--config, -f": {
-          "about": "Configuration file(s) to check",
-          "args": [
-            {
-              "name": "config"
-            }
-          ]
+      "args": [
+        {
+          "name": "configuration",
+          "optional": true
         },
-        "--deprecated": {
-          "about": "Force print the deprecation message - tests only"
+        {
+          "name": "files",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for check"
         },
         "--quiet, -q": {
           "about": "Quiet mode: no output"
-        }
-      }
+        },
+        "--flags": {}
+      },
+      "about": "Checks if configuration is valid"
     },
     "completion": {
-      "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        },
+        "--flags": {}
+      },
       "commands": {
         "bash": {
-          "about": "Generate the autocompletion script for bash",
           "options": {
+            "--help, -h": {
+              "about": "Help for bash"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
-            }
-          }
+            },
+            "--flags": {}
+          },
+          "about": "Generate the autocompletion script for bash"
         },
         "fish": {
-          "about": "Generate the autocompletion script for fish",
           "options": {
+            "--help, -h": {
+              "about": "Help for fish"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
-            }
-          }
+            },
+            "--flags": {}
+          },
+          "about": "Generate the autocompletion script for fish"
         },
         "powershell": {
-          "about": "Generate the autocompletion script for powershell",
           "options": {
+            "--help, -h": {
+              "about": "Help for powershell"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
-            }
-          }
+            },
+            "--flags": {}
+          },
+          "about": "Generate the autocompletion script for powershell"
         },
         "zsh": {
-          "about": "Generate the autocompletion script for zsh",
           "options": {
+            "--help, -h": {
+              "about": "Help for zsh"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
-            }
-          }
+            },
+            "--flags": {}
+          },
+          "about": "Generate the autocompletion script for zsh"
         }
-      }
+      },
+      "about": "Generate the autocompletion script for the specified shell"
     },
     "healthcheck, hc": {
-      "about": "Checks if needed tools are installed",
       "options": {
         "--config, -f": {
           "about": "Configuration file",
@@ -152,45 +179,100 @@
             }
           ]
         },
+        "--help, -h": {
+          "about": "Help for healthcheck"
+        },
         "--quiet, -q": {
           "about": "Quiet mode: no output"
+        },
+        "--flags": {}
+      },
+      "about": "Checks if needed tools are installed"
+    },
+    "help": {
+      "about": "Help about any command",
+      "commands": {
+        "build, b": {
+          "about": "Builds the current project"
+        },
+        "check, c": {
+          "about": "Checks if configuration is valid"
+        },
+        "completion": {
+          "about": "Generate the autocompletion script for the specified shell",
+          "commands": {
+            "bash": {
+              "about": "Generate the autocompletion script for bash"
+            },
+            "fish": {
+              "about": "Generate the autocompletion script for fish"
+            },
+            "powershell": {
+              "about": "Generate the autocompletion script for powershell"
+            },
+            "zsh": {
+              "about": "Generate the autocompletion script for zsh"
+            }
+          }
+        },
+        "healthcheck, hc": {
+          "about": "Checks if needed tools are installed"
+        },
+        "init, i": {
+          "about": "Generates a .goreleaser.yaml file"
+        },
+        "jsonschema, schema": {
+          "about": "Outputs goreleaser's JSON schema"
+        },
+        "release, r": {
+          "about": "Releases the current project"
         }
       }
     },
     "init, i": {
-      "about": "Generates a .goreleaser.yaml file",
       "options": {
         "--config, -f": {
-          "about": "Load configuration from file",
+          "about": "Load configuration from file (.goreleaser.yaml)",
           "args": [
             {
               "name": "config"
             }
           ]
-        }
-      }
+        },
+        "--help, -h": {
+          "about": "Help for init"
+        },
+        "--language, -l": {
+          "about": "Which language will be used (go)"
+        },
+        "--flags": {}
+      },
+      "about": "Generates a .goreleaser.yaml file"
     },
     "jsonschema, schema": {
-      "about": "Outputs goreleaser's JSON schema",
       "options": {
+        "--help, -h": {
+          "about": "Help for jsonschema"
+        },
         "--output, -o": {
-          "about": "Where to save the JSONSchema file",
+          "about": "Where to save the JSONSchema file (-)",
           "args": [
             {
               "name": "output"
             }
           ]
-        }
-      }
+        },
+        "--flags": {}
+      },
+      "about": "Outputs goreleaser's JSON schema"
     },
     "release, r": {
-      "about": "Releases the current project",
       "options": {
         "--auto-snapshot": {
           "about": "Automatically sets --snapshot if the repository is dirty"
         },
         "--clean": {
-          "about": "Removes the dist folder"
+          "about": "Removes the 'dist' directory"
         },
         "--config, -f": {
           "about": "Load configuration from file",
@@ -200,11 +282,14 @@
             }
           ]
         },
-        "--deprecated": {
-          "about": "Force print the deprecation message - tests only"
+        "--draft": {
+          "about": "Whether to set the release to draft"
         },
         "--fail-fast": {
           "about": "Whether to abort the release publishing on the first error"
+        },
+        "--help, -h": {
+          "about": "Help for release"
         },
         "--parallelism, -p": {
           "about": "Amount tasks to run concurrently (default: number of CPUs)",
@@ -263,110 +348,31 @@
             }
           ]
         },
-        "--rm-dist": {
-          "about": "Removes the dist folder"
-        },
         "--skip": {
-          "about": "Skip the given options (valid options are announce, aur, before, chocolatey, docker, homebrew, ko, nfpm, nix, publish, sbom, scoop, sign, snapcraft, validate, winget)",
+          "about": "Skip the given options (valid options are announce, archive, aur, aur-source, before, changelog, chocolatey, docker, flatpak, homebrew, iru,…",
           "args": [
             {
               "name": "skip",
               "values": []
             }
-          ],
-          "repeat": true
-        },
-        "--skip-announce": {
-          "about": "Skips announcing releases (implies --skip=validate)"
-        },
-        "--skip-before": {
-          "about": "Skips global before hooks"
-        },
-        "--skip-docker": {
-          "about": "Skips Docker Images/Manifests builds"
-        },
-        "--skip-ko": {
-          "about": "Skips Ko builds"
-        },
-        "--skip-publish": {
-          "about": "Skips publishing artifacts (implies --skip=announce)"
-        },
-        "--skip-sbom": {
-          "about": "Skips cataloging artifacts"
-        },
-        "--skip-sign": {
-          "about": "Skips signing artifacts"
-        },
-        "--skip-validate": {
-          "about": "Skips git checks"
+          ]
         },
         "--snapshot": {
-          "about": "Generate an unversioned snapshot release, skipping all validations and without publishing any artifacts (implies --skip=announce,publish,validate)"
+          "about": "Generate an unversioned snapshot release, skipping all validations and without publishing any artifacts (implies…"
         },
         "--timeout": {
-          "about": "Timeout to the entire release process",
+          "about": "Timeout to the entire release process (1h0m0s)",
           "args": [
             {
               "name": "timeout",
               "values": []
             }
           ]
-        }
-      }
-    },
-    "help": {
-      "about": "Help about any command",
-      "commands": {
-        "build, b": {
-          "about": "Builds the current project"
         },
-        "check, c": {
-          "about": "Checks if configuration is valid"
-        },
-        "completion": {
-          "about": "Generate the autocompletion script for the specified shell",
-          "commands": {
-            "bash": {
-              "about": "Generate the autocompletion script for bash"
-            },
-            "fish": {
-              "about": "Generate the autocompletion script for fish"
-            },
-            "powershell": {
-              "about": "Generate the autocompletion script for powershell"
-            },
-            "zsh": {
-              "about": "Generate the autocompletion script for zsh"
-            }
-          }
-        },
-        "healthcheck, hc": {
-          "about": "Checks if needed tools are installed"
-        },
-        "init, i": {
-          "about": "Generates a .goreleaser.yaml file"
-        },
-        "jsonschema, schema": {
-          "about": "Outputs goreleaser's JSON schema"
-        },
-        "release, r": {
-          "about": "Releases the current project"
-        }
-      }
+        "--flags": {}
+      },
+      "about": "Releases the current project"
     }
   },
-  "options": {
-    "--debug": {
-      "about": "Enable verbose mode",
-      "inherited": true
-    },
-    "--verbose": {
-      "about": "Enable verbose mode",
-      "inherited": true
-    },
-    "--help, -h": {
-      "about": "Display help",
-      "inherited": true
-    }
-  }
+  "about": "Deliver Go binaries as fast and easily as possible"
 }

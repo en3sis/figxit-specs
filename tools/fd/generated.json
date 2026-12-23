@@ -1,67 +1,68 @@
 {
   "name": "fd",
-  "about": "A simple, fast and user-friendly alternative to 'find'",
+  "checked": "10.5.2",
+  "about": "A program to find entries in your filesystem with regex and glob based matching",
   "args": [
     {
       "name": "pattern",
+      "optional": true,
       "about": "The search pattern - a regular expression unless '--glob' is used (optional)",
       "values": []
     },
     {
       "name": "path",
-      "about": "The root directories for the filesystem search",
       "optional": true,
-      "many": true
+      "many": true,
+      "about": "The root directories for the filesystem search"
     }
   ],
   "options": {
-    "-H, --hidden": {
+    "--hidden, -H": {
       "about": "Search hidden files and directories"
     },
-    "-I, --no-ignore": {
-      "about": "Do not respect .(git|fd)ignore files"
+    "--no-ignore, -I": {
+      "about": "Do not respectignore files"
     },
-    "-s, --case-sensitive": {
+    "--case-sensitive, -s": {
       "about": "Case-sensitive search (default: smart case)"
     },
-    "-i, --ignore-case": {
+    "--ignore-case, -i": {
       "about": "Case-insensitive search (default: smart case)"
     },
-    "-g, --glob": {
+    "--glob, -g": {
       "about": "Glob-based search (default: regular expression)"
     },
-    "-a, --absolute-path": {
+    "--absolute-path, -a": {
       "about": "Show absolute instead of relative paths"
     },
-    "-l, --list-details": {
+    "--list-details, -l": {
       "about": "Use a long listing format with file metadata"
     },
-    "-L, --follow": {
+    "--follow, -L": {
       "about": "Follow symbolic links"
     },
-    "-p, --full-path": {
-      "about": "Search full path (default: file-/dirname only)"
+    "--full-path, -p": {
+      "about": "Search full abs"
     },
-    "-0, --print0": {
-      "about": "Separate results by the null character"
-    },
-    "-h, --help": {
-      "about": "Prints help information"
-    },
-    "-V, --version": {
-      "about": "Prints version information"
-    },
-    "-d, --max-depth": {
-      "about": "Set maximum search depth",
+    "--max-depth, -d": {
       "args": [
         {
           "name": "depth",
           "values": []
         }
-      ]
+      ],
+      "about": "Set maximum search depth (default: none)"
     },
-    "-t, --type": {
-      "about": "Filter by type",
+    "--exclude, -E": {
+      "args": [
+        {
+          "name": "glob",
+          "values": []
+        }
+      ],
+      "about": "Exclude entries that match the given glob pattern"
+    },
+    "--type, -t": {
       "args": [
         {
           "name": "filetype",
@@ -98,86 +99,128 @@
           "values": []
         }
       ],
-      "repeat": true
+      "about": "Filter by type: file (f), directory (d/dir), symlink (l), executable (x), empty (e), socket (s), pipe (p), char-device (c), block-device (b)"
     },
-    "-e, --extension": {
-      "about": "Filter by file extension",
+    "--extension, -e": {
       "args": [
         {
-          "name": "file extension",
+          "name": "ext",
           "values": []
         }
       ],
-      "repeat": true
+      "about": "Filter by extension"
     },
-    "-x, --exec": {
-      "about": "Execute a command for each search result",
-      "args": [
-        {
-          "name": "cmd",
-          "values": []
-        }
-      ]
-    },
-    "-X, --exec-batch": {
-      "about": "Execute a command with all search results at once",
-      "args": [
-        {
-          "name": "cmd",
-          "values": []
-        }
-      ]
-    },
-    "-E, --exclude": {
-      "about": "Exclude entries that match the given glob pattern",
-      "args": [
-        {
-          "name": "pattern",
-          "values": []
-        }
-      ],
-      "repeat": true
-    },
-    "-c, --color": {
-      "about": "When to use colors",
-      "args": [
-        {
-          "name": "when",
-          "choices": [
-            "never",
-            "auto",
-            "always"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-S, --size": {
-      "about": "Limit results based on the size of files",
+    "--size, -S": {
       "args": [
         {
           "name": "size",
           "values": []
         }
-      ]
+      ],
+      "about": "Limit results based on the size of files"
     },
     "--changed-within": {
-      "about": "Filter by file modification time (newer than)",
       "args": [
         {
+          "choices": [
+            "date",
+            "dur"
+          ],
           "name": "date",
           "values": []
         }
-      ]
+      ],
+      "about": "Filter by file modification time (newer than)"
     },
     "--changed-before": {
-      "about": "Filter by file modification time (older than)",
       "args": [
         {
+          "choices": [
+            "date",
+            "dur"
+          ],
           "name": "date",
           "values": []
         }
-      ]
+      ],
+      "about": "Filter by file modification time (older than)"
+    },
+    "--owner, -o": {
+      "args": [
+        {
+          "name": "user:group"
+        }
+      ],
+      "about": "Filter by owning user and/or group"
+    },
+    "--format": {
+      "args": [
+        {
+          "name": "fmt"
+        }
+      ],
+      "about": "Print results according to template"
+    },
+    "--exec, -x": {
+      "args": [
+        {
+          "name": "cmd",
+          "values": []
+        }
+      ],
+      "about": "Execute a command for each search result"
+    },
+    "--exec-batch, -X": {
+      "args": [
+        {
+          "name": "cmd",
+          "values": []
+        }
+      ],
+      "about": "Execute a command with all search results at once"
+    },
+    "--color, -c": {
+      "args": [
+        {
+          "name": "when",
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "values": []
+        }
+      ],
+      "about": "When to use colors [default: auto]"
+    },
+    "--hyperlink": {
+      "equals": true,
+      "args": [
+        {
+          "name": "when",
+          "optional": true,
+          "choices": [
+            "auto",
+            "always",
+            "never"
+          ]
+        }
+      ],
+      "about": "Add hyperlinks to output paths [default: never]"
+    },
+    "--ignore-contain": {
+      "args": [
+        {
+          "name": "name"
+        }
+      ],
+      "about": "Ignore directories containing the named entry"
+    },
+    "--help, -h": {
+      "about": "Print help (see more with '--help')"
+    },
+    "--version, -V": {
+      "about": "Print version"
     }
   }
 }

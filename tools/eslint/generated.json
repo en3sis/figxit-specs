@@ -1,90 +1,73 @@
 {
   "name": "eslint",
-  "about": "Pluggable JavaScript linter",
-  "args": [
-    {
-      "name": "file|dir|glob",
-      "about": "File(s) to lint",
-      "many": true
-    }
-  ],
+  "checked": "10.17.0",
   "options": {
-    "--no-eslintrc": {
-      "about": "Disable use of configuration from .eslintrc.*"
+    "--no-config-lookup": {
+      "about": "Disable look up for eslint.config.*"
     },
-    "-c, --config": {
-      "about": "Use this configuration, overriding .eslintrc.* config options if present",
+    "--config, -c": {
       "args": [
-        {}
-      ]
+        {
+          "name": "path::String"
+        }
+      ],
+      "about": "Use this configuration instead of eslint.config.* look up"
     },
-    "--env": {
-      "about": "Specify environments",
-      "args": [
-        {}
-      ]
+    "--inspect-config": {
+      "about": "Open the config inspector with the current configuration"
     },
     "--ext": {
-      "about": "Specify JavaScript file extensions",
       "args": [
         {
-          "name": "Extension",
+          "name": "String",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify additional file extensions to lint"
     },
     "--global": {
-      "about": "Define global variables",
       "args": [
         {
-          "name": "Variables",
+          "name": "String",
           "values": []
         }
-      ]
+      ],
+      "about": "Define global variables"
     },
     "--parser": {
-      "about": "Specify the parser to be used",
       "args": [
         {
+          "name": "String",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify the parser to be used"
     },
     "--parser-options": {
-      "about": "Specify parser options",
       "args": [
         {
+          "name": "Object",
           "values": []
         }
-      ]
-    },
-    "--resolve-plugins-relative-to": {
-      "about": "A folder where plugins should be resolved from",
-      "args": [
-        {}
-      ]
-    },
-    "--rulesdir": {
-      "about": "Use additional rules from this directory",
-      "args": [
-        {}
-      ]
+      ],
+      "about": "Specify parser options"
     },
     "--plugin": {
-      "about": "Specify plugins",
       "args": [
         {
-          "name": "Plugin"
+          "name": "String"
         }
-      ]
+      ],
+      "about": "Specify plugins"
     },
     "--rule": {
-      "about": "Specify rules",
       "args": [
         {
+          "name": "Object",
           "values": []
         }
-      ]
+      ],
+      "about": "Specify rules"
     },
     "--fix": {
       "about": "Automatically fix problems"
@@ -93,9 +76,9 @@
       "about": "Automatically fix problems without saving the changes to the file system"
     },
     "--fix-type": {
-      "about": "Specify the types of fixes to apply",
       "args": [
         {
+          "name": "Array",
           "choices": [
             "problem",
             "suggestion",
@@ -103,55 +86,56 @@
           ],
           "values": []
         }
-      ]
-    },
-    "--ignore-path": {
-      "about": "Specify path of ignore file",
-      "args": [
-        {}
-      ]
+      ],
+      "about": "Specify the types of fixes to apply (directive, problem, suggestion, layout)"
     },
     "--no-ignore": {
       "about": "Disable use of ignore files and patterns"
     },
     "--ignore-pattern": {
-      "about": "Pattern of files to ignore (in addition to those in .eslintignore)",
       "args": [
         {
+          "name": "String",
           "values": []
         }
-      ]
+      ],
+      "about": "Patterns of files to ignore"
     },
     "--stdin": {
-      "about": "Lint code provided on <STDIN>"
+      "about": "Lint code provided on <STDIN> - default: false"
     },
     "--stdin-filename": {
-      "about": "Specify filename to process STDIN as",
       "args": [
-        {}
-      ]
+        {
+          "name": "String"
+        }
+      ],
+      "about": "Specify filename to process STDIN as"
     },
     "--quiet": {
-      "about": "Report errors only"
+      "about": "Report errors only - default: false"
     },
     "--max-warnings": {
-      "about": "Number of warnings to trigger nonzero exit code",
       "args": [
         {
+          "name": "Int",
           "values": []
         }
-      ]
+      ],
+      "about": "Number of warnings to trigger nonzero exit code - default: -1"
     },
-    "-o, --output-file": {
-      "about": "Specify file to write report to",
-      "args": [
-        {}
-      ]
-    },
-    "-f, --format": {
-      "about": "Use a specific output format",
+    "--output-file, -o": {
       "args": [
         {
+          "name": "path::String"
+        }
+      ],
+      "about": "Specify file to write report to"
+    },
+    "--format, -f": {
+      "args": [
+        {
+          "name": "String",
           "choices": [
             "checkstyle",
             "codeframe",
@@ -168,64 +152,158 @@
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Use a specific output format - default: stylish"
     },
-    "--color": {
-      "about": "Force enabling of color"
-    },
-    "--no-color": {
-      "about": "Force disabling of color"
+    "--color, --no-color": {
+      "about": "Force enabling/disabling of color"
     },
     "--no-inline-config": {
       "about": "Prevent comments from changing config or rules"
     },
     "--report-unused-disable-directives": {
-      "about": "Adds reported errors for unused eslint-disable-directives"
+      "about": "Adds reported errors for unused eslint-disable and eslint-enable directives"
     },
-    "--cache": {
-      "about": "Only check changed files"
-    },
-    "--cache-location": {
-      "about": "Path to the cache file or directory",
-      "args": [
-        {}
-      ]
-    },
-    "--cache-strategy": {
-      "about": "Strategy to use for detecting changed files",
+    "--report-unused-disable-directives-severity": {
       "args": [
         {
+          "name": "String"
+        }
+      ],
+      "about": "Chooses severity level for reporting unused eslint-disable and eslint-enable directives - either: off, warn, error, 0, 1, or 2"
+    },
+    "--report-unused-inline-configs": {
+      "args": [
+        {
+          "name": "String"
+        }
+      ],
+      "about": "Adds reported errors for unused eslint inline config comments - either: off, warn, error, 0, 1, or 2"
+    },
+    "--cache": {
+      "about": "Only check changed files - default: false"
+    },
+    "--cache-file": {
+      "args": [
+        {
+          "name": "path::String"
+        }
+      ],
+      "about": "Path to the cache file"
+    },
+    "--cache-location": {
+      "args": [
+        {
+          "name": "path::String"
+        }
+      ],
+      "about": "Path to the cache file or directory"
+    },
+    "--cache-strategy": {
+      "args": [
+        {
+          "name": "String",
           "choices": [
             "metadata",
             "content"
           ],
           "values": []
         }
-      ]
+      ],
+      "about": "Strategy to use for detecting changed files in the cache - either: metadata or content - default: metadata"
+    },
+    "--suppress-all": {
+      "about": "Suppress all violations - default: false"
+    },
+    "--suppress-rule": {
+      "args": [
+        {
+          "name": "String"
+        }
+      ],
+      "about": "Suppress specific rules"
+    },
+    "--suppressions-location": {
+      "args": [
+        {
+          "name": "path::String"
+        }
+      ],
+      "about": "Specify the location of the suppressions file"
+    },
+    "--prune-suppressions": {
+      "about": "Prune unused suppressions - default: false"
+    },
+    "--pass-on-unpruned-suppressions": {
+      "about": "Ignore unused suppressions - default: false"
     },
     "--init": {
-      "about": "Run config initialization wizard"
+      "about": "Run config initialization wizard - default: false"
     },
     "--env-info": {
-      "about": "Output execution environment information"
+      "about": "Output execution environment information - default: false"
     },
     "--no-error-on-unmatched-pattern": {
       "about": "Prevent errors when pattern is unmatched"
     },
+    "--exit-on-fatal-error": {
+      "about": "Exit with exit code 2 in case of fatal error - default: false"
+    },
+    "--no-warn-ignored": {
+      "about": "Suppress warnings when the file list includes ignored files"
+    },
+    "--pass-on-no-patterns": {
+      "about": "Exit with exit code 0 in case no file patterns are passed"
+    },
     "--debug": {
       "about": "Output debugging information"
     },
-    "-h, --help": {
+    "--help, -h": {
       "about": "Show help"
     },
-    "-v, --version": {
+    "--version, -v": {
       "about": "Output the version number"
     },
     "--print-config": {
-      "about": "Print the configuration for the give file",
       "args": [
-        {}
-      ]
+        {
+          "name": "path::String"
+        }
+      ],
+      "about": "Print the configuration for the given file"
+    },
+    "--stats": {
+      "about": "Add statistics to the lint report - default: false"
+    },
+    "--flag": {
+      "args": [
+        {
+          "name": "String"
+        }
+      ],
+      "about": "Enable a feature flag"
+    },
+    "--mcp": {
+      "about": "Start the ESLint MCP server"
+    },
+    "--concurrency": {
+      "args": [
+        {
+          "choices": [
+            "Int",
+            "String"
+          ]
+        }
+      ],
+      "about": "Number of linting threads, auto to choose automatically, off for no multithreading - default: off"
     }
-  }
+  },
+  "about": "Pluggable JavaScript linter",
+  "args": [
+    {
+      "name": "file|dir|glob",
+      "about": "File(s) to lint",
+      "many": true
+    }
+  ]
 }

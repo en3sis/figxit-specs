@@ -1,84 +1,259 @@
 {
   "name": "pyenv",
-  "about": "Pyenv",
+  "checked": "2.9.1",
+  "about": "See `pyenv help <command>' for information on a specific command",
   "args": [
     {
+      "name": "args",
+      "optional": true,
       "values": []
     }
   ],
+  "options": {
+    "--version": {
+      "about": "Display the version of pyenv"
+    }
+  },
   "commands": {
-    "commands": {
-      "about": "Lists all available pyenv commands"
-    },
-    "local": {
-      "about": "Sets a local application-specific Python version",
+    "binary": {
+      "about": "Package an installed Python version as a relocatable binary (experimental)",
       "args": [
         {
-          "name": "python version",
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--unset": {}
-      }
-    },
-    "global": {
-      "about": "Sets the global version of Python to be used in all shells",
-      "args": [
-        {
-          "name": "python version"
+          "name": "args",
+          "optional": true
         }
       ]
     },
+    "commands": {
+      "about": "List all available pyenv commands",
+      "options": {
+        "--sh": {},
+        "--no-sh": {}
+      }
+    },
+    "do": {
+      "about": "Run an executable with the given Python version",
+      "args": [
+        {
+          "name": "version"
+        },
+        {
+          "name": "arg1",
+          "optional": true
+        },
+        {
+          "name": "arg2",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "exec": {
+      "about": "Run an executable with the selected Python version",
+      "args": [
+        {
+          "name": "arg1",
+          "optional": true
+        },
+        {
+          "name": "arg2",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--environment, -N": {
+          "about": "Set PYTHONHOME and LD_LIBRARY_PATH (DYLD_LIBRARY_PATH in macOS) envvars for the running command"
+        }
+      }
+    },
+    "global": {
+      "about": "Set or show the global Python version(s)",
+      "args": [
+        {
+          "name": "version"
+        },
+        {
+          "name": "version2"
+        }
+      ]
+    },
+    "help": {
+      "about": "Display help for a command"
+    },
+    "hooks": {
+      "about": "List hook scripts for a given pyenv command"
+    },
+    "init": {
+      "about": "Configure the shell environment for pyenv",
+      "args": [
+        {
+          "name": "shell",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--install": {},
+        "--detect-shell": {}
+      }
+    },
+    "install": {
+      "about": "Install a Python version using python-build",
+      "args": [
+        {
+          "name": "version:alias",
+          "many": true
+        }
+      ],
+      "options": {
+        "--list, -l": {
+          "about": "List all available versions"
+        },
+        "--force, -f": {
+          "about": "Install even if the version appears to be installed already"
+        },
+        "--skip-existing, -s": {
+          "about": "Skip if the version appears to be installed already"
+        },
+        "--pre, --prerelease": {
+          "about": "Include prereleases when resolving version prefixes"
+        },
+        "--keep, -k": {
+          "about": "Keep source tree in $PYENV_BUILD_ROOT after installation (defaults to $PYENV_ROOT/sources)"
+        },
+        "--patch, -p": {
+          "about": "Apply a patch from stdin before building"
+        },
+        "--verbose, -v": {
+          "about": "Verbose mode: print compilation status to stdout"
+        },
+        "--version": {
+          "about": "Show version of python-build"
+        },
+        "--debug, -g": {
+          "about": "Build a debug version"
+        },
+        "-kvp": {},
+        "--bare": {}
+      }
+    },
+    "install-prerequisites": {
+      "options": {
+        "--all, -a": {
+          "about": "Also install optional dependencies (for rarely used modules)"
+        }
+      },
+      "about": "Install Python build prerequisites on Debian-based systems"
+    },
+    "latest": {
+      "args": [
+        {
+          "name": "prefix"
+        }
+      ],
+      "options": {
+        "--known, -k": {
+          "about": "Select from all known versions instead of installed"
+        },
+        "--pre, --prerelease": {
+          "about": "Include prerelease versions (alpha, beta, rc)"
+        },
+        "--bypass, -b": {
+          "about": "(internal) On a resolution failure, do not print an error message but rather print the argument unchanged"
+        },
+        "--force, -f": {
+          "about": "(internal) Same as -b but also do not return a failure exit code"
+        }
+      },
+      "about": "Print the latest installed or known version with the given prefix"
+    },
+    "link": {
+      "about": "Link a Python environment as a pyenv version",
+      "commands": {
+        "version": {
+          "args": [
+            {
+              "name": "path"
+            },
+            {
+              "name": "name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--dry": {},
+            "--quiet": {}
+          }
+        }
+      }
+    },
+    "link-version": {
+      "about": "Link a Python environment as a pyenv version"
+    },
+    "local": {
+      "about": "Set or show the local application-specific Python version(s)",
+      "args": [
+        {
+          "name": "version",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Do not verify that the versions being set exist"
+        },
+        "--add": {
+          "about": "Add version(s) to the existing locally set version(s) (which may originate from `.python-version' up the directory tree)"
+        },
+        "--append": {
+          "about": "Append version(s) (default)"
+        },
+        "--prepend": {
+          "about": "Prepend version(s)"
+        },
+        "--unset": {
+          "about": "Remove the local `.python-version' file"
+        }
+      }
+    },
+    "prefix": {
+      "about": "Display prefixes for Python versions",
+      "args": [
+        {
+          "name": "version",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "rehash": {
+      "about": "Rehash pyenv shims (run this after installing executables)"
+    },
+    "root": {
+      "about": "Display the root directory where versions and shims are kept"
+    },
     "shell": {
-      "about": "Sets a shell-specific Python version",
+      "about": "Set or show the shell-specific Python version",
       "args": [
         {
           "name": "python version",
           "values": []
         }
-      ],
-      "options": {
-        "--unset": {}
-      }
+      ]
     },
-    "install": {
-      "about": "Install a Python version",
-      "args": [
-        {
-          "name": "python version"
-        }
-      ],
+    "shims": {
+      "about": "List existing pyenv shims",
       "options": {
-        "-l, --list": {
-          "about": "List all available versions"
-        },
-        "-f, --force": {
-          "about": "Install even if the version appears to be installed already"
-        },
-        "-s, --skip-existing": {
-          "about": "Skip the installation if the version appears to be installed already"
-        },
-        "-k, --keep": {
-          "about": "Keep source tree in $PYENV_BUILD_ROOT after installation"
-        },
-        "-v, --verbose": {
-          "about": "Verbose mode: print compilation status to stdout"
-        },
-        "-p, --patch": {
-          "about": "Apply a patch from stdin before building"
-        },
-        "-g, --debug": {
-          "about": "Build a debug version"
-        }
+        "--short": {}
       }
     },
     "uninstall": {
-      "about": "Performs a deployment (default)",
+      "about": "Uninstall Python versions",
       "args": [
         {
           "name": "version",
+          "many": true,
           "values": []
         }
       ],
@@ -88,25 +263,59 @@
         }
       }
     },
-    "rehash": {
-      "about": "Performs a deployment (default)"
-    },
     "version": {
-      "about": "Displays the currently active Python version, along with information on how it was set"
-    },
-    "versions": {
-      "about": "Lists all Python versions known to pyenv, and shows an asterisk next to the currently active version",
       "options": {
         "--bare": {
-          "about": "Print only the version names, one per line"
+          "about": "Show just the version name"
+        }
+      },
+      "about": "Show the current Python version(s) and its origin"
+    },
+    "version-file": {
+      "about": "Detect the file that sets the current pyenv version",
+      "args": [
+        {
+          "name": "dir",
+          "optional": true
+        }
+      ]
+    },
+    "version-name": {
+      "options": {
+        "--force, -f": {
+          "about": "(Internal) If a version doesn't exist, print it as is rather than produce an error"
+        }
+      },
+      "about": "Show the current Python version"
+    },
+    "version-origin": {
+      "about": "Explain how the current Python version is set"
+    },
+    "versions": {
+      "about": "List all Python versions available to pyenv",
+      "options": {
+        "--bare": {
+          "about": "List just the names, omit `system'"
         },
         "--skip-aliases": {
-          "about": "Skip printing aliases"
+          "about": "Skip symlinks to other versions and to virtual environments"
+        },
+        "--skip-envs": {
+          "about": "Skip virtual environments (under <version>/envs)"
+        },
+        "--known, -k": {
+          "about": "List all versions known to `pyenv install' instead An alias to `pyenv install --list'"
+        },
+        "--executables": {
+          "about": "Internal"
         }
       }
     },
-    "which": {
-      "about": "Displays the full path to the executable that pyenv will invoke when you run the given command",
+    "whence": {
+      "about": "List all Python versions that contain the given executable",
+      "options": {
+        "--path": {}
+      },
       "args": [
         {
           "name": "command",
@@ -114,19 +323,18 @@
         }
       ]
     },
-    "whence": {
-      "about": "Lists all Python versions with the given command installed",
+    "which": {
+      "about": "Display the full path to an executable",
+      "options": {
+        "--nosystem": {},
+        "--skip-advice": {}
+      },
       "args": [
         {
           "name": "command",
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Output usage information"
     }
   }
 }

@@ -1,12 +1,73 @@
 {
   "name": "cap",
-  "about": "The Capacitor command-line interface (CLI) tool is used to develop Capacitor apps",
+  "checked": "9.2.1",
+  "options": {
+    "--version, -V": {
+      "about": "Output the version number"
+    },
+    "--help, -h": {
+      "about": "Display help for command",
+      "inherited": true
+    }
+  },
   "commands": {
-    "add": {
-      "about": "Add a native platform project to your app",
+    "init": {
+      "about": "Initialize Capacitor configuration",
+      "args": [
+        {
+          "name": "appName",
+          "optional": true
+        },
+        {
+          "name": "appId",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--web-dir": {
+          "args": [
+            {}
+          ],
+          "about": "Optional: Directory of your projects built web assets"
+        },
+        "--skip-appid-validation": {
+          "about": "Optional: Skip validating the app ID for iOS and Android compatibility"
+        }
+      }
+    },
+    "sync": {
+      "about": "Copy + update",
+      "options": {
+        "--deployment": {
+          "about": "Optional: if provided, pod install will use --deployment option"
+        },
+        "--inline": {
+          "about": "Optional: if true, all source maps will be inlined for easier debugging on mobile devices"
+        }
+      },
       "args": [
         {
           "name": "platform",
+          "optional": true,
+          "choices": [
+            "android",
+            "ios"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "update": {
+      "about": "Updates the native plugins and dependencies based on package.json",
+      "options": {
+        "--deployment": {
+          "about": "Optional: if provided, pod install will use --deployment option"
+        }
+      },
+      "args": [
+        {
+          "name": "platform",
+          "optional": true,
           "choices": [
             "android",
             "ios"
@@ -16,7 +77,12 @@
       ]
     },
     "copy": {
-      "about": "Copy the web app build and Capacitor configuration file into the native platform project. Run this each time you make changes to your web app or change a configuration value",
+      "about": "Copies the web app build into the native app",
+      "options": {
+        "--inline": {
+          "about": "Optional: if true, all source maps will be inlined for easier debugging on mobile devices"
+        }
+      },
       "args": [
         {
           "name": "platform",
@@ -29,12 +95,205 @@
         }
       ]
     },
-    "ls": {
-      "about": "List all installed Cordova and Capacitor plugins",
+    "build": {
+      "about": "Builds the release version of the selected platform",
+      "args": [
+        {
+          "name": "platform"
+        }
+      ],
+      "options": {
+        "--scheme": {
+          "args": [
+            {
+              "name": "schemeToBuild"
+            }
+          ],
+          "about": "IOS Scheme to build"
+        },
+        "--flavor": {
+          "args": [
+            {
+              "name": "flavorToBuild"
+            }
+          ],
+          "about": "Android Flavor to build"
+        },
+        "--keystorepath": {
+          "args": [
+            {
+              "name": "keystorePath"
+            }
+          ],
+          "about": "Path to the keystore"
+        },
+        "--keystorepass": {
+          "args": [
+            {
+              "name": "keystorePass"
+            }
+          ],
+          "about": "Password to the keystore"
+        },
+        "--keystorealias": {
+          "args": [
+            {
+              "name": "keystoreAlias"
+            }
+          ],
+          "about": "Key Alias in the keystore"
+        },
+        "--configuration": {
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "about": "Configuration name of the iOS Scheme"
+        },
+        "--keystorealiaspass": {
+          "args": [
+            {
+              "name": "keystoreAliasPass"
+            }
+          ],
+          "about": "Password for the Key Alias"
+        },
+        "--androidreleasetype": {
+          "args": [
+            {
+              "name": "androidreleasetype"
+            }
+          ],
+          "about": "Android release type; APK or AAB (choices: \"AAB\", \"APK\")"
+        },
+        "--signing-type": {
+          "args": [
+            {
+              "name": "signingtype"
+            }
+          ],
+          "about": "Program used to sign apps (default: jarsigner) (choices: \"apksigner\", \"jarsigner\")"
+        },
+        "--xcode-team-id": {
+          "args": [
+            {
+              "name": "xcodeTeamID"
+            }
+          ],
+          "about": "The Developer team to use for building and exporting the archive"
+        },
+        "--xcode-export-method": {
+          "args": [
+            {
+              "name": "xcodeExportMethod"
+            }
+          ],
+          "about": "Describes how xcodebuild should export the archive (default: app-store-connect) (choices: \"app-store-connect\", \"release-testing\",…"
+        },
+        "--xcode-signing-style": {
+          "args": [
+            {
+              "name": "xcodeSigningStyle"
+            }
+          ],
+          "about": "The iOS signing style to use when building the app for distribution (default: automatic) (choices: \"automatic\", \"manual\")"
+        },
+        "--xcode-signing-certificate": {
+          "args": [
+            {
+              "name": "xcodeSigningCertificate"
+            }
+          ],
+          "about": "A certificate name, SHA-1 hash, or automatic selector to use for signing for iOS builds"
+        },
+        "--xcode-provisioning-profile": {
+          "args": [
+            {
+              "name": "xcodeProvisioningProfile"
+            }
+          ],
+          "about": "A provisioning profile name or UUID for iOS builds"
+        }
+      }
+    },
+    "run": {
+      "about": "Runs sync, then builds and deploys the native app",
+      "options": {
+        "--scheme": {
+          "args": [
+            {
+              "name": "schemeName"
+            }
+          ],
+          "about": "Set the scheme of the iOS project"
+        },
+        "--flavor": {
+          "args": [
+            {
+              "name": "flavorName"
+            }
+          ],
+          "about": "Set the flavor of the Android project (flavor dimensions not yet supported)"
+        },
+        "--list": {
+          "about": "List targets, then quit"
+        },
+        "--target": {
+          "args": [
+            {
+              "name": "id"
+            }
+          ],
+          "about": "Use a specific target"
+        },
+        "--target-name": {
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "about": "Use a specific target by name"
+        },
+        "--target-name-sdk-version": {
+          "args": [
+            {
+              "name": "version"
+            }
+          ],
+          "about": "Use a specific sdk version when using --target-name, ex: 26.0 (for iOS 26) or 35 (for Android API 35)"
+        },
+        "--no-sync": {
+          "about": "Do not run sync"
+        },
+        "--forwardPorts": {
+          "args": [
+            {
+              "name": "port:port"
+            }
+          ],
+          "about": "Automatically run \"adb reverse\" for better live-reloading support"
+        },
+        "--url": {
+          "args": [
+            {
+              "name": "url"
+            }
+          ],
+          "about": "Load an external URL in the Web View, useful for live-reload (overrides server.url config)"
+        },
+        "--configuration": {
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "about": "Configuration name of the iOS Scheme"
+        }
+      },
       "args": [
         {
           "name": "platform",
-          "optional": true,
           "choices": [
             "android",
             "ios"
@@ -44,7 +303,7 @@
       ]
     },
     "open": {
-      "about": "Opens the native project workspace in the specified native IDE (Xcode for iOS, Android Studio for Android)",
+      "about": "Opens the native project workspace (Xcode for iOS)",
       "args": [
         {
           "name": "platform",
@@ -56,34 +315,31 @@
         }
       ]
     },
-    "run": {
-      "about": "Opens the native project workspace in the specified native IDE (Xcode for iOS, Android Studio for Android)",
-      "args": [
-        {
-          "name": "platform",
-          "choices": [
-            "android",
-            "ios"
-          ],
-          "values": []
-        }
-      ],
+    "add": {
+      "about": "Add a native platform project",
       "options": {
-        "--list": {
-          "about": "Print a list of target devices available to the given platform"
-        },
-        "--target": {
-          "about": "Run on a specific target device",
+        "--packagemanager": {
           "args": [
             {
-              "name": "target"
+              "name": "packageManager"
             }
-          ]
+          ],
+          "about": "The package manager to use for dependency installs (CocoaPods or SPM)"
         }
-      }
+      },
+      "args": [
+        {
+          "name": "platform",
+          "choices": [
+            "android",
+            "ios"
+          ],
+          "values": []
+        }
+      ]
     },
-    "sync": {
-      "about": "This command runs copy and then update",
+    "ls": {
+      "about": "List installed Cordova and Capacitor plugins",
       "args": [
         {
           "name": "platform",
@@ -94,43 +350,30 @@
           ],
           "values": []
         }
-      ],
+      ]
+    },
+    "doctor": {
+      "about": "Checks the current setup for common errors"
+    },
+    "migrate": {
+      "about": "Migrate your current Capacitor app to the latest major version of Capacitor",
       "options": {
-        "--deployment": {
-          "about": "Podfile.lock won't be deleted and pod install will use --deployment option"
+        "--noprompt": {
+          "about": "Do not prompt for confirmation"
         },
-        "--inline": {
-          "about": "After syncing, all JS source maps will be inlined allowing for debugging an Android Web View in Chromium based browsers"
+        "--packagemanager": {
+          "args": [
+            {
+              "name": "packageManager"
+            }
+          ],
+          "about": "The package manager to use for dependency installs (npm, pnpm, yarn)"
         }
       }
     },
-    "update": {
-      "about": "Updates the native plugins and dependencies referenced in package.json",
-      "args": [
-        {
-          "name": "platform",
-          "optional": true,
-          "choices": [
-            "android",
-            "ios"
-          ],
-          "values": []
-        }
-      ],
-      "options": {
-        "--deployment": {
-          "about": "Podfile.lock won't be deleted and pod install will use --deployment option"
-        }
-      }
+    "spm-migration-assistant": {
+      "about": "Remove Cocoapods from project and switch to Swift Package Manager"
     }
   },
-  "options": {
-    "--help, -h": {
-      "about": "Output usage information. Can be used with individual commands too",
-      "inherited": true
-    },
-    "--version, -V": {
-      "about": "Output the version number"
-    }
-  }
+  "about": "The Capacitor command-line interface (CLI) tool is used to develop Capacitor apps"
 }

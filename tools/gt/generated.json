@@ -1,38 +1,148 @@
 {
   "name": "gt",
-  "about": "Graphite.dev CLI",
+  "checked": "1.8.7",
+  "about": "Graphite is a command line tool that makes working with stacked changes fast & intuitive",
+  "options": {
+    "--version": {
+      "about": "Show version number"
+    },
+    "--cwd": {
+      "args": [
+        {}
+      ],
+      "about": "Working directory in which to perform operations",
+      "inherited": true
+    },
+    "--debug": {
+      "about": "Write debug output to the terminal",
+      "inherited": true
+    },
+    "--interactive": {
+      "about": "Enable interactive features like prompts, pagers, and editors",
+      "inherited": true
+    },
+    "--verify": {
+      "about": "Enable git hooks",
+      "inherited": true
+    },
+    "--quiet, -q": {
+      "about": "Minimize output to the terminal",
+      "inherited": true
+    },
+    "--help": {
+      "about": "Show help for a command"
+    }
+  },
   "commands": {
+    "completion": {
+      "about": "Set up `bash` or `zsh` tab completion"
+    },
+    "abort": {
+      "about": "Aborts the current Graphite command halted by a rebase conflict",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--force, -f": {
+          "about": "Do not prompt for confirmation; abort immediately"
+        }
+      }
+    },
+    "absorb, ab": {
+      "about": "Amend staged changes to the relevant commits in the current stack",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--dry-run, -d": {
+          "about": "Print which commits the hunks would be absorbed into, but do not actually absorb them"
+        },
+        "--force, -f": {
+          "about": "Do not prompt for confirmation; apply the hunks to the commits immediately"
+        },
+        "--all, -a": {
+          "about": "Stage all unstaged changes before absorbing"
+        },
+        "--patch, -p": {
+          "about": "Pick hunks to stage before absorbing"
+        }
+      }
+    },
+    "add": {
+      "about": "Git add passthrough",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
+    },
     "aliases": {
       "about": "Edit your command aliases",
       "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
         "--reset": {
           "about": "Reset your alias configuration"
+        },
+        "--legacy": {
+          "about": "Append legacy aliases to your configuration"
         }
       }
     },
     "auth": {
-      "about": "Add your auth token to enable Graphite CLI to create and update your PRs on GitHub",
+      "about": "Add your auth token to enable Graphite CLI to create and update your PRs o n GitHub",
       "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
         "--token, -t": {
-          "about": "Auth token. Get it from: https://app.graphite.dev/activate",
           "args": [
             {
               "name": "token",
               "about": "Auth token",
               "values": []
             }
-          ]
+          ],
+          "about": "Auth token"
         }
       }
     },
     "bottom, b": {
-      "about": "Switch to the first branch from trunk in the current stack"
+      "about": "Switch to the branch closest to trunk in the current stack",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
     },
     "changelog": {
-      "about": "Show the Graphite CLI changelog"
+      "about": "Show the Graphite CLI changelog",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
     },
     "checkout, co": {
-      "about": "Switch to a branch. If no branch is provided, opens an interactive selector",
+      "about": "Switch to a branch",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--trunk, -t": {
+          "about": "Checkout the current trunk"
+        },
+        "--show-untracked, -u": {
+          "about": "Include untracked branches in interactive selection"
+        },
+        "--stack, -s": {
+          "about": "Only show ancestors and descendants of the current branch in interactive selection"
+        },
+        "--all, -a": {
+          "about": "Show branches across all configured trunks in interactive selection"
+        }
+      },
       "args": [
         {
           "name": "branch",
@@ -40,32 +150,88 @@
           "optional": true,
           "values": []
         }
-      ],
+      ]
+    },
+    "cherry-pick": {
+      "about": "Git cherry-pick passthrough",
       "options": {
-        "--show-untracked, -u": {
-          "about": "Include untracked branched in interactive selection"
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
     "children": {
-      "about": "Show the children of the current branch"
-    },
-    "completion": {
-      "about": "Set up bash or zsh tab completion"
+      "about": "Show the children of the current branch",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
     },
     "config": {
-      "about": "Configure the Graphite CLI"
+      "about": "Configure the Graphite CLI",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
     },
     "continue, cont": {
-      "about": "Continues the most recent Graphite command halted by a merge conflict",
+      "about": "Continues the most recent Graphite command halted by a rebase conflict",
       "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
         "--all, -a": {
           "about": "Stage all changes before continuing"
         }
       }
     },
     "create, c": {
-      "about": "Create a new branch stacked on top of the current branch and commit staged changes. If no branch name is specified but a commit message is passed, generate a branch name from the commit message",
+      "about": "Create a new branch stacked on top of the current branch and commit staged changes",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--message, -m": {
+          "args": [
+            {
+              "name": "message",
+              "about": "Commit message",
+              "values": []
+            }
+          ],
+          "repeat": true,
+          "about": "Specify a commit message"
+        },
+        "--all, -a": {
+          "about": "Stage all unstaged changes before creating the branch, including to untracked files"
+        },
+        "--update, -u": {
+          "about": "Stage all updates to tracked files before creating the branch"
+        },
+        "--patch, -p": {
+          "about": "Pick hunks to stage before committing"
+        },
+        "--insert, -i": {
+          "about": "Insert this branch between the current branch and its child"
+        },
+        "--ai": {
+          "about": "Automatically AI-generate the branch name and the commit message (if unset) [default: false]"
+        },
+        "--no-ai": {
+          "about": "Do not automatically AI-generate the branch name and the commit message"
+        },
+        "--onto, -o": {
+          "args": [
+            {}
+          ],
+          "about": "Create the branch on top of the specified branch instead of the current branch"
+        },
+        "--verbose, -v": {
+          "about": "Show unified diff between the HEAD commit and what would be committed at the bottom of the co mmit message template"
+        }
+      },
       "args": [
         {
           "name": "name",
@@ -73,44 +239,48 @@
           "optional": true,
           "values": []
         }
-      ],
+      ]
+    },
+    "dash": {
+      "about": "Opens your Graphite dashboard",
       "options": {
-        "--message, -m": {
-          "about": "Commit staged changes on the new branch with this message",
-          "args": [
-            {
-              "name": "message",
-              "about": "Commit message",
-              "values": []
-            }
-          ]
-        },
-        "--all, -a": {
-          "about": "Stage all unstaged changes on the new branch with this message"
-        },
-        "--patch, -p": {
-          "about": "Pick hunks to stage before committing"
-        },
-        "--insert, -i": {
-          "about": "When true, any existing children of the current branch will become children of the new branch"
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
-    "dash": {
-      "about": "Open the web dashboard"
-    },
     "delete, dl": {
-      "about": "Delete a branch and its corresponding Graphite metadata",
+      "about": "Delete a branch and its Graphite metadata (local-only)",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--force, -f": {
+          "about": "Delete the branch even if it is not merged or closed"
+        },
+        "--upstack": {
+          "about": "Also delete any children of the specified branch"
+        },
+        "--downstack": {
+          "about": "Also delete any ancestors of the specified branch"
+        },
+        "--close, -c": {
+          "about": "Close associated pull requests on GitHub"
+        }
+      },
       "args": [
         {
           "name": "name",
           "about": "Branch name",
           "values": []
         }
-      ],
+      ]
+    },
+    "demo": {
+      "about": "Run interactive demos in any repo to learn how to use the Graphite CLI",
       "options": {
-        "--force, -f": {
-          "about": "Delete the branch even if it is not merged or closed"
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
@@ -119,6 +289,20 @@
     },
     "down, d": {
       "about": "Switch to the parent of the current branch",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--steps, -n": {
+          "args": [
+            {
+              "name": "steps",
+              "values": []
+            }
+          ],
+          "about": "The number of levels to traverse downstack"
+        }
+      },
       "args": [
         {
           "name": "steps",
@@ -126,21 +310,18 @@
           "optional": true,
           "values": []
         }
-      ],
-      "options": {
-        "--steps, -n": {
-          "about": "The number of levels to traverse downstack",
-          "args": [
-            {
-              "name": "steps",
-              "values": []
-            }
-          ]
-        }
-      }
+      ]
     },
     "feedback": {
-      "about": "Commands for providing feedback and debug state",
+      "about": "Post a string directly to the maintainers' Slack so they can drown in prai se, factor in your feedback, laugh at your jokes, cry at your…",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--with-debug-context, -d": {
+          "about": "Include logs from the past 24 hours in your feedback"
+        }
+      },
       "args": [
         {
           "name": "message",
@@ -148,29 +329,69 @@
           "optional": true,
           "values": []
         }
-      ],
+      ]
+    },
+    "fish": {
+      "about": "Set up `fish` tab completion",
       "options": {
-        "--print-debug-context": {
-          "about": "Print a debug summary of your repository. Useful for creating bug report details"
-        },
-        "--with-debug-context": {
-          "about": "Include a blob of json describing your repo's state to help with debugging. Run 'gt feedback debug-context' to see what would be included"
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
-    "fish": {
-      "about": "Set up 'fish' tab completion"
-    },
     "fold, f": {
-      "about": "Fold a branch's changes into its parent, update dependencies of descendants of the new combined branch, and restack",
+      "about": "Fold a branch's changes into its parent, update dependencies of descendant s of the new combined branch, and restack",
       "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
         "--keep, -k": {
           "about": "Keeps the name of the current branch instead of using the name of its parent"
+        },
+        "--stack": {
+          "about": "Fold the selected branch's entire stack into a single retained branch"
+        },
+        "--close, -c": {
+          "about": "Close associated pull requests on GitHub"
+        }
+      }
+    },
+    "freeze": {
+      "about": "Freezing a branch prevents local modifications to the branch including any restacks",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
     "get": {
-      "about": "Get branches from trunk to the specified branch from remote, prompting the user to resolve conflicts. If no branch is provided, get downstack from the current branch",
+      "about": "For a given branch or PR number, sync branches from trunk to the given bra nch from remote, prompting the user to resolve any conflicts",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--downstack, -d": {
+          "about": "When syncing a branch that already exists locally, don't sync upstack branches"
+        },
+        "--restack": {
+          "about": "Restack any branches in the stack that can be restacked without conflicts (true by def ault; skip with --no-restack)"
+        },
+        "--checkout": {
+          "about": "Check out the target branch after syncing (true by default; skip with --no-checkout)"
+        },
+        "--force, -f": {
+          "about": "Overwrite all fetched branches with remote source of truth [default: false]"
+        },
+        "--delete-all": {
+          "about": "Delete all merged or closed branches during get without prompting"
+        },
+        "--unfrozen, -U": {
+          "about": "Checkout new branches as unfrozen (allow local edits) [default: false]"
+        },
+        "--remote-upstack, -u": {
+          "about": "Include upstack PRs when fetching PR information from remote [default: false]"
+        }
+      },
       "args": [
         {
           "name": "branch",
@@ -178,38 +399,22 @@
           "optional": true,
           "values": []
         }
-      ],
-      "options": {
-        "--force, -f": {
-          "about": "Overwrite all fetched branches with remote source of truth"
-        }
-      }
+      ]
+    },
+    "guide, g": {
+      "about": "Read extended guides on how to use the gt program"
     },
     "info, i": {
-      "about": "Display information about the current branch",
-      "options": {
-        "--patch, -p": {
-          "about": "Show the changes made by each commit"
-        },
-        "--diff, -d": {
-          "about": "Show the diff between this branch and its parent. Takes precedence over patch"
-        },
-        "--body, -b": {
-          "about": "Show the PR body, if it exists"
-        },
-        "--stat, -s": {
-          "about": "Show a diffstat instead of a full diff. Modifies either --patch or --diff. If neither is passed, implies --diff"
-        }
-      }
+      "about": "Display information about the current branch"
     },
     "init": {
-      "about": "Initialize Graphite in this repository by selecting a trunk branch. Can also be used to change the trunk branch of the repository",
+      "about": "Initialize Graphite in this repository by selecting a trunk branch",
       "options": {
-        "--reset": {
-          "about": "Untrack all branches"
+        "--help": {
+          "about": "Show help for a command"
         },
         "--trunk": {
-          "about": "The name of your trunk branch. If no name is passed, you will be prompted to select one interactively",
+          "about": "The name of your trunk branch",
           "args": [
             {
               "name": "trunk",
@@ -218,106 +423,100 @@
               "values": []
             }
           ]
+        },
+        "--reset": {
+          "about": "Untrack all branches"
         }
       }
     },
     "log, l": {
       "about": "Commands that log your stacks",
-      "commands": {
-        "long": {
-          "about": "Display a graph of the commit ancestry of all branches"
-        },
-        "short": {
-          "about": "Log all stacks tracked by Graphite, arranged to show dependencies"
-        }
-      },
       "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
         "--classic": {
-          "about": "Use the old short logging style, which runs out of screen real estate more quickly. Other options will not work in classic mode"
+          "about": "Use the old short logging style, which runs out of screen real estate more quickly"
         },
         "--reverse, -r": {
-          "about": "Print the log upside down. Handy when you have a lot of branches"
-        },
-        "--show-untracked, -u": {
-          "about": "Include untracked branched in interactive selection"
+          "about": "Print the log upside down"
         },
         "--stack, -s": {
           "about": "Only show ancestors and descendants of the current branch"
         },
         "--steps, -n": {
-          "about": "Only show this many levels upstack and downstack. Implies --stack",
           "args": [
             {
               "name": "Number of steps",
               "values": []
             }
-          ]
+          ],
+          "about": "Only show this many levels upstack and downstack"
+        },
+        "--show-untracked, -u": {
+          "about": "Include untracked branched in the log"
+        },
+        "--all, -a": {
+          "about": "Show branches across all configured trunks"
+        }
+      }
+    },
+    "mcp": {
+      "about": "Run the gt mcp server",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
     "merge": {
-      "about": "Merge the pull requests associated with all branches from trunk to the current branch via Graphite",
+      "about": "Merge the pull requests associated with all branches from trunk to the cur rent branch via Graphite",
       "options": {
-        "--confirm, -c": {
-          "about": "Asks for confirmation before merging branches. Prompts for confirmation if the local branches differ from remote, regardless of the value of this flag"
+        "--help": {
+          "about": "Show help for a command"
         },
         "--dry-run": {
-          "about": "Reports the PRs that would be merged and terminates. No branches are merged"
+          "about": "Reports the PRs that would be merged and terminates"
+        },
+        "--confirm, -c": {
+          "about": "Asks for confirmation before merging branches"
         }
       }
     },
     "modify, m": {
-      "about": "Modify the current branch by amending its commit or creating a new commit. Automatically restacks descendants. If you have any unstaged changes, you will be asked whether you'd like to stage them",
-      "options": {
-        "--all, -a": {
-          "about": "Stage all changes before committing"
-        },
-        "--commit, -c": {
-          "about": "Create a new commit instead of amending the current commit. If this branch has no commits, this command always creates a new commit"
-        },
-        "--edit, -e": {
-          "about": "If passed, open an editor to edit the commit message. When creating a new commit, this flag is ignored"
-        },
-        "--interactive-rebase": {
-          "about": "Ignore all other flags and start a git interactive rebase on the commits in this branch"
-        },
-        "--message, -m": {
-          "about": "The message for the new or amended commit. If passed, no editor is opened",
-          "args": [
-            {
-              "name": "message",
-              "about": "Commit message",
-              "values": []
-            }
-          ]
-        },
-        "--patch, -p": {
-          "about": "Pick hunks to stage before committing"
-        }
-      }
+      "about": "Modify the current branch by amending its commit or creating a new commit"
     },
     "move": {
-      "about": "Rebase the current branch onto the target branch and restack all of its descendants. If no branch is passed in, opens an interactive selector",
+      "about": "Rebase the current branch onto the target branch and restack all of its de scendants",
       "options": {
-        "--onto, -o": {
-          "about": "Branch to move the current branch onto",
-          "args": [
-            {
-              "name": "branch",
-              "about": "Branch to move",
-              "values": []
-            }
-          ]
+        "--help": {
+          "about": "Show help for a command"
         },
-        "--source": {
-          "about": "Branch to move (defaults to current branch)",
+        "--onto, -o": {
           "args": [
             {
               "name": "branch",
               "about": "Branch to move",
               "values": []
             }
-          ]
+          ],
+          "about": "Branch to move the current branch onto"
+        },
+        "--source, -s": {
+          "args": [
+            {
+              "name": "branch",
+              "about": "Branch to move",
+              "values": []
+            }
+          ],
+          "about": "Branch to move (defaults to current branch)"
+        },
+        "--all, -a": {
+          "about": "Show branches across all configured trunks in interactive selection"
+        },
+        "--only": {
+          "about": "Only move this branch"
         }
       }
     },
@@ -325,10 +524,10 @@
       "about": "Show the parent of the current branch"
     },
     "pop": {
-      "about": "Delete the current branch but reaint the state of files in the working tree"
+      "about": "Delete the current branch but retain the state of files in the working tre e"
     },
     "pr": {
-      "about": "Opens the pull request page for a branch or PR number. If no branch is passed, the current branch's PR is opened",
+      "about": "Opens the pull request page for a branch or PR number",
       "args": [
         {
           "name": "branch",
@@ -337,143 +536,149 @@
         }
       ]
     },
+    "rebase": {
+      "about": "Git rebase passthrough",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
+    },
     "rename, rn": {
-      "about": "Rename a branch and update metadata referencing it. If no branch name is supplied, you will be prompted for a new branch name. Note that this removes any associated GitHub pull request",
+      "about": "Rename a branch and update metadata referencing it",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--force, -f": {
+          "about": "Allow renaming a branch that is already associated with an open GitHub pull request"
+        }
+      },
       "args": [
         {
           "name": "name",
           "about": "Branch name",
           "values": []
         }
-      ],
+      ]
+    },
+    "reorder": {
+      "about": "Reorder branches between trunk and the current branch, restacking all of t heir descendants",
       "options": {
-        "--force, -f": {
-          "about": "Allow renaming a branch that is already associated with an open GitHub pull request"
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--stack": {
+          "about": "Include every upstack branch through the tip that gt top would select"
         }
       }
     },
-    "reorder": {
-      "about": "Reorder branches between trunk and the current branch, restacking all of their descendants. Opens an editor where you can reorder branches by moving around a line corresponding to each branch"
+    "reset": {
+      "about": "Git reset passthrough",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
     },
     "restack, r": {
-      "about": "Ensure the current branch is based on its parent, rebasing if necessary. If conflicts are encountered, you will be prompted to resolve them via an interactive Git rebase",
+      "about": "Ensure each branch in the current stack has its parent in its Git commit h istory, rebasing if necessary",
       "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
         "--branch": {
-          "about": "Which branch to run this command from. Defaults to the current branch",
           "args": [
             {
               "name": "branch",
               "about": "Name of the branch",
               "values": []
             }
-          ]
+          ],
+          "about": "Which branch to run this command from"
         },
-        "--downstack": {
+        "--downstack, -d": {
           "about": "Only restack this branch and its ancestors"
         },
-        "--only": {
-          "about": "Only restack this branch"
-        },
-        "--upstack": {
+        "--upstack, -u": {
           "about": "Only restack this branch and its descendants"
+        },
+        "--only, -o": {
+          "about": "Only restack this branch"
         }
       }
     },
+    "restore": {
+      "about": "Git restore passthrough"
+    },
     "revert": {
-      "about": "Create a branch that reverts a commit on the trunk branch. Currently experimental",
+      "about": "Create a branch that reverts a commit on the trunk branch",
       "args": [
         {
           "name": "sha",
           "about": "The commit to revert",
           "values": []
         }
-      ],
-      "options": {
-        "--edit, -e": {
-          "about": "Edit the commit message"
-        }
-      }
+      ]
+    },
+    "review": {
+      "about": "EXPERIMENTAL: Review changes in the current branch"
     },
     "split, sp": {
-      "about": "Split the current branch into multiple single-commit branches",
-      "options": {
-        "--by-commit, --commit, -c": {
-          "about": "Split by commit - slice up the history of this branch"
-        },
-        "--by-hunk, --hunk, -h": {
-          "about": "Split by hunk - split into new single-commit branches"
-        }
-      }
+      "about": "Split the current branch into multiple branches"
     },
     "squash, sq": {
-      "about": "Squash all commits in the current branch and restack upstack branches",
+      "about": "Squash all commits in the current branch into a single commit and restack upstack branches"
+    },
+    "state": {
+      "about": "Display information about the state of the repo",
       "options": {
-        "--message, -m": {
-          "about": "The updated message for the commit",
-          "args": [
-            {
-              "name": "message",
-              "about": "Commit message",
-              "values": []
-            }
-          ]
-        },
-        "--edit": {
-          "about": "Modify the existing commit message"
-        },
-        "--no-edit, -n": {
-          "about": "Don't modify the existing commit message. Takes precedence over --edit"
+        "--help": {
+          "about": "Show help for a command"
         }
       }
     },
     "submit, s": {
-      "about": "Idempotently force push the current branch to GitHub, creating or updating a pull request.  Opens an interactive prompt that allows you to input pull request metadata. 'gt ss' is a default alias for 'gt submit --stack'",
+      "about": "Idempotently force push all branches in the current stack from trunk to th e current branch to GitHub, creating or updating distinct pull…",
       "options": {
-        "--always": {
-          "about": "Always push updates, even if the branch has not changed. Can be helpful for fixing an inconsistent Graphite stack view on Web/GitHub resulting from downtime/a bug"
-        },
-        "--branch": {
-          "about": "Which branch to run this command from. Defaults to the current branch",
-          "args": [
-            {
-              "name": "branch",
-              "about": "Name of branch",
-              "values": []
-            }
-          ]
-        },
-        "--confirm, -c": {
-          "about": "Reports the PRs that would be submitted and asks for confirmation before pushing branches and opening/updating PRs. If either of --no-interactive or --dry-run is passed, this flag is ignored"
+        "--help": {
+          "about": "Show help for a command"
         },
         "--draft, -d": {
-          "about": "If set, marks PR as draft. If --no-interactive is true, new PRs will be created in draft mode"
-        },
-        "--dry-run": {
-          "about": "Reports the PRs that would be submitted and terminates. No branches are pushed and no PRs are opened or updated"
-        },
-        "--edit, -e": {
-          "about": "Input metadata for all PRs interactively. If neither --edit nor --no-edit is passed, only prompts for new PRs"
-        },
-        "--force, -f": {
-          "about": "Force push: overwrites the remote branch with your local branch. Otherwise defaults to --force-with-lease"
-        },
-        "--merge-when-ready, -m": {
-          "about": "If set, marks all PRs being submitted as merge when ready, which will let them automatically merge as soon as all merge requirements are met"
-        },
-        "--no-edit, -n": {
-          "about": "Don't edit PR fields inline. Takes precedence over --edit"
+          "about": "If set, all new PRs will be created in draft mode"
         },
         "--publish, -p": {
-          "about": "If set, publishes PR. If --no-interactive is true, new PRs will be created in draft mode"
-        },
-        "--rerequest-review": {
-          "about": "Rerequest review from current reviewers"
+          "about": "If set, publishes all PRs being submitted"
         },
         "--restack": {
-          "about": "Restack branches before submitting. If there are conflicts, output the branch names that could not be restacked"
+          "about": "Restack branches before submitting"
+        },
+        "--edit, -e": {
+          "about": "Input metadata for all PRs interactively"
+        },
+        "--no-edit, -n": {
+          "about": "Don't edit any PR fields inline"
+        },
+        "--edit-title": {
+          "about": "Input the PR title interactively"
+        },
+        "--no-edit-title": {
+          "about": "Don't prompt for the PR title"
+        },
+        "--edit-description": {
+          "about": "Input the PR description interactively"
+        },
+        "--no-edit-description": {
+          "about": "Don't prompt for the PR description"
+        },
+        "--ai": {
+          "about": "Automatically AI-generate title and description for all PRs"
+        },
+        "--no-ai": {
+          "about": "Don't use AI to generate any PR fields"
         },
         "--reviewers, -r": {
-          "about": "If set without an argument, prompt to manually set reviewers. Alternatively, accepts a comma separated string of reviewers",
+          "about": "If set without an argument, prompt to manually set reviewers",
           "args": [
             {
               "name": "reviewers",
@@ -483,82 +688,155 @@
             }
           ]
         },
-        "--stack, -s": {
-          "about": "Submit descendants of the current branch in addition to its ancestors"
+        "--team-reviewers, -t": {
+          "about": "Comma separated list of team slugs"
+        },
+        "--dry-run": {
+          "about": "Reports the PRs that would be submitted and terminates"
+        },
+        "--confirm, -c": {
+          "about": "Reports the PRs that would be submitted and asks for confirmation before pus hing branches and opening/updating PRs"
         },
         "--update-only, -u": {
-          "about": "Only update the PRs that have been already been submitted"
-        }
-      }
-    },
-    "sync": {
-      "about": "Pull the trunk branch from remote and prompt to delete any branches that have been merged. Restacks all branches in your repository that can be restacked without conflicts. If trunk cannot be fast-forwarded to match remote, overwrites trunk with the remote version",
-      "options": {
-        "--delete": {
-          "about": "Delete merged branches (true by default; skip with --no-delete)"
+          "about": "Only push branches and update PRs for branches that already have PRs open"
         },
         "--force, -f": {
-          "about": "Don't prompt for confirmation before deleting a branch or overwriting trunk to match remote if it can't be fast-forwarded"
+          "about": "Overwrite the remote branch with your local branch"
         },
-        "--pull": {
-          "about": "Pull the trunk branch from remote (true by default; skip with --no-pull)"
+        "--always": {
+          "about": "Always push updates, even if the branch has not changed"
         },
-        "--restack": {
-          "about": "Restack any branches that can be restacked without conflicts (true by default; skip with --no-restack)"
-        },
-        "--show-delete-progress": {
-          "about": "Show progress through merged branches"
-        }
-      }
-    },
-    "top, t": {
-      "about": "Switch to the tip branch of the current stack. Prompts if ambiguous"
-    },
-    "track, tr": {
-      "about": "Start tracking the current (or provided) branch with Graphite by selecting its parent. This command can also be used to fix corrupted Graphite metadata",
-      "args": [
-        {
-          "name": "branch",
-          "about": "Branch name",
-          "values": []
-        }
-      ],
-      "options": {
-        "--parent, -p": {
-          "about": "The tracked branch's parent. If unset, prompts for a parent branch",
+        "--branch": {
+          "about": "Which branch to run this command from",
           "args": [
             {
-              "name": "parent",
-              "about": "Name of parent branch",
+              "name": "branch",
+              "about": "Name of branch",
               "values": []
             }
           ]
         },
-        "--force, -f": {
-          "about": "Sets the parent to the most recent tracked ancestor of the branch being tracked. Takes precedence over `--parent`"
+        "--merge-when-ready, -m": {
+          "about": "If set, marks all PRs being submitted as merge when ready, which will let th em automatically merge as soon as all merge requirements are…"
+        },
+        "--rerequest-review": {
+          "about": "Rerequest review from current reviewers"
+        },
+        "--view, -v": {
+          "about": "Open the PR in your browser after submitting"
+        },
+        "--comment": {
+          "args": [
+            {}
+          ],
+          "about": "Add a comment on the PR with the given message"
+        },
+        "--cli": {
+          "about": "Edit PR metadata via the CLI instead of on web"
+        },
+        "--web, -w": {
+          "about": "Open a web browser to edit PR metadata, even if no new PRs are being created or if configured to edit PR metadata via the CLI"
+        },
+        "--target-trunk": {
+          "about": "Which trunk to open PRs against on remote"
+        },
+        "--ignore-out-of-sync-trunk": {
+          "about": "Perform the submit operation even if the trunk branch is out of sync with it s upstream branch"
+        },
+        "--stack, -s": {
+          "about": "Submit descendants of the current branch in addition to its ancestors"
         }
       }
     },
-    "trunk": {
-      "about": "Switch to the trunk branch"
+    "sync": {
+      "about": "Sync all branches with remote, prompting to delete any branches for PRs th at have been merged or closed"
     },
-    "untrack, utr": {
-      "about": "Stop tracking a branch with Graphite. If the branch has children, they will also be untracked. Default to the current branch if none is passed in",
+    "top, t": {
+      "about": "Switch to the tip branch of the current stack"
+    },
+    "track, tr": {
+      "about": "Start tracking the current (or provided) branch with Graphite by selecting its parent",
       "args": [
         {
           "name": "branch",
           "about": "Branch name",
           "values": []
         }
-      ],
+      ]
+    },
+    "trunk": {
+      "about": "Show the trunk of the current branch",
       "options": {
-        "--force, -f": {
-          "about": "Will not prompt for confirmation before untracking a branch with children"
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--all, -a": {
+          "about": "Show all configured trunks"
+        },
+        "--add": {
+          "args": [
+            {}
+          ],
+          "about": "Add an additional trunk"
         }
       }
     },
+    "undo": {
+      "about": "Undo the most recent Graphite mutations"
+    },
+    "unfreeze": {
+      "about": "Freezing a branch prevents local modifications to the branch including any restacks",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
+    },
+    "unlink": {
+      "about": "Unlink the PR currently associated with the branch",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        }
+      }
+    },
+    "untrack, utr": {
+      "about": "Stop tracking a branch with Graphite",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--force, -f": {
+          "about": "Will not prompt for confirmation before untracking a branch with children"
+        }
+      },
+      "args": [
+        {
+          "name": "branch",
+          "about": "Branch name",
+          "values": []
+        }
+      ]
+    },
     "up, u": {
-      "about": "Switch to the child of the current branch. Prompts if ambiguous",
+      "about": "Switch to the child of the current branch",
+      "options": {
+        "--help": {
+          "about": "Show help for a command"
+        },
+        "--steps, -n": {
+          "args": [
+            {
+              "name": "steps",
+              "values": []
+            }
+          ],
+          "about": "The number of levels to traverse upstack"
+        },
+        "--to": {
+          "about": "Target branch to navigate towards"
+        }
+      },
       "args": [
         {
           "name": "steps",
@@ -566,56 +844,15 @@
           "optional": true,
           "values": []
         }
-      ],
+      ]
+    },
+    "upgrade": {
+      "about": "Check for and install updates to the Graphite CLI",
       "options": {
-        "--steps, -n": {
-          "about": "The number of levels to traverse upstack",
-          "args": [
-            {
-              "name": "steps",
-              "values": []
-            }
-          ]
+        "--help": {
+          "about": "Show help for a command"
         }
       }
-    }
-  },
-  "options": {
-    "--version": {
-      "about": "Show Graphite CLI version",
-      "inherited": true
-    },
-    "--help, -h": {
-      "about": "Show help for Graphite CLI",
-      "inherited": true
-    },
-    "--interactive": {
-      "about": "Prompt the user. Disable with --no-interactive",
-      "inherited": true
-    },
-    "--no-interactive": {
-      "about": "Run non interactive",
-      "inherited": true
-    },
-    "--quiet, -q": {
-      "about": "Minimize output to the terminal. Implies --no-interactive",
-      "inherited": true
-    },
-    "--verify": {
-      "about": "Run git hooks. Disable with --no-verify",
-      "inherited": true
-    },
-    "--no-verify": {
-      "about": "Disable git hooks",
-      "inherited": true
-    },
-    "--debug": {
-      "about": "Display debug output",
-      "inherited": true
-    },
-    "--cwd": {
-      "about": "Working directory in which to perform operations",
-      "inherited": true
     }
   }
 }

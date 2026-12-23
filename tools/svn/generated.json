@@ -1,8 +1,525 @@
 {
   "name": "svn",
-  "about": "The first content tracker",
+  "checked": "1.15.0",
+  "about": "Subversion command-line client",
+  "args": [
+    {
+      "name": "args",
+      "optional": true
+    }
+  ],
   "commands": {
-    "help, h": {
+    "add": {
+      "about": "Add: Put new files and directories under version control",
+      "options": {
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=empty"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--force": {
+          "about": ": ignore already versioned paths"
+        },
+        "--no-ignore": {
+          "about": ": disregard default and svn:ignore and svn:global-ignores property ignores"
+        },
+        "--auto-props": {
+          "about": ": enable automatic properties"
+        },
+        "--no-auto-props": {
+          "about": ": disable automatic properties"
+        },
+        "--parents": {
+          "about": ": add intermediate parents"
+        }
+      }
+    },
+    "auth": {
+      "about": "Auth: Manage cached authentication credentials",
+      "options": {
+        "--remove": {
+          "about": ": remove matching authentication credentials"
+        },
+        "--show-passwords": {
+          "about": ": show cached passwords"
+        }
+      }
+    },
+    "blame, praise, annotate, ann": {
+      "about": "Blame (praise, annotate, ann): Show when each line of a file was last (or",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-v": {
+          "about": "[--verbose] : print extra information"
+        },
+        "-g": {
+          "about": "[--use-merge-history] : use/display additional information from merge history"
+        },
+        "--incremental": {
+          "about": ": give output suitable for concatenation"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "-x": {
+          "about": "[--extensions] ARG : Specify differencing options for external diff or internal diff or blame"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        }
+      }
+    },
+    "cat": {
+      "about": "Cat: Output the content of specified files or URLs",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "--ignore-keywords": {
+          "about": ": don't expand keywords"
+        }
+      }
+    },
+    "changelist, cl": {
+      "about": "Changelist (cl): Associate (or dissociate) changelist CLNAME with the named",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--remove": {
+          "about": ": remove changelist association"
+        },
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        }
+      }
+    },
+    "checkout, co": {
+      "about": "Checkout (co): Check out a working copy from a repository",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        },
+        "--compatible-version": {
+          "about": "ARG : use working copy format compatible with Subversion version ARG (\"1.8\", \"1.9.5\", etc.)"
+        },
+        "--store-pristine": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": Configure the working copy to either store local copies of pristine contents ('yes') or to fetch them on demand ('no')"
+        }
+      },
+      "args": [
+        {
+          "name": "repository",
+          "about": "The repository you want to checkout",
+          "values": []
+        }
+      ]
+    },
+    "cleanup": {
+      "about": "Cleanup: Either recover from an interrupted operation that left the working",
+      "options": {
+        "--vacuum-pristines": {
+          "about": "Is specified, remove all write locks (shown as 'L' by"
+        },
+        "--remove-unversioned": {
+          "about": ": remove unversioned items"
+        },
+        "--remove-ignored": {
+          "about": ": remove ignored items"
+        },
+        "--include-externals": {
+          "about": ": also operate on externals defined by svn:externals properties"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--diff3-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": deprecated and ignored"
+        }
+      }
+    },
+    "commit, ci": {
+      "about": "Commit (ci): Send changes from your working copy to the repository",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=empty"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "--no-unlock": {
+          "about": ": don't unlock the targets"
+        },
+        "-m, --message": {
+          "about": "[--message] ARG : specify log message ARG",
+          "args": [
+            {
+              "name": "message",
+              "values": []
+            }
+          ]
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--keep-changelists": {
+          "about": ": don't delete changelists after commit"
+        },
+        "--include-externals": {
+          "about": ": also operate on externals defined by svn:externals properties"
+        }
+      }
+    },
+    "copy, cp": {
+      "about": "Copy (cp): Copy files and directories in a working copy or repository",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        },
+        "--parents": {
+          "about": ": make intermediate directories"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify log message ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
+        },
+        "--pin-externals": {
+          "about": ": pin externals with no explicit revision to their current revision (recommended when tagging)"
+        }
+      }
+    },
+    "delete, del, remove, rm": {
+      "about": "Delete (del, remove, rm): Remove files and directories from version control",
+      "options": {
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify log message ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
+        },
+        "--keep-local": {
+          "about": ": keep path in working copy"
+        }
+      }
+    },
+    "diff, di": {
+      "about": "Diff (di): Display local changes or differences between two revisions or paths",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-c": {
+          "about": "[--change] ARG : the change made by revision ARG (like -r ARG-1:ARG) If ARG is negative this is like -r ARG:ARG-1 If ARG is of the form…"
+        },
+        "--old": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as the older target"
+        },
+        "--new": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as the newer target"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--diff-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as diff command"
+        },
+        "--internal-diff": {
+          "about": ": override diff-cmd specified in config file"
+        },
+        "-x": {
+          "about": "[--extensions] ARG : Specify differencing options for external diff or internal diff or blame"
+        },
+        "--no-diff-added": {
+          "about": ": do not print differences for added files"
+        },
+        "--no-diff-deleted": {
+          "about": ": do not print differences for deleted files"
+        },
+        "--ignore-properties": {
+          "about": ": ignore properties during the operation"
+        },
+        "--properties-only": {
+          "about": ": show only properties during the operation"
+        },
+        "--show-copies-as-adds": {
+          "about": ": don't diff copied or moved files with their source"
+        },
+        "--notice-ancestry": {
+          "about": ": diff unrelated nodes as delete and add"
+        },
+        "--summarize": {
+          "about": ": show a summary of the results"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "--git": {
+          "about": ": use git's extended diff format"
+        },
+        "--patch-compatible": {
+          "about": ": generate diff suitable for generic third-party patch tools; currently the same as --show-copies-as-adds --ignore-properties"
+        }
+      }
+    },
+    "export": {
+      "about": "Export: Create an unversioned copy of a tree",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "--native-eol": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use a different EOL marker than the standard system marker for files with the svn:eol-style property set to 'native'"
+        },
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        },
+        "--ignore-keywords": {
+          "about": ": don't expand keywords"
+        }
+      }
+    },
+    "help": {
       "about": "Show help for svn",
       "args": [
         {
@@ -83,112 +600,1029 @@
         }
       ]
     },
-    "status, st": {
-      "about": "Show the working tree status"
-    },
-    "info": {
-      "about": "Show information about a local or remote item"
-    },
-    "checkout, co": {
-      "about": "Check out a working copy from a repository",
-      "args": [
-        {
-          "name": "repository",
-          "about": "The repository you want to checkout",
-          "values": []
-        }
-      ]
-    },
-    "commit, ci": {
-      "about": "Commit to a repository",
+    "import": {
+      "about": "Import: Commit an unversioned file or tree into the repository",
       "options": {
-        "-m, --message": {
-          "about": "Use the given message as the commit message",
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
           "args": [
             {
-              "name": "message",
-              "values": []
+              "name": "ARG"
             }
-          ]
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
         },
-        "--username": {
-          "about": "Specify a username ARG",
+        "--auto-props": {
+          "about": ": enable automatic properties"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "--no-auto-props": {
+          "about": ": disable automatic properties"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify log message ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
           "args": [
             {
-              "name": "username",
-              "values": []
+              "name": "ARG"
             }
-          ]
+          ],
+          "about": ": use ARG as external editor"
         },
-        "--password": {
-          "about": "Specify a password ARG",
+        "--encoding": {
           "args": [
             {
-              "name": "password",
-              "values": []
+              "name": "ARG"
             }
-          ]
+          ],
+          "about": ": treat value as being in charset encoding ARG"
         },
-        "--password-from-stdin": {
-          "about": "Read password from stdin"
-        },
-        "--no-auth-cache": {
-          "about": "Do not cache authentication tokens"
-        },
-        "--non-interactive": {
-          "about": "Do no interactive prompting (default is to prompt only if standard input is a terminal device)"
-        },
-        "--force-interactive": {
-          "about": "Do interactive prompting even if standard input is not a terminal device"
-        },
-        "--trust-server-cert": {
-          "about": "Specify a password ARG",
+        "--with-revprop": {
           "args": [
             {
-              "name": "message",
-              "values": []
+              "name": "ARG"
             }
-          ]
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
         },
-        "--trust-server-cert-failures": {
-          "about": "Specify a password ARG",
-          "args": [
-            {
-              "name": "message",
-              "values": []
-            }
-          ]
-        },
-        "--config-dir": {
-          "about": "Read user configuration files from directory ARG",
-          "args": [
-            {
-              "name": "message",
-              "values": []
-            }
-          ]
-        },
-        "--config-option": {
-          "about": "Specify a password ARG",
-          "args": [
-            {
-              "name": "message",
-              "values": []
-            }
-          ]
+        "--no-ignore": {
+          "about": ": disregard default and svn:ignore and svn:global-ignores property ignores"
         }
       }
-    }
-  },
-  "options": {
-    "--version": {
-      "about": "Show help for svn"
     },
-    "--verbose": {
-      "about": "Show help for svn"
+    "info": {
+      "about": "Info: Display information about a local or remote item",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "-H": {
+          "about": "[--human-readable] : show file sizes with base-2 unit suffixes (Byte, Kilobyte, Megabyte, Gigabyte, Terabyte and Petabyte), limiting the…"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "--incremental": {
+          "about": ": give output suitable for concatenation"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--include-externals": {
+          "about": ": also operate on externals defined by svn:externals properties"
+        },
+        "--show-item": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": print only the item identified by ARG: 'kind' node kind of TARGET 'url' URL of TARGET in the repository 'relative-url' repository-relative…"
+        },
+        "--no-newline": {
+          "about": ": do not output the trailing newline"
+        }
+      }
     },
-    "--quiet": {
-      "about": "Show help for svn"
+    "list, ls": {
+      "about": "List (ls): List directory entries in the repository",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-v": {
+          "about": "[--verbose] : print extra information"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "-H": {
+          "about": "[--human-readable] : with --verbose, show file sizes with base-2 unit suffixes (Byte, Kilobyte, Megabyte, Gigabyte, Terabyte and Petabyte),…"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--incremental": {
+          "about": ": give output suitable for concatenation"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "--include-externals": {
+          "about": ": also operate on externals defined by svn:externals properties"
+        },
+        "--search": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as search pattern (glob syntax, case- and accent-insensitive, may require quotation marks to prevent shell expansion)"
+        }
+      }
+    },
+    "lock": {
+      "about": "Lock: Lock working copy paths or URLs in the repository, so that",
+      "options": {
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify lock comment ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read lock comment from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of lock comment source"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--force": {
+          "about": ": steal locks"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        }
+      }
+    },
+    "log": {
+      "about": "Log: Show the log messages for a set of revision(s) and/or path(s)",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-c": {
+          "about": "[--change] ARG : the change made in revision ARG"
+        },
+        "-q": {
+          "about": "[--quiet] : do not print the log message"
+        },
+        "-v": {
+          "about": "[--verbose] : also print all affected paths"
+        },
+        "-g": {
+          "about": "[--use-merge-history] : use/display additional information from merge history"
+        },
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "--stop-on-copy": {
+          "about": ": do not cross copies while traversing history"
+        },
+        "--incremental": {
+          "about": ": give output suitable for concatenation"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "-l": {
+          "about": "[--limit] ARG : maximum number of log entries"
+        },
+        "--with-all-revprops": {
+          "about": ": retrieve all revision properties"
+        },
+        "--with-no-revprops": {
+          "about": ": retrieve no revision properties"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": retrieve revision property ARG"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--diff": {
+          "about": ": produce diff output"
+        },
+        "--diff-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as diff command"
+        },
+        "--internal-diff": {
+          "about": ": override diff-cmd specified in config file"
+        },
+        "-x": {
+          "about": "[--extensions] ARG : Specify differencing options for external diff or internal diff or blame"
+        },
+        "--search": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as search pattern (glob syntax, case- and accent-insensitive, may require quotation marks to prevent shell expansion)"
+        },
+        "--search-and": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": combine ARG with the previous search pattern"
+        }
+      }
+    },
+    "merge": {
+      "about": "Merge: Merge changes into a working copy",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-c": {
+          "about": "[--change] ARG : the change made by revision ARG (like -r ARG-1:ARG) If ARG is negative this is like -r ARG:ARG-1 If ARG is of the form…"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--force": {
+          "about": ": force deletions even if deleted contents don't match"
+        },
+        "--dry-run": {
+          "about": ": try operation but make no changes"
+        },
+        "--diff3-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as merge command"
+        },
+        "--record-only": {
+          "about": ": merge only mergeinfo differences"
+        },
+        "-x": {
+          "about": "[--extensions] ARG : Specify differencing options for external diff or internal diff or blame"
+        },
+        "--ignore-ancestry": {
+          "about": ": disable merge tracking; diff nodes as if related"
+        },
+        "--accept": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": specify automatic conflict resolution action ('postpone', 'working', 'base', 'mine-conflict', 'theirs-conflict', 'mine-full',…"
+        },
+        "--reintegrate": {
+          "about": ": deprecated"
+        },
+        "--allow-mixed-revisions": {
+          "about": ": Allow operation on mixed-revision working copy"
+        },
+        "-v": {
+          "about": "[--verbose] : print extra information"
+        }
+      }
+    },
+    "mergeinfo": {
+      "about": "Mergeinfo: Display merge-related information",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-v": {
+          "about": "[--verbose] : print extra information"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--show-revs": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": specify which collection of revisions to display ('merged', 'eligible')"
+        },
+        "--log": {
+          "about": ": show revision log message, author and date"
+        },
+        "--incremental": {
+          "about": ": give output suitable for concatenation"
+        }
+      }
+    },
+    "mkdir": {
+      "about": "Mkdir: Create a new directory under version control",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--parents": {
+          "about": ": make intermediate directories"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify log message ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
+        }
+      }
+    },
+    "move, mv, rename, ren": {
+      "about": "Move (mv, rename, ren): Move (rename) an item in a working copy or repository",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "--parents": {
+          "about": ": make intermediate directories"
+        },
+        "--allow-mixed-revisions": {
+          "about": ": Allow operation on mixed-revision working copy"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify log message ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
+        },
+        "-r": {
+          "about": "[--revision] ARG : deprecated and ignored"
+        }
+      }
+    },
+    "patch": {
+      "about": "Patch: Apply a patch to a working copy",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--dry-run": {
+          "about": ": try operation but make no changes"
+        },
+        "--strip": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": number of leading path components to strip from paths parsed from the patch file"
+        },
+        "--reverse-diff": {
+          "about": ": apply the unidiff in reverse"
+        },
+        "--ignore-whitespace": {
+          "about": ": ignore whitespace during pattern matching"
+        }
+      }
+    },
+    "propdel, pdel, pd": {
+      "about": "Propdel (pdel, pd): Remove a property from files, dirs, or revisions",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "--revprop": {
+          "about": ": operate on a revision property (use with -r)"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        }
+      }
+    },
+    "propedit, pedit, pe": {
+      "about": "Propedit (pedit, pe): Edit a property with an external editor",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "--revprop": {
+          "about": ": operate on a revision property (use with -r)"
+        },
+        "-m": {
+          "about": "[--message] ARG : specify log message ARG"
+        },
+        "-F": {
+          "about": "[--file] ARG : read log message from file ARG"
+        },
+        "--force-log": {
+          "about": ": force validity of log message source"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "--with-revprop": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set revision property ARG in new revision using the name[=value] format"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        }
+      }
+    },
+    "propget, pget, pg": {
+      "about": "Propget (pget, pg): Print the value of a property on files, dirs, or revisions",
+      "options": {
+        "-v": {
+          "about": "[--verbose] : print path, name and value on separate lines"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "--revprop": {
+          "about": ": operate on a revision property (use with -r)"
+        },
+        "--strict": {
+          "about": ": (deprecated; use --no-newline)"
+        },
+        "--no-newline": {
+          "about": ": do not output the trailing newline"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--show-inherited-props": {
+          "about": ": retrieve properties set on parents of the target"
+        }
+      }
+    },
+    "proplist, plist, pl": {
+      "about": "Proplist (plist, pl): List all properties on files, dirs, or revisions",
+      "options": {
+        "-v": {
+          "about": "[--verbose] : print path, name and value on separate lines"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-q": {
+          "about": "[--quiet] : don't print the path"
+        },
+        "--revprop": {
+          "about": ": operate on a revision property (use with -r)"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--show-inherited-props": {
+          "about": ": retrieve properties set on parents of the target"
+        }
+      }
+    },
+    "propset, pset, ps": {
+      "about": "Propset (pset, ps): Set the value of a property on files, dirs, or revisions",
+      "options": {
+        "-r25": {
+          "about": "Http://example.com/repos/zig foo/bar"
+        },
+        "-F": {
+          "about": "[--file] ARG : read property value from file ARG"
+        },
+        "--encoding": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": treat value as being in charset encoding ARG"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--revprop": {
+          "about": ": operate on a revision property (use with -r)"
+        },
+        "--force": {
+          "about": ": force operation to run"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        }
+      }
+    },
+    "relocate": {
+      "about": "Relocate: Relocate the working copy to point to a different repository root URL",
+      "options": {
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        }
+      }
+    },
+    "resolve": {
+      "about": "Resolve: Resolve conflicts on working copy files or directories",
+      "options": {
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--accept": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": specify automatic conflict resolution source ('base', 'working', 'mine-conflict', 'theirs-conflict', 'mine-full', 'theirs-full')"
+        }
+      }
+    },
+    "resolved": {
+      "about": "Resolved: Remove 'conflicted' state on working copy files or directories",
+      "options": {
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        }
+      }
+    },
+    "revert": {
+      "about": "Revert: Restore pristine working copy state (undo local changes)",
+      "options": {
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "-R": {
+          "about": "[--recursive] : descend recursively, same as --depth=infinity"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--remove-added": {
+          "about": ": reverting an added item will remove it from disk"
+        }
+      }
+    },
+    "status, stat, st": {
+      "about": "Status (stat, st): Print the status of working copy files and directories",
+      "options": {
+        "-u": {
+          "about": "[--show-updates] : display update information"
+        },
+        "-v": {
+          "about": "[--verbose] : print extra information"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=immediates"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-q": {
+          "about": "[--quiet] : don't print unversioned items"
+        },
+        "--no-ignore": {
+          "about": ": disregard default and svn:ignore and svn:global-ignores property ignores"
+        },
+        "--incremental": {
+          "about": ": give output suitable for concatenation"
+        },
+        "--xml": {
+          "about": ": output in XML"
+        },
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        }
+      }
+    },
+    "switch, sw": {
+      "about": "Switch (sw): Update the working copy to a different URL within the same",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--set-depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set new working copy depth to ARG ('exclude', 'empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--diff3-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as merge command"
+        },
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        },
+        "--ignore-ancestry": {
+          "about": ": allow switching to a node with no common ancestor"
+        },
+        "--force": {
+          "about": ": handle unversioned obstructions as changes"
+        },
+        "--accept": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": specify automatic conflict resolution action ('postpone', 'working', 'base', 'mine-conflict', 'theirs-conflict', 'mine-full',…"
+        },
+        "--relocate": {
+          "about": ": deprecated; use 'svn relocate'"
+        }
+      }
+    },
+    "unlock": {
+      "about": "Unlock: Unlock working copy paths or URLs",
+      "options": {
+        "--targets": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": pass contents of file ARG as additional args"
+        },
+        "--force": {
+          "about": ": break locks"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        }
+      }
+    },
+    "update, up": {
+      "about": "Update (up): Bring changes from the repository into the working copy",
+      "options": {
+        "-r": {
+          "about": "[--revision] ARG : ARG (some commands also take ARG1:ARG2 range) A revision argument can be one of: NUMBER revision number '{' DATE '}'…"
+        },
+        "-N": {
+          "about": "[--non-recursive] : obsolete; same as --depth=files"
+        },
+        "--depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": limit operation by depth ARG ('empty', 'files', 'immediates', or 'infinity')"
+        },
+        "--set-depth": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": set new working copy depth to ARG ('exclude', 'empty', 'files', 'immediates', or 'infinity')"
+        },
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--diff3-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as merge command"
+        },
+        "--force": {
+          "about": ": handle unversioned obstructions as changes"
+        },
+        "--ignore-externals": {
+          "about": ": ignore externals definitions"
+        },
+        "--changelist": {
+          "about": "[--cl] ARG : operate only on members of changelist ARG"
+        },
+        "--editor-cmd": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": use ARG as external editor"
+        },
+        "--accept": {
+          "args": [
+            {
+              "name": "ARG"
+            }
+          ],
+          "about": ": specify automatic conflict resolution action ('postpone', 'working', 'base', 'mine-conflict', 'theirs-conflict', 'mine-full',…"
+        },
+        "--parents": {
+          "about": ": make intermediate directories"
+        },
+        "--adds-as-modification": {
+          "about": ": Local additions are merged with incoming additions instead of causing a tree conflict"
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Upgrade: Upgrade the metadata storage format for a working copy",
+      "options": {
+        "-q": {
+          "about": "[--quiet] : print nothing, or only summary information"
+        },
+        "--compatible-version": {
+          "about": "ARG : use working copy format compatible with Subversion version ARG (\"1.8\", \"1.9.5\", etc.)"
+        }
+      }
     }
   }
 }
