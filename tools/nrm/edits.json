@@ -4,10 +4,43 @@
       "args": [
         {
           "values": [
-            "fig"
+            "dependencies",
+            "global-packages"
           ]
         }
       ]
+    }
+  },
+  "values": {
+    "dependencies": {
+      "read": "package.json",
+      "from": [
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies",
+        "peerDependencies"
+      ],
+      "each": {
+        "name": "key",
+        "about": "value"
+      },
+      "unless": "-g"
+    },
+    "global-packages": {
+      "run": [
+        "npm",
+        "ls",
+        "--global",
+        "--depth=0",
+        "--json"
+      ],
+      "from": "dependencies",
+      "each": {
+        "name": "key",
+        "about": "value.version"
+      },
+      "when": "-g",
+      "cache": "30s"
     }
   }
 }

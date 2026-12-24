@@ -284,8 +284,7 @@
       "args": [
         {
           "values": [
-            "files",
-            "fig"
+            "files"
           ]
         }
       ],
@@ -419,13 +418,12 @@
       "args": [
         {
           "values": [
-            "files",
-            "fig"
+            "files"
           ]
         },
         {
           "values": [
-            "fig"
+            "files"
           ]
         }
       ],
@@ -609,8 +607,7 @@
       "args": [
         {
           "values": [
-            "files",
-            "fig"
+            "files"
           ]
         }
       ],
@@ -705,7 +702,10 @@
       "args": [
         {
           "values": [
-            "fig"
+            "scripts",
+            "imports",
+            "jsonc-imports",
+            "package-dependencies"
           ]
         }
       ],
@@ -744,7 +744,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "rule-tags"
               ]
             }
           ]
@@ -752,18 +752,14 @@
         "--rules-include": {
           "args": [
             {
-              "values": [
-                "fig"
-              ]
+              "values": []
             }
           ]
         },
         "--rules-exclude": {
           "args": [
             {
-              "values": [
-                "fig"
-              ]
+              "values": []
             }
           ]
         },
@@ -855,8 +851,7 @@
       "args": [
         {
           "values": [
-            "files",
-            "fig"
+            "files"
           ]
         }
       ],
@@ -951,7 +946,9 @@
       "args": [
         {
           "values": [
-            "fig"
+            "tasks",
+            "jsonc-tasks",
+            "package-scripts"
           ]
         },
         {}
@@ -1092,9 +1089,7 @@
         "--version": {
           "args": [
             {
-              "values": [
-                "fig"
-              ]
+              "values": []
             }
           ]
         },
@@ -1845,6 +1840,100 @@
           "about": "Enable unstable features and APIs"
         }
       }
+    }
+  },
+  "values": {
+    "tasks": {
+      "read": "deno.json",
+      "from": "tasks",
+      "each": {
+        "name": "key",
+        "about": "{value}{value.command}"
+      }
+    },
+    "jsonc-tasks": {
+      "read": "deno.jsonc",
+      "from": "tasks",
+      "each": {
+        "name": "key",
+        "about": "{value}{value.command}"
+      }
+    },
+    "package-scripts": {
+      "read": "package.json",
+      "from": "scripts",
+      "each": {
+        "name": "key",
+        "about": "{value}{value.command}"
+      }
+    },
+    "scripts": {
+      "list": "~/.deno/bin",
+      "line": "{name}",
+      "about": "Installed script",
+      "when": "-g, --global",
+      "omit": [
+        "deno"
+      ]
+    },
+    "imports": {
+      "read": "deno.json",
+      "from": "imports",
+      "each": {
+        "name": "key",
+        "about": "{value}"
+      },
+      "unless": "-g, --global"
+    },
+    "jsonc-imports": {
+      "read": "deno.jsonc",
+      "from": "imports",
+      "each": {
+        "name": "key",
+        "about": "{value}"
+      },
+      "unless": "-g, --global"
+    },
+    "package-dependencies": {
+      "read": "package.json",
+      "from": [
+        "dependencies",
+        "devDependencies"
+      ],
+      "each": {
+        "name": "key",
+        "about": "{value}"
+      },
+      "unless": "-g, --global"
+    },
+    "rule-tags": {
+      "choices": [
+        {
+          "name": "recommended",
+          "about": "Rules on by default"
+        },
+        {
+          "name": "fresh",
+          "about": "Rules for Fresh"
+        },
+        {
+          "name": "jsr",
+          "about": "Rules for JSR packages"
+        },
+        {
+          "name": "jsx",
+          "about": "Rules for JSX"
+        },
+        {
+          "name": "react",
+          "about": "Rules for React"
+        },
+        {
+          "name": "workspace",
+          "about": "Rules for workspaces"
+        }
+      ],
+      "split": ","
     }
   }
 }

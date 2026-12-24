@@ -82,7 +82,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "hooks"
           ]
         }
       ],
@@ -110,7 +110,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "remote-branches"
               ]
             }
           ]
@@ -119,7 +119,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "branches"
               ]
             }
           ]
@@ -128,7 +128,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "commits"
               ]
             }
           ]
@@ -137,7 +137,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "commits"
               ]
             }
           ]
@@ -146,7 +146,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "remotes"
               ]
             }
           ]
@@ -171,7 +171,7 @@
         {},
         {
           "values": [
-            "fig"
+            "repo-hooks"
           ]
         }
       ],
@@ -199,7 +199,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "remote-branches"
               ]
             }
           ]
@@ -208,7 +208,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "branches"
               ]
             }
           ]
@@ -217,7 +217,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "commits"
               ]
             }
           ]
@@ -226,7 +226,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "commits"
               ]
             }
           ]
@@ -235,7 +235,7 @@
           "args": [
             {
               "values": [
-                "fig"
+                "remotes"
               ]
             }
           ]
@@ -363,6 +363,69 @@
           "about": "Show help message and exit"
         }
       }
+    }
+  },
+  "values": {
+    "hooks": {
+      "read": ".pre-commit-config.yaml",
+      "line": [
+        "- id: {name} #{}",
+        "- id: {name}",
+        "id: {name} #{}",
+        "id: {name}"
+      ],
+      "about": "Hook"
+    },
+    "repo-hooks": {
+      "read": ".pre-commit-hooks.yaml",
+      "line": [
+        "- id: {name} #{}",
+        "- id: {name}",
+        "id: {name} #{}",
+        "id: {name}"
+      ],
+      "about": "Hook"
+    },
+    "remote-branches": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "for-each-ref",
+        "refs/remotes",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=2) Remote branch"
+      ],
+      "line": "{name} {about}"
+    },
+    "branches": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "for-each-ref",
+        "refs/heads",
+        "--sort=-committerdate",
+        "--format=%(refname:lstrip=2) %(if)%(HEAD)%(then)Current branch%(else)Local branch%(end)"
+      ],
+      "line": "{name} {about}"
+    },
+    "commits": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "rev-list",
+        "--all",
+        "--oneline",
+        "--max-count=1000"
+      ],
+      "line": "{name} {about}"
+    },
+    "remotes": {
+      "run": [
+        "git",
+        "--no-optional-locks",
+        "remote"
+      ],
+      "about": "Remote"
     }
   }
 }

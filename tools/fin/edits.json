@@ -4,7 +4,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "site-aliases"
           ]
         }
       ]
@@ -31,7 +31,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "databases"
           ]
         }
       ]
@@ -40,7 +40,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "hosts"
           ]
         }
       ]
@@ -53,7 +53,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "services"
           ]
         }
       ]
@@ -66,7 +66,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "services"
           ]
         }
       ]
@@ -75,7 +75,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "services"
           ]
         }
       ]
@@ -84,7 +84,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "ssh-keys"
           ]
         }
       ]
@@ -93,7 +93,7 @@
       "args": [
         {
           "values": [
-            "fig"
+            "services"
           ]
         }
       ]
@@ -137,10 +137,61 @@
       "args": [
         {
           "values": [
-            "fig"
+            "services"
           ]
         }
       ]
+    }
+  },
+  "values": {
+    "site-aliases": {
+      "run": [
+        "fin",
+        "alias",
+        "list"
+      ],
+      "skip": 1,
+      "line": [
+        "{name} {}",
+        "{name}"
+      ],
+      "about": "Alias"
+    },
+    "databases": {
+      "run": [
+        "fin",
+        "db",
+        "list"
+      ],
+      "about": "Database"
+    },
+    "hosts": {
+      "run": [
+        "fin",
+        "hosts"
+      ],
+      "line": [
+        "192.168.64.100 {name}",
+        "127.0.0.1 {name}"
+      ],
+      "about": "Host"
+    },
+    "services": {
+      "run": [
+        "fin",
+        "docker",
+        "ps",
+        "--filter",
+        "label=com.docker.compose.service",
+        "--format",
+        "{{.Label \"com.docker.compose.service\"}} {{.Label \"com.docker.compose.project\"}}, {{.Status}}"
+      ],
+      "line": "{name} {about}"
+    },
+    "ssh-keys": {
+      "list": "~/.ssh",
+      "line": "{name}.pub",
+      "about": "SSH key"
     }
   }
 }
