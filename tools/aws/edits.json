@@ -2707,6 +2707,35 @@
         "about": "about"
       },
       "cache": "5m"
+    },
+    "policy-revision": {
+      "run": [
+        "aws",
+        "lambda",
+        "get-policy",
+        "{given:--profile=,--region=,--function-name=,--qualifier=}",
+        "--output=json",
+        "--query={name:RevisionId,about:'Current revision'}"
+      ],
+      "each": {
+        "name": "name",
+        "about": "about"
+      },
+      "when": "--function-name",
+      "cache": "5m"
+    },
+    "ecs-task-arns": {
+      "run": [
+        "aws",
+        "ecs",
+        "list-tasks",
+        "{given:--profile=,--region=}",
+        "--output=text",
+        "--query=(taskArns || `[]`)[].[@]"
+      ],
+      "line": "{name}",
+      "about": "Task",
+      "cache": "5m"
     }
   },
   "edit": {
@@ -7883,7 +7912,9 @@
               "values": [
                 "ecs-cluster-arns",
                 "ecs-service-arns",
-                "task-definition-arns"
+                "task-definition-arns",
+                "ecs-task-arns",
+                "container-instance-arns"
               ]
             }
           ]
@@ -8183,7 +8214,9 @@
               "values": [
                 "ecs-cluster-arns",
                 "ecs-service-arns",
-                "task-definition-arns"
+                "task-definition-arns",
+                "ecs-task-arns",
+                "container-instance-arns"
               ]
             }
           ]
@@ -8198,7 +8231,9 @@
               "values": [
                 "ecs-cluster-arns",
                 "ecs-service-arns",
-                "task-definition-arns"
+                "task-definition-arns",
+                "ecs-task-arns",
+                "container-instance-arns"
               ]
             }
           ]
@@ -11975,7 +12010,7 @@
         "--revision-id": {
           "args": [
             {
-              "values": "function-revision"
+              "values": "policy-revision"
             }
           ]
         }
