@@ -38,5 +38,6 @@ for (const proposal of json<Proposal[]>(join(ROOT, from, "plan.json"))) {
   await must(["git", "push", "--force", "origin", `HEAD:refs/heads/${proposal.branch}`]);
   if (await exists("pr", ["--head", proposal.branch])) await must(["gh", "pr", "edit", proposal.branch, "--title", proposal.title, "--body", proposal.body]);
   else await must(["gh", "pr", "create", "--base", base, "--head", proposal.branch, "--title", proposal.title, "--body", proposal.body]);
+  await must(["gh", "workflow", "run", "check.yml", "--ref", proposal.branch]);
   await run(["git", "checkout", base]);
 }
