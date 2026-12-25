@@ -1,7 +1,7 @@
 {
-  "about": "🐎 ExpressoTS CLI v4.5.2",
   "name": "expressots",
-  "checked": "4.5.2",
+  "checked": "4.6.1",
+  "about": "🐎 ExpressoTS CLI v4.6.1",
   "options": {
     "--help, -h": {
       "about": "Show help"
@@ -13,17 +13,24 @@
   "commands": {
     "new": {
       "about": "Create a new application or micro project",
+      "args": [
+        {
+          "name": "name",
+          "about": "Name of the application",
+          "values": []
+        }
+      ],
       "options": {
         "--template, -t": {
           "about": "Project template",
           "args": [
             {
-              "name": "template",
-              "about": "Choose a template",
               "choices": [
                 "application",
                 "micro"
-              ]
+              ],
+              "name": "template",
+              "about": "Choose a template"
             }
           ],
           "inherited": true
@@ -43,25 +50,41 @@
           "about": "Package manager",
           "args": [
             {
-              "name": "package-manager",
-              "about": "Choose a package manager",
               "choices": [
                 "npm",
                 "yarn",
                 "pnpm",
                 "bun"
-              ]
+              ],
+              "name": "package-manager",
+              "about": "Choose a package manager"
             }
           ],
           "inherited": true
         },
         "--preset, -s": {
           "about": "Middleware preset (application template only)",
+          "args": [
+            {
+              "choices": [
+                "api",
+                "web",
+                "graphql",
+                "microservice",
+                "minimal"
+              ]
+            }
+          ],
           "inherited": true
         },
         "--events, -e": {
           "about": "Scaffold application-with-events (boolean flag; do not pass a value)",
           "inherited": true
+        },
+        "--preview": {
+          "about": "Scaffold the v5 preview: the v5 API from @expressots/core/next (boolean flag)",
+          "inherited": true,
+          "since": "4.6.1"
         },
         "--directory, -d": {
           "about": "Parent directory for the new project",
@@ -107,14 +130,7 @@
         "minimal": {
           "about": "Parse() only; wire the rest yourself"
         }
-      },
-      "args": [
-        {
-          "name": "name",
-          "about": "Name of the application",
-          "values": []
-        }
-      ]
+      }
     },
     "dev": {
       "about": "Start the development server",
@@ -156,7 +172,15 @@
       "about": "Run in production mode",
       "options": {
         "--runtime, -r": {
-          "about": "Runtime that launches the app (default: bun when the project uses Bun and it is installed, otherwise node; or set EXPRESSOTS_RUNTIME)"
+          "about": "Runtime that launches the app (default: bun when the project uses Bun and it is installed, otherwise node; or set EXPRESSOTS_RUNTIME)",
+          "args": [
+            {
+              "choices": [
+                "node",
+                "bun"
+              ]
+            }
+          ]
         },
         "--help, -h": {
           "about": "Show command help"
@@ -167,7 +191,7 @@
       }
     },
     "check": {
-      "about": "Check that the app would start, without starting it",
+      "about": "Check modules, routes and dependencies, without starting the app",
       "options": {
         "--json": {
           "about": "Print the result as one JSON object [default: false]"
@@ -178,8 +202,23 @@
             {}
           ]
         },
+        "--app": {
+          "about": "V5 preview projects: the file that exports the application (default: <sourceRoot>/app.ts)",
+          "args": [
+            {}
+          ],
+          "since": "4.6.1"
+        },
         "--runtime, -r": {
-          "about": "Runtime that launches the app (default: bun when the project uses Bun and it is installed, otherwise node; or set EXPRESSOTS_RUNTIME)"
+          "about": "Runtime that launches the app (default: bun when the project uses Bun and it is installed, otherwise node; or set EXPRESSOTS_RUNTIME)",
+          "args": [
+            {
+              "choices": [
+                "node",
+                "bun"
+              ]
+            }
+          ]
         },
         "--help, -h": {
           "about": "Show command help"
@@ -201,6 +240,13 @@
             {}
           ]
         },
+        "--app": {
+          "about": "V5 preview projects: the file that exports the application (default: <sourceRoot>/app.ts)",
+          "args": [
+            {}
+          ],
+          "since": "4.6.1"
+        },
         "--help, -h": {
           "about": "Show command help"
         },
@@ -208,6 +254,24 @@
           "about": "Show version number"
         }
       }
+    },
+    "upgrade": {
+      "about": "Report what stands between a v4 project and the v5 API",
+      "args": [
+        {
+          "name": "modules..",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--without": {
+          "about": "Accept losing application-wide middleware v5 does not have (e.g. rate-limit,session)"
+        },
+        "--json": {
+          "about": "Print one JSON object and nothing else"
+        }
+      },
+      "since": "4.6.1"
     },
     "info": {
       "about": "(i) Display project information",
@@ -326,7 +390,7 @@
       ],
       "options": {
         "--preset": {
-          "about": "Container preset (minimal, secure, fast-startup, dev, multi-arch, standard · default: standard)"
+          "about": "Container preset, for production and staging (minimal, secure, fast-startup, dev, multi-arch, standard · default: standard)"
         },
         "--analyze": {
           "about": "Analyze project before generating (default: true)"
@@ -335,19 +399,23 @@
           "about": "Skip docker-compose.yml"
         },
         "--include-ci": {
-          "about": "Include CI/CD pipeline"
+          "about": "Include CI/CD pipeline, for the scripts of package.json"
         },
         "--ci-platform": {
           "about": "CI/CD platform (github, gitlab, circleci, jenkins, bitbucket, azure, all · default: github)"
         },
         "--ci-strategy": {
-          "about": "CI/CD strategy (basic, comprehensive, security-focused · default: comprehensive)"
+          "about": "CI/CD strategy (basic (no security scans), comprehensive, security-focused · default: comprehensive)"
         },
         "--include-security-scans": {
-          "about": "Security scanning (Trivy, Snyk) (default: true)"
+          "about": "Security scanning (Trivy, Snyk); a critical weakness of the pushed image stops the pipeline (default: true)"
         },
         "--include-e2e": {
           "about": "End-to-end tests in CI"
+        },
+        "--force": {
+          "about": "Write files that exist again, and lose the changes in them",
+          "since": "4.6.1"
         }
       }
     },
@@ -367,13 +435,13 @@
           "about": "Pipeline strategy (basic, comprehensive, security-focused · default: comprehensive)"
         },
         "--include-security": {
-          "about": "Security scanning (Trivy, Snyk) (default: true)"
+          "about": "Security scanning (Trivy, Snyk); a critical weakness of the pushed image stops the pipeline (default: true)"
         },
         "--include-e2e": {
           "about": "End-to-end tests"
         },
         "--include-coverage": {
-          "about": "Coverage reporting (default: true)"
+          "about": "Coverage, by the project's script, or by Jest or Vitest (default: true)"
         },
         "--docker-registry, -r": {
           "about": "Docker registry URL (e.g. ghcr.io, docker.io)"
@@ -385,10 +453,14 @@
           "about": "Trigger branch (default: main)"
         },
         "--node-version": {
-          "about": "Node.js version (default: 20)"
+          "about": "Node.js version (default: 24, or what engines.node asks for)"
         },
         "--output-dir, -o": {
           "about": "Output directory"
+        },
+        "--force": {
+          "about": "Write files that exist again, and lose the changes in them",
+          "since": "4.6.1"
         }
       }
     },
@@ -417,6 +489,10 @@
         },
         "--output-dir, -o": {
           "about": "Output directory (default: ./migration)"
+        },
+        "--force": {
+          "about": "Write files that exist again, and lose the changes in them",
+          "since": "4.6.1"
         }
       }
     },
@@ -436,22 +512,22 @@
           "about": "Path to Dockerfile (default: Dockerfile)"
         },
         "--format": {
-          "about": "Output format (text, json, html · default: text)"
+          "about": "Output format of report; json for image too (text, json, html · default: text)"
         },
         "--severity": {
-          "about": "Minimum severity (low, medium, high, critical · default: low)"
+          "about": "Minimum severity shown by container and report (low, medium, high, critical · default: low)"
         },
         "--auto-fix": {
-          "about": "Apply safe optimizations"
+          "about": "Apply safe optimizations (optimize)"
         },
         "--output, -o": {
-          "about": "Output file for report"
+          "about": "Output file, for --format json or html"
         },
         "--include-security": {
-          "about": "Security vulnerability scan (default: true)"
+          "about": "Security issues, and the trivy scan of an image (default: true)"
         },
         "--include-size": {
-          "about": "Size analysis (default: true)"
+          "about": "Size issues, and the size of an image (default: true)"
         }
       }
     },
@@ -600,6 +676,13 @@
           "args": [
             {}
           ]
+        },
+        "--app": {
+          "about": "V5 preview projects: the file that exports the application (default: <sourceRoot>/app.ts)",
+          "args": [
+            {}
+          ],
+          "since": "4.6.1"
         },
         "--api-version": {
           "about": "Restrict output to a single API version (e.g. 2)",

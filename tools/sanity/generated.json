@@ -1,7 +1,7 @@
 {
-  "about": "Sanity CLI tool for managing Sanity projects and organizations",
   "name": "sanity",
-  "checked": "8.42.0",
+  "checked": "8.43.1",
+  "about": "Sanity CLI tool for managing Sanity projects and organizations",
   "commands": {
     "api": {
       "about": "Make an authenticated HTTP request to a Sanity API",
@@ -143,7 +143,14 @@
       "about": "Manage CORS origins for your project",
       "commands": {
         "add": {
-          "about": "Allow a new origin to use your project API through CORS",
+          "about": "Add a CORS origin to the project",
+          "args": [
+            {
+              "name": "origin",
+              "about": "The origin to allow",
+              "values": []
+            }
+          ],
           "options": {
             "--yes, -y": {
               "about": "Confirm risky wildcard origins without prompting"
@@ -162,17 +169,10 @@
                 }
               ]
             }
-          },
-          "args": [
-            {
-              "name": "origin",
-              "about": "The origin to allow",
-              "values": []
-            }
-          ]
+          }
         },
         "delete": {
-          "about": "Delete an existing CORS-origin from your project",
+          "about": "Delete a CORS origin from the project",
           "args": [
             {
               "name": "ORIGIN",
@@ -193,7 +193,7 @@
           }
         },
         "list": {
-          "about": "List all origins allowed to access the API for this project",
+          "about": "List CORS origins for the project",
           "options": {
             "--project, -p": {
               "about": "Project ID to list CORS origins for (overrides CLI configuration)",
@@ -266,7 +266,7 @@
           }
         },
         "delete": {
-          "about": "Delete a document by ID",
+          "about": "Delete one or more documents from the project's configured dataset",
           "args": [
             {
               "name": "IDS",
@@ -297,6 +297,12 @@
         },
         "get": {
           "about": "Get and print a document by ID",
+          "args": [
+            {
+              "name": "document_id",
+              "values": []
+            }
+          ],
           "options": {
             "--pretty": {
               "about": "Colorize JSON output"
@@ -318,16 +324,16 @@
                 }
               ]
             }
-          },
-          "args": [
-            {
-              "name": "document_id",
-              "values": []
-            }
-          ]
+          }
         },
         "query": {
           "about": "Query for documents",
+          "args": [
+            {
+              "name": "query",
+              "values": []
+            }
+          ],
           "options": {
             "--anonymous": {
               "about": "Send the query without any authorization token"
@@ -345,7 +351,7 @@
               "about": "Colorize JSON output"
             },
             "--dataset, -d": {
-              "about": "Dataset to query (overrides CLI configuration)",
+              "about": "Dataset to query",
               "args": [
                 {
                   "name": "name",
@@ -354,20 +360,14 @@
               ]
             },
             "--project, -p": {
-              "about": "Project ID to query (overrides CLI configuration)",
+              "about": "Project ID to query",
               "args": [
                 {
                   "name": "id"
                 }
               ]
             }
-          },
-          "args": [
-            {
-              "name": "query",
-              "values": []
-            }
-          ]
+          }
         }
       }
     },
@@ -389,6 +389,10 @@
                 }
               ]
             },
+            "--yes, -y": {
+              "about": "Run unattended and confirm target or flag overrides",
+              "since": "8.43.1"
+            },
             "--api": {
               "about": "Only deploy API with this ID (can be specified multiple times)",
               "args": [
@@ -399,7 +403,7 @@
               "about": "Validate defined GraphQL APIs, check for breaking changes, skip deploy"
             },
             "--force": {
-              "about": "Deploy API without confirming breaking changes"
+              "about": "Deploy without confirming breaking changes (also confirms Classic flag overrides)"
             },
             "--generation": {
               "about": "API generation to deploy (defaults to \"gen3\") <options: gen1|gen2|gen3>",
@@ -430,11 +434,20 @@
             },
             "--with-union-cache": {
               "about": "Cache union types (faster for schemas with many self-references)"
+            },
+            "--project, -p": {
+              "about": "Project ID to deploy GraphQL APIs to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ],
+              "since": "8.43.1"
             }
           }
         },
         "list": {
-          "about": "Lists all the GraphQL endpoints deployed for this project",
+          "about": "List deployed GraphQL endpoints for the project",
           "options": {
             "--project, -p": {
               "about": "Project ID to list GraphQL endpoints for (overrides CLI configuration)",
@@ -513,18 +526,18 @@
       "about": "Manage Sanity projects",
       "commands": {
         "list": {
-          "about": "Lists projects connected to your user",
+          "about": "List your projects",
           "options": {
             "--order": {
               "about": "[default: desc] Sort direction <options: asc|desc>",
               "args": [
                 {
                   "name": "option",
-                  "values": [],
                   "choices": [
                     "asc",
                     "desc"
-                  ]
+                  ],
+                  "values": []
                 }
               ]
             },
@@ -592,7 +605,7 @@
           }
         },
         "list": {
-          "about": "List users of the project",
+          "about": "List project members",
           "options": {
             "--invitations": {
               "about": "Includes or excludes pending invitations"
@@ -605,11 +618,11 @@
               "args": [
                 {
                   "name": "option",
-                  "values": [],
                   "choices": [
                     "asc",
                     "desc"
-                  ]
+                  ],
+                  "values": []
                 }
               ]
             },
@@ -624,13 +637,13 @@
               "args": [
                 {
                   "name": "option",
-                  "values": [],
                   "choices": [
                     "id",
                     "name",
                     "role",
                     "date"
-                  ]
+                  ],
+                  "values": []
                 }
               ]
             },
@@ -804,6 +817,11 @@
     },
     "exec": {
       "about": "Executes a script within the Sanity Studio context",
+      "args": [
+        {
+          "name": "script"
+        }
+      ],
       "options": {
         "--mock-browser-env": {
           "about": "Mock a browser environment with jsdom"
@@ -811,15 +829,10 @@
         "--with-user-token": {
           "about": "Include your auth token in getCliClient()"
         }
-      },
-      "args": [
-        {
-          "name": "script"
-        }
-      ]
+      }
     },
     "help": {
-      "about": "Displays help information about Sanity",
+      "about": "Display help for sanity",
       "args": [
         {
           "name": "command",
@@ -848,7 +861,7 @@
         },
         "--no-auto-updates": {},
         "--bare": {
-          "about": "Skip the Studio initialization and only print the selected project ID and dataset name to stdout"
+          "about": "Print project details without scaffolding a Studio"
         },
         "--coupon": {
           "about": "Optionally select a coupon for a new project (cannot be used with --project-plan)",
@@ -899,6 +912,10 @@
           "about": "Install dependencies after scaffolding"
         },
         "--no-install": {},
+        "--instructions": {
+          "about": "Print the setup guide for AI agents without creating a project or files",
+          "since": "8.43.1"
+        },
         "--mcp": {
           "about": "Enable AI editor integration (MCP) setup"
         },
@@ -963,6 +980,10 @@
           "about": "Install Sanity agent skills globally for detected AI editors"
         },
         "--no-skills": {},
+        "--skip-project": {
+          "about": "Set up the Studio without a project or account, and connect a project later (built-in Studio templates only)",
+          "since": "8.43.1"
+        },
         "--template": {
           "about": "Project template to use [default: \"clean\"]",
           "args": [
@@ -971,6 +992,10 @@
               "values": []
             }
           ]
+        },
+        "--temporary-project": {
+          "about": "Create a temporary project without an account, which you claim within 72 hours to keep (built-in Studio templates only)",
+          "since": "8.43.1"
         },
         "--typescript": {
           "about": "Enable TypeScript support"
@@ -981,11 +1006,11 @@
           "args": [
             {
               "name": "mode",
-              "values": [],
               "choices": [
                 "public",
                 "private"
-              ]
+              ],
+              "values": []
             }
           ]
         },
@@ -1000,7 +1025,11 @@
         "--nextjs-embed-studio": {
           "about": "Embed the Studio in Next.js application"
         },
-        "--no-nextjs-embed-studio": {}
+        "--no-nextjs-embed-studio": {},
+        "--with-nextjs": {
+          "about": "Create a Studio in ./sanity with --temporary-project",
+          "since": "8.43.1"
+        }
       }
     },
     "install": {
@@ -1058,7 +1087,13 @@
       "about": "Log out of the current session"
     },
     "manage": {
-      "about": "Open project settings in your browser"
+      "about": "Open project settings in your browser",
+      "options": {
+        "--print-url": {
+          "about": "Print the Dashboard URL without opening a browser",
+          "since": "8.43.1"
+        }
+      }
     },
     "new": {
       "about": "Create a Sanity project without an account, and claim it within 72 hours to keep it",
@@ -1074,6 +1109,13 @@
         },
         "--instructions": {
           "about": "Print the full setup guide from https://sanity.new and exit, creating nothing"
+        },
+        "--mcp": {
+          "about": "Add the Sanity MCP server to AI editors found on this machine (on by default; skipped in CI and with --no-scaffold or --json)",
+          "since": "8.43.1"
+        },
+        "--no-mcp": {
+          "since": "8.43.1"
         },
         "--scaffold": {
           "about": "Set up a Studio in ./sanity and a Next.js website in ./web (on by default)"
@@ -1131,10 +1173,10 @@
       "about": "Show the user or API token the CLI is authenticated as"
     },
     "dataset": {
-      "about": "Interact with datasets in your project"
+      "about": "Manage datasets in your project"
     },
     "start": {
-      "about": "Starts a web server for the Content Studio",
+      "about": "The \"start\" command has been deprecated",
       "args": [
         {
           "name": "OUTPUTDIR",
