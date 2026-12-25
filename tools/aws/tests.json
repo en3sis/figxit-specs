@@ -13,6 +13,456 @@
       "show": [
         "--profile"
       ]
+    },
+    {
+      "type": "aws --profile ",
+      "with": {
+        "config-profiles": "[default]\nregion = us-east-1\n[profile work]\nsso_session = corp\n[sso-session corp]\nsso_region = us-east-1\n[services local]\ns3 =\n",
+        "credential-profiles": "[default]\naws_access_key_id = AKIAFAKE\naws_secret_access_key = [fakeSecret]\n[ci]\naws_session_token = fake[token]\n"
+      },
+      "show": [
+        "default",
+        "work",
+        "ci"
+      ],
+      "hide": [
+        "sso-session corp",
+        "services local",
+        "corp",
+        "fakeSecret",
+        "AKIAFAKE",
+        "token",
+        "fake[token]"
+      ]
+    },
+    {
+      "type": "aws s3 ls --profile ",
+      "with": {
+        "config-profiles": "[default]\nregion = us-east-1\n[profile work]\nsso_session = corp\n[sso-session corp]\nsso_region = us-east-1\n[services local]\ns3 =\n",
+        "credential-profiles": "[default]\naws_access_key_id = AKIAFAKE\naws_secret_access_key = [fakeSecret]\n[ci]\naws_session_token = fake[token]\n"
+      },
+      "show": [
+        "work",
+        "ci"
+      ]
+    },
+    {
+      "type": "aws ec2 describe-instances --region eu-w",
+      "show": [
+        "eu-west-1",
+        "eu-west-2",
+        "eu-west-3"
+      ]
+    },
+    {
+      "type": "aws ec2 describe-regions --region-names us-east-1 us-w",
+      "show": [
+        "us-west-1",
+        "us-west-2"
+      ]
+    },
+    {
+      "type": "aws acm delete-certificate --cli-input-json ",
+      "show": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws sqs send-message --cli-input-json ",
+      "show": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws iam create-policy --policy-document ",
+      "show": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws lambda update-function-code --zip-file ",
+      "show": [
+        "fileb://"
+      ]
+    },
+    {
+      "type": "aws cloudformation deploy --template-file ",
+      "hide": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws ecs delete-account-setting --cli-input-json ",
+      "show": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws s3 cp ",
+      "show": [
+        "s3://"
+      ]
+    },
+    {
+      "type": "aws s3 cp a.txt ",
+      "show": [
+        "s3://"
+      ]
+    },
+    {
+      "type": "aws ecs create-cluster --capacity-providers FARGATE ",
+      "show": [
+        "FARGATE_SPOT"
+      ]
+    },
+    {
+      "type": "aws secretsmanager get-secret-value --version-stage ",
+      "show": [
+        "AWSCURRENT",
+        "AWSPREVIOUS"
+      ]
+    },
+    {
+      "type": "aws secretsmanager create-secret --add-replica-regions ",
+      "show": [
+        "Region=eu-west-1"
+      ]
+    },
+    {
+      "type": "aws lambda add-permission --principal ",
+      "show": [
+        "s3.amazonaws.com",
+        "events.amazonaws.com"
+      ]
+    },
+    {
+      "type": "aws cloudformation describe-type --type ",
+      "show": [
+        "RESOURCE",
+        "MODULE",
+        "HOOK"
+      ]
+    },
+    {
+      "type": "aws cloudwatch put-anomaly-detector --stat ",
+      "show": [
+        "Average",
+        "p99"
+      ]
+    },
+    {
+      "type": "aws s3 cp a.txt s3://",
+      "with": {
+        "bucket-uris": "[{\"name\": \"my-bucket\"}]"
+      },
+      "show": [
+        "s3://my-bucket/"
+      ]
+    },
+    {
+      "type": "aws s3api get-object --bucket ",
+      "with": {
+        "buckets": "[{\"name\": \"my-bucket\"}]"
+      },
+      "show": [
+        "my-bucket"
+      ]
+    },
+    {
+      "type": "aws ec2 stop-instances --instance-ids i-0a ",
+      "with": {
+        "running-instances": "[{\"name\": \"i-0a\", \"about\": \"web 1\"}, {\"name\": \"i-0b\", \"about\": null}]"
+      },
+      "show": [
+        "i-0b"
+      ],
+      "hide": [
+        "i-0a"
+      ]
+    },
+    {
+      "type": "aws ec2 describe-volumes --volume-ids ",
+      "with": {
+        "volumes": "[{\"name\": \"vol-1\", \"about\": null}]"
+      },
+      "show": [
+        "vol-1"
+      ]
+    },
+    {
+      "type": "aws ec2 import-key-pair --key-name ",
+      "with": {
+        "key-pairs": "[{\"name\": \"work\", \"about\": \"rsa\"}]"
+      },
+      "hide": [
+        "work"
+      ]
+    },
+    {
+      "type": "aws ecs update-service --cluster ",
+      "with": {
+        "ecs-clusters": "arn:aws:ecs:eu-west-1:123456789012:cluster/web\n"
+      },
+      "show": [
+        "web"
+      ],
+      "hide": [
+        "None"
+      ]
+    },
+    {
+      "type": "aws ecs update-service --cluster web --service ",
+      "with": {
+        "ecs-services": "arn:aws:ecs:eu-west-1:123456789012:service/web/api\narn:aws:ecs:eu-west-1:123456789012:service/old\n"
+      },
+      "show": [
+        "api",
+        "old"
+      ],
+      "hide": [
+        "web"
+      ]
+    },
+    {
+      "type": "aws ecs describe-tasks --cluster web --tasks ",
+      "with": {
+        "ecs-tasks": "arn:aws:ecs:eu-west-1:123456789012:task/web/0f1e2d\n"
+      },
+      "show": [
+        "0f1e2d"
+      ]
+    },
+    {
+      "type": "aws ecs run-task --task-definition ",
+      "with": {
+        "task-definitions": "arn:aws:ecs:eu-west-1:123456789012:task-definition/api:7\n"
+      },
+      "show": [
+        "api:7"
+      ]
+    },
+    {
+      "type": "aws ecs update-container-agent --container-instance ",
+      "with": {
+        "container-instances": "arn:aws:ecs:eu-west-1:123456789012:container-instance/web/9a8b\n"
+      },
+      "show": [
+        "9a8b"
+      ]
+    },
+    {
+      "type": "aws ecs submit-container-state-change --cluster ",
+      "with": {
+        "ecs-clusters": "arn:aws:ecs:eu-west-1:123456789012:cluster/web\n"
+      },
+      "show": [
+        "web"
+      ],
+      "hide": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws ecs list-tags-for-resource --resource-arn ",
+      "with": {
+        "ecs-cluster-arns": "arn:aws:ecs:eu-west-1:123456789012:cluster/web\n",
+        "ecs-service-arns": "arn:aws:ecs:eu-west-1:123456789012:service/web/api\n",
+        "task-definition-arns": "",
+        "ecs-task-arns": "arn:aws:ecs:eu-west-1:123456789012:task/web/0f1e\n",
+        "container-instance-arns": "arn:aws:ecs:eu-west-1:123456789012:container-instance/web/9a8b\n"
+      },
+      "show": [
+        "arn:aws:ecs:eu-west-1:123456789012:cluster/web",
+        "arn:aws:ecs:eu-west-1:123456789012:service/web/api",
+        "arn:aws:ecs:eu-west-1:123456789012:task/web/0f1e",
+        "arn:aws:ecs:eu-west-1:123456789012:container-instance/web/9a8b"
+      ]
+    },
+    {
+      "type": "aws iam delete-role --role-name ",
+      "with": {
+        "roles": "[{\"name\": \"deploy\", \"about\": \"CI\"}]"
+      },
+      "show": [
+        "deploy"
+      ]
+    },
+    {
+      "type": "aws iam detach-user-policy --policy-arn ",
+      "with": {
+        "user-attached-policies": "[{\"name\": \"arn:aws:iam::123456789012:policy/logs\", \"about\": \"logs\"}]"
+      },
+      "hide": [
+        "arn:aws:iam::123456789012:policy/logs"
+      ]
+    },
+    {
+      "type": "aws iam detach-user-policy --user-name ana --policy-arn ",
+      "with": {
+        "user-attached-policies": "[{\"name\": \"arn:aws:iam::123456789012:policy/logs\", \"about\": \"logs\"}]"
+      },
+      "show": [
+        "arn:aws:iam::123456789012:policy/logs"
+      ]
+    },
+    {
+      "type": "aws iam delete-user-policy --user-name ana --policy-name ",
+      "with": {
+        "user-policies": "inline-logs\n"
+      },
+      "show": [
+        "inline-logs"
+      ]
+    },
+    {
+      "type": "aws lambda invoke --function-name ",
+      "with": {
+        "functions": "[{\"name\": \"resize\", \"about\": \"nodejs22.x\"}]"
+      },
+      "show": [
+        "resize"
+      ]
+    },
+    {
+      "type": "aws lambda invoke --function-name resize --qualifier ",
+      "with": {
+        "function-versions": "[{\"name\": \"7\", \"about\": \"\"}]",
+        "function-aliases": "[{\"name\": \"live\", \"about\": \"7\"}]"
+      },
+      "show": [
+        "7",
+        "live"
+      ]
+    },
+    {
+      "type": "aws lambda create-function --role ",
+      "with": {
+        "role-arns": "[{\"name\": \"arn:aws:iam::123456789012:role/deploy\", \"about\": \"deploy\"}]"
+      },
+      "show": [
+        "arn:aws:iam::123456789012:role/deploy"
+      ]
+    },
+    {
+      "type": "aws lambda add-layer-version-permission --principal ",
+      "with": {
+        "account": "{\"name\": \"123456789012\", \"about\": \"This account\"}"
+      },
+      "show": [
+        "123456789012",
+        "*"
+      ]
+    },
+    {
+      "type": "aws cloudformation describe-stacks --stack-name ",
+      "with": {
+        "stacks": "[{\"name\": \"network\", \"about\": \"CREATE_COMPLETE\"}]"
+      },
+      "show": [
+        "network"
+      ]
+    },
+    {
+      "type": "aws cloudformation describe-stack-resource --stack-name network --logical-resource-id ",
+      "with": {
+        "stack-resources": "[{\"name\": \"Vpc\", \"about\": \"AWS::EC2::VPC\"}]"
+      },
+      "show": [
+        "Vpc"
+      ]
+    },
+    {
+      "type": "aws cloudwatch get-metric-statistics --namespace AWS/EC2 --dimensions ",
+      "with": {
+        "metric-dimensions": "[{\"name\": \"InstanceId\", \"about\": \"i-0a\"}]"
+      },
+      "show": [
+        "Name=InstanceId,Value=i-0a"
+      ]
+    },
+    {
+      "type": "aws eks update-kubeconfig --name ",
+      "with": {
+        "eks-clusters": "prod\n"
+      },
+      "show": [
+        "prod"
+      ]
+    },
+    {
+      "type": "aws eks delete-nodegroup --cluster-name prod --nodegroup-name ",
+      "with": {
+        "nodegroups": "workers\n"
+      },
+      "show": [
+        "workers"
+      ]
+    },
+    {
+      "type": "aws eks create-cluster --encryption-config ",
+      "with": {
+        "key-encryption": "[{\"name\": \"resources=secrets,provider={keyArn=arn:aws:kms:eu-west-1:1:key/k1}\", \"about\": \"k1\"}]"
+      },
+      "show": [
+        "resources=secrets,provider={keyArn=arn:aws:kms:eu-west-1:1:key/k1}"
+      ]
+    },
+    {
+      "type": "aws elasticbeanstalk describe-events --environment-name ",
+      "with": {
+        "beanstalk-environments": "[{\"name\": \"shop-prod\", \"about\": \"Ready\"}]"
+      },
+      "show": [
+        "shop-prod"
+      ]
+    },
+    {
+      "type": "aws elasticbeanstalk update-configuration-template --application-name ",
+      "with": {
+        "beanstalk-applications": "[{\"name\": \"shop\", \"about\": \"\"}]"
+      },
+      "show": [
+        "shop"
+      ],
+      "hide": [
+        "file://"
+      ]
+    },
+    {
+      "type": "aws secretsmanager get-secret-value --secret-id ",
+      "with": {
+        "secrets": "[{\"name\": \"db/password\", \"about\": null}]"
+      },
+      "show": [
+        "db/password"
+      ]
+    },
+    {
+      "type": "aws acm describe-certificate --certificate-arn ",
+      "with": {
+        "certificates": "[{\"name\": \"arn:aws:acm:eu-west-1:1:certificate/c1\", \"about\": \"example.com\"}]"
+      },
+      "show": [
+        "arn:aws:acm:eu-west-1:1:certificate/c1"
+      ]
+    },
+    {
+      "type": "aws amplify list-branches --app-id ",
+      "with": {
+        "amplify-apps": "[{\"name\": \"d1a2\", \"about\": \"site\"}]"
+      },
+      "show": [
+        "d1a2"
+      ]
+    },
+    {
+      "type": "aws lambda add-permission --function-name resize --revision-id ",
+      "with": {
+        "policy-revision": "{\"name\": \"2f1e\", \"about\": \"Current revision\"}"
+      },
+      "show": [
+        "2f1e"
+      ]
     }
   ]
 }
