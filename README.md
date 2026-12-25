@@ -11,7 +11,7 @@ Each folder in `tools/` has four files:
 | `source.json` | people | where to find new versions and how to read the tool |
 | `tests.json` | people | lines to type and the rows they must show |
 
-A tool without `checked` in `generated.json` was converted from Fig's collection, which stopped in May 2025, and hasn't been read since. The value `fig` in `edits.json` is a list from a spec inside Figxit. Only `kubectl` and `bat` use it.
+A tool without `checked` in `generated.json` was converted from Fig's collection, which stopped in May 2025, and hasn't been read since.
 
 ## Change a tool
 
