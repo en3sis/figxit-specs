@@ -1,4 +1,70 @@
 {
+  "values": {
+    "cluster": {
+      "run": [
+        "tsh",
+        "status",
+        "--format",
+        "json"
+      ],
+      "each": {
+        "name": "active.cluster"
+      },
+      "about": "Current cluster"
+    },
+    "other-clusters": {
+      "run": [
+        "tsh",
+        "status",
+        "--format",
+        "json"
+      ],
+      "from": "profiles[]",
+      "each": {
+        "name": "cluster"
+      },
+      "about": "Cluster"
+    },
+    "user": {
+      "run": [
+        "tsh",
+        "status",
+        "--format",
+        "json"
+      ],
+      "each": {
+        "name": "active.username"
+      },
+      "about": "Current user"
+    },
+    "other-users": {
+      "run": [
+        "tsh",
+        "status",
+        "--format",
+        "json"
+      ],
+      "from": "profiles[]",
+      "each": {
+        "name": "username",
+        "about": "cluster"
+      }
+    },
+    "nodes": {
+      "run": [
+        "tsh",
+        "--no-relogin",
+        "ls",
+        "--format=json"
+      ],
+      "each": {
+        "name": "spec.hostname",
+        "about": "spec.addr"
+      },
+      "about": "Node",
+      "cache": "30s"
+    }
+  },
   "edit": {
     ".": {
       "options": {
@@ -42,25 +108,7 @@
         }
       ],
       "options": {
-        "-F": {
-          "args": [
-            {
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
         "-i": {
-          "args": [
-            {
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "-S": {
           "args": [
             {
               "values": [
@@ -1425,70 +1473,3640 @@
       }
     }
   },
-  "values": {
-    "cluster": {
-      "run": [
-        "tsh",
-        "status",
-        "--format",
-        "json"
-      ],
-      "each": {
-        "name": "active.cluster"
-      },
-      "about": "Current cluster"
-    },
-    "other-clusters": {
-      "run": [
-        "tsh",
-        "status",
-        "--format",
-        "json"
-      ],
-      "from": "profiles[]",
-      "each": {
-        "name": "cluster"
-      },
-      "about": "Cluster"
-    },
-    "user": {
-      "run": [
-        "tsh",
-        "status",
-        "--format",
-        "json"
-      ],
-      "each": {
-        "name": "active.username"
-      },
-      "about": "Current user"
-    },
-    "other-users": {
-      "run": [
-        "tsh",
-        "status",
-        "--format",
-        "json"
-      ],
-      "from": "profiles[]",
-      "each": {
-        "name": "username",
-        "about": "cluster"
+  "add": {
+    "ssh": {
+      "options": {
+        "-i": {
+          "about": "Selects a file from which the identity (private key) for public key authentication is read",
+          "args": [
+            {
+              "name": "identity file",
+              "about": "Path to identity (private key)"
+            }
+          ],
+          "repeat": true
+        },
+        "-k": {
+          "about": "Disables forwarding (delegation) of GSSAPI credentials to the server"
+        },
+        "-l": {
+          "about": "Specifies the user to log in as on the remote machine",
+          "args": [
+            {
+              "name": "login name",
+              "about": "Name of user logging into remote machine",
+              "values": []
+            }
+          ]
+        },
+        "-T": {
+          "about": "Disable pseudo-tty allocation"
+        },
+        "-V": {
+          "about": "Display the version number and exit"
+        }
       }
     },
-    "nodes": {
-      "run": [
-        "tsh",
-        "--no-relogin",
-        "ls",
-        "--format=json"
-      ],
-      "each": {
-        "name": "spec.hostname",
-        "about": "spec.addr"
+    "aws": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "join": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "play": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "scp": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "ls": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "clusters": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "login": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "logout": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "status": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "env": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "config": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      }
+    },
+    "apps": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
       },
-      "about": "Node",
-      "cache": "30s"
+      "commands": {
+        "ls": {
+          "about": "List available applications",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "login": {
+          "about": "Retrieve short-lived certificate for an app",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "logout": {
+          "about": "Remove app certificate",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "config": {
+          "about": "Print app connection information",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        }
+      }
+    },
+    "proxy": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      },
+      "commands": {
+        "ssh": {
+          "about": "Start local TLS proxy for ssh connections when using Teleport in single-port mode",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "db": {
+          "about": "Start local TLS proxy for database connections when using Teleport in single-port mode",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        }
+      }
+    },
+    "db": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      },
+      "commands": {
+        "ls": {
+          "about": "List all available databases",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "login": {
+          "about": "Retrieve credentials for a database",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "logout": {
+          "about": "Remove database credentials",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "env": {
+          "about": "Print environment variables for the configured database",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "config": {
+          "about": "Print database connection information. Useful when configuring GUI clients",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "connect": {
+          "about": "Connect Connect to a database",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        }
+      }
+    },
+    "request": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      },
+      "commands": {
+        "ls": {
+          "about": "List access requests",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "show": {
+          "about": "Show request details",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "new": {
+          "about": "Create a new access request",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "review": {
+          "about": "Review an access request",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        }
+      }
+    },
+    "kube": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      },
+      "commands": {
+        "ls": {
+          "about": "Get a list of kubernetes clusters",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "login": {
+          "about": "Login to a kubernetes cluster",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "sessions": {
+          "about": "Get a list of active kubernetes sessions",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "exec": {
+          "about": "Execute a command in a kubernetes pod",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "join": {
+          "about": "Join an active Kubernetes session",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        }
+      }
+    },
+    "mfa": {
+      "options": {
+        "-l, --login": {
+          "about": "Remote host login"
+        },
+        "--proxy": {
+          "about": "SSH proxy address",
+          "args": [
+            {
+              "name": "Teleport proxy address"
+            }
+          ]
+        },
+        "--user": {
+          "about": "SSH proxy user",
+          "args": [
+            {
+              "name": "user"
+            }
+          ]
+        },
+        "--ttl": {
+          "about": "Minutes to live for a SSH session",
+          "args": [
+            {
+              "name": "time",
+              "values": []
+            }
+          ]
+        },
+        "-i, --identity": {
+          "about": "Identity file",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--cert-format": {
+          "about": "SSH certificate format",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify server's certificate and host name. Use only in test environments"
+        },
+        "--auth": {
+          "about": "Specify the name of authentication connector to use",
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "--skip-version-check": {
+          "about": "Skip version checking between server and client"
+        },
+        "-d, --debug": {
+          "about": "Verbose logging to stdout"
+        },
+        "-k, --add-keys-to-agent": {
+          "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+        },
+        "--enable-escape-sequences": {
+          "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+        },
+        "--bind-addr": {
+          "about": "Override host:port used when opening a browser for cluster logins"
+        },
+        "-J, --jumphost": {
+          "about": "SSH jumphost"
+        }
+      },
+      "commands": {
+        "ls": {
+          "about": "Get a list of registered MFA devices",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "add": {
+          "about": "Add a new MFA device",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        },
+        "rm": {
+          "about": "Remove a MFA device",
+          "options": {
+            "-l, --login": {
+              "about": "Remote host login"
+            },
+            "--proxy": {
+              "about": "SSH proxy address",
+              "args": [
+                {
+                  "name": "Teleport proxy address"
+                }
+              ]
+            },
+            "--user": {
+              "about": "SSH proxy user",
+              "args": [
+                {
+                  "name": "user"
+                }
+              ]
+            },
+            "--ttl": {
+              "about": "Minutes to live for a SSH session",
+              "args": [
+                {
+                  "name": "time",
+                  "values": []
+                }
+              ]
+            },
+            "-i, --identity": {
+              "about": "Identity file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--cert-format": {
+              "about": "SSH certificate format",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--insecure": {
+              "about": "Do not verify server's certificate and host name. Use only in test environments"
+            },
+            "--auth": {
+              "about": "Specify the name of authentication connector to use",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--skip-version-check": {
+              "about": "Skip version checking between server and client"
+            },
+            "-d, --debug": {
+              "about": "Verbose logging to stdout"
+            },
+            "-k, --add-keys-to-agent": {
+              "about": "Controls how keys are handled. Valid values are [auto no yes only]"
+            },
+            "--enable-escape-sequences": {
+              "about": "Enable support for SSH escape sequences. Type '~?' during an SSH session to list supported sequences. Default is enabled"
+            },
+            "--bind-addr": {
+              "about": "Override host:port used when opening a browser for cluster logins"
+            },
+            "-J, --jumphost": {
+              "about": "SSH jumphost"
+            },
+            "-f, --format": {
+              "about": "Format output",
+              "args": [
+                {
+                  "name": "format",
+                  "values": [],
+                  "choices": [
+                    "text",
+                    "json",
+                    "yaml"
+                  ]
+                }
+              ]
+            },
+            "-q, --quiet": {
+              "about": "Quiet mode"
+            }
+          }
+        }
+      }
     }
   }
 }

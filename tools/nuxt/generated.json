@@ -1,33 +1,747 @@
 {
   "name": "nuxt",
+  "checked": "4.2.0",
+  "about": "Nuxt CLI (nuxt v4.2.0)",
+  "args": [
+    {
+      "choices": [
+        "add",
+        "add-template",
+        "analyze",
+        "build",
+        "cleanup",
+        "curl",
+        "dev",
+        "devtools",
+        "docs",
+        "generate",
+        "info",
+        "module",
+        "prepare",
+        "preview",
+        "task",
+        "test",
+        "typecheck",
+        "upgrade"
+      ]
+    }
+  ],
+  "options": {
+    "--cwd": {
+      "about": "Specify the root directory of your Nuxt project",
+      "args": [
+        {
+          "name": "directory"
+        }
+      ]
+    }
+  },
   "commands": {
-    "dev": {
-      "about": "Launch the development server"
+    "add": {
+      "about": "Add Nuxt modules and layers",
+      "args": [
+        {
+          "name": "MODULENAME",
+          "many": true
+        }
+      ],
+      "options": {
+        "--cwd": {
+          "about": "Specify the root directory of your Nuxt project (Default: .)",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--logLevel": {
+          "about": "Specify build-time log level --skipInstall Skip npm install --skipConfig Skip nuxt.config.ts update --dev Install modules as dev…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--packageManager": {
+          "about": "Package manager to install with",
+          "args": [
+            {
+              "choices": [
+                "npm",
+                "pnpm",
+                "yarn",
+                "bun",
+                "deno",
+                "aube",
+                "nub",
+                "upm"
+              ]
+            }
+          ]
+        }
+      }
     },
-    "start": {
-      "about": "Start the production server (after running nuxt build). Use it for Node.js hosting like Heroku, Digital Ocean, etc"
+    "add-template": {
+      "about": "Create a new template file",
+      "args": [
+        {
+          "name": "TEMPLATE"
+        },
+        {
+          "name": "NAME"
+        }
+      ],
+      "options": {
+        "--cwd": {
+          "about": "Specify the root directory of your Nuxt project (Default: .)",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--logLevel": {
+          "about": "Specify build-time log level --force Overwrite the file if it already exists (Default: false) --mode=<client|server> Add a client or server…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--method": {
+          "about": "Add an HTTP method suffix to an API route --global Create global route middleware --api Create a server route in the API directory --pages…",
+          "args": [
+            {
+              "choices": [
+                "connect",
+                "delete",
+                "get",
+                "head",
+                "options",
+                "patch",
+                "post",
+                "put",
+                "trace"
+              ]
+            }
+          ]
+        }
+      }
     },
-    "generate": {
-      "about": "Build the application (if needed), generate every route as a HTML file and statically export to dist/ directory (used for static hosting)"
+    "analyze": {
+      "about": "Build Nuxt and analyze production bundle (experimental)",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --dotenv=<path>... Path to `.env` file to load, relative to the root directory",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer --name=<name> Name of the analysis (Default: default) --serve Serve the analysis results (Default: true) --no-serve…",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        }
+      }
     },
     "build": {
-      "about": "Build and optimize your application with webpack for production"
-    },
-    "webpack": {
-      "about": "Inspect the webpack config",
-      "commands": {},
+      "about": "Build Nuxt for production deployment",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
       "options": {
-        "--name": {
-          "about": "Bundle name to inspect. (client, server, modern)"
+        "--logLevel": {
+          "about": "Specify build-time log level --prerender Build Nuxt and prerender static routes --target=<target> Deploy target for the configured server…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
         },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer --profile=<verbose> Profile performance, writing a V8 CPU profile and a JSON report on exit",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        }
+      }
+    },
+    "cleanup": {
+      "about": "Clean up generated Nuxt files and caches",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ]
+    },
+    "curl": {
+      "about": "Send an HTTP request to your running Nuxt dev server",
+      "args": [
+        {
+          "name": "URL"
+        },
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--method, -X": {
+          "about": "HTTP method (default: GET, or POST when a body is provided)",
+          "args": [
+            {
+              "name": "method"
+            }
+          ]
+        },
+        "--header, -H": {
+          "about": "Request header in `Name: Value` form",
+          "args": [
+            {
+              "name": "header"
+            }
+          ]
+        }
+      }
+    },
+    "dev": {
+      "about": "Run Nuxt development server",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --dotenv=<path>... Path to `.env` file to load, relative to the root directory",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer --inspect Enable the Node.js inspector for server code (`--inspect=[host:]port`), and for the CLI process on the…",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        },
+        "--https.passphrase": {
+          "about": "Passphrase for the TLS key or keystore",
+          "args": [
+            {
+              "name": "passphrase"
+            }
+          ]
+        },
+        "--https.validityDays": {
+          "about": "Validity in days for a generated self-signed certificate",
+          "args": [
+            {
+              "name": "days"
+            }
+          ]
+        },
+        "--https.domains": {
+          "about": "Domain for a generated certificate",
+          "args": [
+            {
+              "name": "domain"
+            }
+          ]
+        }
+      }
+    },
+    "devtools": {
+      "about": "Enable or disable devtools in a Nuxt project",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ]
+    },
+    "docs": {
+      "about": "Search or open the Nuxt documentation",
+      "args": [
+        {
+          "name": "QUERY",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--cwd": {
+          "about": "Specify the root directory of your Nuxt project (Default: .) --open Open the best match in a browser (Default: true) --no-open Print the…",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        }
+      }
+    },
+    "generate": {
+      "about": "Build Nuxt and prerender all routes",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --target=<target> Deploy target for the configured server builder (e.g. `node-server`, `vercel`, `netlify`)…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer --profile=<verbose> Profile performance, writing a V8 CPU profile and a JSON report on exit",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        }
+      }
+    },
+    "info": {
+      "about": "Get information about Nuxt project",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--json": {
+          "about": "Print project info as JSON"
+        }
+      }
+    },
+    "module": {
+      "about": "Manage Nuxt modules",
+      "args": [
+        {
+          "choices": [
+            "add",
+            "remove",
+            "search",
+            "build",
+            "prepare"
+          ]
+        }
+      ],
+      "commands": {
+        "add": {
+          "about": "Add Nuxt modules",
+          "options": {
+            "--cwd": {
+              "about": "Specify the root directory of your Nuxt project (Default: .)",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            },
+            "--logLevel": {
+              "about": "Specify build-time log level --skipInstall Skip npm install --skipConfig Skip nuxt.config.ts update --dev Install modules as dev…",
+              "args": [
+                {
+                  "choices": [
+                    "silent",
+                    "info",
+                    "verbose"
+                  ]
+                }
+              ]
+            },
+            "--packageManager": {
+              "about": "Package manager to install with",
+              "args": [
+                {
+                  "choices": [
+                    "npm",
+                    "pnpm",
+                    "yarn",
+                    "bun",
+                    "deno",
+                    "aube",
+                    "nub",
+                    "upm"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove Nuxt modules",
+          "options": {
+            "--cwd": {
+              "about": "Specify the root directory of your Nuxt project (Default: .)",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            },
+            "--logLevel": {
+              "about": "Specify build-time log level --skipInstall Skip dependency uninstall --skipConfig Skip nuxt.config.ts update",
+              "args": [
+                {
+                  "choices": [
+                    "silent",
+                    "info",
+                    "verbose"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "search": {
+          "about": "Search in Nuxt modules",
+          "options": {
+            "--cwd": {
+              "about": "Specify the root directory of your Nuxt project (Default: .)",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            },
+            "--nuxtVersion": {
+              "about": "Filter by Nuxt version and list compatible modules only (auto detected by default) --json Print output as JSON",
+              "args": [
+                {
+                  "choices": [
+                    "3",
+                    "4",
+                    "4.2.0"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "build": {
+          "about": "Build a module for publishing",
+          "options": {
+            "--cwd": {
+              "about": "Specify the root directory of your Nuxt module",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            },
+            "--outDir": {
+              "about": "Output directory, relative to the module root (default: `dist`) --sourcemap Emit source maps",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            }
+          }
+        },
+        "prepare": {
+          "about": "Prepare a module environment by writing types",
+          "options": {
+            "--cwd": {
+              "about": "Specify the root directory of your Nuxt module",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "prepare": {
+      "about": "Prepare Nuxt for development/build",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--dotenv": {
+          "about": "Path to `.env` file to load, relative to the root directory",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--logLevel": {
+          "about": "Specify build-time log level --envName=<environment> The environment to use when resolving configuration overrides (default is `production`…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        }
+      }
+    },
+    "preview": {
+      "about": "Launches Nitro server for local testing after `nuxt build`",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --envName=<environment> The environment to use when resolving configuration overrides (default is `production`…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer -p, --port=<port> Port to listen on (default: `NUXT_PORT || NITRO_PORT || PORT`) -h, --host=<host> Host to listen…",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        }
+      }
+    },
+    "task": {
+      "about": "List and run Nitro tasks on your dev server",
+      "args": [
+        {
+          "choices": [
+            "list",
+            "run"
+          ]
+        }
+      ],
+      "commands": {
+        "list": {
+          "about": "List the tasks a Nuxt server exposes",
+          "options": {
+            "--url": {
+              "about": "URL of the Nuxt server to talk to (default: the running dev server)",
+              "args": [
+                {
+                  "name": "url"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Print output as JSON"
+            }
+          }
+        },
+        "run": {
+          "about": "Run a task on a Nuxt server and print its result",
+          "options": {
+            "--url": {
+              "about": "URL of the Nuxt server to talk to (default: the running dev server)",
+              "args": [
+                {
+                  "name": "url"
+                }
+              ]
+            },
+            "--payload": {
+              "about": "Task payload, either as a JSON object or as `--payload.key=value` pairs",
+              "args": [
+                {
+                  "name": "json"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "about": "Run tests",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
         "--dev": {
-          "about": "Inspect webpack config for dev mode"
+          "about": "Run in dev mode"
         },
-        "--depth": {
-          "about": "Inspection depth. Defaults to 2 to prevent verbose output"
+        "--watch": {
+          "about": "Watch mode"
+        }
+      }
+    },
+    "typecheck": {
+      "about": "Runs type-checking throughout your app using `vue-tsc` or Golar",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --dotenv=<path>... Path to `.env` file to load, relative to the root directory",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
         },
-        "--no-colors": {
-          "about": "Disable ANSI colors (disabled by default when TTY is not available or when piping to a file)"
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer --checker=<vue-tsc|golar> Type checker to use -b, --build Type-check in build mode, using TypeScript project…",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Upgrade Nuxt",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --dedupe Dedupe dependencies after upgrading -f, --force Force upgrade to recreate lockfile and node_modules",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--channel, -ch": {
+          "about": "Specify a channel to install from (Default: stable)",
+          "args": [
+            {
+              "choices": [
+                "stable",
+                "nightly",
+                "v3",
+                "v4",
+                "v3-nightly",
+                "v4-nightly",
+                "v5-nightly"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "start": {
+      "about": "Start the production server (after running nuxt build). Use it for Node.js hosting like Heroku, Digital Ocean, etc",
+      "args": [
+        {
+          "name": "ROOTDIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--logLevel": {
+          "about": "Specify build-time log level --envName=<environment> The environment to use when resolving configuration overrides (default is `production`…",
+          "args": [
+            {
+              "choices": [
+                "silent",
+                "info",
+                "verbose"
+              ]
+            }
+          ]
+        },
+        "--extends, -e": {
+          "about": "Extend from a Nuxt layer -p, --port=<port> Port to listen on (default: `NUXT_PORT || NITRO_PORT || PORT`) -h, --host=<host> Host to listen…",
+          "args": [
+            {
+              "name": "layer-name"
+            }
+          ]
         }
       }
     }

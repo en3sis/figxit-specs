@@ -1,73 +1,1413 @@
 {
   "name": "limactl",
-  "about": "Control the Lima(Linux virtual machines)",
+  "checked": "2.3.2",
+  "about": "Lima: Linux virtual machines",
+  "options": {
+    "--debug": {
+      "about": "Debug mode",
+      "equals": true,
+      "args": [
+        {
+          "optional": true,
+          "choices": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Help for limactl",
+      "equals": true,
+      "args": [
+        {
+          "optional": true,
+          "choices": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
+    "--log-format": {
+      "about": "Set the logging format [text, json] (default \"text\")",
+      "args": [
+        {}
+      ],
+      "inherited": true
+    },
+    "--log-level": {
+      "about": "Set the logging level [trace, debug, info, warn, error]",
+      "args": [
+        {}
+      ],
+      "inherited": true
+    },
+    "--tty": {
+      "about": "Enable TUI interactions such as opening an editor",
+      "equals": true,
+      "args": [
+        {
+          "optional": true,
+          "choices": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Version for limactl",
+      "equals": true,
+      "args": [
+        {
+          "optional": true,
+          "choices": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
+    "--yes, -y": {
+      "about": "Alias of --tty=false",
+      "equals": true,
+      "args": [
+        {
+          "optional": true,
+          "choices": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "inherited": true
+    }
+  },
   "commands": {
-    "completion": {
-      "about": "Generate the autocompletion script for the specified shell",
+    "create": {
+      "about": "Create an instance of Lima",
+      "args": [
+        {
+          "name": "FILE.yaml|URL"
+        }
+      ],
+      "options": {
+        "--arch": {
+          "about": "Machine architecture (x86_64, aarch64, riscv64, armv7l, s390x, ppc64le)",
+          "args": [
+            {}
+          ]
+        },
+        "--arch-variant": {
+          "about": "Architecture variant (e.g. \"v3\" for x86-64-v3)",
+          "args": [
+            {}
+          ]
+        },
+        "--audio-device": {
+          "about": "Audio device backend (e.g., 'pa', 'coreaudio', 'none')",
+          "args": [
+            {}
+          ]
+        },
+        "--audio-interface": {
+          "about": "Audio virtual hardware interface ('hda' or 'virtio')",
+          "args": [
+            {}
+          ]
+        },
+        "--audio-microphone": {
+          "about": "Attach an audio input stream as well as playback (vz only)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--block-device": {
+          "about": "Host block devices to attach (macOS VZ), e.g. /dev/disk4; requires a protected helper and 'limactl sudoers --block-device' setup",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--containerd": {
+          "about": "Containerd mode (user, system, user+system, none)",
+          "args": [
+            {}
+          ]
+        },
+        "--cpus": {
+          "about": "Number of CPUs",
+          "args": [
+            {}
+          ]
+        },
+        "--disk": {
+          "about": "Disk size in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--dns": {
+          "about": "Specify custom DNS (disable host resolver)",
+          "args": [
+            {
+              "name": "ipSlice"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for create",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--image-variant": {
+          "about": "Image variant",
+          "args": [
+            {}
+          ]
+        },
+        "--list-drivers": {
+          "about": "List available drivers and exit",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--list-templates": {
+          "about": "List available templates and exit",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--memory": {
+          "about": "Memory in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--mount": {
+          "about": "Directories to mount, suffix ':w' for writable (Do not specify directories that overlap with the existing mounts)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-inotify": {
+          "about": "Enable inotify for mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-none": {
+          "about": "Remove all mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-only": {
+          "about": "Similar to --mount, but overrides the existing mounts",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-type": {
+          "about": "Mount type (reverse-sshfs, 9p, virtiofs)",
+          "args": [
+            {}
+          ]
+        },
+        "--mount-writable": {
+          "about": "Make all mounts writable",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--name": {
+          "about": "Override the instance name",
+          "args": [
+            {}
+          ]
+        },
+        "--nested-virt": {
+          "about": "Enable nested virtualization",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--network": {
+          "about": "Additional networks, e.g., \"vzNAT\" or \"lima:shared\" to assign vmnet IP",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--param": {
+          "about": "Set a template parameter, e.g. name=value",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--plain": {
+          "about": "Plain mode",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--port-forward": {
+          "about": "Port forwards (host:guest), e.g., '8080:80' or '9090:9090,static=true' for static port-forwards",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--rosetta": {
+          "about": "Enable Rosetta (for vz instances)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--set": {
+          "about": "Modify the template inplace, using yq syntax",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--shell": {
+          "about": "User login shell in the guest (e.g. /bin/bash, /bin/zsh)",
+          "args": [
+            {}
+          ]
+        },
+        "--ssh-port": {
+          "about": "SSH port (0 for random)",
+          "args": [
+            {}
+          ]
+        },
+        "--video": {
+          "about": "Enable video output (has negative performance impact for QEMU)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--vm-type": {
+          "about": "Virtual machine type",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "delete, remove, rm": {
+      "about": "Delete an instance of Lima",
+      "args": [
+        {
+          "name": "INSTANCE"
+        },
+        {
+          "name": "INSTANCE,",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Forcibly kill the processes",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for delete",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit": {
+      "about": "Edit an instance of Lima or a template",
+      "args": [
+        {
+          "name": "INSTANCE|FILE.yaml"
+        }
+      ],
+      "options": {
+        "--block-device": {
+          "about": "Host block devices to attach (macOS VZ), e.g. /dev/disk4; requires a protected helper and 'limactl sudoers --block-device' setup",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--cpus": {
+          "about": "Number of CPUs",
+          "args": [
+            {}
+          ]
+        },
+        "--disk": {
+          "about": "Disk size in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--dns": {
+          "about": "Specify custom DNS (disable host resolver)",
+          "args": [
+            {
+              "name": "ipSlice"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for edit",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--memory": {
+          "about": "Memory in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--mount": {
+          "about": "Directories to mount, suffix ':w' for writable (Do not specify directories that overlap with the existing mounts)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-inotify": {
+          "about": "Enable inotify for mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-none": {
+          "about": "Remove all mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-only": {
+          "about": "Similar to --mount, but overrides the existing mounts",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-type": {
+          "about": "Mount type (reverse-sshfs, 9p, virtiofs)",
+          "args": [
+            {}
+          ]
+        },
+        "--mount-writable": {
+          "about": "Make all mounts writable",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--nested-virt": {
+          "about": "Enable nested virtualization",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--network": {
+          "about": "Additional networks, e.g., \"vzNAT\" or \"lima:shared\" to assign vmnet IP",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--param": {
+          "about": "Set a template parameter, e.g. name=value",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--rosetta": {
+          "about": "Enable Rosetta (for vz instances)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--set": {
+          "about": "Modify the template inplace, using yq syntax",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--shell": {
+          "about": "User login shell in the guest (e.g. /bin/bash, /bin/zsh)",
+          "args": [
+            {}
+          ]
+        },
+        "--ssh-port": {
+          "about": "SSH port (0 for random)",
+          "args": [
+            {}
+          ]
+        },
+        "--start": {
+          "about": "Start the instance after editing",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--video": {
+          "about": "Enable video output (has negative performance impact for QEMU)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--vm-type": {
+          "about": "Virtual machine type",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "list, ls": {
+      "about": "List instances of Lima",
+      "args": [
+        {
+          "name": "INSTANCE",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--format": {
+          "about": "Output in JSON format",
+          "args": [
+            {
+              "name": "json"
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Filter instances using yq expression (this is equivalent to --yq 'select(EXPR)') Can be specified multiple times (combined with AND logic)…",
+          "args": [
+            {
+              "name": "EXPR"
+            }
+          ]
+        },
+        "--json": {
+          "about": "Equal to '--format json'"
+        },
+        "--all-fields": {
+          "about": "Show all fields",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "-l": {
+          "about": "Filter instances using yq expression (equivalent to --yq 'select(EXPR)')",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "-f": {
+          "about": "Output format, one of: json, yaml, table, go-template (default \"table\")",
+          "args": [
+            {
+              "choices": [
+                "json",
+                "yaml",
+                "table",
+                "go-template"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for list",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--list-fields": {
+          "about": "List fields available for format",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "Only show names",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--yq": {
+          "about": "Apply yq expression to each instance",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        }
+      }
+    },
+    "restart": {
+      "about": "Restart a running instance",
+      "args": [
+        {
+          "name": "INSTANCE"
+        }
+      ],
+      "options": {
+        "--block-device": {
+          "about": "Host block devices to attach (macOS VZ), e.g. /dev/disk4; requires a protected helper and 'limactl sudoers --block-device' setup",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--cpus": {
+          "about": "Number of CPUs",
+          "args": [
+            {}
+          ]
+        },
+        "--disk": {
+          "about": "Disk size in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--dns": {
+          "about": "Specify custom DNS (disable host resolver)",
+          "args": [
+            {
+              "name": "ipSlice"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Force stop and restart the instance",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for restart",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--memory": {
+          "about": "Memory in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--mount": {
+          "about": "Directories to mount, suffix ':w' for writable (Do not specify directories that overlap with the existing mounts)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-inotify": {
+          "about": "Enable inotify for mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-none": {
+          "about": "Remove all mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-only": {
+          "about": "Similar to --mount, but overrides the existing mounts",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-type": {
+          "about": "Mount type (reverse-sshfs, 9p, virtiofs)",
+          "args": [
+            {}
+          ]
+        },
+        "--mount-writable": {
+          "about": "Make all mounts writable",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--nested-virt": {
+          "about": "Enable nested virtualization",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--network": {
+          "about": "Additional networks, e.g., \"vzNAT\" or \"lima:shared\" to assign vmnet IP",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--param": {
+          "about": "Set a template parameter, e.g. name=value",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--progress": {
+          "about": "Show provision script progress by tailing cloud-init logs",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--rosetta": {
+          "about": "Enable Rosetta (for vz instances)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--set": {
+          "about": "Modify the template inplace, using yq syntax",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--shell": {
+          "about": "User login shell in the guest (e.g. /bin/bash, /bin/zsh)",
+          "args": [
+            {}
+          ]
+        },
+        "--ssh-port": {
+          "about": "SSH port (0 for random)",
+          "args": [
+            {}
+          ]
+        },
+        "--video": {
+          "about": "Enable video output (has negative performance impact for QEMU)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--vm-type": {
+          "about": "Virtual machine type",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "shell": {
+      "about": "Execute shell in Lima",
+      "args": [
+        {
+          "name": "INSTANCE"
+        },
+        {
+          "name": "COMMAND",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--preserve-env": {
+          "about": "Propagates host environment variables to the guest instance"
+        },
+        "--help, -h": {
+          "about": "Help for shell",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--reconnect": {
+          "about": "Reconnect to the SSH session",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--shell": {
+          "about": "Shell interpreter, e.g. /bin/bash",
+          "args": [
+            {}
+          ]
+        },
+        "--start": {
+          "about": "Start the instance if it is not already running",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--sync": {
+          "about": "Copy a host directory to the guest and vice-versa upon exit",
+          "args": [
+            {}
+          ]
+        },
+        "--sync-exclude": {
+          "about": "Exclude pattern for --sync (can be specified multiple times)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--workdir": {
+          "about": "Working directory",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "start": {
+      "about": "Start an instance of Lima",
+      "args": [
+        {
+          "name": "NAME|FILE.yaml|URL"
+        }
+      ],
+      "options": {
+        "--foreground": {
+          "about": "Run the hostagent in the foreground"
+        },
+        "--help, -h": {
+          "about": "Help for start"
+        },
+        "--progress": {
+          "about": "Show provision script progress by tailing cloud-init logs"
+        },
+        "--timeout": {
+          "about": "Duration to wait for the instance to be running before timing out",
+          "args": [
+            {
+              "name": "duration"
+            }
+          ]
+        }
+      }
+    },
+    "stop": {
+      "about": "Stop an instance",
+      "args": [
+        {
+          "name": "INSTANCE"
+        },
+        {
+          "name": "INSTANCE,",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force stop the instance",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for stop",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "autostart": {
+      "about": "Manage automatic startup of Lima instances",
+      "options": {
+        "--help, -h": {
+          "about": "Help for autostart",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
       "commands": {
-        "bash": {
-          "about": "Generate the autocompletion script for bash",
+        "disable": {
+          "about": "Unregister an instance from automatic startup",
+          "args": [
+            {
+              "name": "INSTANCE"
+            }
+          ],
           "options": {
-            "-h, --help": {
-              "about": "Help for bash"
-            },
-            "--debug": {
-              "about": "Debug mode"
-            },
-            "--no-descriptions": {
-              "about": "Disable completion descriptions"
+            "--help, -h": {
+              "about": "Help for disable",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
             }
           }
         },
-        "fish": {
-          "about": "Generate the autocompletion script for fish",
-          "options": {
-            "-h, --help": {
-              "about": "Help for fish"
-            },
-            "--debug": {
-              "about": "Debug mode"
-            },
-            "--no-descriptions": {
-              "about": "Disable completion descriptions"
+        "enable": {
+          "about": "Register an instance to start automatically",
+          "args": [
+            {
+              "name": "INSTANCE"
             }
-          }
-        },
-        "powershell": {
-          "about": "Generate the autocompletion script for powershell",
+          ],
           "options": {
-            "-h, --help": {
-              "about": "Help for powershell"
+            "--condition": {
+              "about": "When to start the instance: \"login\" (user session) or \"boot\" (system boot, macOS only) (default \"login\")",
+              "args": [
+                {}
+              ]
             },
-            "--debug": {
-              "about": "Debug mode"
+            "--help, -h": {
+              "about": "Help for enable",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
             },
-            "--no-descriptions": {
-              "about": "Disable completion descriptions"
-            }
-          }
-        },
-        "zsh": {
-          "about": "Generate the autocompletion script for zsh",
-          "options": {
-            "-h, --help": {
-              "about": "Help for zsh"
+            "--keep-alive": {
+              "about": "Restart the instance automatically if the host agent exits unexpectedly (default true)",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
             },
-            "--debug": {
-              "about": "Debug mode"
-            },
-            "--no-descriptions": {
-              "about": "Disable completion descriptions"
+            "--user": {
+              "about": "MacOS username to run the instance as when --condition=boot (default: $USER)",
+              "args": [
+                {}
+              ]
             }
           }
         }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "Help for completion"
+      }
+    },
+    "clone": {
+      "about": "Clone an instance of Lima",
+      "args": [
+        {
+          "name": "OLDINST"
         },
-        "--debug": {
-          "about": "Debug mode"
+        {
+          "name": "NEWINST"
+        }
+      ],
+      "options": {
+        "--block-device": {
+          "about": "[limactl edit] Host block devices to attach (macOS VZ), e.g. /dev/disk4; requires a protected helper and 'limactl sudoers --block-device'…",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--cpus": {
+          "about": "[limactl edit] Number of CPUs",
+          "args": [
+            {}
+          ]
+        },
+        "--disk": {
+          "about": "[limactl edit] Disk size in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--dns": {
+          "about": "[limactl edit] Specify custom DNS (disable host resolver)",
+          "args": [
+            {
+              "name": "ipSlice"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for clone",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--memory": {
+          "about": "[limactl edit] Memory in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--mount": {
+          "about": "[limactl edit] Directories to mount, suffix ':w' for writable (Do not specify directories that overlap with the existing mounts)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-inotify": {
+          "about": "[limactl edit] Enable inotify for mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-none": {
+          "about": "[limactl edit] Remove all mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-only": {
+          "about": "[limactl edit] Similar to --mount, but overrides the existing mounts",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-type": {
+          "about": "[limactl edit] Mount type (reverse-sshfs, 9p, virtiofs)",
+          "args": [
+            {}
+          ]
+        },
+        "--mount-writable": {
+          "about": "[limactl edit] Make all mounts writable",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--nested-virt": {
+          "about": "[limactl edit] Enable nested virtualization",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--network": {
+          "about": "[limactl edit] Additional networks, e.g., \"vzNAT\" or \"lima:shared\" to assign vmnet IP",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--param": {
+          "about": "[limactl edit] Set a template parameter, e.g. name=value",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--rosetta": {
+          "about": "[limactl edit] Enable Rosetta (for vz instances)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--set": {
+          "about": "[limactl edit] Modify the template inplace, using yq syntax",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--shell": {
+          "about": "[limactl edit] User login shell in the guest (e.g. /bin/bash, /bin/zsh)",
+          "args": [
+            {}
+          ]
+        },
+        "--ssh-port": {
+          "about": "[limactl edit] SSH port (0 for random)",
+          "args": [
+            {}
+          ]
+        },
+        "--start": {
+          "about": "Start the instance after cloning",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--video": {
+          "about": "[limactl edit] Enable video output (has negative performance impact for QEMU)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--vm-type": {
+          "about": "[limactl edit] Virtual machine type",
+          "args": [
+            {}
+          ]
         }
       }
     },
@@ -83,222 +1423,1549 @@
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Help for copy"
+        "--backend": {
+          "about": "Copy backend (default \"auto\")",
+          "args": [
+            {
+              "choices": [
+                "scp",
+                "rsync",
+                "auto"
+              ]
+            }
+          ]
         },
-        "--debug": {
-          "about": "Debug mode"
+        "--help, -h": {
+          "about": "Help for copy",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
-        "-r, --recursive": {
-          "about": "Copy directories recursively"
+        "--recursive, -r": {
+          "about": "Copy directories recursively",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Enable verbose output",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         }
       }
     },
-    "delete, remove, rm": {
-      "about": "Delete an instance of Lima",
+    "disk": {
+      "about": "Lima disk management",
+      "options": {
+        "--help, -h": {
+          "about": "Help for disk",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "commands": {
+        "create": {
+          "about": "Create a Lima disk",
+          "args": [
+            {
+              "name": "DISK"
+            }
+          ],
+          "options": {
+            "--format": {
+              "about": "Specify the disk format (default \"qcow2\")",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--size": {
+              "about": "Configure the disk size",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "delete, remove, rm": {
+          "about": "Delete one or more Lima disks",
+          "args": [
+            {
+              "name": "DISK"
+            },
+            {
+              "name": "DISK,",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Force delete",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for delete",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "import": {
+          "about": "Import an existing disk to Lima",
+          "args": [
+            {
+              "name": "DISK"
+            },
+            {
+              "name": "FILE"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for import",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List existing Lima disks",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--json": {
+              "about": "JSONify output",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "resize": {
+          "about": "Resize existing Lima disk",
+          "args": [
+            {
+              "name": "DISK"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for resize",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--size": {
+              "about": "Disk size",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "unlock": {
+          "about": "Unlock one or more Lima disks",
+          "args": [
+            {
+              "name": "DISK"
+            },
+            {
+              "name": "DISK,",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for unlock",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "factory-reset": {
+      "about": "Factory reset an instance of Lima",
       "args": [
         {
-          "name": "INSTANCE",
-          "many": true
+          "name": "INSTANCE"
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Help for delete"
-        },
-        "--debug": {
-          "about": "Debug mode"
-        },
-        "-f, --force": {
-          "about": "Forcibly kill the processes"
+        "--help, -h": {
+          "about": "Help for factory-reset",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         }
       }
     },
     "info": {
       "about": "Show diagnostic information",
       "options": {
-        "-h, --help": {
-          "about": "Help for info"
+        "--help, -h": {
+          "about": "Help for info",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
-        "--debug": {
-          "about": "Debug mode"
+        "--yq": {
+          "about": "Apply yq expression to output (default \".\")",
+          "args": [
+            {}
+          ]
         }
       }
     },
-    "list, ls": {
-      "about": "List instances of Lima",
+    "network": {
+      "about": "Lima network management",
       "options": {
-        "-h, --help": {
-          "about": "Help for list"
+        "--help, -h": {
+          "about": "Help for network",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "commands": {
+        "create": {
+          "about": "Create a Lima network",
+          "args": [
+            {
+              "name": "NETWORK"
+            }
+          ],
+          "options": {
+            "--gateway": {
+              "about": "Gateway, e.g., \"192.168.42.1/24\"",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--interface": {
+              "about": "Interface for bridged mode",
+              "args": [
+                {}
+              ]
+            },
+            "--mode": {
+              "about": "Mode (default \"user-v2\")",
+              "args": [
+                {}
+              ]
+            }
+          }
         },
-        "--debug": {
-          "about": "Debug mode"
+        "delete, remove, rm": {
+          "about": "Delete one or more Lima networks",
+          "args": [
+            {
+              "name": "NETWORK"
+            },
+            {
+              "name": "NETWORK,",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Force delete (currently always required)",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for delete",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
         },
-        "--json": {
-          "about": "JSONify output"
+        "list, ls": {
+          "about": "List networks",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--json": {
+              "about": "JSONify output",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "protect": {
+      "about": "Protect an instance to prohibit accidental removal",
+      "args": [
+        {
+          "name": "INSTANCE"
         },
-        "-q, --quiet": {
-          "about": "Only show names"
+        {
+          "name": "INSTANCE,",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for protect",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         }
       }
     },
     "prune": {
       "about": "Prune garbage objects",
       "options": {
-        "-h, --help": {
-          "about": "Help for prune"
+        "--help, -h": {
+          "about": "Help for prune",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
-        "--debug": {
-          "about": "Debug mode"
+        "--keep-referred": {
+          "about": "Keep objects that are referred by some instances or templates",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         }
       }
     },
-    "shell": {
-      "about": "Lima command is provided as an alias for limactl shell $LIMA_INSTANCE. $LIMA_INSTANCE defaults to \"default\"",
+    "rename": {
+      "about": "Rename an instance of Lima",
       "args": [
         {
-          "name": "INSTANCE"
+          "name": "OLDINST"
         },
         {
-          "name": "COMMAND",
-          "optional": true,
-          "many": true,
-          "values": []
+          "name": "NEWINST"
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Help for shell"
+        "--block-device": {
+          "about": "[limactl edit] Host block devices to attach (macOS VZ), e.g. /dev/disk4; requires a protected helper and 'limactl sudoers --block-device'…",
+          "args": [
+            {}
+          ],
+          "repeat": true
         },
-        "--debug": {
-          "about": "Debug mode"
+        "--cpus": {
+          "about": "[limactl edit] Number of CPUs",
+          "args": [
+            {}
+          ]
         },
-        "--workdir": {
-          "about": "Working directory",
+        "--disk": {
+          "about": "[limactl edit] Disk size in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--dns": {
+          "about": "[limactl edit] Specify custom DNS (disable host resolver)",
           "args": [
             {
-              "name": "string",
-              "values": []
+              "name": "ipSlice"
             }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for rename",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--memory": {
+          "about": "[limactl edit] Memory in GiB",
+          "args": [
+            {}
+          ]
+        },
+        "--mount": {
+          "about": "[limactl edit] Directories to mount, suffix ':w' for writable (Do not specify directories that overlap with the existing mounts)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-inotify": {
+          "about": "[limactl edit] Enable inotify for mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-none": {
+          "about": "[limactl edit] Remove all mounts",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--mount-only": {
+          "about": "[limactl edit] Similar to --mount, but overrides the existing mounts",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--mount-type": {
+          "about": "[limactl edit] Mount type (reverse-sshfs, 9p, virtiofs)",
+          "args": [
+            {}
+          ]
+        },
+        "--mount-writable": {
+          "about": "[limactl edit] Make all mounts writable",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--nested-virt": {
+          "about": "[limactl edit] Enable nested virtualization",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--network": {
+          "about": "[limactl edit] Additional networks, e.g., \"vzNAT\" or \"lima:shared\" to assign vmnet IP",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--param": {
+          "about": "[limactl edit] Set a template parameter, e.g. name=value",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--rosetta": {
+          "about": "[limactl edit] Enable Rosetta (for vz instances)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--set": {
+          "about": "[limactl edit] Modify the template inplace, using yq syntax",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--shell": {
+          "about": "[limactl edit] User login shell in the guest (e.g. /bin/bash, /bin/zsh)",
+          "args": [
+            {}
+          ]
+        },
+        "--ssh-port": {
+          "about": "[limactl edit] SSH port (0 for random)",
+          "args": [
+            {}
+          ]
+        },
+        "--start": {
+          "about": "Start the instance after renaming",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--video": {
+          "about": "[limactl edit] Enable video output (has negative performance impact for QEMU)",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--vm-type": {
+          "about": "[limactl edit] Virtual machine type",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "screenshot": {
+      "about": "Capture a screenshot of the VM display",
+      "args": [
+        {
+          "name": "INSTANCE"
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for screenshot",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "Output path; extension must be .png or .bmp (default: INSTANCE-screenshot.png)",
+          "args": [
+            {}
           ]
         }
       }
     },
     "show-ssh": {
-      "about": "Show the ssh command line",
+      "about": "Show the SSH command line (DEPRECATED; use `ssh -F` instead)",
       "args": [
         {
           "name": "INSTANCE"
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Help for show-ssh"
-        },
-        "--debug": {
-          "about": "Debug mode"
-        },
-        "-f, --format": {
+        "--format, -f": {
           "about": "Format: cmd, args, options, config (default \"cmd\")",
           "args": [
             {
               "name": "string",
+              "values": [],
               "choices": [
-                {
-                  "name": "cmd",
-                  "about": "Full ssh command line"
-                },
-                {
-                  "name": "args",
-                  "about": "Similar to the cmd format but omits \"ssh\" and the destination address"
-                },
-                {
-                  "name": "options",
-                  "about": "Ssh option key value pairs"
-                },
-                {
-                  "name": "config",
-                  "about": "~/.ssh/config format"
-                }
-              ],
-              "values": []
+                "cmd",
+                "args",
+                "options",
+                "config"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for show-ssh",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
             }
           ]
         }
       }
     },
-    "start": {
-      "about": "Start an instance of Lima. If the instance does not exist, open an editor for creating new one, with name \"default\"",
-      "args": [
-        {
-          "name": "NAME|FILE.yaml|URL"
-        }
-      ],
+    "snapshot": {
+      "about": "Manage instance snapshots",
       "options": {
-        "-h, --help": {
-          "about": "Help for start"
+        "--help, -h": {
+          "about": "Help for snapshot",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "commands": {
+        "apply, load": {
+          "about": "Apply (load) a snapshot",
+          "args": [
+            {
+              "name": "INSTANCE"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for apply",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--id": {
+              "about": "ID of the snapshot",
+              "args": [
+                {}
+              ]
+            },
+            "--tag": {
+              "about": "Name of the snapshot",
+              "args": [
+                {}
+              ]
+            }
+          }
         },
-        "--debug": {
-          "about": "Debug mode"
+        "create, save": {
+          "about": "Create (save) a snapshot",
+          "args": [
+            {
+              "name": "INSTANCE"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for create",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Name of the snapshot",
+              "args": [
+                {}
+              ]
+            }
+          }
         },
-        "--tty": {
-          "about": "Enable TUI interactions such as opening an editor, defaults to true when stdout is a terminal (default true)"
+        "delete, del": {
+          "about": "Delete (del) a snapshot",
+          "args": [
+            {
+              "name": "INSTANCE"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--id": {
+              "about": "ID of the snapshot",
+              "args": [
+                {}
+              ]
+            },
+            "--tag": {
+              "about": "Name of the snapshot",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List existing snapshots",
+          "args": [
+            {
+              "name": "INSTANCE"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for list",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--json": {
+              "about": "JSONify output",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--quiet, -q": {
+              "about": "Only show tags",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
         }
       }
     },
-    "stop": {
-      "about": "Stop an instance",
+    "sudoers": {
+      "about": "Generate the content of the /etc/sudoers.d/lima file",
+      "options": {
+        "--block-device": {
+          "about": "Include the macOS VZ host block-device helper for the current user and comma-separated devices",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--check": {
+          "about": "Check that the sudoers file is up-to-date with ~/.lima/_config/networks.yaml",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--digest": {
+          "about": "Pin Lima's privileged helpers to their sha256 digest; with --digest=false the file survives Lima upgrades, but sudo runs whatever binary is…",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for sudoers",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "SUDORSFILE",
+          "optional": true
+        }
+      ]
+    },
+    "template, tmpl": {
+      "about": "Lima template management (EXPERIMENTAL)",
+      "options": {
+        "--help, -h": {
+          "about": "Help for template",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "commands": {
+        "copy": {
+          "about": "Copy template",
+          "args": [
+            {
+              "name": "TEMPLATE"
+            },
+            {
+              "name": "DEST",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--embed": {
+              "about": "Embed external dependencies into template",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--embed-all": {
+              "about": "Embed all dependencies into template",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--fill": {
+              "about": "Fill defaults",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for copy",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--param": {
+              "about": "Set a template parameter, e.g. name=value",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            },
+            "--set": {
+              "about": "Modify the template inplace, using yq syntax",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            },
+            "--verbatim": {
+              "about": "Don't make locators absolute",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "url": {
+          "about": "Transform custom template URLs to regular file or https URLs",
+          "args": [
+            {
+              "name": "CUSTOM_URL"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for url",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "validate": {
+          "about": "Validate YAML templates",
+          "args": [
+            {
+              "name": "TEMPLATE"
+            },
+            {
+              "name": "TEMPLATE,",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--fill": {
+              "about": "Fill defaults",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for validate",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--param": {
+              "about": "Set a template parameter, e.g. name=value",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            },
+            "--set": {
+              "about": "Modify the template inplace, using yq syntax",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            }
+          }
+        },
+        "yq": {
+          "about": "Query template expressions",
+          "args": [
+            {
+              "name": "TEMPLATE"
+            },
+            {
+              "name": "EXPR"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for yq",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tunnel": {
+      "about": "Create a tunnel for Lima",
       "args": [
         {
           "name": "INSTANCE"
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Help for stop"
+        "--help, -h": {
+          "about": "Help for tunnel",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
         },
-        "--debug": {
-          "about": "Debug mode"
+        "--socks-port": {
+          "about": "SOCKS port, defaults to a random port",
+          "args": [
+            {}
+          ]
         },
-        "-f, --force": {
-          "about": "Force stop the instance"
+        "--type": {
+          "about": "Tunnel type, currently only \"socks\" is implemented (default \"socks\")",
+          "args": [
+            {}
+          ]
         }
       }
     },
-    "sudoers": {
-      "about": "Generate /etc/sudoers.d/lima file for enabling vmnet.framework support. See /usr/local/share/doc/lima/docs/network.md for the usage",
+    "unprotect": {
+      "about": "Unprotect an instance",
       "args": [
         {
-          "name": "SUDORSFILE",
-          "optional": true
-        }
-      ],
-      "options": {
-        "-h, --help": {
-          "about": "Help for sudoers"
+          "name": "INSTANCE"
         },
-        "--debug": {
-          "about": "Debug mode"
-        },
-        "--check": {
-          "about": "Check that the sudoers file is up-to-date with \"~/.lima/_config/networks.yaml\""
-        }
-      }
-    },
-    "validate": {
-      "about": "Validate YAML files",
-      "args": [
         {
-          "name": "FILE.yaml",
+          "name": "INSTANCE,",
+          "optional": true,
           "many": true
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Help for validate"
+        "--help, -h": {
+          "about": "Help for unprotect",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "validate": {
+      "about": "Validate YAML templates",
+      "args": [
+        {
+          "name": "TEMPLATE"
         },
-        "--debug": {
-          "about": "Debug mode"
+        {
+          "name": "TEMPLATE,",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--fill": {
+          "about": "Fill defaults",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for validate",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--param": {
+          "about": "Set a template parameter, e.g. name=value",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--set": {
+          "about": "Modify the template inplace, using yq syntax",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        }
+      }
+    },
+    "watch": {
+      "about": "Watch events from instances",
+      "args": [
+        {
+          "name": "INSTANCE",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for watch",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--history": {
+          "about": "Include historical events from before watch started",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--json": {
+          "about": "Output events as newline-delimited JSON",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--verbose": {
+          "about": "Show verbose output",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash",
+          "options": {
+            "--help, -h": {
+              "about": "Help for bash",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "fish": {
+          "about": "Generate the autocompletion script for fish",
+          "options": {
+            "--help, -h": {
+              "about": "Help for fish",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell",
+          "options": {
+            "--help, -h": {
+              "about": "Help for powershell",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh",
+          "options": {
+            "--help, -h": {
+              "about": "Help for zsh",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions",
+              "equals": true,
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            }
+          }
         }
       }
     },
@@ -308,6 +2975,7 @@
         {
           "name": "command",
           "optional": true,
+          "values": [],
           "choices": [
             {
               "name": "completion",
@@ -377,21 +3045,9 @@
               "name": "help",
               "about": "Help provides help for any command in the application"
             }
-          ],
-          "values": []
+          ]
         }
       ]
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Help for limactl"
-    },
-    "--debug": {
-      "about": "Debug mode"
-    },
-    "-v, --version": {
-      "about": "Version for limactl"
     }
   }
 }

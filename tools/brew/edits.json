@@ -1,4 +1,70 @@
 {
+  "values": {
+    "command-aliases": {
+      "list": "~/.brew-aliases",
+      "about": "Alias"
+    },
+    "installed": {
+      "run": [
+        "brew",
+        "list",
+        "-1"
+      ],
+      "about": "Installed"
+    },
+    "formulae": {
+      "run": [
+        "brew",
+        "formulae"
+      ],
+      "about": "Formula",
+      "cache": "10m"
+    },
+    "casks": {
+      "run": [
+        "brew",
+        "casks"
+      ],
+      "about": "Cask",
+      "cache": "10m"
+    },
+    "outdated": {
+      "run": [
+        "brew",
+        "outdated",
+        "-q"
+      ],
+      "about": "Outdated"
+    },
+    "installed-casks": {
+      "run": [
+        "brew",
+        "list",
+        "-1",
+        "--cask"
+      ],
+      "about": "Installed cask"
+    },
+    "services": {
+      "run": [
+        "brew",
+        "services",
+        "list"
+      ],
+      "skip": 1,
+      "line": [
+        "{name} {about} ",
+        "{name} {about}"
+      ]
+    },
+    "taps": {
+      "run": [
+        "brew",
+        "tap"
+      ],
+      "about": "Tap"
+    }
+  },
   "edit": {
     ".": {
       "args": [
@@ -483,80 +549,172 @@
         }
       ]
     },
-    "--prefix": {
-      "args": [
-        {
-          "values": [
-            "formulae"
-          ]
-        }
-      ]
+    "mcp-server": {
+      "about": "Start the Homebrew MCP server"
+    },
+    "shellenv": {
+      "about": "Print the variables that put Homebrew on the PATH"
     }
   },
-  "values": {
-    "command-aliases": {
-      "list": "~/.brew-aliases",
-      "about": "Alias"
+  "add": {
+    "analytics": {
+      "commands": {
+        "on": {
+          "about": "Turns on analytics"
+        },
+        "off": {
+          "about": "Turns off analytics"
+        }
+      }
     },
-    "installed": {
-      "run": [
-        "brew",
-        "list",
-        "-1"
-      ],
-      "about": "Installed"
-    },
-    "formulae": {
-      "run": [
-        "brew",
-        "formulae"
-      ],
-      "about": "Formula",
-      "cache": "10m"
-    },
-    "casks": {
-      "run": [
-        "brew",
-        "casks"
-      ],
-      "about": "Cask",
-      "cache": "10m"
-    },
-    "outdated": {
-      "run": [
-        "brew",
-        "outdated",
-        "-q"
-      ],
-      "about": "Outdated"
-    },
-    "installed-casks": {
-      "run": [
-        "brew",
-        "list",
-        "-1",
-        "--cask"
-      ],
-      "about": "Installed cask"
+    "install": {
+      "options": {
+        "--env": {
+          "about": "Disabled other than for internal Homebrew use"
+        }
+      }
     },
     "services": {
-      "run": [
-        "brew",
-        "services",
-        "list"
-      ],
-      "skip": 1,
-      "line": [
-        "{name} {about} ",
-        "{name} {about}"
-      ]
+      "options": {
+        "--file": {
+          "about": "Use the plist file from this location to start or run the service"
+        }
+      },
+      "commands": {
+        "cleanup": {
+          "about": "Remove all unused services"
+        },
+        "list": {
+          "about": "List all services"
+        }
+      }
     },
-    "taps": {
-      "run": [
-        "brew",
-        "tap"
-      ],
-      "about": "Tap"
+    "update": {
+      "options": {
+        "--merge": {
+          "about": "Use git merge to apply updates (rather than git rebase)"
+        }
+      }
+    },
+    "upgrade": {
+      "options": {
+        "--env": {
+          "about": "Disabled other than for internal Homebrew use"
+        },
+        "--ignore-dependencies": {
+          "about": "An unsupported Homebrew development flag to skip installing any dependencies of any kind. If the dependencies are not already present, the formula will have issues. If you're not developing Homebrew, consider adjusting your PATH rather than using this flag"
+        },
+        "--only-dependencies": {
+          "about": "Install the dependencies with specified options but do not install the formula itself"
+        },
+        "--cc": {
+          "about": "Attempt to compile using the specified compiler, which should be the name of the compiler's executable",
+          "args": [
+            {
+              "name": "compiler",
+              "choices": [
+                "gcc-7",
+                "llvm_clang",
+                "clang"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "--include-test": {
+          "about": "Install testing dependencies required to run brew test formula"
+        },
+        "--HEAD": {
+          "about": "If formula defines it, install the HEAD version, aka. main, trunk, unstable, master"
+        },
+        "--build-bottle": {
+          "about": "Prepare the formula for eventual bottling during installation, skipping any post-install steps"
+        },
+        "--bottle-arch": {
+          "about": "Optimise bottles for the specified architecture rather than the oldest architecture supported by the version of macOS the bottles are built on"
+        },
+        "--greedy": {
+          "about": "Also include casks with auto_updates true or version :latest"
+        }
+      }
+    },
+    ".": {
+      "options": {
+        "--version": {
+          "about": "The current Homebrew version"
+        }
+      },
+      "commands": {
+        "cask": {
+          "about": "Homebrew Cask provides a friendly CLI workflow for the administration of macOS applications distributed as binaries",
+          "commands": {
+            "install": {
+              "about": "Installs the given cask",
+              "args": [
+                {
+                  "name": "cask",
+                  "about": "Cask to install",
+                  "values": []
+                }
+              ]
+            },
+            "uninstall": {
+              "about": "Uninstalls the given cask",
+              "args": [
+                {
+                  "many": true
+                }
+              ],
+              "options": {
+                "-d, --debug": {
+                  "about": "Display any debugging information"
+                },
+                "-q, --quiet": {
+                  "about": "Make some output more quiet"
+                },
+                "-v, --verbose": {
+                  "about": "Make some output more verbose"
+                },
+                "-h, --help": {
+                  "about": "Show help message"
+                },
+                "--zap": {
+                  "about": "Remove all files associated with a cask. May remove files which are shared between applications"
+                },
+                "--ignore-dependencies": {
+                  "about": "Don't fail uninstall, even if formula is a dependency of any installed formulae"
+                },
+                "--formula": {
+                  "about": "Treat all named arguments as formulae"
+                },
+                "--cask": {
+                  "about": "Treat all named arguments as casks"
+                }
+              }
+            }
+          }
+        },
+        "--prefix": {
+          "about": "Prefix of <formula>",
+          "args": [
+            {
+              "name": "formula",
+              "many": true,
+              "values": [
+                "installed"
+              ]
+            }
+          ],
+          "options": {
+            "--unbrewed": {
+              "about": "List files in Homebrew's prefix not installed by Homebrew"
+            },
+            "--installed": {
+              "about": "Outputs nothing and returns a failing status code if formula is not installed"
+            }
+          }
+        }
+      }
     }
   }
 }

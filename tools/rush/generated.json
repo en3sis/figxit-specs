@@ -1,19 +1,50 @@
 {
-  "about": "Multi-Project Build Tool",
   "name": "rush",
+  "checked": "5.183.0",
+  "about": "Rush Multi-Project Build Tool 5.183.0 (unmanaged) - https://rushjs.io",
+  "options": {
+    "--help, -h": {
+      "about": "Show this help message and exit",
+      "inherited": true
+    },
+    "--debug, -d": {
+      "about": "Show the full call stack if an error occurs while executing the tool"
+    },
+    "--quiet, -q": {
+      "about": "Hide rush startup information"
+    }
+  },
   "commands": {
     "add": {
       "about": "Adds one or more dependencies to the package.json and runs rush update",
+      "args": [
+        {
+          "name": "PACKAGE"
+        }
+      ],
       "options": {
-        "-p, --package": {
-          "about": "Specify package to the dependencies of the current project",
+        "--skip-update, -s": {
+          "about": "If specified, the \"rush update\" command will not be run after updating the package.json files"
+        },
+        "--package, -p": {
+          "about": "The name of the package which should be added as a dependency",
           "args": [
             {
               "name": "PACKAGE",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
+        },
+        "--all": {
+          "about": "If specified, the dependency will be added to all projects"
+        },
+        "--variant": {
+          "about": "Run command using a variant installation configuration",
+          "args": [
+            {
+              "name": "VARIANT"
+            }
+          ]
         },
         "--exact": {
           "about": "If specified, the SemVer specifier added to the package.json will be an exact version (e.g. without tilde or caret)"
@@ -24,28 +55,28 @@
         "--dev": {
           "about": "If specified, the package will be added to the \"devDependencies\" section of the package.json"
         },
-        "-m, --make-consistent": {
+        "--peer": {
+          "about": "If specified, the package will be added to the \"peerDependencies\" section of the package.json"
+        },
+        "--make-consistent, -m": {
           "about": "If specified, other packages with this dependency will have their package.json files updated to use the same version of the dependency"
-        },
-        "-s, --skip-update": {
-          "about": "If specified, the \"rush update\" command will not be run after updating the package.json files"
-        },
-        "--all": {
-          "about": "If specified, the dependency will be added to all projects"
         }
       }
     },
     "change": {
       "about": "Records changes made to projects, indicating how the package version number should be bumped for the next publish",
       "options": {
-        "-v, --verify": {
+        "--verify, -v": {
           "about": "Verify the change file has been generated and that it is a valid JSON file"
+        },
+        "--verify-all": {
+          "about": "Validate all change files in the repository, not just those added in the current branch"
         },
         "--no-fetch": {
           "about": "Skips fetching the baseline branch before running \"git diff\" to detect changes"
         },
-        "-b, --target-branch": {
-          "about": "If this parameter is specified, compare the checked out branch with the specified branch to determine which projects were changed. If this parameter is not specified, the checked out branch is compared against the \"master\" branch",
+        "--target-branch, -b": {
+          "about": "If this parameter is specified, compare the checked out branch with the specified branch to determine which projects were changed",
           "args": [
             {
               "name": "BRANCH",
@@ -56,8 +87,19 @@
         "--overwrite": {
           "about": "If a changefile already exists, overwrite without prompting (or erroring in --bulk mode)"
         },
+        "--commit, -c": {
+          "about": "If this flag is specified generated changefiles will be commited automatically"
+        },
+        "--commit-message": {
+          "about": "If this parameter is specified generated changefiles will be commited automatically with the specified commit message",
+          "args": [
+            {
+              "name": "COMMIT_MESSAGE"
+            }
+          ]
+        },
         "--email": {
-          "about": "The email address to use in changefiles. If this parameter is not provided, the email address will be detected or prompted for in interactive mode",
+          "about": "The email address to use in changefiles",
           "args": [
             {
               "name": "EMAIL",
@@ -66,7 +108,7 @@
           ]
         },
         "--bulk": {
-          "about": "If this flag is specified, apply the same change message and bump type to all changed projects. The --message and the --bump-type parameters must be specified if the --bulk parameter is specified"
+          "about": "If this flag is specified, apply the same change message and bump type to all changed projects"
         },
         "--message": {
           "about": "The message to apply to all changed projects if the --bulk flag is provided",
@@ -78,7 +120,7 @@
           ]
         },
         "--bump-type": {
-          "about": "The bump type to apply to all changed projects if the --bulk flag is provided",
+          "about": "The bump type to apply to all changed projects if the",
           "args": [
             {
               "name": "BUMP_TYPE",
@@ -97,25 +139,36 @@
     "check": {
       "about": "Checks each project's package.json files and ensures that all dependencies are of the same version throughout the repository",
       "options": {
+        "--json": {
+          "about": "If this flag is specified, output will be in JSON format"
+        },
+        "--verbose": {
+          "about": "If this flag is specified, long lists of package names will not be truncated"
+        },
+        "--subspace": {
+          "about": "(EXPERIMENTAL) Specifies an individual Rush subspace to check, requiring versions to be consistent only within that subspace (ignoring other…",
+          "args": [
+            {
+              "name": "SUBSPACE_NAME"
+            }
+          ]
+        },
         "--variant": {
-          "about": "Run command using a variant installation configuration. This parameter may alternatively be specified via the RUSH_VARIANT environment variable",
+          "about": "Run command using a variant installation configuration",
           "args": [
             {
               "name": "VARIANT",
               "values": []
             }
           ]
-        },
-        "--json": {
-          "about": "If this flag is specified, output will be in JSON format"
         }
       }
     },
     "deploy": {
       "about": "Prepares a deployment by copying a subset of Rush projects and their dependencies to a target folder",
       "options": {
-        "-p, --project": {
-          "about": "Specifies the name of the main Rush project to be deployed. It must appear in the \"deploymentProjectNames\" setting in the deployment config file",
+        "--project, -p": {
+          "about": "Specifies the name of the main Rush project to be deployed",
           "args": [
             {
               "name": "PROJECT_NAME",
@@ -123,8 +176,8 @@
             }
           ]
         },
-        "-s, --scenario": {
-          "about": "By default, the deployment configuration is specified in \"common/config/rush/deploy.json\". You can use \"--scenario\" to specify an alternate name. The name must be lowercase and separated by dashes. For example, if SCENARIO_NAME is \"web\", then the config file would be \"common/config/rush/deploy-web.json\"",
+        "--scenario, -s": {
+          "about": "By default, the deployment configuration is specified in \"common/config/rush/deploy.json\"",
           "args": [
             {
               "name": "SCENARIO_NAME",
@@ -133,10 +186,10 @@
           ]
         },
         "--overwrite": {
-          "about": "By default, deployment will fail if the target folder is not empty. SPECIFYING THIS FLAG WILL RECURSIVELY DELETE EXISTING CONTENTS OF THE TARGET FOLDER"
+          "about": "By default, deployment will fail if the target folder is not empty"
         },
-        "-t, --target-folder": {
-          "about": "By default, files are deployed to the \"common/deploy\" folder inside the Rush repo. Use this parameter to specify a different location. WARNING: USE CAUTION WHEN COMBINING WITH \"--overwrite\". This parameter may alternatively be specified via the RUSH_DEPLOY_TARGET_FOLDER environment variable",
+        "--target-folder, -t": {
+          "about": "By default, files are deployed to the \"common/deploy\" folder inside the Rush repo",
           "args": [
             {
               "name": "PATH",
@@ -145,13 +198,16 @@
           ]
         },
         "--create-archive": {
-          "about": "If specified, after the deployment has been prepared, \"rush deploy\" will create an archive containing the contents of the target folder. The newly created archive file will be placed according to the designated path, relative to the target folder. Supported file extensions: .zip",
+          "about": "If specified, after the deployment has been prepared, \"rush deploy\" will create an archive containing the contents of the target folder",
           "args": [
             {
               "name": "ARCHIVE_PATH",
               "values": []
             }
           ]
+        },
+        "--create-archive-only": {
+          "about": "If specified, \"rush deploy\" will only create an archive containing the contents of the target folder"
         }
       }
     },
@@ -159,15 +215,23 @@
       "about": "Initializes a new repository to be managed by Rush",
       "options": {
         "--overwrite-existing": {
-          "about": "By default \"rush init\" will not overwrite existing config files. Specify this switch to override that. This can be useful when upgrading your repo to a newer release of Rush. WARNING: USE WITH CARE!"
+          "about": "By default \"rush init\" will not overwrite existing config files"
         },
         "--rush-example-repo": {
-          "about": "When copying the template config files, this uncomments fragments that are used by the \"rush-example\" GitHub repo, which is a sample monorepo that illustrates many Rush features. This option is primarily intended for maintaining that example"
+          "about": "When copying the template config files, this uncomments fragments that are used by the \"rush-example\" GitHub repo, which is a sample…"
+        },
+        "--include-experiments": {
+          "about": "Include features that may not be complete features, useful for demoing specific future features or current work in progress features"
         }
       }
     },
     "init-autoinstaller": {
       "about": "Initializes a new autoinstaller",
+      "args": [
+        {
+          "name": "AUTOINSTALLER_NAME"
+        }
+      ],
       "options": {
         "--name": {
           "about": "Specifies the name of the autoinstaller folder, which must conform to the naming rules for NPM packages",
@@ -182,9 +246,14 @@
     },
     "init-deploy": {
       "about": "Creates a deployment scenario config file for use with \"rush deploy\"",
+      "args": [
+        {
+          "name": "PROJECT_NAME"
+        }
+      ],
       "options": {
-        "-p, --project": {
-          "about": "Specifies the name of the main Rush project to be deployed in this scenario. It will be added to the \"deploymentProjectNames\" setting",
+        "--project, -p": {
+          "about": "Specifies the name of the main Rush project to be deployed in this scenario",
           "args": [
             {
               "name": "PROJECT_NAME",
@@ -192,8 +261,8 @@
             }
           ]
         },
-        "-s, --scenario": {
-          "about": "By default, the deployment configuration will be written to \"common/config/rush/deploy.json\". You can use \"--scenario\" to specify an alternate name. The name must be lowercase and separated by dashes. For example, if the name is \"web\", then the config file would be \"common/config/rush/deploy-web.json\"",
+        "--scenario, -s": {
+          "about": "By default, the deployment configuration will be written to \"common/config/rush/deploy.json\"",
           "args": [
             {
               "name": "SCENARIO",
@@ -203,20 +272,38 @@
         }
       }
     },
+    "init-subspace": {
+      "about": "Create a new subspace",
+      "args": [
+        {
+          "name": "SUBSPACE_NAME"
+        }
+      ],
+      "options": {
+        "--name, -n": {
+          "about": "The name of the subspace that is being initialized",
+          "args": [
+            {
+              "name": "SUBSPACE_NAME"
+            }
+          ]
+        }
+      }
+    },
     "install": {
       "about": "Install package dependencies for all projects in the repo according to the shrinkwrap file",
       "options": {
-        "-p, --purge": {
+        "--purge, -p": {
           "about": "Perform \"rush purge\" before starting the installation"
         },
         "--bypass-policy": {
           "about": "Overrides enforcement of the \"gitPolicy\" rules from rush.json (use honorably!)"
         },
         "--no-link": {
-          "about": "If \"--no-link\" is specified, then project symlinks will NOT be created after the installation completes. You will need to run \"rush link\" manually. This flag is useful for automated builds that want to report stages individually or perform extra operations in between the two stages. This flag is not supported when using workspaces"
+          "about": "If \"--no-link\" is specified, then project symlinks will NOT be created after the installation completes"
         },
         "--network-concurrency": {
-          "about": "If specified, limits the maximum number of concurrent network requests. This is useful when troubleshooting network failures",
+          "about": "If specified, limits the maximum number of concurrent network requests",
           "args": [
             {
               "name": "COUNT",
@@ -225,10 +312,10 @@
           ]
         },
         "--debug-package-manager": {
-          "about": "Activates verbose logging for the package manager. You will probably want to pipe the output of Rush to a file when using this command"
+          "about": "Activates verbose logging for the package manager"
         },
         "--max-install-attempts": {
-          "about": "Overrides the default maximum number of install attempts. The default value is 3",
+          "about": "Overrides the default maximum number of install attempts",
           "args": [
             {
               "name": "NUMBER",
@@ -237,10 +324,13 @@
           ]
         },
         "--ignore-hooks": {
-          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json. Make sure you know what you are skipping"
+          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json"
+        },
+        "--offline": {
+          "about": "Enables installation to be performed without internet access"
         },
         "--variant": {
-          "about": "Run command using a variant installation configuration. This parameter may alternatively be specified via the RUSH_VARIANT environment variable",
+          "about": "Run command using a variant installation configuration",
           "args": [
             {
               "name": "VARIANT",
@@ -248,48 +338,48 @@
             }
           ]
         },
-        "-t, --to": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--to\" parameter expands this selection to include PROJECT and all its dependencies. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--to, -t": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-T, --to-except": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--to-except\" parameter expands this selection to include all dependencies of PROJECT, but not PROJECT itself. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--to-except, -T": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-f, --from": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--from\" parameter expands this selection to include PROJECT and all projects that depend on it, plus all dependencies of this set. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--from, -f": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-o, --only": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--only\" parameter expands this selection to include PROJECT; its dependencies are not added. \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--only, -o": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-i, --impacted-by": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--impacted-by\" parameter expands this selection to include PROJECT and any projects that depend on PROJECT (and thus might be broken by changes to PROJECT). \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--impacted-by, -i": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-I, --impacted-by-except": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--impacted-by-except\" parameter works the same as \"--impacted-by\" except that PROJECT itself is not added to the selection. \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--impacted-by-except, -I": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
@@ -297,7 +387,7 @@
           ]
         },
         "--to-version-policy": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. The \"--to-version-policy\" parameter is equivalent to specifying \"--to\" for each of the projects belonging to VERSION_POLICY_NAME. For details, refer to the website article \"Selecting subsets of projects\"",
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "VERSION_POLICY_NAME",
@@ -306,11 +396,19 @@
           ]
         },
         "--from-version-policy": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. The \"--from-version-policy\" parameter is equivalent to specifying \"--from\" for each of the projects belonging to VERSION_POLICY_NAME. For details, refer to the website article \"Selecting subsets of projects\"",
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "VERSION_POLICY_NAME",
               "values": []
+            }
+          ]
+        },
+        "--subspace": {
+          "about": "(EXPERIMENTAL) Specifies a Rush subspace to be installed",
+          "args": [
+            {
+              "name": "SUBSPACE_NAME"
             }
           ]
         },
@@ -322,7 +420,7 @@
     "link": {
       "about": "Create node_modules symlinks for all projects",
       "options": {
-        "-f, --force": {
+        "--force, -f": {
           "about": "Deletes and recreates all links, even if the filesystem state seems to indicate that this is unnecessary"
         }
       }
@@ -330,30 +428,94 @@
     "list": {
       "about": "List package information for all projects in the repo",
       "options": {
-        "-v, --version": {
+        "--version, -v": {
           "about": "If this flag is specified, the project version will be displayed in a column along with the package name"
         },
-        "-p, --path": {
+        "--path, -p": {
           "about": "If this flag is specified, the project path will be displayed in a column along with the package name"
         },
         "--full-path": {
           "about": "If this flag is specified, the project full path will be displayed in a column along with the package name"
         },
         "--detailed": {
-          "about": "For the non --json view, if this flag is specified, include path (-p), version (-v) columns along with the project's applicable: versionPolicy, versionPolicyName, shouldPublish, and reviewPolicy fields"
+          "about": "For the non --json view, if this flag is specified, include path (-p), version (-v) columns along with the project's applicable:…"
         },
         "--json": {
           "about": "If this flag is specified, output will be in JSON format"
+        },
+        "--to, -t": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "PROJECT"
+            }
+          ]
+        },
+        "--to-except, -T": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "PROJECT"
+            }
+          ]
+        },
+        "--from, -f": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "PROJECT"
+            }
+          ]
+        },
+        "--only, -o": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "PROJECT"
+            }
+          ]
+        },
+        "--impacted-by, -i": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "PROJECT"
+            }
+          ]
+        },
+        "--impacted-by-except, -I": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "PROJECT"
+            }
+          ]
+        },
+        "--to-version-policy": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "VERSION_POLICY_NAME"
+            }
+          ]
+        },
+        "--from-version-policy": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
+          "args": [
+            {
+              "name": "VERSION_POLICY_NAME"
+            }
+          ]
         }
       }
     },
     "publish": {
       "about": "Reads and processes package publishing change requests generated by \"rush change\"",
       "options": {
-        "-a, --apply": {
+        "--apply, -a": {
           "about": "If this flag is specified, the change requests will be applied to package.json files"
         },
-        "-b, --target-branch": {
+        "--target-branch, -b": {
           "about": "If this flag is specified, applied changes and deleted change requests will be committed and merged into the target branch",
           "args": [
             {
@@ -362,7 +524,7 @@
             }
           ]
         },
-        "-p, --publish": {
+        "--publish, -p": {
           "about": "If this flag is specified, applied changes will be published to the NPM registry"
         },
         "--add-commit-details": {
@@ -371,8 +533,8 @@
         "--regenerate-changelogs": {
           "about": "Regenerates all changelog files based on the current JSON content"
         },
-        "-r, --registry": {
-          "about": "Publishes to a specified NPM registry. If this is specified, it will prevent the current commit will not be tagged",
+        "--registry, -r": {
+          "about": "Publishes to a specified NPM registry",
           "args": [
             {
               "name": "REGISTRY",
@@ -380,8 +542,8 @@
             }
           ]
         },
-        "-n, --npm-auth-token": {
-          "about": "(DEPRECATED) Specifies the authentication token to use during publishing. This parameter is deprecated because command line parameters may be readable by unrelated processes on a lab machine. Instead, a safer practice is to pass the token via an environment variable and reference it from your common/config/rush/.npmrc-publish file",
+        "--npm-auth-token, -n": {
+          "about": "(DEPRECATED) Specifies the authentication token to use during publishing",
           "args": [
             {
               "name": "TOKEN",
@@ -389,8 +551,8 @@
             }
           ]
         },
-        "-t, --tag": {
-          "about": "The tag option to pass to npm publish. By default NPM will publish using the 'latest' tag, even if the package is older than the current latest, so in publishing workflows for older releases, providing a tag is important. When hotfix changes are made, this parameter defaults to 'hotfix'",
+        "--tag, -t": {
+          "about": "The tag option to pass to npm publish",
           "args": [
             {
               "name": "TAG",
@@ -399,7 +561,7 @@
           ]
         },
         "--set-access-level": {
-          "about": "By default, when Rush invokes \"npm publish\" it will publish scoped packages with an access level of \"restricted\". Scoped packages can be published with an access level of \"public\" by specifying that value for this flag with the initial publication. NPM always publishes unscoped packages with an access level of \"public\". For more information, see the NPM documentation for the \"--access\" option of \"npm publish\"",
+          "about": "By default, when Rush invokes \"npm publish\" it will publish scoped packages with an access level of \"restricted\"",
           "args": [
             {
               "name": "ACCESS_LEVEL",
@@ -412,7 +574,7 @@
           ]
         },
         "--pack": {
-          "about": "Packs projects into tarballs instead of publishing to npm repository. It can only be used when --include-all is specified. If this flag is specified, NPM registry related parameters will be ignored"
+          "about": "Packs projects into tarballs instead of publishing to npm repository"
         },
         "--release-folder": {
           "about": "This parameter is used with --pack parameter to provide customized location for the tarballs instead of the default value",
@@ -424,10 +586,10 @@
           ]
         },
         "--include-all": {
-          "about": "If this flag is specified, all packages with shouldPublish=true in rush.json or with a specified version policy will be published if their version is newer than published version"
+          "about": "If this flag is specified, all packages with shouldPublish=true in rush.json or with a specified version policy will be published if their…"
         },
         "--version-policy": {
-          "about": "Version policy name. Only projects with this version policy will be published if used with --include-all",
+          "about": "Version policy name",
           "args": [
             {
               "name": "POLICY",
@@ -436,7 +598,7 @@
           ]
         },
         "--prerelease-name": {
-          "about": "Bump up to a prerelease version with the provided prerelease name. Cannot be used with --suffix",
+          "about": "Bump up to a prerelease version with the provided prerelease name",
           "args": [
             {
               "name": "NAME",
@@ -445,10 +607,10 @@
           ]
         },
         "--partial-prerelease": {
-          "about": "Used with --prerelease-name. Only bump packages to a prerelease version if they have changes"
+          "about": "Used with --prerelease-name"
         },
         "--suffix": {
-          "about": "Append a suffix to all changed versions. Cannot be used with --prerelease-name",
+          "about": "Append a suffix to all changed versions",
           "args": [
             {
               "name": "SUFFIX",
@@ -462,8 +624,8 @@
         "--apply-git-tags-on-pack": {
           "about": "If specified with --publish and --pack, git tags will be applied for packages as if a publish was being run without --pack"
         },
-        "-c, --commit": {
-          "about": "Used in conjunction with git tagging -- apply git tags at the commit hash specified. If not provided, the current HEAD will be tagged",
+        "--commit, -c": {
+          "about": "Used in conjunction with git tagging -- apply git tags at the commit hash specified",
           "args": [
             {
               "name": "COMMIT_ID",
@@ -472,7 +634,7 @@
           ]
         },
         "--ignore-git-hooks": {
-          "about": "Skips execution of all git hooks. Make sure you know what you are skipping"
+          "about": "Skips execution of all git hooks"
         }
       }
     },
@@ -480,7 +642,39 @@
       "about": "For diagnostic purposes, use this command to delete caches and other temporary files used by Rush",
       "options": {
         "--unsafe": {
-          "about": "(UNSAFE!) Also delete shared files such as the package manager instances stored in the \".rush\" folder in the user's home directory. This is a more aggressive fix that is NOT SAFE to run in a live environment because it will cause other concurrent Rush processes to fail"
+          "about": "(UNSAFE!) Also delete shared files such as the package manager instances stored in the \".rush\" folder in the user's home directory"
+        }
+      }
+    },
+    "remove": {
+      "about": "Removes one or more dependencies from the package",
+      "args": [
+        {
+          "name": "PACKAGE"
+        }
+      ],
+      "options": {
+        "--skip-update, -s": {
+          "about": "If specified, the \"rush update\" command will not be run after updating the package.json files"
+        },
+        "--package, -p": {
+          "about": "The name of the package which should be removed",
+          "args": [
+            {
+              "name": "PACKAGE"
+            }
+          ]
+        },
+        "--all": {
+          "about": "If specified, the dependency will be removed from all projects that declare it"
+        },
+        "--variant": {
+          "about": "Run command using a variant installation configuration",
+          "args": [
+            {
+              "name": "VARIANT"
+            }
+          ]
         }
       }
     },
@@ -496,7 +690,7 @@
       }
     },
     "setup": {
-      "about": "(EXPERIMENTAL) Invoke this command before working in a new repo to ensure that any required prerequisites are installed and permissions are configured"
+      "about": "(EXPERIMENTAL) Invoke this command before working in a new repo to ensure that any required prerequisites are installed and permissions are…"
     },
     "unlink": {
       "about": "Delete node_modules symlinks for all projects in the repo"
@@ -504,17 +698,17 @@
     "update": {
       "about": "Install package dependencies for all projects in the repo, and create or update the shrinkwrap file as needed",
       "options": {
-        "-p, --purge": {
+        "--purge, -p": {
           "about": "Perform \"rush purge\" before starting the installation"
         },
         "--bypass-policy": {
           "about": "Overrides enforcement of the \"gitPolicy\" rules from rush.json (use honorably!)"
         },
         "--no-link": {
-          "about": "If \"--no-link\" is specified, then project symlinks will NOT be created after the installation completes. You will need to run \"rush link\" manually. This flag is useful for automated builds that want to report stages individually or perform extra operations in between the two stages. This flag is not supported when using workspaces"
+          "about": "If \"--no-link\" is specified, then project symlinks will NOT be created after the installation completes"
         },
         "--network-concurrency": {
-          "about": "If specified, limits the maximum number of concurrent network requests. This is useful when troubleshooting network failures",
+          "about": "If specified, limits the maximum number of concurrent network requests",
           "args": [
             {
               "name": "COUNT",
@@ -523,10 +717,10 @@
           ]
         },
         "--debug-package-manager": {
-          "about": "Activates verbose logging for the package manager. You will probably want to pipe the output of Rush to a file when using this command"
+          "about": "Activates verbose logging for the package manager"
         },
         "--max-install-attempts": {
-          "about": "Overrides the default maximum number of install attempts. The default value is 3",
+          "about": "Overrides the default maximum number of install attempts",
           "args": [
             {
               "name": "NUMBER",
@@ -535,10 +729,13 @@
           ]
         },
         "--ignore-hooks": {
-          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json. Make sure you know what you are skipping"
+          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json"
+        },
+        "--offline": {
+          "about": "Enables installation to be performed without internet access"
         },
         "--variant": {
-          "about": "Run command using a variant installation configuration. This parameter may alternatively be specified via the RUSH_VARIANT environment variable",
+          "about": "Run command using a variant installation configuration",
           "args": [
             {
               "name": "VARIANT",
@@ -547,31 +744,57 @@
           ]
         },
         "--full": {
-          "about": "Normally \"rush update\" tries to preserve your existing installed versions and only makes the minimum updates needed to satisfy the package.json files. This conservative approach prevents your PR from getting involved with package updates that are unrelated to your work. Use \"--full\" when you really want to update all dependencies to the latest SemVer-compatible version. This should be done periodically by a person or robot whose role is to deal with potential upgrade regressions"
+          "about": "Normally \"rush update\" tries to preserve your existing installed versions and only makes the minimum updates needed to satisfy the…"
         },
         "--recheck": {
-          "about": "If the shrinkwrap file appears to already satisfy the package.json files, then \"rush update\" will skip invoking the package manager at all. In certain situations this heuristic may be inaccurate. Use the \"--recheck\" flag to force the package manager to process the shrinkwrap file. This will also update your shrinkwrap file with Rush's fixups. (To minimize shrinkwrap churn, these fixups are normally performed only in the temporary folder.)"
+          "about": "If the shrinkwrap file appears to already satisfy the package.json files, then \"rush update\" will skip invoking the package manager at all"
+        }
+      }
+    },
+    "install-autoinstaller": {
+      "about": "Install autoinstaller package dependencies",
+      "args": [
+        {
+          "name": "AUTOINSTALLER_NAME"
+        }
+      ],
+      "options": {
+        "--name": {
+          "about": "The name of the autoinstaller, which must be one of the folders under common/autoinstallers",
+          "args": [
+            {
+              "name": "AUTOINSTALLER_NAME"
+            }
+          ]
         }
       }
     },
     "update-autoinstaller": {
-      "about": "Updates autoinstaller package dependenices",
+      "about": "Updates autoinstaller package dependencies",
+      "args": [
+        {
+          "name": "AUTOINSTALLER_NAME"
+        }
+      ],
       "options": {
         "--name": {
-          "about": "Specifies the name of the autoinstaller, which must be one of the folders under common/autoinstallers",
+          "about": "The name of the autoinstaller, which must be one of the folders under common/autoinstallers",
           "args": [
             {
               "name": "AUTOINSTALLER_NAME",
               "values": []
             }
           ]
+        },
+        "--preserve-lockfile": {
+          "about": "Reconcile package.json using the existing lockfile instead of deleting it for a full update"
         }
       }
     },
     "update-cloud-credentials": {
       "about": "(EXPERIMENTAL) Update the credentials used by the build cache provider",
       "options": {
-        "-i, --interactive": {
+        "--interactive, -i": {
           "about": "Run the credential update operation in interactive mode, if supported by the provider"
         },
         "--credential": {
@@ -583,15 +806,34 @@
             }
           ]
         },
-        "-d, --delete": {
+        "--delete": {
           "about": "If specified, delete stored credentials"
+        }
+      }
+    },
+    "upgrade-interactive": {
+      "about": "Provides interactive prompt for upgrading package dependencies per project",
+      "options": {
+        "--make-consistent": {
+          "about": "When upgrading dependencies from a single project, also upgrade dependencies from other projects"
+        },
+        "--skip-update, -s": {
+          "about": "If specified, the \"rush update\" command will not be run after updating the package.json files"
+        },
+        "--variant": {
+          "about": "Run command using a variant installation configuration",
+          "args": [
+            {
+              "name": "VARIANT"
+            }
+          ]
         }
       }
     },
     "version": {
       "about": "Manage package versions in the repo",
       "options": {
-        "-b, --target-branch": {
+        "--target-branch, -b": {
           "about": "If this flag is specified, changes will be committed and merged into the target branch",
           "args": [
             {
@@ -604,7 +846,7 @@
           "about": "Updates package versions if needed to satisfy version policies"
         },
         "--override-version": {
-          "about": "Override the version in the specified --version-policy. This setting only works for lock-step version policy and when --ensure-version-policy is specified",
+          "about": "Override the version in the specified --version-policy",
           "args": [
             {
               "name": "NEW_VERSION",
@@ -628,7 +870,7 @@
           ]
         },
         "--override-bump": {
-          "about": "Overrides the bump type in the version-policy.json for the specified version policy. Valid BUMPTYPE values include: prerelease, patch, preminor, minor, major. This setting only works for lock-step version policy in bump action",
+          "about": "Overrides the bump type in the version-policy.json for the specified version policy",
           "args": [
             {
               "name": "BUMPTYPE",
@@ -637,7 +879,7 @@
           ]
         },
         "--override-prerelease-id": {
-          "about": "Overrides the prerelease identifier in the version value of version-policy.json for the specified version policy. This setting only works for lock-step version policy. This setting increases to new prerelease id when \"--bump\" is provided but only replaces the prerelease name when \"--ensure-version-policy\" is provided",
+          "about": "Overrides the prerelease identifier in the version value of version-policy.json for the specified version policy",
           "args": [
             {
               "name": "ID",
@@ -646,15 +888,91 @@
           ]
         },
         "--ignore-git-hooks": {
-          "about": "Skips execution of all git hooks. Make sure you know what you are skipping"
+          "about": "Skips execution of all git hooks"
+        }
+      }
+    },
+    "alert": {
+      "about": "(EXPERIMENTAL) View and manage Rush alerts for the repository",
+      "options": {
+        "--snooze, -s": {
+          "about": "Temporarily suspend the specified alert for one week",
+          "args": [
+            {
+              "name": "ALERT_ID"
+            }
+          ]
+        },
+        "--forever": {
+          "about": "Combined with \"--snooze\", causes that alert to be suspended permanently"
+        }
+      }
+    },
+    "bridge-package": {
+      "about": "(EXPERIMENTAL) Use hotlinks to simulate upgrade of a dependency for all consumers across a lockfile",
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ],
+      "options": {
+        "--path": {
+          "about": "The path of folder of a project outside of this Rush repo, whose installation will be simulated using node_modules symlinks (\"hotlinks\")",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--version": {
+          "about": "Specify which installed versions should be hotlinked",
+          "args": [
+            {
+              "name": "SEMVER_RANGE"
+            }
+          ]
+        },
+        "--subspace": {
+          "about": "The name of the subspace to use for the hotlinked package",
+          "args": [
+            {
+              "name": "SUBSPACE_NAME"
+            }
+          ]
+        }
+      }
+    },
+    "link-package": {
+      "about": "(EXPERIMENTAL) Use hotlinks to simulate installation of a locally built project folder as a dependency of specific projects",
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ],
+      "options": {
+        "--path": {
+          "about": "The path of folder of a project outside of this Rush repo, whose installation will be simulated using node_modules symlinks (\"hotlinks\")",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--project": {
+          "about": "A list of Rush project names that will be hotlinked to the \"--path\" folder",
+          "args": [
+            {
+              "name": "PROJECT_NAME"
+            }
+          ]
         }
       }
     },
     "build": {
       "about": "Build all projects that haven't been built, or have changed since they were last built",
       "options": {
-        "-p, --parallelism": {
-          "about": "Specifies the maximum number of concurrent processes to launch during a build. The COUNT should be a positive integer or else the word \"max\" to specify a count that is equal to the number of CPU cores. If this parameter is omitted, then the default value depends on the operating system and number of CPU cores. This parameter may alternatively be specified via the RUSH_PARALLELISM environment variable",
+        "--parallelism, -p": {
+          "about": "Specifies the maximum number of concurrent processes to launch during a build",
           "args": [
             {
               "name": "COUNT",
@@ -662,48 +980,54 @@
             }
           ]
         },
-        "-t, --to": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--to\" parameter expands this selection to include PROJECT and all its dependencies. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--timeline": {
+          "about": "After the build is complete, print additional statistics and CPU usage information, including an ASCII chart of the start and stop times for…"
+        },
+        "--log-cobuild-plan": {
+          "about": "(EXPERIMENTAL) Before the build starts, log information about the cobuild state"
+        },
+        "--to, -t": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-T, --to-except": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--to-except\" parameter expands this selection to include all dependencies of PROJECT, but not PROJECT itself. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--to-except, -T": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-f, --from": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--from\" parameter expands this selection to include PROJECT and all projects that depend on it, plus all dependencies of this set. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--from, -f": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-o, --only": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--only\" parameter expands this selection to include PROJECT; its dependencies are not added. \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--only, -o": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-i, --impacted-by": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--impacted-by\" parameter expands this selection to include PROJECT and any projects that depend on PROJECT (and thus might be broken by changes to PROJECT). \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--impacted-by, -i": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-I, --impacted-by-except": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--impacted-by-except\" parameter works the same as \"--impacted-by\" except that PROJECT itself is not added to the selection. \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--impacted-by-except, -I": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
@@ -711,7 +1035,7 @@
           ]
         },
         "--to-version-policy": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. The \"--to-version-policy\" parameter is equivalent to specifying \"--to\" for each of the projects belonging to VERSION_POLICY_NAME. For details, refer to the website article \"Selecting subsets of projects\"",
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "VERSION_POLICY_NAME",
@@ -720,7 +1044,7 @@
           ]
         },
         "--from-version-policy": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. The \"--from-version-policy\" parameter is equivalent to specifying \"--from\" for each of the projects belonging to VERSION_POLICY_NAME. For details, refer to the website article \"Selecting subsets of projects\"",
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "VERSION_POLICY_NAME",
@@ -728,22 +1052,36 @@
             }
           ]
         },
-        "-v, --verbose": {
+        "--verbose, -v": {
           "about": "Display the logs during the build, rather than just displaying the build status summary"
         },
-        "-c, --changed-projects-only": {
-          "about": "Normally the incremental build logic will rebuild changed projects as well as any projects that directly or indirectly depend on a changed project. Specify \"--changed-projects-only\" to ignore dependent projects, only rebuilding those projects whose files were changed. Note that this parameter is \"unsafe\"; it is up to the developer to ensure that the ignored projects are okay to ignore"
+        "--include-phase-deps": {
+          "about": "If the selected projects are \"unsafe\" (missing some dependencies), add the minimal set of phase dependencies"
+        },
+        "--changed-projects-only, -c": {
+          "about": "Normally the incremental build logic will rebuild changed projects as well as any projects that directly or indirectly depend on a changed…"
         },
         "--ignore-hooks": {
-          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json. Make sure you know what you are skipping"
+          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json"
+        },
+        "--node-diagnostic-dir": {
+          "about": "Specifies the directory where Node.js diagnostic reports will be written",
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ]
+        },
+        "--debug-build-cache-ids": {
+          "about": "Logs information about the components of the build cache ids for individual operations"
         }
       }
     },
     "rebuild": {
       "about": "Clean and rebuild the entire set of projects",
       "options": {
-        "-p, --parallelism": {
-          "about": "Specifies the maximum number of concurrent processes to launch during a build. The COUNT should be a positive integer or else the word \"max\" to specify a count that is equal to the number of CPU cores. If this parameter is omitted, then the default value depends on the operating system and number of CPU cores. This parameter may alternatively be specified via the RUSH_PARALLELISM environment variable",
+        "--parallelism, -p": {
+          "about": "Specifies the maximum number of concurrent processes to launch during a build",
           "args": [
             {
               "name": "COUNT",
@@ -751,48 +1089,54 @@
             }
           ]
         },
-        "-t, --to": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--to\" parameter expands this selection to include PROJECT and all its dependencies. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--timeline": {
+          "about": "After the build is complete, print additional statistics and CPU usage information, including an ASCII chart of the start and stop times for…"
+        },
+        "--log-cobuild-plan": {
+          "about": "(EXPERIMENTAL) Before the build starts, log information about the cobuild state"
+        },
+        "--to, -t": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-T, --to-except": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--to-except\" parameter expands this selection to include all dependencies of PROJECT, but not PROJECT itself. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--to-except, -T": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-f, --from": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--from\" parameter expands this selection to include PROJECT and all projects that depend on it, plus all dependencies of this set. \".\" can be used as shorthand for the project in the current working directory. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--from, -f": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-o, --only": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--only\" parameter expands this selection to include PROJECT; its dependencies are not added. \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--only, -o": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-i, --impacted-by": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--impacted-by\" parameter expands this selection to include PROJECT and any projects that depend on PROJECT (and thus might be broken by changes to PROJECT). \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--impacted-by, -i": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
             }
           ]
         },
-        "-I, --impacted-by-except": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. Each \"--impacted-by-except\" parameter works the same as \"--impacted-by\" except that PROJECT itself is not added to the selection. \".\" can be used as shorthand for the project in the current working directory. Note that this parameter is \"unsafe\" as it may produce a selection that excludes some dependencies. For details, refer to the website article \"Selecting subsets of projects\"",
+        "--impacted-by-except, -I": {
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "PROJECT"
@@ -800,7 +1144,7 @@
           ]
         },
         "--to-version-policy": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. The \"--to-version-policy\" parameter is equivalent to specifying \"--to\" for each of the projects belonging to VERSION_POLICY_NAME. For details, refer to the website article \"Selecting subsets of projects\"",
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "VERSION_POLICY_NAME",
@@ -809,7 +1153,7 @@
           ]
         },
         "--from-version-policy": {
-          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects. The \"--from-version-policy\" parameter is equivalent to specifying \"--from\" for each of the projects belonging to VERSION_POLICY_NAME. For details, refer to the website article \"Selecting subsets of projects\"",
+          "about": "Normally all projects in the monorepo will be processed; adding this parameter will instead select a subset of projects",
           "args": [
             {
               "name": "VERSION_POLICY_NAME",
@@ -817,11 +1161,25 @@
             }
           ]
         },
-        "-v, --verbose": {
+        "--verbose, -v": {
           "about": "Display the logs during the build, rather than just displaying the build status summary"
         },
+        "--include-phase-deps": {
+          "about": "If the selected projects are \"unsafe\" (missing some dependencies), add the minimal set of phase dependencies"
+        },
         "--ignore-hooks": {
-          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json. Make sure you know what you are skipping"
+          "about": "Skips execution of the \"eventHooks\" scripts defined in rush.json"
+        },
+        "--node-diagnostic-dir": {
+          "about": "Specifies the directory where Node.js diagnostic reports will be written",
+          "args": [
+            {
+              "name": "DIRECTORY"
+            }
+          ]
+        },
+        "--debug-build-cache-ids": {
+          "about": "Logs information about the components of the build cache ids for individual operations"
         }
       }
     },
@@ -829,7 +1187,7 @@
       "about": "Provides tab completion",
       "options": {
         "--word": {
-          "about": "The word to complete. The default value is \"\"",
+          "about": "The word to complete",
           "args": [
             {
               "name": "WORD",
@@ -838,7 +1196,7 @@
           ]
         },
         "--position": {
-          "about": "The position in the word to be completed. The default value is 0",
+          "about": "The position in the word to be completed",
           "args": [
             {
               "name": "INDEX",
@@ -847,15 +1205,6 @@
           ]
         }
       }
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Show this help message and exit",
-      "inherited": true
-    },
-    "-d, --debug": {
-      "about": "Show the full call stack if an error occurs while executing the tool"
     }
   }
 }

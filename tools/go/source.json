@@ -1,4 +1,14 @@
 {
-  "version": {},
-  "read": "manual"
+  "version": {
+    "brew": "go"
+  },
+  "install": [
+    "go"
+  ],
+  "fetch": [
+    "rm bin/go",
+    "printf '%s\\n' '#!/bin/bash' 'export GOROOT=$(ls -d /home/linuxbrew/.linuxbrew/Cellar/go/*/libexec | tail -n 1) GOTOOLCHAIN=local GOFLAGS=-mod=mod' 'if [ \"$1\" = --version ]; then exec \"$GOROOT/bin/go\" version; fi' 'if [ $# -gt 0 ] && [ \"${@: -1}\" = --help ]; then exec \"$GOROOT/bin/go\" help \"${@:1:$#-1}\"; fi' 'exec \"$GOROOT/bin/go\" \"$@\"' >bin/go",
+    "chmod +x bin/go"
+  ],
+  "read": "help"
 }

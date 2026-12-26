@@ -1,11 +1,41 @@
 {
   "name": "csdx",
-  "about": "Content Stack CLI",
+  "checked": "2.0.3",
+  "about": "Command-line tool (CLI) to interact with Contentstack",
   "commands": {
+    "auth": {
+      "about": "Perform authentication-related activities"
+    },
+    "cm": {
+      "about": "Perform content management activities"
+    },
+    "config": {
+      "about": "Perform configuration related activities"
+    },
+    "plugins": {
+      "about": "List installed plugins",
+      "options": {
+        "--core": {
+          "about": "Show core plugins"
+        }
+      }
+    },
+    "help": {
+      "about": "Display help for csdx"
+    },
     "login": {
       "about": "The auth:login command lets you log in to Contentstack and save the session",
       "options": {
-        "-u, --username": {
+        "--password, -p": {
+          "about": "Password of your Contentstack app",
+          "args": [
+            {
+              "name": "password",
+              "values": []
+            }
+          ]
+        },
+        "--username, -u": {
           "about": "Email address of your Contentstack account",
           "args": [
             {
@@ -14,37 +44,136 @@
             }
           ]
         },
-        "-p, --password": {
-          "about": "Password can be passed in command",
+        "--oauth": {
+          "about": "Enables single sign-on (SSO) in Contentstack CLI"
+        }
+      }
+    },
+    "logout": {
+      "about": "The auth:logout command lets you log out of Contentstack and clear the session",
+      "options": {
+        "--yes, -y": {
+          "about": "Force log out by skipping the confirmation"
+        }
+      }
+    },
+    "whoami": {
+      "about": "The csdx auth:whoami command returns the username (email address) of the user who is currently logged in to the session"
+    },
+    "auth:tokens": {
+      "about": "Manage authentication tokens for API access",
+      "options": {
+        "--columns": {
+          "about": "Specify columns to display, comma-separated",
           "args": [
             {
-              "name": "password",
+              "name": "columns",
+              "values": []
+            }
+          ]
+        },
+        "--csv": {
+          "about": "Output results in CSV format"
+        },
+        "--filter": {
+          "about": "Filter rows by a column value (e.g., name=foo)",
+          "args": [
+            {
+              "name": "filter",
+              "values": []
+            }
+          ]
+        },
+        "--no-header": {
+          "about": "Hide table headers in output"
+        },
+        "--no-truncate": {
+          "about": "Prevent truncation of long text in columns"
+        },
+        "--output": {
+          "about": "Specify output format: csv, json, or yaml",
+          "args": [
+            {
+              "name": "format",
+              "values": [],
+              "choices": [
+                "csv",
+                "json",
+                "yaml"
+              ]
+            }
+          ]
+        },
+        "--sort": {
+          "about": "Sort the table by a column",
+          "args": [
+            {
+              "name": "sort",
               "values": []
             }
           ]
         }
       }
     },
-    "auth:tokens:add": {
-      "about": "Lets you add an existing management token from your Contentstack account and save it to the session for further use",
+    "auth:login": {
+      "about": "User sessions login (ALIASES: login)",
       "options": {
-        "-a, --alias": {
-          "about": "Alias (name) you want to assign to the token",
+        "--password, -p": {
+          "about": "Password of your Contentstack app",
           "args": [
-            {
-              "name": "alias",
-              "values": []
-            }
+            {}
           ]
         },
-        "--management": {
-          "about": "Alias (name) you want to assign to the token"
+        "--username, -u": {
+          "about": "Email address of your Contentstack account",
+          "args": [
+            {}
+          ]
         },
-        "--delivery": {
-          "about": "Flag to set delivery token"
+        "--oauth": {
+          "about": "Enables single sign-on (SSO) in Contentstack CLI"
+        }
+      }
+    },
+    "auth:logout": {
+      "about": "User session logout (ALIASES: logout)",
+      "options": {
+        "--yes, -y": {
+          "about": "Force log out by skipping the confirmation"
+        }
+      }
+    },
+    "auth:whoami": {
+      "about": "Display current user's email address (ALIASES: whoami)"
+    },
+    "cm:branches": {
+      "about": "List the branches",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "Stack API key",
+          "args": [
+            {}
+          ]
         },
-        "-k, --stack-api-key": {
-          "about": "API key of the stack where the token exists",
+        "--verbose": {
+          "about": "Verbose, display information in detailed format"
+        }
+      }
+    },
+    "cm:stacks": {
+      "about": "Stacks related operations"
+    },
+    "cm:bootstrap": {
+      "about": "Bootstrap contentstack apps",
+      "options": {
+        "--alias, -a": {
+          "about": "Alias of the management token",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "Provide stack API key to seed content",
           "args": [
             {
               "name": "stack-api-key",
@@ -52,84 +181,31 @@
             }
           ]
         },
-        "--token": {
-          "about": "Value of the token",
+        "--stack-name, -n": {
+          "about": "Name of the new stack that will be created",
           "args": [
             {
-              "name": "token",
+              "name": "stack-name",
               "values": []
             }
           ]
         },
-        "-f, --force": {
-          "about": "Force token replace"
-        }
-      }
-    },
-    "auth:tokens:remove": {
-      "about": "The auth:tokens:remove command lets you delete a management/ delivery token from your local CLI session",
-      "options": {
-        "-a, --alias": {
-          "about": "Alias (name) you want to assign to the token",
-          "args": [
-            {
-              "name": "alias",
-              "values": []
-            }
-          ]
+        "--yes, -y": {
+          "about": "[Optional] Skip stack confirmation"
         },
-        "-i, --ignore": {
-          "about": "Ignores if token not present. Command"
-        }
-      }
-    },
-    "cm:bootstrap": {
-      "about": "The 'Bootstrap' plugin in Contentstack CLI allows users to automate the process of project setup for starter apps",
-      "options": {
         "--app-name": {
-          "about": "The name of the starter app you want to use. Example: reactjs-starter, nextjs-starter, gatsby-starter, angular-starter, nuxt-starter",
+          "about": "App name, kickstart-next, kickstart-next-ssr, kickstart-next-ssg, kickstart-next-graphql, kickstart-next-middleware, kickstart-nuxt,…",
           "args": [
             {
               "name": "app-name",
+              "values": [],
               "choices": [
                 "reactjs-starter",
                 "nextjs-starter",
                 "gatsby-starter",
                 "angular-starter",
                 "nuxt-starter"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--project-dir": {
-          "about": "Directory/path to setup the project. If directory name has a space then provide the path as a string or escap the space using back slash as shown in the below example",
-          "args": [
-            {
-              "name": "project-dir",
-              "values": []
-            }
-          ]
-        },
-        "--app-type": {
-          "about": "Sample or Starter app",
-          "args": [
-            {
-              "name": "app-type",
-              "choices": [
-                "Sample",
-                "Starter"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-k, --stack-api-key": {
-          "about": "Provide stack API key to seed content",
-          "args": [
-            {
-              "name": "stack-api-key",
-              "values": []
+              ]
             }
           ]
         },
@@ -142,84 +218,1349 @@
             }
           ]
         },
-        "-n, --stack-name": {
-          "about": "Name of the new stack that will be created",
+        "--project-dir": {
+          "about": "Directory to setup the project",
           "args": [
             {
-              "name": "stack-name",
+              "name": "project-dir",
+              "values": []
+            }
+          ]
+        },
+        "--run-dev-server": {
+          "about": "Automatically start the development server after setup"
+        }
+      }
+    },
+    "config:get": {
+      "about": "View the list of set configuration values"
+    },
+    "config:remove": {
+      "about": "Remove set configuration values"
+    },
+    "config:set": {
+      "about": "Set configuration values"
+    },
+    "plugins:inspect": {
+      "about": "Displays installation properties of a plugin",
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--verbose, -v": {}
+      }
+    },
+    "plugins:install": {
+      "about": "Installs a plugin into csdx",
+      "options": {
+        "--force, -f": {
+          "about": "Force npm to fetch remote resources even if a local copy exists on disk"
+        },
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--silent, -s": {
+          "about": "Silences npm output"
+        },
+        "--verbose, -v": {
+          "about": "Show verbose npm output"
+        }
+      }
+    },
+    "plugins:link": {
+      "about": "Links a plugin into the CLI for development",
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--verbose, -v": {},
+        "--install": {
+          "about": "Install dependencies after linking the plugin"
+        },
+        "--no-install": {}
+      }
+    },
+    "plugins:reset": {
+      "about": "Remove all user-installed and linked plugins",
+      "options": {
+        "--hard": {
+          "about": "Delete node_modules and package manager related files in addition to uninstalling plugins"
+        },
+        "--reinstall": {
+          "about": "Reinstall all plugins after uninstalling"
+        }
+      }
+    },
+    "plugins:uninstall": {
+      "about": "Removes a plugin from the CLI",
+      "args": [
+        {
+          "name": "PLUGIN",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--verbose, -v": {}
+      }
+    },
+    "plugins:update": {
+      "about": "Update installed plugins",
+      "options": {
+        "--help, -h": {
+          "about": "Show CLI help"
+        },
+        "--verbose, -v": {}
+      }
+    },
+    "auth:tokens:add": {
+      "about": "Adds management/delivery tokens to your session to use it with other CLI commands",
+      "options": {
+        "--alias, -a": {
+          "about": "Alias (name) you want to assign to the token",
+          "args": [
+            {
+              "name": "alias",
+              "values": []
+            }
+          ]
+        },
+        "--environment, -e": {
+          "about": "Environment name for delivery token",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "Stack API Key",
+          "args": [
+            {
+              "name": "stack-api-key",
+              "values": []
+            }
+          ]
+        },
+        "--yes, -y": {
+          "about": "Use this flag to skip confirmation"
+        },
+        "--delivery": {
+          "about": "Set this flag to save delivery token"
+        },
+        "--management": {
+          "about": "Set this flag to save management token"
+        },
+        "--token": {
+          "about": "[env: TOKEN] Add the token name",
+          "args": [
+            {
+              "name": "token",
               "values": []
             }
           ]
         }
       }
     },
-    "auth:tokens": {
-      "about": "The auth:tokens command lists the existing tokens added to the session",
+    "auth:tokens:list": {
+      "about": "Lists all existing tokens added to the session",
       "options": {
-        "-x, --extended": {
-          "about": "To show extra columns"
-        },
         "--columns": {
-          "about": "To display specific columns, separated by comma",
+          "about": "Specify columns to display, comma-separated",
           "args": [
-            {
-              "name": "columns",
-              "values": []
-            }
+            {}
           ]
         },
         "--csv": {
-          "about": "Output is csv format"
+          "about": "Output results in CSV format"
         },
         "--filter": {
-          "about": "To filter the property by partial string matching, ex: name=foo",
+          "about": "Filter rows by a column value (e.g., name=foo)",
           "args": [
-            {
-              "name": "filter",
-              "values": []
-            }
+            {}
           ]
         },
         "--no-header": {
-          "about": "To hide table’s header in output"
+          "about": "Hide table headers in output"
         },
         "--no-truncate": {
-          "about": "To not truncate output to fit screen"
+          "about": "Prevent truncation of long text in columns"
         },
         "--output": {
-          "about": "To display output in a particular format",
+          "about": "Specify output format: csv, json, or yaml",
           "args": [
             {
-              "name": "format",
               "choices": [
                 "csv",
                 "json",
                 "yaml"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--sort": {
-          "about": "To sort the list, prepend '-' to sort in a descending order",
+          "about": "Sort the table by a column",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "auth:tokens:remove": {
+      "about": "Removes selected tokens",
+      "options": {
+        "--alias, -a": {
+          "about": "Alias (name) of the token to delete",
           "args": [
             {
-              "name": "sort",
+              "name": "alias",
               "values": []
             }
           ]
         }
       }
     },
+    "cm:branches:create": {
+      "about": "Create a new branch",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "Stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--source": {
+          "about": "Source branch from which a new branch is to be created",
+          "args": [
+            {}
+          ]
+        },
+        "--uid": {
+          "about": "Branch UID (unique name) to be created",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:branches:delete": {
+      "about": "Delete a branch",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "Stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Force the deletion of the branch by skipping the confirmation"
+        },
+        "--uid": {
+          "about": "Branch UID to be deleted",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:branches:diff": {
+      "about": "Differences between two branches",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "[optional] Provide the stack API key to show the difference between branches",
+          "args": [
+            {}
+          ]
+        },
+        "--base-branch": {
+          "about": "[optional] Base branch (Target branch)",
+          "args": [
+            {}
+          ]
+        },
+        "--compare-branch": {
+          "about": "[optional] Compare branch (Source branch)",
+          "args": [
+            {}
+          ]
+        },
+        "--csv-path": {
+          "about": "[optional] Custom path for CSV output file",
+          "args": [
+            {}
+          ]
+        },
+        "--format": {
+          "about": "[default: compact-text] [default: compact-text] [optional] Type of flags to show the difference between two branches",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--module": {
+          "about": "[optional] Module",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      }
+    },
+    "cm:branches:merge": {
+      "about": "Merge changes from a branch",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "[optional] Provide stack API key to show the difference between the branches",
+          "args": [
+            {}
+          ]
+        },
+        "--base-branch": {
+          "about": "[optional] Base branch (Target branch)",
+          "args": [
+            {}
+          ]
+        },
+        "--comment": {
+          "about": "[optional] Pass a comment",
+          "args": [
+            {}
+          ]
+        },
+        "--compare-branch": {
+          "about": "[optional] Compare branch (Source branch)",
+          "args": [
+            {}
+          ]
+        },
+        "--export-summary-path": {
+          "about": "[optional] Export summary file path",
+          "args": [
+            {}
+          ]
+        },
+        "--no-revert": {
+          "about": "[optional] If passed, will not create the new revert branch"
+        },
+        "--use-merge-summary": {
+          "about": "[optional] Path of merge summary file",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:branches:merge-status": {
+      "about": "Check the status of a branch merge job",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "(required) Provide your stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--merge-uid": {
+          "about": "(required) Merge job UID to check status for",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:stacks:audit": {
+      "about": "Perform audits and find possible errors in the exported Contentstack data",
+      "options": {
+        "--modules": {
+          "about": "Provide the list of modules to be audited <options: content-types|global-fields|entries|extensions|workflow…",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--report-path": {
+          "about": "Path to store the audit reports",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "Path of the external config",
+          "args": [
+            {}
+          ]
+        },
+        "--data-dir, -d": {
+          "about": "Path where the data is stored",
+          "args": [
+            {}
+          ]
+        },
+        "--show-console-output": {
+          "about": "Display the audit and audit fix result for individual modules"
+        },
+        "--columns": {
+          "about": "Specify columns to display, comma-separated",
+          "args": [
+            {}
+          ]
+        },
+        "--csv": {
+          "about": "Output results in CSV format"
+        },
+        "--filter": {
+          "about": "Filter rows by a column value (e.g., name=foo)",
+          "args": [
+            {}
+          ]
+        },
+        "--no-header": {
+          "about": "Hide table headers in output"
+        },
+        "--no-truncate": {
+          "about": "Prevent truncation of long text in columns"
+        },
+        "--output": {
+          "about": "Specify output format: csv, json, or yaml",
+          "args": [
+            {
+              "choices": [
+                "csv",
+                "json",
+                "yaml"
+              ]
+            }
+          ]
+        },
+        "--sort": {
+          "about": "Sort the table by a column",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:stacks:bulk-assets": {
+      "about": "Bulk operations for assets: publish/unpublish/cross-publish (CMS) and delete/move (CS Assets)",
+      "options": {
+        "--alias, -a": {
+          "about": "Uses the name of a saved Management Token to authenticate the command",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "(optional) Specifies the path to a JSON configuration file that defines the options for the command",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "API key of the source stack",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Skips interactive confirmation prompts and runs the command immediately using the provided options"
+        },
+        "--asset-uids-file": {
+          "about": "Path to UTF-8 JSON file: exactly `{ \"uids\": [\"uid1\", \"uid2\"] }` (non-empty string array, no trimming; large lists: see docs for…",
+          "args": [
+            {}
+          ]
+        },
+        "--backup-dir": {
+          "about": "Path to the import backup directory",
+          "args": [
+            {}
+          ]
+        },
+        "--branch": {
+          "about": "[default: main] The name of the branch where you want to perform the bulk publish operation",
+          "args": [
+            {}
+          ]
+        },
+        "--bulk-operation-file": {
+          "about": "[default: bulk-operation] (optional) Folder path to store operation logs",
+          "args": [
+            {}
+          ]
+        },
+        "--dry-run": {
+          "about": "Preview the publish plan without making any API calls"
+        },
+        "--environments": {
+          "about": "Specifies one or more environments where the entries or assets should be published",
+          "args": [
+            {}
+          ]
+        },
+        "--folder-uid": {
+          "about": "(optional) The UID of the Assets' folder from which the assets need to be published",
+          "args": [
+            {}
+          ]
+        },
+        "--locale": {
+          "about": "Locale code for bulk delete only (single locale per run)",
+          "args": [
+            {}
+          ]
+        },
+        "--locales": {
+          "about": "Specifies one or more locale codes for which the entries or assets should be published",
+          "args": [
+            {}
+          ]
+        },
+        "--operation": {
+          "about": "Operation to perform: `publish`/`unpublish` (CMS, requires stack API key or alias) or `delete`/`move` (CS Assets, requires OAuth/Token and",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--space-uid, --org-uid": {},
+        "--publish-mode": {
+          "about": "[default: bulk] Publish mode: bulk (uses Bulk Publish API) or single (individual API calls) <options: bulk|single>",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--retry-failed": {
+          "about": "(optional) Use this option to retry publishing the failed entries/assets from the logfile",
+          "args": [
+            {}
+          ]
+        },
+        "--revert": {
+          "about": "(optional) Revert publish operations from a log folder",
+          "args": [
+            {}
+          ]
+        },
+        "--source-alias": {
+          "about": "Alias name for source environment delivery token (required for cross-publish)",
+          "args": [
+            {}
+          ]
+        },
+        "--source-env": {
+          "about": "Source environment for cross-publish",
+          "args": [
+            {}
+          ]
+        },
+        "--target-folder-uid": {
+          "about": "Destination CS Assets folder UID for bulk move",
+          "args": [
+            {}
+          ]
+        },
+        "--workspace": {
+          "about": "[default: main] CS Assets workspace query parameter (default: main)",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:stacks:bulk-entries": {
+      "about": "Bulk operations for entries (publish/unpublish/cross-publish)",
+      "options": {
+        "--alias, -a": {
+          "about": "Uses the name of a saved Management Token to authenticate the command",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "(optional) Specifies the path to a JSON configuration file that defines the options for the command",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "API key of the source stack",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Skips interactive confirmation prompts and runs the command immediately using the provided options"
+        },
+        "--branch": {
+          "about": "[default: main] The name of the branch where you want to perform the bulk publish operation",
+          "args": [
+            {}
+          ]
+        },
+        "--bulk-operation-file": {
+          "about": "[default: bulk-operation] (optional) Folder path to store operation logs",
+          "args": [
+            {}
+          ]
+        },
+        "--content-types": {
+          "about": "Content type UIDs to perform operation on",
+          "args": [
+            {}
+          ]
+        },
+        "--environments": {
+          "about": "Specifies one or more environments where the entries or assets should be published",
+          "args": [
+            {}
+          ]
+        },
+        "--filter": {
+          "about": "Filter entries by status <options: draft|modified|non-localized|unpublished>",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--include-variants": {
+          "about": "Includes entry variants (alternate versions of a base entry) in the bulk operation"
+        },
+        "--locales": {
+          "about": "Specifies one or more locale codes for which the entries or assets should be published",
+          "args": [
+            {}
+          ]
+        },
+        "--operation": {
+          "about": "Specifies whether to `publish` or `unpublish` content",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--publish-mode": {
+          "about": "[default: bulk] Publish mode: bulk (uses Bulk Publish API) or single (individual API calls) <options: bulk|single>",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--retry-failed": {
+          "about": "(optional) Use this option to retry publishing the failed entries/assets from the logfile",
+          "args": [
+            {}
+          ]
+        },
+        "--revert": {
+          "about": "(optional) Revert publish operations from a log folder",
+          "args": [
+            {}
+          ]
+        },
+        "--source-alias": {
+          "about": "Alias name for source environment delivery token (required for cross-publish)",
+          "args": [
+            {}
+          ]
+        },
+        "--source-env": {
+          "about": "Source environment for cross-publish",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:stacks:bulk-taxonomies": {
+      "about": "Publish taxonomies to environments and locales (CMA POST /v3/taxonomies/publish; initiates a publish job)",
+      "options": {
+        "--alias, -a": {
+          "about": "Uses the name of a saved Management Token to authenticate the command",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "(optional) Specifies the path to a JSON configuration file that defines the options for the command",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "API key of the source stack",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Skips interactive confirmation prompts and runs the command immediately using the provided options"
+        },
+        "--branch": {
+          "about": "[default: main] The name of the branch where you want to perform the bulk publish operation",
+          "args": [
+            {}
+          ]
+        },
+        "--bulk-operation-file": {
+          "about": "[default: bulk-operation] (optional) Folder path to store operation logs",
+          "args": [
+            {}
+          ]
+        },
+        "--environments": {
+          "about": "Specifies one or more environments where the entries or assets should be published",
+          "args": [
+            {}
+          ]
+        },
+        "--locales": {
+          "about": "Specifies one or more locale codes for which the entries or assets should be published",
+          "args": [
+            {}
+          ]
+        },
+        "--operation": {
+          "about": "Specifies whether to `publish` or `unpublish` content",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--publish-mode": {
+          "about": "[default: bulk] Publish mode: bulk (uses Bulk Publish API) or single (individual API calls) <options: bulk|single>",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--retry-failed": {
+          "about": "(optional) Use this option to retry publishing the failed entries/assets from the logfile",
+          "args": [
+            {}
+          ]
+        },
+        "--revert": {
+          "about": "(optional) Revert publish operations from a log folder",
+          "args": [
+            {}
+          ]
+        },
+        "--source-alias": {
+          "about": "Alias name for source environment delivery token (required for cross-publish)",
+          "args": [
+            {}
+          ]
+        },
+        "--source-env": {
+          "about": "Source environment for cross-publish",
+          "args": [
+            {}
+          ]
+        },
+        "--taxonomies": {
+          "about": "Comma-separated taxonomy UIDs to include in the job",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "cm:stacks:clone": {
+      "about": "Clone data (structure/content or both) of a stack into another stack (ALIASES: cm:stack-clone)",
+      "options": {
+        "--config, -c": {
+          "about": "Path for the external configuration",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-name, -n": {
+          "about": "Provide a name for the new stack to store the cloned content",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Force override all Marketplace prompts"
+        },
+        "--destination-management-token-alias": {
+          "about": "Destination management token alias",
+          "args": [
+            {}
+          ]
+        },
+        "--destination-stack-api-key": {
+          "about": "Destination stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--import-webhook-status": {
+          "about": "[default: disable] [default: disable] (optional) The status of the import webhook",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--skip-audit": {
+          "about": "(optional) Skips the audit fix that occurs during an import operation"
+        },
+        "--source-branch": {
+          "about": "Branch of the source stack",
+          "args": [
+            {}
+          ]
+        },
+        "--source-branch-alias": {
+          "about": "Alias of Branch of the source stack",
+          "args": [
+            {}
+          ]
+        },
+        "--source-management-token-alias": {
+          "about": "Source management token alias",
+          "args": [
+            {}
+          ]
+        },
+        "--source-stack-api-key": {
+          "about": "Source stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--target-branch": {
+          "about": "Branch of the target stack",
+          "args": [
+            {}
+          ]
+        },
+        "--target-branch-alias": {
+          "about": "Alias of Branch of the target stack",
+          "args": [
+            {}
+          ]
+        },
+        "--type": {
+          "about": "Type of data to clone",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      }
+    },
+    "cm:stacks:export": {
+      "about": "Export content from a stack",
+      "options": {
+        "--alias, -a": {
+          "about": "The management token alias of the source stack from which you will export content",
+          "args": [
+            {
+              "name": "alias",
+              "values": []
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "[optional] Path of the config",
+          "args": [
+            {
+              "name": "config",
+              "values": []
+            }
+          ]
+        },
+        "--data-dir, -d": {
+          "about": "The path or the location in your file system to store the exported content",
+          "args": [
+            {
+              "name": "data-dir",
+              "values": []
+            }
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "API Key of the source stack",
+          "args": [
+            {
+              "name": "stack-api-key",
+              "values": []
+            }
+          ]
+        },
+        "--yes, -y": {
+          "about": "[optional] Force override all Marketplace prompts"
+        },
+        "--branch": {
+          "about": "[optional] The name of the branch where you want to export your content",
+          "args": [
+            {
+              "name": "branch",
+              "values": []
+            }
+          ]
+        },
+        "--branch-alias": {
+          "about": "(Optional) The alias of the branch from which you want to export content",
+          "args": [
+            {}
+          ]
+        },
+        "--content-types": {
+          "about": "[optional] The UID of the content type(s) whose content you want to export",
+          "args": [
+            {
+              "name": "content-types",
+              "values": []
+            }
+          ]
+        },
+        "--module": {
+          "about": "[optional] Specific module name",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "assets",
+                "content-types",
+                "entries",
+                "environments",
+                "extensions",
+                "global-fields",
+                "labels",
+                "locales",
+                "webhooks",
+                "workflows"
+              ]
+            }
+          ]
+        },
+        "--secured-assets": {
+          "about": "[optional] Use this flag for assets that are secured",
+          "args": [
+            {
+              "name": "secured-assets",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "cm:stacks:import": {
+      "about": "Import content from a stack",
+      "options": {
+        "--alias, -a": {
+          "about": "The management token of the destination stack where you will import the content",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "[optional] The path of the configuration JSON file containing all the options for a single run",
+          "args": [
+            {}
+          ]
+        },
+        "--data-dir, -d": {
+          "about": "The path or the location in your file system where the content, you intend to import, is stored",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "API Key of the target stack",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "[optional] Force override all Marketplace prompts"
+        },
+        "--backup-dir": {
+          "about": "[optional] Backup directory name when using specific module",
+          "args": [
+            {}
+          ]
+        },
+        "--branch": {
+          "about": "The name of the branch where you want to import your content",
+          "args": [
+            {}
+          ]
+        },
+        "--branch-alias": {
+          "about": "Specify the branch alias where you want to import your content",
+          "args": [
+            {}
+          ]
+        },
+        "--exclude-global-modules": {
+          "about": "Excludes the branch-independent module from the import operation"
+        },
+        "--import-webhook-status": {
+          "about": "[default: disable] [default: disable] (optional) This webhook state keeps the same state of webhooks as the source stack",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--module": {
+          "about": "[optional] Specify the module to import into the target stack",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--personalize-project-name": {
+          "about": "(optional) Provide a unique name for the Personalize project",
+          "args": [
+            {}
+          ]
+        },
+        "--replace-existing": {
+          "about": "Replaces the existing module in the target stack"
+        },
+        "--skip-assets-publish": {
+          "about": "Skips asset publishing during the import process"
+        },
+        "--skip-audit": {
+          "about": "Skips the audit fix that occurs during an import operation"
+        },
+        "--skip-entries-publish": {
+          "about": "Skips entry publishing during the import process"
+        },
+        "--skip-existing": {
+          "about": "Skips the module exists warning messages"
+        },
+        "--skip-taxonomy-publish": {
+          "about": "Skips taxonomy publishing during the import process"
+        }
+      }
+    },
+    "cm:stacks:import-setup": {
+      "about": "Helps to generate mappers and backup folder for importing (overwriting) specific modules",
+      "options": {
+        "--alias, -a": {
+          "about": "The management token of the destination stack where you will import the content",
+          "args": [
+            {}
+          ]
+        },
+        "--data-dir, -d": {
+          "about": "The path or the location in your file system where the content, you intend to import, is stored",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "API key of the target stack",
+          "args": [
+            {}
+          ]
+        },
+        "--branch": {
+          "about": "The name of the branch where you want to import your content",
+          "args": [
+            {}
+          ]
+        },
+        "--branch-alias": {
+          "about": "Specify the branch alias where you want to import your content",
+          "args": [
+            {}
+          ]
+        },
+        "--module": {
+          "about": "[optional] Specify the modules/module to import into the target stack",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      }
+    },
+    "cm:stacks:migration": {
+      "about": "Contentstack migration script",
+      "options": {
+        "--alias, -a": {
+          "about": "Use this flag to add the management token alias",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "[optional] Path of the JSON configuration file",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "Use this flag to add the API key of your stack",
+          "args": [
+            {}
+          ]
+        },
+        "--branch": {
+          "about": "Use this flag to add the branch name where you want to perform the migration",
+          "args": [
+            {}
+          ]
+        },
+        "--file-path": {
+          "about": "Use this flag to provide the path of the file of the migration script",
+          "args": [
+            {}
+          ]
+        },
+        "--inline-config": {
+          "about": "[optional] Inline configuration, <key1>:<value1>",
+          "args": [
+            {}
+          ]
+        },
+        "--multiple": {
+          "about": "This flag helps you to migrate multiple content files in a single instance"
+        }
+      }
+    },
+    "cm:stacks:seed": {
+      "about": "Create a stack from existing content types, entries, assets, etc",
+      "options": {
+        "--alias, -a": {
+          "about": "Alias of the management token",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-api-key, -k": {
+          "about": "Provide stack API key to seed content to",
+          "args": [
+            {}
+          ]
+        },
+        "--stack-name, -n": {
+          "about": "Name of a new stack that needs to be created",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "[Optional] Skip the stack confirmation"
+        },
+        "--org": {
+          "about": "Provide Organization UID to create a new stack",
+          "args": [
+            {}
+          ]
+        },
+        "--repo": {
+          "about": "GitHub organization name or GitHub user name/repository name",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "config:get:base-branch": {
+      "about": "Get current branch set for CLI"
+    },
+    "config:get:early-access-header": {
+      "about": "Display Early Access headers (ALIASES: config:get:ea-header)"
+    },
+    "config:get:log": {
+      "about": "Get logging configuration for CLI"
+    },
+    "config:get:proxy": {
+      "about": "Get proxy configuration for CLI"
+    },
+    "config:get:rate-limit": {
+      "about": "Get rate-limit of organizations"
+    },
     "config:get:region": {
-      "about": "The config:get:region command will return the name of the region on which you are performing actions in Contentstack, via the CLI"
+      "about": "Get current region set for CLI"
+    },
+    "config:remove:base-branch": {
+      "about": "Remove branch config for CLI",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "Stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Force remove"
+        }
+      }
+    },
+    "config:remove:early-access-header": {
+      "about": "Remove Early Access header (ALIASES: config:remove:ea-header)",
+      "options": {
+        "--yes, -y": {
+          "about": "(optional) Force the removal of Early Access header configuration by skipping the confirmation"
+        },
+        "--header-alias": {
+          "about": "(optional) Provide the Early Access header alias name",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "config:remove:proxy": {
+      "about": "Remove proxy configuration from global config"
+    },
+    "config:remove:rate-limit": {
+      "about": "Remove rate-limit of the organization",
+      "options": {
+        "--org": {
+          "about": "Provide the organization UID",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "config:set:base-branch": {
+      "about": "Set branch for CLI",
+      "options": {
+        "--stack-api-key, -k": {
+          "about": "Stack API key",
+          "args": [
+            {}
+          ]
+        },
+        "--base-branch": {
+          "about": "Base branch (Target branch)",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "config:set:early-access-header": {
+      "about": "Set Early Access header (ALIASES: config:set:ea-header)",
+      "options": {
+        "--header": {
+          "about": "(optional) Provide the Early Access header value",
+          "args": [
+            {}
+          ]
+        },
+        "--header-alias": {
+          "about": "(optional) Provide a name (alias) for this Early Access header",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "config:set:log": {
+      "about": "Set logging configuration for CLI",
+      "options": {
+        "--level": {
+          "about": "Set the log level for the CLI",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--path": {
+          "about": "Specify the directory path where logs should be saved",
+          "args": [
+            {}
+          ]
+        },
+        "--show-console-logs": {
+          "about": "Enable console logging"
+        },
+        "--no-show-console-logs": {}
+      }
+    },
+    "config:set:proxy": {
+      "about": "Set proxy configuration for CLI",
+      "options": {
+        "--host": {
+          "about": "(required) Proxy host address",
+          "args": [
+            {}
+          ]
+        },
+        "--port": {
+          "about": "(required) Proxy port number",
+          "args": [
+            {}
+          ]
+        },
+        "--protocol": {
+          "about": "(required) [default: http] Proxy protocol (http or https) <options: http|https>",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--username": {
+          "about": "Proxy username (optional)",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "config:set:rate-limit": {
+      "about": "Set rate-limit for CLI",
+      "options": {
+        "--default": {
+          "about": "Reset to default rate limit"
+        },
+        "--limit-name": {
+          "about": "[Optional] Provide the limit names separated by commas ['limit', 'getLimit', 'bulkLimit']",
+          "args": [
+            {}
+          ]
+        },
+        "--org": {
+          "about": "Provide the organization UID",
+          "args": [
+            {}
+          ]
+        },
+        "--utilize": {
+          "about": "[default: 50] Provide the utilization percentages for rate limit, separated by commas",
+          "args": [
+            {}
+          ]
+        }
+      }
     },
     "config:set:region": {
-      "about": "The config:set:region command lets you select a region, from the available Contentstack regions, to perform actions using the CLI",
+      "about": "Set region for CLI",
       "args": [
         {
-          "name": "region",
+          "name": "REGION",
+          "optional": true,
           "about": "The ContentStack AWS region you want to use",
+          "values": [],
           "choices": [
             {
               "name": "EU",
@@ -234,111 +1575,161 @@
               "show": "North America",
               "priority": 100
             }
-          ],
-          "values": []
+          ]
         }
-      ]
-    },
-    "cm:stacks:export": {
-      "about": "The cm:stacks:export command lets you export content from one stack to another",
+      ],
       "options": {
-        "-c, --config": {
-          "about": "[optional] path of the config",
+        "--auth-api": {
+          "about": "Custom host to set for Auth API",
           "args": [
-            {
-              "name": "config",
-              "values": []
-            }
+            {}
           ]
         },
-        "-k, --stack-api-key": {
-          "about": "API key of the source stack",
+        "--cda": {
+          "about": "Custom host to set for content delivery API, if this flag is added then cma, ui-host and name flags are required",
           "args": [
-            {
-              "name": "stack-api-key",
-              "values": []
-            }
+            {}
           ]
         },
-        "-a, --alias": {
-          "about": "The management token of the source stack from which you will export content",
+        "--cma": {
+          "about": "Custom host to set for content management API, , if this flag is added then cda, ui-host and name flags are required",
           "args": [
-            {
-              "name": "alias",
-              "values": []
-            }
+            {}
           ]
         },
-        "-d, --data-dir": {
-          "about": "The path or the location in your file system to store the exported content. For e.g., ./content",
+        "--cs-assets": {
+          "about": "Custom host to set for Contentstack Assets API",
           "args": [
-            {
-              "name": "data-dir",
-              "values": []
-            }
+            {}
           ]
         },
-        "--branch": {
-          "about": "The name of the branch where you want to export your content. If you don’t mention the branch name, then by default the content will be exported from all the branches of your stack",
+        "--developer-hub": {
+          "about": "Custom host to set for Developer hub API",
           "args": [
-            {
-              "name": "branch",
-              "values": []
-            }
+            {}
           ]
         },
-        "--module": {
-          "about": "[optional] Specific module name. If not specified, the export command will export all the modules to the stack. The available modules are assets, content-types, entries, environments, extensions, global-fields, labels, locales, webhooks, and workflows",
+        "--launch": {
+          "about": "Custom host to set for Launch API",
           "args": [
-            {
-              "name": "module",
-              "choices": [
-                "assets",
-                "content-types",
-                "entries",
-                "environments",
-                "extensions",
-                "global-fields",
-                "labels",
-                "locales",
-                "webhooks",
-                "workflows"
-              ],
-              "values": []
-            }
+            {}
           ]
         },
-        "--content-types": {
-          "about": "[optional] content type",
+        "--name": {
+          "about": "Name for the region, if this flag is added then cda, cma and ui-host flags are required",
           "args": [
-            {
-              "name": "content-types",
-              "values": []
-            }
+            {}
           ]
         },
-        "--secured-assets": {
-          "about": "[optional] use when assets are secured",
+        "--personalize": {
+          "about": "Custom host to set for Personalize API",
           "args": [
-            {
-              "name": "secured-assets",
-              "values": []
-            }
+            {}
+          ]
+        },
+        "--studio": {
+          "about": "Custom host to set for Studio API",
+          "args": [
+            {}
+          ]
+        },
+        "--ui-host": {
+          "about": "Custom UI host to set for CLI, if this flag is added then cda, cma and name flags are required",
+          "args": [
+            {}
           ]
         }
       }
     },
-    "logout": {
-      "about": "The auth:logout command lets you log out of Contentstack and clear the session"
-    },
-    "whoami": {
-      "about": "The csdx auth:whoami command returns the username (email address) of the user who is currently logged in to the session"
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for csdx",
-      "inherited": true
+    "cm:stacks:audit:fix": {
+      "about": "Perform audits and fix possible errors in the exported Contentstack data",
+      "options": {
+        "--copy-dir": {
+          "about": "Create backup from the original data"
+        },
+        "--copy-path": {
+          "about": "Provide the path to backup the copied data",
+          "args": [
+            {}
+          ]
+        },
+        "--fix-only": {
+          "about": "Provide the list of fix options <options: reference|global_field|json:rte|json:extensi on|blocks|group|content_types>",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--modules": {
+          "about": "Provide the list of modules to be audited <options: content-types|global-fields|entries|extensions|workflo…",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--report-path": {
+          "about": "Path to store the audit reports",
+          "args": [
+            {}
+          ]
+        },
+        "--config, -c": {
+          "about": "Path of the external config",
+          "args": [
+            {}
+          ]
+        },
+        "--data-dir, -d": {
+          "about": "Path where the data is stored",
+          "args": [
+            {}
+          ]
+        },
+        "--show-console-output": {
+          "about": "Display the audit and audit fix result for individual modules"
+        },
+        "--columns": {
+          "about": "Specify columns to display, comma-separated",
+          "args": [
+            {}
+          ]
+        },
+        "--csv": {
+          "about": "Output results in CSV format"
+        },
+        "--filter": {
+          "about": "Filter rows by a column value (e.g., name=foo)",
+          "args": [
+            {}
+          ]
+        },
+        "--no-header": {
+          "about": "Hide table headers in output"
+        },
+        "--no-truncate": {
+          "about": "Prevent truncation of long text in columns"
+        },
+        "--output": {
+          "about": "Specify output format: csv, json, or yaml",
+          "args": [
+            {
+              "choices": [
+                "csv",
+                "json",
+                "yaml"
+              ]
+            }
+          ]
+        },
+        "--sort": {
+          "about": "Sort the table by a column",
+          "args": [
+            {}
+          ]
+        }
+      }
     }
   }
 }

@@ -1,66 +1,99 @@
 {
   "name": "aftman",
-  "about": "A toolchain manager, enabling project-specific command line tools",
-  "commands": {
-    "init": {
-      "about": "Creates a new aftman.toml file in the given directory",
-      "args": [
-        {
-          "name": "path",
-          "about": "The folder to initialize the manifest file in. Defaults to the current directory",
-          "optional": true,
-          "values": []
-        }
-      ]
+  "checked": "0.3.0",
+  "about": "Aftman is a command line toolchain manager",
+  "options": {
+    "--help, -h": {
+      "about": "Print help information",
+      "inherited": true
     },
+    "--version, -V": {
+      "about": "Print version information"
+    }
+  },
+  "commands": {
     "add": {
       "about": "Adds a new tool to Aftman and installs it",
       "args": [
         {
-          "name": "tool",
+          "name": "TOOL_SPEC",
           "about": "What tool and version to install",
           "values": []
         },
         {
-          "name": "alias",
-          "about": "The name that will be used to run the tool",
+          "name": "TOOL_ALIAS",
           "optional": true,
+          "about": "The name that will be used to run the tool",
           "values": []
         }
       ],
       "options": {
         "--global": {
-          "about": "Install this tool globally"
+          "about": "Install this tool globally by adding it to ~/.aftman/aftman.toml instead of installing it to the nearest aftman.toml file"
         }
       }
     },
-    "install": {
-      "about": "Install all tools listed in aftman.toml files based on your current directory",
-      "options": {
-        "--no-trust-check": {
-          "about": "All tools will be installed, regardless of whether they are known"
-        }
-      }
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
     },
-    "self-install": {
-      "about": "Installs Aftman, upgrades any references to Aftman, and adds aftman to your system PATH if supported"
-    },
-    "trust": {
+    "init": {
+      "about": "Initialize a new Aftman manifest file",
       "args": [
         {
-          "name": "tool",
+          "name": "PATH",
+          "optional": true,
+          "about": "The folder to initialize the manifest file in. Defaults to the current directory",
+          "values": []
+        }
+      ]
+    },
+    "install": {
+      "about": "Install all tools listed by Aftman files from the current directory",
+      "options": {
+        "--no-trust-check": {
+          "about": "Skip checking if these tools have been installed before"
+        },
+        "--skip-untrusted": {
+          "about": "Skip / don't error if a tool was not trusted during install"
+        }
+      }
+    },
+    "list": {
+      "about": "Lists all existing tools managed by Aftman"
+    },
+    "self-install": {
+      "about": "Install Aftman and update all references to it"
+    },
+    "self-update": {
+      "about": "Update Aftman from the internet"
+    },
+    "trust": {
+      "about": "Mark the given tool name as being trusted",
+      "args": [
+        {
+          "name": "NAME",
           "about": "The tool to mark as trusted",
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for aftman"
     },
-    "--version, -V": {
-      "about": "Show aftman's version"
+    "update": {
+      "about": "Updates one or more tools that are managed by Aftman",
+      "args": [
+        {
+          "name": "ALIASES_OR_SPECS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--global": {
+          "about": "Update this tool globally by adding it to ~/.aftman/aftman.toml instead of installing it to the nearest aftman.toml file that mentions it"
+        },
+        "--latest": {
+          "about": "Ignore semantic versioning and upgrade to the latest stable versions"
+        }
+      }
     }
   }
 }

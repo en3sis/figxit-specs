@@ -1,7 +1,1636 @@
 {
   "name": "surreal",
-  "about": "SurrealDB is the ultimate cloud database for tomorrow's applications - https://surrealdb.com/",
+  "checked": "4.0.2",
+  "about": "Start, query, import and export SurrealDB from the command line",
+  "options": {
+    "--version, -v": {
+      "about": "Print version"
+    },
+    "--json, -j": {
+      "about": "Emit machine-readable JSON on stdout"
+    },
+    "--help, -h": {
+      "about": "Print help"
+    },
+    "--log, -l": {
+      "about": "The logging level for the command-line tool [env: SURREAL_LOG] [default: info]",
+      "args": [
+        {
+          "name": "LOG",
+          "choices": [
+            "none",
+            "full",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-format": {
+      "about": "The format for terminal log output [env: SURREAL_LOG_FORMAT] [default: text]",
+      "args": [
+        {
+          "name": "LOG_FORMAT",
+          "choices": [
+            "text",
+            "json"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-socket": {
+      "about": "Send logs to the specified host:port [env: SURREAL_LOG_SOCKET]",
+      "args": [
+        {
+          "name": "LOG_SOCKET"
+        }
+      ],
+      "inherited": true
+    },
+    "--log-file-level": {
+      "about": "Override the logging level for file output [env: SURREAL_LOG_FILE_LEVEL]",
+      "args": [
+        {
+          "name": "LOG_FILE_LEVEL",
+          "choices": [
+            "none",
+            "full",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-otel-level": {
+      "about": "Override the logging level for OpenTelemetry output [env: SURREAL_LOG_OTEL_LEVEL]",
+      "args": [
+        {
+          "name": "LOG_OTEL_LEVEL",
+          "choices": [
+            "none",
+            "full",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-socket-level": {
+      "about": "Override the logging level for unix socket output [env: SURREAL_LOG_SOCKET_LEVEL]",
+      "args": [
+        {
+          "name": "LOG_SOCKET_LEVEL",
+          "choices": [
+            "none",
+            "full",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-socket-format": {
+      "about": "The format for socket output [env: SURREAL_LOG_SOCKET_FORMAT] [default: text]",
+      "args": [
+        {
+          "name": "LOG_SOCKET_FORMAT",
+          "choices": [
+            "text",
+            "json"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-file-enabled": {
+      "about": "Whether to enable log file output [env: SURREAL_LOG_FILE_ENABLED]",
+      "inherited": true
+    },
+    "--log-file-path": {
+      "about": "The directory where log files will be stored [env: SURREAL_LOG_FILE_PATH] [default: logs]",
+      "args": [
+        {
+          "name": "LOG_FILE_PATH"
+        }
+      ],
+      "inherited": true
+    },
+    "--log-file-name": {
+      "about": "The name of the log file [env: SURREAL_LOG_FILE_NAME] [default: surrealdb.log]",
+      "args": [
+        {
+          "name": "LOG_FILE_NAME"
+        }
+      ],
+      "inherited": true
+    },
+    "--log-file-format": {
+      "about": "The format for log file output [env: SURREAL_LOG_FILE_FORMAT] [default: text]",
+      "args": [
+        {
+          "name": "LOG_FILE_FORMAT",
+          "choices": [
+            "text",
+            "json"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--log-file-rotation": {
+      "about": "The log file rotation interval [env: SURREAL_LOG_FILE_ROTATION] [default: daily]",
+      "args": [
+        {
+          "name": "LOG_FILE_ROTATION",
+          "choices": [
+            "daily",
+            "hourly",
+            "never"
+          ]
+        }
+      ],
+      "inherited": true
+    }
+  },
   "commands": {
+    "start": {
+      "about": "Start the database server",
+      "args": [
+        {
+          "name": "PATH",
+          "optional": true,
+          "about": "Database path used for storing data [env: DB_PATH=] [default: memory]",
+          "values": []
+        }
+      ],
+      "options": {
+        "--index-compaction-interval": {
+          "about": "[env: SURREAL_INDEX_COMPACTION_INTERVAL] [default: 5s]",
+          "args": [
+            {
+              "name": "INDEX_COMPACTION_INTERVAL"
+            }
+          ]
+        },
+        "--async-event-interval": {
+          "about": "[env: SURREAL_ASYNC_EVENT_PROCESSING_INTERVAL] [default: 5s]",
+          "args": [
+            {
+              "name": "EVENT_PROCESSING_INTERVAL"
+            }
+          ]
+        },
+        "--reclaim-interval": {
+          "about": "[env: SURREAL_RECLAIM_INTERVAL] [default: 60s]",
+          "args": [
+            {
+              "name": "RECLAIM_INTERVAL"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        },
+        "--node-membership-refresh-interval": {
+          "about": "The interval at which to refresh node registration information [env: SURREAL_NODE_MEMBERSHIP_REFRESH_INTERVAL] [default: 3s]",
+          "args": [
+            {
+              "name": "NODE_MEMBERSHIP_REFRESH_INTERVAL"
+            }
+          ]
+        },
+        "--node-membership-check-interval": {
+          "about": "The interval at which to process and archive inactive nodes [env: SURREAL_NODE_MEMBERSHIP_CHECK_INTERVAL] [default: 15s]",
+          "args": [
+            {
+              "name": "NODE_MEMBERSHIP_CHECK_INTERVAL"
+            }
+          ]
+        },
+        "--node-membership-cleanup-interval": {
+          "about": "The interval at which to process and cleanup archived nodes [env: SURREAL_NODE_MEMBERSHIP_CLEANUP_INTERVAL] [default: 300s]",
+          "args": [
+            {
+              "name": "NODE_MEMBERSHIP_CLEANUP_INTERVAL"
+            }
+          ]
+        },
+        "--changefeed-gc-interval": {
+          "about": "The interval at which to perform changefeed garbage collection [env: SURREAL_CHANGEFEED_GC_INTERVAL] [default: 30s]",
+          "args": [
+            {
+              "name": "CHANGEFEED_GC_INTERVAL"
+            }
+          ]
+        },
+        "--graph-fold-interval": {
+          "about": "The interval at which to fold graph adjacency keys into packed blocks [env: SURREAL_GRAPH_FOLD_INTERVAL] [default: 5s]",
+          "args": [
+            {
+              "name": "GRAPH_FOLD_INTERVAL"
+            }
+          ]
+        },
+        "--index-build-resume-interval": {
+          "about": "The interval at which to resume index builds left unfinished by a crashed node (0 to disable) [env: SURREAL_INDEX_BUILD_RESUME_INTERVAL]…",
+          "args": [
+            {
+              "name": "INDEX_BUILD_RESUME_INTERVAL"
+            }
+          ]
+        },
+        "--reclaim-grace": {
+          "about": "Minimum age a removed namespace/database/index must reach before its data is physically reclaimed (snapshot-safety grace; effective value is…",
+          "args": [
+            {
+              "name": "RECLAIM_GRACE"
+            }
+          ]
+        },
+        "--tikv-gc-interval": {
+          "about": "The interval at which the storage backend's MVCC garbage collector runs [env: SURREAL_TIKV_GC_INTERVAL] [default: 10m]",
+          "args": [
+            {
+              "name": "MVCC_GC_INTERVAL"
+            }
+          ]
+        },
+        "--tikv-gc-lifetime": {
+          "about": "How far behind the current time the MVCC GC safepoint is allowed to sit [env: SURREAL_TIKV_GC_LIFETIME] [default: 10m]",
+          "args": [
+            {
+              "name": "MVCC_GC_LIFETIME"
+            }
+          ]
+        },
+        "--tikv-lock-cleanup-interval": {
+          "about": "The interval at which stale transactional locks are resolved [env: SURREAL_TIKV_LOCK_CLEANUP_INTERVAL] [default: 60s]",
+          "args": [
+            {
+              "name": "LOCK_CLEANUP_INTERVAL"
+            }
+          ]
+        },
+        "--durable-session-ttl": {
+          "about": "How long an attached HTTP RPC session survives without being used: it expires between one and one and a half times this long after its last…",
+          "args": [
+            {
+              "name": "DURABLE_SESSION_TTL"
+            }
+          ]
+        },
+        "--durable-session-gc-interval": {
+          "about": "The interval at which expired attached HTTP RPC sessions are purged from the datastore (0 to disable)",
+          "args": [
+            {
+              "name": "DURABLE_SESSION_GC_INTERVAL"
+            }
+          ]
+        },
+        "--query-timeout": {
+          "about": "The maximum duration that a set of statements can run for [env: SURREAL_QUERY_TIMEOUT]",
+          "args": [
+            {
+              "name": "QUERY_TIMEOUT"
+            }
+          ]
+        },
+        "--transaction-timeout": {
+          "about": "The maximum duration that any single transaction can run for [env: SURREAL_TRANSACTION_TIMEOUT]",
+          "args": [
+            {
+              "name": "TRANSACTION_TIMEOUT"
+            }
+          ]
+        },
+        "--startup-operation-timeout": {
+          "about": "The maximum duration that each built-in startup datastore operation can retry for [env: SURREAL_STARTUP_OPERATION_TIMEOUT] [default: 60s]",
+          "args": [
+            {
+              "name": "STARTUP_OPERATION_TIMEOUT"
+            }
+          ]
+        },
+        "--username, -u, --user": {
+          "about": "The username for the initial database root user",
+          "args": [
+            {
+              "name": "USERNAME",
+              "about": "The master username for the database [env: USER=] [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p, --pass": {
+          "about": "The password for the initial database root user",
+          "args": [
+            {
+              "name": "PASSWORD",
+              "about": "The master password for the database [env: PASS=]",
+              "values": []
+            }
+          ]
+        },
+        "--unauthenticated": {
+          "about": "Whether to allow unauthenticated access [env: SURREAL_UNAUTHENTICATED]"
+        },
+        "--kvs-ca": {
+          "about": "Path to the CA file used when connecting to the remote KV store [env: SURREAL_KVS_CA]",
+          "args": [
+            {
+              "name": "KVS_CA",
+              "about": "Path to the CA file used when connecting to the remote KV store [env: KVS_CA=]",
+              "values": []
+            }
+          ]
+        },
+        "--kvs-crt": {
+          "about": "Path to the certificate file used when connecting to the remote KV store [env: SURREAL_KVS_CRT]",
+          "args": [
+            {
+              "name": "KVS_CRT",
+              "about": "Path to the certificate file used when connecting to the remote KV store [env: KVS_CRT=]",
+              "values": []
+            }
+          ]
+        },
+        "--kvs-key": {
+          "about": "Path to the private key file used when connecting to the remote KV store [env: SURREAL_KVS_KEY]",
+          "args": [
+            {
+              "name": "KVS_KEY",
+              "about": "Path to the private key file used when connecting to the remote KV store [env: KVS_KEY=]",
+              "values": []
+            }
+          ]
+        },
+        "--web-crt": {
+          "about": "Path to the certificate file for encrypted client connections [env: SURREAL_WEB_CRT]",
+          "args": [
+            {
+              "name": "WEB_CRT",
+              "about": "Path to the certificate file for encrypted client connections [env: WEB_CRT=]",
+              "values": []
+            }
+          ]
+        },
+        "--web-key": {
+          "about": "Path to the private key file for encrypted client connections [env: SURREAL_WEB_KEY]",
+          "args": [
+            {
+              "name": "WEB_KEY",
+              "about": "Path to the private key file for encrypted client connections [env: WEB_KEY=]",
+              "values": []
+            }
+          ]
+        },
+        "--client-ip": {
+          "about": "The method of detecting the client's IP address [env: SURREAL_CLIENT_IP] [default: socket]",
+          "args": [
+            {
+              "name": "CLIENT_IP",
+              "choices": [
+                "none",
+                "socket",
+                "CF-Connecting-IP",
+                "Fly-Client-IP",
+                "True-Client-IP",
+                "X-Real-IP",
+                "X-Forwarded-For",
+                "Forwarded"
+              ]
+            }
+          ]
+        },
+        "--bind, -b": {
+          "about": "The hostname or IP address to listen for connections on [env: SURREAL_BIND] [default: 127.0.0.1:8000]",
+          "args": [
+            {
+              "name": "LISTEN_ADDRESSES",
+              "about": "The hostname or ip address to listen for connections on [env: BIND=] [default: 0.0.0.0:8000]",
+              "values": []
+            }
+          ]
+        },
+        "--no-identification-headers": {
+          "about": "Whether to suppress the server name and version headers [env: SURREAL_NO_IDENTIFICATION_HEADERS]"
+        },
+        "--allow-origin": {
+          "about": "The allowed origins for CORS requests",
+          "args": [
+            {
+              "name": "ALLOW_ORIGIN"
+            }
+          ]
+        },
+        "--cookie-auth": {
+          "about": "Issue the access token as an HttpOnly cookie on request, and accept it from the allowed origins"
+        },
+        "--postgres-bind": {
+          "about": "The hostname or IP address to listen for Postgres wire protocol connections on",
+          "args": [
+            {
+              "name": "POSTGRES_BIND"
+            }
+          ]
+        },
+        "--mysql-bind": {
+          "about": "The hostname or IP address to listen for MySQL wire protocol connections on",
+          "args": [
+            {
+              "name": "MYSQL_BIND"
+            }
+          ]
+        },
+        "--allow-all, -A": {
+          "about": "Allow all capabilities except for those more specifically denied [env: SURREAL_CAPS_ALLOW_ALL]"
+        },
+        "--allow-scripting": {
+          "about": "Allow execution of embedded scripting functions [env: SURREAL_CAPS_ALLOW_SCRIPT]"
+        },
+        "--allow-guests": {
+          "about": "Allow guest users to execute queries [env: SURREAL_CAPS_ALLOW_GUESTS]"
+        },
+        "--allow-funcs": {
+          "about": "Allow execution of all functions except for functions that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_FUNCS...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-arbitrary-query": {
+          "about": "Allow execution of arbitrary queries by certain user groups except when specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_ARBITRARY_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-eval-query": {
+          "about": "Allow the eval::* functions to be invoked by certain user groups",
+          "args": [
+            {
+              "name": "ALLOW_EVAL_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-net": {
+          "about": "Allow all outbound network connections except for network targets that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_NET...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-rpc": {
+          "about": "Allow all RPC methods to be called except for routes that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_RPC...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-http": {
+          "about": "Allow all HTTP routes to be requested except for routes that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_HTTP...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-mcp": {
+          "about": "Allow all MCP tools to be called except for tools that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_MCP...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-all, -D": {
+          "about": "Deny all capabilities except for those more specifically allowed [env: SURREAL_CAPS_DENY_ALL]"
+        },
+        "--deny-scripting": {
+          "about": "Deny execution of embedded scripting functions [env: SURREAL_CAPS_DENY_SCRIPT]"
+        },
+        "--deny-guests": {
+          "about": "Deny guest users to execute queries [env: SURREAL_CAPS_DENY_GUESTS]"
+        },
+        "--deny-funcs": {
+          "about": "Deny execution of all functions except for functions that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_FUNCS...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-arbitrary-query": {
+          "about": "Deny execution of arbitrary queries by certain user groups except when specifically allowed",
+          "args": [
+            {
+              "name": "DENY_ARBITRARY_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-eval-query": {
+          "about": "Deny the eval::* functions for certain user groups except when specifically allowed",
+          "args": [
+            {
+              "name": "DENY_EVAL_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-net": {
+          "about": "Deny all outbound network connections except for network targets that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_NET...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-rpc": {
+          "about": "Deny all RPC methods from being called except for methods that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_RPC...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-http": {
+          "about": "Deny all HTTP routes from being requested except for routes that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_HTTP...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-mcp": {
+          "about": "Deny all MCP tools from being called except for tools that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_MCP...",
+              "optional": true
+            }
+          ]
+        },
+        "--temporary-directory": {
+          "about": "Sets the directory for storing temporary database files [env: SURREAL_TEMPORARY_DIRECTORY]",
+          "args": [
+            {
+              "name": "TEMPORARY_DIRECTORY"
+            }
+          ]
+        },
+        "--import-file": {
+          "about": "Path to a SurrealQL file that will be imported when starting the server [env: SURREAL_IMPORT_FILE]",
+          "args": [
+            {
+              "name": "IMPORT_FILE"
+            }
+          ]
+        },
+        "--slow-log-threshold": {
+          "about": "The minimum execution time in milliseconds to trigger slow query logging [env: SURREAL_SLOW_QUERY_LOG_THRESHOLD]",
+          "args": [
+            {
+              "name": "SLOW_LOG_THRESHOLD"
+            }
+          ]
+        },
+        "--slow-log-param-allow": {
+          "about": "A comma-separated list of parameter names to include in the params of slow query logs",
+          "args": [
+            {
+              "name": "SLOW_LOG_PARAM_ALLOW"
+            }
+          ]
+        },
+        "--slow-log-param-deny": {
+          "about": "A comma-separated list of parameter names to leave out of the params of slow query logs, even if they are also allowed [env:…",
+          "args": [
+            {
+              "name": "SLOW_LOG_PARAM_DENY"
+            }
+          ]
+        },
+        "--default-namespace": {
+          "about": "The default namespace for a new instance [env: SURREAL_DEFAULT_NAMESPACE]",
+          "args": [
+            {
+              "name": "DEFAULT_NAMESPACE"
+            }
+          ]
+        },
+        "--default-database": {
+          "about": "The default database for a new instance [env: SURREAL_DEFAULT_DATABASE]",
+          "args": [
+            {
+              "name": "DEFAULT_DATABASE"
+            }
+          ]
+        },
+        "--no-defaults": {
+          "about": "Whether to disable default namespace and database creation [env: SURREAL_NO_DEFAULTS]"
+        },
+        "--lazy-surrealism": {
+          "about": "Load Surrealism extensions lazily on first use instead of eagerly at startup [env: SURREAL_LAZY_SURREALISM]"
+        }
+      }
+    },
+    "import": {
+      "about": "Import a SurrealQL script into an existing database",
+      "args": [
+        {
+          "name": "FILE",
+          "about": "Path to the sql file to import",
+          "values": []
+        }
+      ],
+      "options": {
+        "--endpoint, -e": {
+          "about": "Database endpoint to import to [default: http://localhost:8000]",
+          "args": [
+            {
+              "name": "ENDPOINT"
+            }
+          ]
+        },
+        "--username, -u, --user": {
+          "about": "Database authentication username to use when connecting [env: SURREAL_USER] [alias: --user]",
+          "args": [
+            {
+              "name": "USERNAME",
+              "about": "Database authentication username to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p, --pass": {
+          "about": "Database authentication password to use when connecting [env: SURREAL_PASS] [alias: --pass]",
+          "args": [
+            {
+              "name": "PASSWORD",
+              "about": "Database authentication password to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--token, -t": {
+          "about": "Authentication token in JWT format to use when connecting [env: SURREAL_TOKEN]",
+          "args": [
+            {
+              "name": "TOKEN"
+            }
+          ]
+        },
+        "--auth-level": {
+          "about": "Level on which the authenticating user is defined [env: SURREAL_AUTH_LEVEL] [default: root]",
+          "args": [
+            {
+              "name": "AUTH_LEVEL",
+              "choices": [
+                "root",
+                "namespace",
+                "ns",
+                "database",
+                "db"
+              ]
+            }
+          ]
+        },
+        "--namespace": {
+          "about": "The namespace selected for the operation [env: SURREAL_NAMESPACE] [alias: --ns]",
+          "args": [
+            {
+              "name": "NAMESPACE"
+            }
+          ]
+        },
+        "--database": {
+          "about": "The database selected for the operation [env: SURREAL_DATABASE] [alias: --db]",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "export": {
+      "about": "Export an existing database as a SurrealQL script",
+      "args": [
+        {
+          "name": "FILE",
+          "optional": true,
+          "about": "Path to the sql file to export",
+          "values": []
+        }
+      ],
+      "options": {
+        "--endpoint, -e": {
+          "about": "Database endpoint to export from [default: http://localhost:8000]",
+          "args": [
+            {
+              "name": "ENDPOINT"
+            }
+          ]
+        },
+        "--username, -u": {
+          "about": "Database authentication username to use when connecting [env: SURREAL_USER] [alias",
+          "args": [
+            {
+              "name": "USERNAME",
+              "about": "Database authentication username to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--user": {
+          "about": "Database authentication username to use when connecting [default: root]",
+          "args": [
+            {
+              "name": "user",
+              "about": "Database authentication username to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p": {
+          "about": "Database authentication password to use when connecting [env: SURREAL_PASS] [alias",
+          "args": [
+            {
+              "name": "PASSWORD",
+              "about": "Database authentication password to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--pass": {
+          "about": "Database authentication password to use when connecting [default: root]",
+          "args": [
+            {
+              "name": "pass",
+              "about": "Database authentication password to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--token, -t": {
+          "about": "Authentication token in JWT format to use when connecting [env: SURREAL_TOKEN]",
+          "args": [
+            {
+              "name": "TOKEN"
+            }
+          ]
+        },
+        "--auth-level": {
+          "about": "Level on which the authenticating user is defined [env: SURREAL_AUTH_LEVEL] [default: root]",
+          "args": [
+            {
+              "name": "AUTH_LEVEL",
+              "choices": [
+                "root",
+                "namespace",
+                "ns",
+                "database",
+                "db"
+              ]
+            }
+          ]
+        },
+        "--namespace": {
+          "about": "The namespace selected for the operation [env: SURREAL_NAMESPACE] [alias: --ns]",
+          "args": [
+            {
+              "name": "NAMESPACE"
+            }
+          ]
+        },
+        "--database": {
+          "about": "The database selected for the operation [env: SURREAL_DATABASE] [alias: --db]",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ]
+        },
+        "--only": {
+          "about": "Whether only specific resources should be exported"
+        },
+        "--database-definition": {
+          "about": "Whether the database's own definition — its STRICT flag, COMMENT and CHANGEFEED — should be exported",
+          "args": [
+            {
+              "name": "DATABASE_DEFINITION",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--users": {
+          "about": "Whether users should be exported",
+          "args": [
+            {
+              "name": "USERS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--accesses": {
+          "about": "Whether access methods should be exported",
+          "args": [
+            {
+              "name": "ACCESSES",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--params": {
+          "about": "Whether params should be exported",
+          "args": [
+            {
+              "name": "PARAMS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--functions": {
+          "about": "Whether functions should be exported",
+          "args": [
+            {
+              "name": "FUNCTIONS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--analyzers": {
+          "about": "Whether analyzers should be exported",
+          "args": [
+            {
+              "name": "ANALYZERS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--tables": {
+          "about": "Whether tables should be exported, optionally providing a list of tables",
+          "args": [
+            {
+              "name": "TABLES",
+              "optional": true
+            }
+          ]
+        },
+        "--tables-exclude": {
+          "about": "Comma-separated list of tables to exclude from the export",
+          "args": [
+            {
+              "name": "TABLES_EXCLUDE"
+            }
+          ]
+        },
+        "--versions": {
+          "about": "Whether versions should be exported",
+          "args": [
+            {
+              "name": "VERSIONS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--records": {
+          "about": "Whether records should be exported",
+          "args": [
+            {
+              "name": "RECORDS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--apis": {
+          "about": "Whether apis should be exported",
+          "args": [
+            {
+              "name": "APIS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--buckets": {
+          "about": "Whether buckets should be exported",
+          "args": [
+            {
+              "name": "BUCKETS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--modules": {
+          "about": "Whether modules should be exported",
+          "args": [
+            {
+              "name": "MODULES",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--configs": {
+          "about": "Whether configs should be exported",
+          "args": [
+            {
+              "name": "CONFIGS",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--sequences": {
+          "about": "Whether sequences should be exported",
+          "args": [
+            {
+              "name": "SEQUENCES",
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "version": {
+      "about": "Output the command-line tool and remote server version information",
+      "options": {
+        "--endpoint, -e": {
+          "about": "Remote database server url to connect to",
+          "args": [
+            {
+              "name": "ENDPOINT"
+            }
+          ]
+        },
+        "--json, -j": {
+          "about": "Emit machine-readable JSON on stdout"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "sql": {
+      "about": "Start an SQL REPL in your terminal with pipe support",
+      "options": {
+        "--endpoint, -e": {
+          "about": "Remote database server url to connect to [default: ws://localhost:8000]",
+          "args": [
+            {
+              "name": "ENDPOINT"
+            }
+          ]
+        },
+        "--username, -u, --user": {
+          "about": "Database authentication username to use when connecting [env: SURREAL_USER] [alias: --user]",
+          "args": [
+            {
+              "name": "USERNAME",
+              "about": "Database authentication username to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--password, -p, --pass": {
+          "about": "Database authentication password to use when connecting [env: SURREAL_PASS] [alias: --pass]",
+          "args": [
+            {
+              "name": "PASSWORD",
+              "about": "Database authentication password to use when connecting [default: root]",
+              "values": []
+            }
+          ]
+        },
+        "--token, -t": {
+          "about": "Authentication token in JWT format to use when connecting [env: SURREAL_TOKEN]",
+          "args": [
+            {
+              "name": "TOKEN"
+            }
+          ]
+        },
+        "--auth-level": {
+          "about": "Level on which the authenticating user is defined [env: SURREAL_AUTH_LEVEL] [default: root]",
+          "args": [
+            {
+              "name": "AUTH_LEVEL",
+              "choices": [
+                "root",
+                "namespace",
+                "ns",
+                "database",
+                "db"
+              ]
+            }
+          ]
+        },
+        "--namespace": {
+          "about": "The selected namespace [env: SURREAL_NAMESPACE] [alias: --ns]",
+          "args": [
+            {
+              "name": "NAMESPACE"
+            }
+          ]
+        },
+        "--database": {
+          "about": "The selected database [env: SURREAL_DATABASE] [alias: --db]",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ]
+        },
+        "--pretty": {
+          "about": "Whether database responses should be pretty printed"
+        },
+        "--json": {
+          "about": "Whether to emit results in JSON"
+        },
+        "--multi": {
+          "about": "Whether omitting semicolon causes a newline"
+        },
+        "--hide-welcome": {
+          "about": "Whether to show welcome message [env: SURREAL_HIDE_WELCOME]"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        },
+        "--allow-all, -A": {
+          "about": "Allow all capabilities except for those more specifically denied [env: SURREAL_CAPS_ALLOW_ALL]"
+        },
+        "--allow-scripting": {
+          "about": "Allow execution of embedded scripting functions [env: SURREAL_CAPS_ALLOW_SCRIPT]"
+        },
+        "--allow-guests": {
+          "about": "Allow guest users to execute queries [env: SURREAL_CAPS_ALLOW_GUESTS]"
+        },
+        "--allow-funcs": {
+          "about": "Allow execution of all functions except for functions that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_FUNCS...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-arbitrary-query": {
+          "about": "Allow execution of arbitrary queries by certain user groups except when specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_ARBITRARY_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-eval-query": {
+          "about": "Allow the eval::* functions to be invoked by certain user groups",
+          "args": [
+            {
+              "name": "ALLOW_EVAL_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-net": {
+          "about": "Allow all outbound network connections except for network targets that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_NET...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-rpc": {
+          "about": "Allow all RPC methods to be called except for routes that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_RPC...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-http": {
+          "about": "Allow all HTTP routes to be requested except for routes that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_HTTP...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-mcp": {
+          "about": "Allow all MCP tools to be called except for tools that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_MCP...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-all, -D": {
+          "about": "Deny all capabilities except for those more specifically allowed [env: SURREAL_CAPS_DENY_ALL]"
+        },
+        "--deny-scripting": {
+          "about": "Deny execution of embedded scripting functions [env: SURREAL_CAPS_DENY_SCRIPT]"
+        },
+        "--deny-guests": {
+          "about": "Deny guest users to execute queries [env: SURREAL_CAPS_DENY_GUESTS]"
+        },
+        "--deny-funcs": {
+          "about": "Deny execution of all functions except for functions that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_FUNCS...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-arbitrary-query": {
+          "about": "Deny execution of arbitrary queries by certain user groups except when specifically allowed",
+          "args": [
+            {
+              "name": "DENY_ARBITRARY_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-eval-query": {
+          "about": "Deny the eval::* functions for certain user groups except when specifically allowed",
+          "args": [
+            {
+              "name": "DENY_EVAL_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-net": {
+          "about": "Deny all outbound network connections except for network targets that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_NET...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-rpc": {
+          "about": "Deny all RPC methods from being called except for methods that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_RPC...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-http": {
+          "about": "Deny all HTTP routes from being requested except for routes that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_HTTP...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-mcp": {
+          "about": "Deny all MCP tools from being called except for tools that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_MCP...",
+              "optional": true
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "file",
+          "about": "Path to the sql file to export",
+          "values": []
+        }
+      ]
+    },
+    "mcp": {
+      "about": "Start the MCP server over stdio for AI assistant integration",
+      "args": [
+        {
+          "name": "PATH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--ns": {
+          "about": "The initial namespace to use [env: SURREAL_MCP_NS]",
+          "args": [
+            {
+              "name": "NAMESPACE"
+            }
+          ]
+        },
+        "--db": {
+          "about": "The initial database to use [env: SURREAL_MCP_DB]",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        },
+        "--username, -u": {
+          "about": "The username for the initial database root user",
+          "args": [
+            {
+              "name": "USERNAME"
+            }
+          ]
+        },
+        "--password, -p": {
+          "about": "The password for the initial database root user",
+          "args": [
+            {
+              "name": "PASSWORD"
+            }
+          ]
+        },
+        "--unauthenticated": {
+          "about": "Whether to allow unauthenticated access [env: SURREAL_UNAUTHENTICATED]"
+        },
+        "--query-timeout": {
+          "about": "The maximum duration that a set of statements can run for [env: SURREAL_QUERY_TIMEOUT]",
+          "args": [
+            {
+              "name": "QUERY_TIMEOUT"
+            }
+          ]
+        },
+        "--transaction-timeout": {
+          "about": "The maximum duration that any single transaction can run for [env: SURREAL_TRANSACTION_TIMEOUT]",
+          "args": [
+            {
+              "name": "TRANSACTION_TIMEOUT"
+            }
+          ]
+        },
+        "--startup-operation-timeout": {
+          "about": "The maximum duration that each built-in startup datastore operation can retry for [env: SURREAL_STARTUP_OPERATION_TIMEOUT] [default: 60s]",
+          "args": [
+            {
+              "name": "STARTUP_OPERATION_TIMEOUT"
+            }
+          ]
+        },
+        "--allow-all, -A": {
+          "about": "Allow all capabilities except for those more specifically denied [env: SURREAL_CAPS_ALLOW_ALL]"
+        },
+        "--allow-scripting": {
+          "about": "Allow execution of embedded scripting functions [env: SURREAL_CAPS_ALLOW_SCRIPT]"
+        },
+        "--allow-guests": {
+          "about": "Allow guest users to execute queries [env: SURREAL_CAPS_ALLOW_GUESTS]"
+        },
+        "--allow-funcs": {
+          "about": "Allow execution of all functions except for functions that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_FUNCS...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-arbitrary-query": {
+          "about": "Allow execution of arbitrary queries by certain user groups except when specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_ARBITRARY_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-eval-query": {
+          "about": "Allow the eval::* functions to be invoked by certain user groups",
+          "args": [
+            {
+              "name": "ALLOW_EVAL_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-net": {
+          "about": "Allow all outbound network connections except for network targets that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_NET...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-rpc": {
+          "about": "Allow all RPC methods to be called except for routes that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_RPC...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-http": {
+          "about": "Allow all HTTP routes to be requested except for routes that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_HTTP...",
+              "optional": true
+            }
+          ]
+        },
+        "--allow-mcp": {
+          "about": "Allow all MCP tools to be called except for tools that are specifically denied",
+          "args": [
+            {
+              "name": "ALLOW_MCP...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-all, -D": {
+          "about": "Deny all capabilities except for those more specifically allowed [env: SURREAL_CAPS_DENY_ALL]"
+        },
+        "--deny-scripting": {
+          "about": "Deny execution of embedded scripting functions [env: SURREAL_CAPS_DENY_SCRIPT]"
+        },
+        "--deny-guests": {
+          "about": "Deny guest users to execute queries [env: SURREAL_CAPS_DENY_GUESTS]"
+        },
+        "--deny-funcs": {
+          "about": "Deny execution of all functions except for functions that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_FUNCS...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-arbitrary-query": {
+          "about": "Deny execution of arbitrary queries by certain user groups except when specifically allowed",
+          "args": [
+            {
+              "name": "DENY_ARBITRARY_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-eval-query": {
+          "about": "Deny the eval::* functions for certain user groups except when specifically allowed",
+          "args": [
+            {
+              "name": "DENY_EVAL_QUERY...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-net": {
+          "about": "Deny all outbound network connections except for network targets that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_NET...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-rpc": {
+          "about": "Deny all RPC methods from being called except for methods that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_RPC...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-http": {
+          "about": "Deny all HTTP routes from being requested except for routes that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_HTTP...",
+              "optional": true
+            }
+          ]
+        },
+        "--deny-mcp": {
+          "about": "Deny all MCP tools from being called except for tools that are specifically allowed",
+          "args": [
+            {
+              "name": "DENY_MCP...",
+              "optional": true
+            }
+          ]
+        },
+        "--temporary-directory": {
+          "about": "Sets the directory for storing temporary database files [env: SURREAL_TEMPORARY_DIRECTORY]",
+          "args": [
+            {
+              "name": "TEMPORARY_DIRECTORY"
+            }
+          ]
+        },
+        "--import-file": {
+          "about": "Path to a SurrealQL file that will be imported when starting the server [env: SURREAL_IMPORT_FILE]",
+          "args": [
+            {
+              "name": "IMPORT_FILE"
+            }
+          ]
+        },
+        "--slow-log-threshold": {
+          "about": "The minimum execution time in milliseconds to trigger slow query logging [env: SURREAL_SLOW_QUERY_LOG_THRESHOLD]",
+          "args": [
+            {
+              "name": "SLOW_LOG_THRESHOLD"
+            }
+          ]
+        },
+        "--slow-log-param-allow": {
+          "about": "A comma-separated list of parameter names to include in the params of slow query logs",
+          "args": [
+            {
+              "name": "SLOW_LOG_PARAM_ALLOW"
+            }
+          ]
+        },
+        "--slow-log-param-deny": {
+          "about": "A comma-separated list of parameter names to leave out of the params of slow query logs, even if they are also allowed [env:…",
+          "args": [
+            {
+              "name": "SLOW_LOG_PARAM_DENY"
+            }
+          ]
+        },
+        "--default-namespace": {
+          "about": "The default namespace for a new instance [env: SURREAL_DEFAULT_NAMESPACE]",
+          "args": [
+            {
+              "name": "DEFAULT_NAMESPACE"
+            }
+          ]
+        },
+        "--default-database": {
+          "about": "The default database for a new instance [env: SURREAL_DEFAULT_DATABASE]",
+          "args": [
+            {
+              "name": "DEFAULT_DATABASE"
+            }
+          ]
+        },
+        "--no-defaults": {
+          "about": "Whether to disable default namespace and database creation [env: SURREAL_NO_DEFAULTS]"
+        },
+        "--lazy-surrealism": {
+          "about": "Load Surrealism extensions lazily on first use instead of eagerly at startup [env: SURREAL_LAZY_SURREALISM]"
+        }
+      }
+    },
+    "is-ready": {
+      "about": "Check if the SurrealDB server is ready to accept connections [alias: isready]",
+      "options": {
+        "--endpoint, -e": {
+          "about": "Remote database server url to connect to [default: ws://localhost:8000]",
+          "args": [
+            {
+              "name": "ENDPOINT"
+            }
+          ]
+        },
+        "--json, -j": {
+          "about": "Emit machine-readable JSON on stdout"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "validate": {
+      "about": "Validate SurrealQL query files",
+      "args": [
+        {
+          "name": "PATTERNS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--stdin": {
+          "about": "Read query from standard input"
+        },
+        "--json, -j": {
+          "about": "Emit machine-readable JSON on stdout"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "fix": {
+      "about": "Fix database storage issues",
+      "args": [
+        {
+          "name": "PATH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
     "help": {
       "about": "Print this message or the help of the given subcommand(s)",
       "args": [
@@ -12,383 +1641,6 @@
           "values": []
         }
       ]
-    },
-    "start": {
-      "about": "Start the database server",
-      "args": [
-        {
-          "name": "path",
-          "about": "Database path used for storing data [env: DB_PATH=] [default: memory]",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--": {
-          "about": "Everything after this is an argument"
-        },
-        "--addr": {
-          "about": "The allowed networks for master authentication [env: ADDR=] [default: 127.0.0.1/32]",
-          "args": [
-            {
-              "name": "addr",
-              "about": "The allowed networks for master authentication [env: ADDR=] [default: 127.0.0.1/32]",
-              "values": []
-            }
-          ]
-        },
-        "--bind, -b": {
-          "about": "The hostname or ip address to listen for connections on [env: BIND=] [default: 0.0.0.0:8000]",
-          "args": [
-            {
-              "name": "bind",
-              "about": "The hostname or ip address to listen for connections on [env: BIND=] [default: 0.0.0.0:8000]",
-              "values": []
-            }
-          ]
-        },
-        "--key, -k": {
-          "about": "Encryption key to use for on-disk encryption [env: KEY=]",
-          "args": [
-            {
-              "name": "key",
-              "about": "Encryption key to use for on-disk encryption [env: KEY=]",
-              "values": []
-            }
-          ]
-        },
-        "--kvs-ca": {
-          "about": "Path to the CA file used when connecting to the remote KV store [env: KVS_CA=]",
-          "args": [
-            {
-              "name": "kvs-ca",
-              "about": "Path to the CA file used when connecting to the remote KV store [env: KVS_CA=]",
-              "values": []
-            }
-          ]
-        },
-        "--kvs-crt": {
-          "about": "Path to the certificate file used when connecting to the remote KV store [env: KVS_CRT=]",
-          "args": [
-            {
-              "name": "kvs-crt",
-              "about": "Path to the certificate file used when connecting to the remote KV store [env: KVS_CRT=]",
-              "values": []
-            }
-          ]
-        },
-        "--kvs-key": {
-          "about": "Path to the private key file used when connecting to the remote KV store [env: KVS_KEY=]",
-          "args": [
-            {
-              "name": "kvs-key",
-              "about": "Path to the private key file used when connecting to the remote KV store [env: KVS_KEY=]",
-              "values": []
-            }
-          ]
-        },
-        "--log, -l": {
-          "about": "The logging level for the database server [env: LOG=] [default: info] [possible values: warn, info, debug, trace, full]",
-          "args": [
-            {
-              "name": "log",
-              "about": "The logging level for the database server [env: LOG=] [default: info] [possible values: warn, info, debug, trace, full]",
-              "choices": [
-                "warn",
-                "info",
-                "debug",
-                "trace",
-                "full"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--pass, -p": {
-          "about": "The master password for the database [env: PASS=]",
-          "args": [
-            {
-              "name": "pass",
-              "about": "The master password for the database [env: PASS=]",
-              "values": []
-            }
-          ]
-        },
-        "--strict, -s": {
-          "about": "Whether strict mode is enabled on this database instance [env: STRICT=]",
-          "args": [
-            {
-              "name": "strict",
-              "about": "Whether strict mode is enabled on this database instance [env: STRICT=]",
-              "values": []
-            }
-          ]
-        },
-        "--user, -u": {
-          "about": "The master username for the database [env: USER=] [default: root]",
-          "args": [
-            {
-              "name": "user",
-              "about": "The master username for the database [env: USER=] [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--web-crt": {
-          "about": "Path to the certificate file for encrypted client connections [env: WEB_CRT=]",
-          "args": [
-            {
-              "name": "web-crt",
-              "about": "Path to the certificate file for encrypted client connections [env: WEB_CRT=]",
-              "values": []
-            }
-          ]
-        },
-        "--web-key": {
-          "about": "Path to the private key file for encrypted client connections [env: WEB_KEY=]",
-          "args": [
-            {
-              "name": "web-key",
-              "about": "Path to the private key file for encrypted client connections [env: WEB_KEY=]",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "backup": {
-      "about": "Backup data to or from an existing database",
-      "args": [
-        {
-          "name": "from",
-          "about": "Path to the remote database or file from which to export",
-          "values": []
-        },
-        {
-          "name": "into",
-          "about": "Path to the remote database or file into which to import",
-          "values": []
-        }
-      ],
-      "options": {
-        "--pass, -p": {
-          "about": "Database authentication password to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "pass",
-              "about": "Database authentication password to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--user, -u": {
-          "about": "Database authentication username to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "user",
-              "about": "Database authentication username to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "import": {
-      "about": "Import a SurrealQL script into an existing database",
-      "args": [
-        {
-          "name": "file",
-          "about": "Path to the sql file to import",
-          "values": []
-        }
-      ],
-      "options": {
-        "--pass, -p": {
-          "about": "Database authentication password to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "pass",
-              "about": "Database authentication password to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--user, -u": {
-          "about": "Database authentication username to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "user",
-              "about": "Database authentication username to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--conn, -c": {
-          "about": "Remote database server url to connect to [default: https://cloud.surrealdb.com]",
-          "args": [
-            {
-              "name": "conn",
-              "about": "Remote database server url to connect to [default: https://cloud.surrealdb.com]",
-              "values": []
-            }
-          ]
-        },
-        "--ns": {
-          "about": "The namespace to import the data into",
-          "args": [
-            {
-              "name": "ns",
-              "about": "The namespace to import the data into",
-              "values": []
-            }
-          ]
-        },
-        "--db": {
-          "about": "The database to import the data into",
-          "args": [
-            {
-              "name": "db",
-              "about": "The database to import the data into",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "export": {
-      "about": "Export an existing database as a SurrealQL script",
-      "args": [
-        {
-          "name": "file",
-          "about": "Path to the sql file to export",
-          "values": []
-        }
-      ],
-      "options": {
-        "--pass, -p": {
-          "about": "Database authentication password to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "pass",
-              "about": "Database authentication password to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--user, -u": {
-          "about": "Database authentication username to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "user",
-              "about": "Database authentication username to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--conn, -c": {
-          "about": "Remote database server url to connect to [default: https://cloud.surrealdb.com]",
-          "args": [
-            {
-              "name": "conn",
-              "about": "Remote database server url to connect to [default: https://cloud.surrealdb.com]",
-              "values": []
-            }
-          ]
-        },
-        "--ns": {
-          "about": "The namespace to export the data from",
-          "args": [
-            {
-              "name": "ns",
-              "about": "The namespace to export the data from",
-              "values": []
-            }
-          ]
-        },
-        "--db": {
-          "about": "The database to export the data from",
-          "args": [
-            {
-              "name": "db",
-              "about": "The database to export the data from",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "version": {
-      "about": "Output the command-line tool version information"
-    },
-    "sql": {
-      "about": "Start an SQL REPL in your terminal with pipe support",
-      "args": [
-        {
-          "name": "file",
-          "about": "Path to the sql file to export",
-          "values": []
-        }
-      ],
-      "options": {
-        "--pass, -p": {
-          "about": "Database authentication password to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "pass",
-              "about": "Database authentication password to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--user, -u": {
-          "about": "Database authentication username to use when connecting [default: root]",
-          "args": [
-            {
-              "name": "user",
-              "about": "Database authentication username to use when connecting [default: root]",
-              "values": []
-            }
-          ]
-        },
-        "--conn, -c": {
-          "about": "Remote database server url to connect to [default: https://cloud.surrealdb.com]",
-          "args": [
-            {
-              "name": "conn",
-              "about": "Remote database server url to connect to [default: https://cloud.surrealdb.com]",
-              "values": []
-            }
-          ]
-        },
-        "--ns": {
-          "about": "The namespace to export the data from",
-          "args": [
-            {
-              "name": "ns",
-              "about": "The namespace to export the data from",
-              "values": []
-            }
-          ]
-        },
-        "--db": {
-          "about": "The database to export the data from",
-          "args": [
-            {
-              "name": "db",
-              "about": "The database to export the data from",
-              "values": []
-            }
-          ]
-        },
-        "--pretty": {
-          "about": "Whether database responses should be pretty printed"
-        }
-      }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Print help information"
     }
   }
 }

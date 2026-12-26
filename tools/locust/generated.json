@@ -1,71 +1,108 @@
 {
   "name": "locust",
-  "about": "Locust is an easy to use, scriptable and scalable Python-based performance testing tool",
+  "checked": "2.48.0",
+  "about": "See documentation for more details, including how to set options using a file or environment variables:…",
+  "args": [
+    {
+      "name": "UserClass",
+      "optional": true,
+      "many": true
+    }
+  ],
   "options": {
-    "-v, --version": {
-      "about": "Show program's version number and exit"
-    },
-    "-h, --help": {
+    "--help, -h": {
       "about": "Show this help message and exit"
     },
-    "-f, --locustfile": {
-      "about": "Show program's version number and exit",
+    "--locustfile, -f": {
+      "about": "The Python file or module that contains your test, e.g. 'my_test.py'",
       "args": [
         {
-          "name": "files...",
-          "about": "Python module to import, e.g. '../other_test.py'. Either a .py file, multiple comma-separated .py files or a package directory. Defaults to 'locustfile'",
-          "many": true
+          "name": "filename",
+          "about": "Python module to import, e.g. '../other_test.py'. Either a .py file, multiple comma-separated .py files or a package directory. Defaults to 'locustfile'"
         }
       ]
     },
     "--config": {
-      "about": "Config file path",
+      "about": "File to read additional configuration from",
       "args": [
         {
-          "name": "files...",
-          "about": "Config file path",
-          "many": true
+          "name": "filename",
+          "about": "Config file path"
         }
       ]
     },
-    "-H, --host": {
-      "about": "Host to load test in the following format: http://10.21.32.33"
+    "--host, -H": {
+      "about": "Host to load test, in the following format: https://www.example.com",
+      "args": [
+        {
+          "name": "base url"
+        }
+      ]
     },
-    "-u, --users": {
-      "about": "Peak number of concurrent Locust users. Primarily used together with --headless or --autostart"
+    "--users, -u": {
+      "about": "Peak number of concurrent Locust users",
+      "args": [
+        {}
+      ]
     },
-    "-r, --spawn-rate": {
-      "about": "Rate to spawn users at (users per second). Primarily used together with --headless or --autostart"
+    "--spawn-rate, -r": {
+      "about": "Rate to spawn users at (users per second)",
+      "args": [
+        {}
+      ]
     },
-    "-t, --run-time": {
-      "about": "Stop after the specified amount of time, e.g. (300s, 20m, 3h, 1h30m, etc.)"
-    },
-    "-l, --list": {
-      "about": "Show list of possible User classes and exit"
-    },
-    "--web-host": {
-      "about": "Host to bind the web interface to. Defaults to '*' (all interfaces)"
-    },
-    "-P, --web-port": {
-      "about": "Port on which to run web host"
+    "--run-time, -t": {
+      "about": "Stop after the specified amount of time, e.g. (300s, 20m, 3h, 1h30m, etc.). Only used together with",
+      "args": [
+        {
+          "name": "time string"
+        }
+      ]
     },
     "--headless": {
-      "about": "Disable the web interface, and start the test immediately"
+      "about": "Or --autostart"
+    },
+    "--list, -l": {
+      "about": "Show list of possible User classes and exit"
+    },
+    "--config-users": {
+      "about": "[CONFIG_USERS ...] User configuration as a JSON string or file"
+    },
+    "--web-host": {
+      "about": "Host to bind the web interface to",
+      "args": [
+        {
+          "name": "ip"
+        }
+      ]
+    },
+    "--web-port, -P": {
+      "about": "Port on which to run web host",
+      "args": [
+        {
+          "name": "port number"
+        }
+      ]
     },
     "--autostart": {
-      "about": "Starts the test immediately (without disabling the web UI)"
+      "about": "Starts the test immediately (like --headless, but without disabling the web UI)"
     },
     "--autoquit": {
-      "about": "Quits Locust entirely, X seconds after the run is finished"
+      "about": "Quits Locust entirely, X seconds after the run is finished",
+      "args": [
+        {
+          "name": "seconds"
+        }
+      ]
     },
-    "--web-auth": {
-      "about": "Turn on Basic Auth for the web interface. e.g. username:password"
+    "--web-login": {
+      "about": "Protects the web interface with a login page"
     },
     "--tls-cert": {
       "about": "Optional path to TLS certificate to use to serve over HTTPS",
       "args": [
         {
-          "name": "tls-cert",
+          "name": "filename",
           "about": "Optional path to TLS certificate"
         }
       ]
@@ -74,7 +111,7 @@
       "about": "Optional path to TLS private key to use to serve over HTTPS",
       "args": [
         {
-          "name": "tls-key",
+          "name": "filename",
           "about": "Optional path to TLS private key"
         }
       ]
@@ -82,96 +119,194 @@
     "--class-picker": {
       "about": "Enable select boxes in the web interface to choose from all available User classes and Shape classes"
     },
+    "--web-base-path": {
+      "about": "Base path for the web interface (e.g., '/locust')",
+      "args": [
+        {
+          "name": "WEB_BASE_PATH"
+        }
+      ]
+    },
     "--master": {
-      "about": "Set locust to run in distributed mode with this process as master"
+      "about": "Launch locust as a master node, to which worker nodes connect"
     },
     "--master-bind-host": {
-      "about": "Interfaces (hostname, ip) that locust master should bind to"
+      "about": "IP address for the master to listen on, e.g '192.168.1.1'",
+      "args": [
+        {
+          "name": "ip"
+        }
+      ]
     },
     "--master-bind-port": {
-      "about": "Port that locust master should bind to"
+      "about": "Port for the master to listen on",
+      "args": [
+        {
+          "name": "port number"
+        }
+      ]
     },
     "--expect-workers": {
-      "about": "How many workers master should expect to connect before starting the test (only when --headless/autostart is used)"
+      "about": "Delay starting the test until this number of workers have connected (only used in combination with",
+      "args": [
+        {}
+      ]
     },
     "--expect-workers-max-wait": {
-      "about": "How long should the master wait for workers to connect before giving up. Defaults to wait forever"
+      "about": "How long should the master wait for workers to connect before giving up",
+      "args": [
+        {}
+      ]
+    },
+    "--enable-rebalancing": {
+      "about": "Re-distribute users if new workers are added or removed during a test run"
     },
     "--worker": {
       "about": "Set locust to run in distributed mode with this process as worker"
     },
+    "--processes": {
+      "about": "Number of times to fork the locust process, to enable using system",
+      "args": [
+        {}
+      ]
+    },
     "--master-host": {
-      "about": "Host or IP address of locust master for distributed load testing. Only used when running with --worker. Defaults to 127.0.0.1"
-    },
-    "--master-port": {
-      "about": "Show list of possible User classes and exit"
-    },
-    "--csv": {
-      "about": "Store current request stats to files in CSV format"
-    },
-    "--csv-full-history": {
-      "about": "Store each stats entry in CSV format to _stats_history.csv file. You must also specify the '--csv' argument to enable this"
-    },
-    "--print-stats": {
-      "about": "Print stats in the console"
-    },
-    "--only-summary": {
-      "about": "Only print the summary stats"
-    },
-    "--reset-stats": {
-      "about": "Reset statistics once spawning has been completed. Should be set on both master and workers when running in distributed mode"
-    },
-    "--html": {
-      "about": "Store HTML report to file path specified"
-    },
-    "--skip-log-setup": {
-      "about": "Disable Locust's logging setup. Instead, the configuration is provided by the Locust test or Python defaults. --loglevel LOGLEVEL, -L LOGLEVEL"
-    },
-    "--loglevel": {
-      "about": "Choose between DEBUG/INFO/WARNING/ERROR/CRITICAL. Default is INFO",
+      "about": "Hostname of locust master node to connect to",
       "args": [
         {
-          "name": "loglevel",
+          "name": "hostname"
+        }
+      ]
+    },
+    "--master-port": {
+      "about": "Port to connect to on master node",
+      "args": [
+        {
+          "name": "port number"
+        }
+      ]
+    },
+    "--tags, -T": {
+      "about": "List of tags to include in the test, so only tasks with at least one matching tag will be executed",
+      "args": [
+        {
+          "name": "tag ...",
+          "optional": true
+        }
+      ]
+    },
+    "--exclude-tags, -E": {
+      "about": "List of tags to exclude from the test, so only tasks with no matching tags will be executed",
+      "args": [
+        {
+          "name": "tag ...",
+          "optional": true
+        }
+      ]
+    },
+    "--csv": {
+      "about": "Store request stats to files in CSV format",
+      "args": [
+        {
+          "name": "filename"
+        }
+      ]
+    },
+    "--csv-full-history": {
+      "about": "Store each stats entry in CSV format to _stats_history.csv file"
+    },
+    "--print-stats": {
+      "about": "Enable periodic printing of request stats in UI runs"
+    },
+    "--only-summary": {
+      "about": "Disable periodic printing of request stats during --headless run"
+    },
+    "--reset-stats": {
+      "about": "Reset statistics once spawning has been completed"
+    },
+    "--html": {
+      "about": "Store HTML report to file path specified",
+      "args": [
+        {
+          "name": "filename"
+        }
+      ]
+    },
+    "--json": {
+      "about": "Prints the final stats in JSON format to stdout"
+    },
+    "--json-file": {
+      "about": "Prints the final stats in JSON format to file path specified",
+      "args": [
+        {
+          "name": "filename"
+        }
+      ]
+    },
+    "--skip-log-setup": {
+      "about": "Disable Locust's logging setup"
+    },
+    "--loglevel, -L": {
+      "about": "Choose between DEBUG/INFO/WARNING/ERROR/CRITICAL",
+      "args": [
+        {
+          "name": "level",
+          "values": [],
           "choices": [
             "INFO",
             "WARNING",
             "DEBUG",
             "ERROR",
             "CRITICAL"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--logfile": {
-      "about": "Path to log file. If not set, log will go to stderr",
+      "about": "Path to log file",
       "args": [
         {
-          "name": "logfile",
+          "name": "filename",
           "about": "Path to log file"
         }
       ]
     },
     "--show-task-ratio": {
-      "about": "Print table of the User classes' task execution ratio. Use this with non-zero --user option if some classes define non-zero fixed_count attribute"
+      "about": "Print table of the User classes' task execution ratio"
     },
     "--show-task-ratio-json": {
-      "about": "Print json data of the User classes' task execution ratio. Use this with non-zero --user option if some classes define non-zero fixed_count attribute"
+      "about": "Print json data of the User classes' task execution ratio"
+    },
+    "--version, -V": {
+      "about": "Show program's version number and exit"
     },
     "--exit-code-on-error": {
-      "about": "Sets the process exit code to use when a test result contain any failure or error"
+      "about": "Sets the process exit code to use when a test result contain any failure or error",
+      "args": [
+        {}
+      ]
+    },
+    "--stop-timeout, -s": {
+      "about": "Number of seconds to wait for a simulated user to complete any executing task before exiting",
+      "args": [
+        {
+          "name": "number"
+        }
+      ]
     },
     "--equal-weights": {
       "about": "Use equally distributed task weights, overriding the weights specified in the locustfile"
     },
-    "--enable-rebalancing": {
-      "about": "Allow to automatically rebalance users if new workers are added or removed during a test run"
+    "--profile": {
+      "about": "Set a profile to group the testruns together",
+      "args": [
+        {
+          "name": "PROFILE"
+        }
+      ]
     },
-    "-T, --tags": {
-      "about": "List of tags to include in the test, so only tasks with any matching tags will be executed"
-    },
-    "--E, --exclude-tags": {
-      "about": "List of tags to exclude from the test, so only tasks with no matching tags will be executed"
+    "--otel": {
+      "about": "Instrument the Locust test run with OpenTelemetry"
     }
   }
 }

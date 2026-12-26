@@ -1,50 +1,100 @@
 {
   "name": "meroxa",
-  "about": "The Meroxa CLI",
+  "checked": "2.23.0",
+  "about": "The Meroxa CLI allows quick and easy access to the Meroxa Data Platform",
+  "options": {
+    "--cli-config-file": {
+      "about": "Meroxa configuration file",
+      "args": [
+        {
+          "name": "cli-config-file"
+        }
+      ],
+      "inherited": true
+    },
+    "--debug": {
+      "about": "Display any debugging information",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Help for meroxa"
+    },
+    "--json": {
+      "about": "Output json",
+      "inherited": true
+    },
+    "--timeout": {
+      "about": "Set the duration of the client timeout in seconds (default 10s)",
+      "args": [
+        {
+          "name": "duration",
+          "values": []
+        }
+      ],
+      "inherited": true
+    }
+  },
   "commands": {
-    "accounts, account": {
+    "account, accounts": {
       "about": "Manage Meroxa Accounts",
+      "options": {
+        "--help, -h": {
+          "about": "Help for account"
+        }
+      },
       "commands": {
         "list, ls": {
           "about": "List Meroxa Accounts",
           "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
             "--no-headers": {
               "about": "Display output without headers"
             }
           }
         },
         "set": {
-          "about": "Set active account"
+          "about": "Set active account",
+          "options": {
+            "--help, -h": {
+              "about": "Help for set"
+            }
+          }
         }
       }
     },
     "api": {
-      "about": "Invoke Meroxa API"
+      "about": "Invoke Meroxa API",
+      "args": [
+        {
+          "name": "METHOD"
+        },
+        {
+          "name": "PATH"
+        },
+        {
+          "name": "body",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for api"
+        }
+      }
     },
     "apps, app": {
       "about": "Manage Turbine Data Applications",
+      "options": {
+        "--help, -h": {
+          "about": "Help for apps"
+        }
+      },
       "commands": {
         "deploy": {
           "about": "Deploy a Turbine Data Application",
           "options": {
-            "--docker-hub-access-token": {
-              "about": "DockerHub access token to use to build and deploy the app",
-              "args": [
-                {
-                  "name": "docker-hub-access-token",
-                  "values": []
-                }
-              ]
-            },
-            "--docker-hub-username": {
-              "about": "DockerHub username to use to build and deploy the app",
-              "args": [
-                {
-                  "name": "docker-hub-username",
-                  "values": []
-                }
-              ]
-            },
             "--env": {
               "about": "Environment (name or UUID) where application will be deployed to",
               "args": [
@@ -53,6 +103,9 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for deploy"
             },
             "--path": {
               "about": "Path to the app directory (default is local directory)",
@@ -64,24 +117,21 @@
             },
             "--skip-collection-validation": {
               "about": "Skips unique destination collection and looping validations"
-            },
-            "--spec": {
-              "about": "Deployment specification version to use to build and deploy the app",
-              "args": [
-                {
-                  "name": "spec",
-                  "values": []
-                }
-              ]
-            },
-            "--verbose": {
-              "about": "Prints more logging messages"
             }
           }
         },
         "describe": {
           "about": "Describe a Turbine Data Application",
+          "args": [
+            {
+              "name": "NameOrUUID",
+              "optional": true
+            }
+          ],
           "options": {
+            "--help, -h": {
+              "about": "Help for describe"
+            },
             "--path": {
               "about": "Path to the app directory (default is local directory)",
               "args": [
@@ -94,18 +144,33 @@
         },
         "init": {
           "about": "Initialize a Turbine Data Application",
+          "args": [
+            {
+              "name": "APP_NAME"
+            },
+            {
+              "choices": [
+                "js",
+                "go",
+                "py"
+              ]
+            }
+          ],
           "options": {
+            "--help, -h": {
+              "about": "Help for init"
+            },
             "--lang, -l": {
-              "about": "Language to use (js|go|py) (required)",
+              "about": "Language to use (required)",
               "args": [
                 {
                   "name": "lang",
+                  "values": [],
                   "choices": [
                     "js",
                     "go",
                     "py"
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
@@ -128,6 +193,9 @@
         "list, ls": {
           "about": "List Turbine Data Applications",
           "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
             "--no-headers": {
               "about": "Display output without headers"
             }
@@ -135,7 +203,16 @@
         },
         "logs, log": {
           "about": "View relevant logs to the state of the given Turbine Data Application",
+          "args": [
+            {
+              "name": "NameOrUUID",
+              "optional": true
+            }
+          ],
           "options": {
+            "--help, -h": {
+              "about": "Help for logs"
+            },
             "--path": {
               "about": "Path to the app directory (default is local directory)",
               "args": [
@@ -149,6 +226,9 @@
         "open": {
           "about": "Open the link to a Turbine Data Application in the Dashboard",
           "options": {
+            "--help, -h": {
+              "about": "Help for open"
+            },
             "--path": {
               "about": "Path to the app directory (default is local directory)",
               "args": [
@@ -159,11 +239,20 @@
             }
           }
         },
-        "delete, remove, rm": {
+        "remove, rm, delete": {
           "about": "Remove a Turbine Data Application",
+          "args": [
+            {
+              "name": "NameOrUUID",
+              "optional": true
+            }
+          ],
           "options": {
             "--force, -f": {
               "about": "Skip confirmation"
+            },
+            "--help, -h": {
+              "about": "Help for remove"
             },
             "--path": {
               "about": "Path to the app directory (default is local directory)",
@@ -179,18 +268,24 @@
           "about": "Execute a Turbine Data Application locally",
           "options": {
             "--path": {
-              "about": "Path of application to run",
+              "about": "../go-demo # it'll use lang defined in your app.json",
               "args": [
                 {
                   "name": "path"
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for run"
             }
           }
         },
         "upgrade": {
           "about": "Upgrade a Turbine Data Application",
           "options": {
+            "--help, -h": {
+              "about": "Help for upgrade"
+            },
             "--path": {
               "about": "Path where application exists (current directory as default)",
               "args": [
@@ -205,54 +300,143 @@
     },
     "auth": {
       "about": "Authentication commands for Meroxa",
+      "options": {
+        "--help, -h": {
+          "about": "Help for auth"
+        }
+      },
       "commands": {
         "login": {
-          "about": "Login or Sign up to the Meroxa Platform"
+          "about": "Login or Sign up to the Meroxa Platform",
+          "options": {
+            "--help, -h": {
+              "about": "Help for login"
+            }
+          }
         },
         "logout": {
-          "about": "Clears local login credentials of the Meroxa Platform"
+          "about": "Clears local login credentials of the Meroxa Platform",
+          "options": {
+            "--help, -h": {
+              "about": "Help for logout"
+            }
+          }
         },
         "whoami": {
-          "about": "Display the current logged in user"
+          "about": "Display the current logged in user",
+          "options": {
+            "--help, -h": {
+              "about": "Help for whoami"
+            }
+          }
         }
       }
     },
     "billing": {
-      "about": "Open your billing page in a web browser"
+      "about": "Open your billing page in a web browser",
+      "options": {
+        "--help, -h": {
+          "about": "Help for billing"
+        }
+      }
     },
     "builds, build": {
       "about": "Inspect Process Builds on Meroxa",
+      "options": {
+        "--help, -h": {
+          "about": "Help for builds"
+        }
+      },
       "commands": {
         "describe": {
-          "about": "Describe a Meroxa Process Build"
+          "about": "Describe a Meroxa Process Build",
+          "args": [
+            {
+              "name": "UUID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for describe"
+            }
+          }
         },
         "logs, log": {
-          "about": "List a Meroxa Process Build's Logs"
+          "about": "List a Meroxa Process Build's Logs",
+          "args": [
+            {
+              "name": "UUID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for logs"
+            }
+          }
         }
       }
     },
     "completion": {
-      "about": "Generate completion script"
+      "about": "Generate completion script",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "bash": {},
+        "zsh": {},
+        "fish": {},
+        "powershell": {}
+      }
     },
     "config, cfg": {
       "about": "Manage your Meroxa CLI configuration",
+      "options": {
+        "--help, -h": {
+          "about": "Help for config"
+        }
+      },
       "commands": {
         "describe": {
-          "about": "Show Meroxa CLI configuration details"
+          "about": "Show Meroxa CLI configuration details",
+          "options": {
+            "--help, -h": {
+              "about": "Help for describe"
+            }
+          }
         },
         "set": {
-          "about": "Update your Meroxa CLI configuration file with a specific key=value"
+          "about": "Update your Meroxa CLI configuration file with a specific key=value",
+          "options": {
+            "--help, -h": {
+              "about": "Help for set"
+            }
+          }
         }
       }
     },
-    "environments, environment, env": {
+    "environments, env, environment": {
       "about": "Manage environments on Meroxa",
+      "options": {
+        "--help, -h": {
+          "about": "Help for environments"
+        }
+      },
       "commands": {
         "create": {
           "about": "Create an environment",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
           "options": {
             "--config, -c": {
-              "about": "Environment configuration based on type and provider (e.g.: --config aws_access_key_id=my_access_key --config aws_secret_access_key=my_access_secret)",
+              "about": "Environment configuration based on type and provider (e.g.: --config aws_access_key_id=my_access_key --config…",
               "args": [
                 {
                   "name": "config",
@@ -260,6 +444,9 @@
                 }
               ],
               "repeat": true
+            },
+            "--help, -h": {
+              "about": "Help for create"
             },
             "--provider": {
               "about": "Environment cloud provider to use",
@@ -294,35 +481,69 @@
           }
         },
         "describe": {
-          "about": "Describe environment"
+          "about": "Describe environment",
+          "args": [
+            {
+              "name": "NAMEorUUID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for describe"
+            }
+          }
         },
         "list, ls": {
           "about": "List environments",
           "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
             "--no-headers": {
               "about": "Display output without headers"
             }
           }
         },
-        "delete, remove, rm": {
+        "remove, rm, delete": {
           "about": "Remove environment",
+          "args": [
+            {
+              "name": "NAMEorUUID"
+            }
+          ],
           "options": {
             "--force, -f": {
               "about": "Skip confirmation"
             },
-            "--yolo": {
-              "about": "Skip confirmation"
+            "--help, -h": {
+              "about": "Help for remove"
             }
           }
         },
         "repair": {
-          "about": "Repair environment"
+          "about": "Repair environment",
+          "args": [
+            {
+              "name": "NAMEorUUID"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for repair"
+            }
+          }
         },
         "update": {
           "about": "Update an environment",
+          "args": [
+            {
+              "name": "NAMEorUUID"
+            }
+          ],
           "options": {
             "--config, -c": {
-              "about": "Updated environment configuration based on type and provider (e.g.: --config aws_access_key_id=my_access_key --config aws_secret_access_key=my_access_secret)",
+              "about": "Updated environment configuration based on type and provider (e.g.: --config aws_access_key_id=my_access_key --config…",
               "args": [
                 {
                   "name": "config",
@@ -330,6 +551,9 @@
                 }
               ],
               "repeat": true
+            },
+            "--help, -h": {
+              "about": "Help for update"
             },
             "--name": {
               "about": "Updated environment name, when specified",
@@ -346,300 +570,6 @@
           }
         }
       }
-    },
-    "login": {
-      "about": "Login or Sign up to the Meroxa Platform"
-    },
-    "logout": {
-      "about": "Clears local login credentials of the Meroxa Platform"
-    },
-    "open": {
-      "about": "Open in a web browser",
-      "commands": {
-        "billing": {
-          "about": "Open your billing page in a web browser"
-        }
-      }
-    },
-    "resources, resource": {
-      "about": "Manage resources on Meroxa",
-      "commands": {
-        "create, add": {
-          "about": "Add a resource to your Meroxa resource catalog",
-          "options": {
-            "--ca-cert": {
-              "about": "Trusted certificates for verifying resource",
-              "args": [
-                {
-                  "name": "ca-cert",
-                  "values": []
-                }
-              ]
-            },
-            "--client-cert": {
-              "about": "Client certificate for authenticating to the resource",
-              "args": [
-                {
-                  "name": "client-cert",
-                  "values": []
-                }
-              ]
-            },
-            "--client-key": {
-              "about": "Client private key for authenticating to the resource",
-              "args": [
-                {
-                  "name": "client-key",
-                  "values": []
-                }
-              ]
-            },
-            "--env": {
-              "about": "Environment (name or UUID) where resource will be created",
-              "args": [
-                {
-                  "name": "env",
-                  "values": []
-                }
-              ]
-            },
-            "--metadata, -m": {
-              "about": "Resource metadata",
-              "args": [
-                {
-                  "name": "metadata",
-                  "values": []
-                }
-              ]
-            },
-            "--password": {
-              "about": "Password",
-              "args": [
-                {
-                  "name": "password",
-                  "values": []
-                }
-              ]
-            },
-            "--private-key-file": {
-              "about": "Path to private key file",
-              "args": [
-                {
-                  "name": "private-key-file",
-                  "values": []
-                }
-              ]
-            },
-            "--ssh-private-key": {
-              "about": "SSH tunneling private key",
-              "args": [
-                {
-                  "name": "ssh-private-key",
-                  "values": []
-                }
-              ]
-            },
-            "--ssh-url": {
-              "about": "SSH tunneling address",
-              "args": [
-                {
-                  "name": "ssh-url",
-                  "values": []
-                }
-              ]
-            },
-            "--ssl": {
-              "about": "Use SSL"
-            },
-            "--token": {
-              "about": "API Token",
-              "args": [
-                {
-                  "name": "token",
-                  "values": []
-                }
-              ]
-            },
-            "--type": {
-              "about": "Resource type (required)",
-              "args": [
-                {
-                  "name": "type",
-                  "values": []
-                }
-              ]
-            },
-            "--url, -u": {
-              "about": "Resource url",
-              "args": [
-                {
-                  "name": "url",
-                  "values": []
-                }
-              ]
-            },
-            "--username": {
-              "about": "Username",
-              "args": [
-                {
-                  "name": "username",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "describe": {
-          "about": "Describe resource"
-        },
-        "list, ls": {
-          "about": "List resources and resource types",
-          "options": {
-            "--no-headers": {
-              "about": "Display output without headers"
-            },
-            "--type": {
-              "about": "Alias to --types"
-            },
-            "--types": {
-              "about": "List resource types"
-            }
-          }
-        },
-        "delete, remove, rm": {
-          "about": "Remove resource",
-          "options": {
-            "--force, -f": {
-              "about": "Skip confirmation"
-            },
-            "--yolo": {
-              "about": "Skip confirmation"
-            }
-          }
-        },
-        "rotate-tunnel-key": {
-          "about": "Rotate the tunnel key for a resource",
-          "options": {
-            "--force, -f": {
-              "about": "Skip confirmation"
-            },
-            "--yolo": {
-              "about": "Skip confirmation"
-            }
-          }
-        },
-        "update": {
-          "about": "Update a resource",
-          "options": {
-            "--ca-cert": {
-              "about": "Trusted certificates for verifying resource",
-              "args": [
-                {
-                  "name": "ca-cert",
-                  "values": []
-                }
-              ]
-            },
-            "--client-cert": {
-              "about": "Client certificate for authenticating to the resource",
-              "args": [
-                {
-                  "name": "client-cert",
-                  "values": []
-                }
-              ]
-            },
-            "--client-key": {
-              "about": "Client private key for authenticating to the resource",
-              "args": [
-                {
-                  "name": "client-key",
-                  "values": []
-                }
-              ]
-            },
-            "--metadata, -m": {
-              "about": "New resource metadata",
-              "args": [
-                {
-                  "name": "metadata",
-                  "values": []
-                }
-              ]
-            },
-            "--name": {
-              "about": "New resource name",
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
-              ]
-            },
-            "--password": {
-              "about": "Password",
-              "args": [
-                {
-                  "name": "password",
-                  "values": []
-                }
-              ]
-            },
-            "--ssh-url": {
-              "about": "SSH tunneling address",
-              "args": [
-                {
-                  "name": "ssh-url",
-                  "values": []
-                }
-              ]
-            },
-            "--ssl": {
-              "about": "Use SSL"
-            },
-            "--url, -u": {
-              "about": "New resource url",
-              "args": [
-                {
-                  "name": "url",
-                  "values": []
-                }
-              ]
-            },
-            "--username": {
-              "about": "Username",
-              "args": [
-                {
-                  "name": "username",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "validate": {
-          "about": "Validate a resource"
-        }
-      }
-    },
-    "transforms, transform": {
-      "about": "Manage transforms on Meroxa",
-      "commands": {
-        "list, ls": {
-          "about": "List transforms",
-          "options": {
-            "--no-headers": {
-              "about": "Display output without headers"
-            }
-          }
-        }
-      }
-    },
-    "version": {
-      "about": "Display the Meroxa CLI version"
-    },
-    "whoami": {
-      "about": "Display the current logged in user"
     },
     "help": {
       "about": "Help about any command",
@@ -810,49 +740,421 @@
           "about": "Display the current logged in user"
         }
       }
-    }
-  },
-  "options": {
-    "--api-url": {
-      "about": "API url",
-      "args": [
-        {
-          "name": "api-url",
-          "values": []
+    },
+    "login": {
+      "about": "Login or Sign up to the Meroxa Platform",
+      "options": {
+        "--help, -h": {
+          "about": "Help for login"
         }
-      ],
-      "inherited": true
+      }
     },
-    "--cli-config-file": {
-      "about": "Meroxa configuration file",
-      "args": [
-        {
-          "name": "cli-config-file"
+    "logout": {
+      "about": "Clears local login credentials of the Meroxa Platform",
+      "options": {
+        "--help, -h": {
+          "about": "Help for logout"
         }
-      ],
-      "inherited": true
+      }
     },
-    "--debug": {
-      "about": "Display any debugging information",
-      "inherited": true
-    },
-    "--json": {
-      "about": "Output json",
-      "inherited": true
-    },
-    "--timeout": {
-      "about": "Set the duration of the client timeout in seconds",
-      "args": [
-        {
-          "name": "timeout",
-          "values": []
+    "open": {
+      "about": "Open in a web browser",
+      "options": {
+        "--help, -h": {
+          "about": "Help for open"
         }
-      ],
-      "inherited": true
+      },
+      "commands": {
+        "billing": {
+          "about": "Open your billing page in a web browser",
+          "options": {
+            "--help, -h": {
+              "about": "Help for billing"
+            }
+          }
+        }
+      }
     },
-    "--help, -h": {
-      "about": "Display help",
-      "inherited": true
+    "resources, resource": {
+      "about": "Manage resources on Meroxa",
+      "options": {
+        "--help, -h": {
+          "about": "Help for resources"
+        }
+      },
+      "commands": {
+        "create, add": {
+          "about": "Add a resource to your Meroxa resource catalog",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            },
+            {
+              "name": "TYPE"
+            },
+            {
+              "name": "URL"
+            }
+          ],
+          "options": {
+            "--type": {
+              "about": "Bigquery \\",
+              "args": [
+                {
+                  "name": "type",
+                  "values": []
+                }
+              ]
+            },
+            "-u": {
+              "about": "\"bigquery://$GCP_PROJECT_ID/$GCP_DATASET_NAME\" \\",
+              "args": [
+                {
+                  "name": "url",
+                  "values": []
+                }
+              ]
+            },
+            "--client-key": {
+              "about": "\"$(cat $GCP_SERVICE_ACCOUNT_JSON_FILE)\"",
+              "args": [
+                {
+                  "name": "client-key",
+                  "values": []
+                }
+              ]
+            },
+            "--url": {
+              "about": "Resource url",
+              "args": [
+                {
+                  "name": "url",
+                  "values": []
+                }
+              ]
+            },
+            "--metadata": {
+              "about": "'{\"index.prefix\": \"$ES_INDEX\",\"incrementing.field.name\": \"$ES_INCREMENTING_FIELD\"}'",
+              "args": [
+                {
+                  "name": "metadata",
+                  "values": []
+                }
+              ]
+            },
+            "--token": {
+              "about": "API Token",
+              "args": [
+                {
+                  "name": "AbCdEfG123456",
+                  "values": []
+                }
+              ]
+            },
+            "--ssh-url": {
+              "about": "Ssh://user@password@example.elb.us-east-1.amazonaws.com:22 \\",
+              "args": [
+                {
+                  "name": "ssh-url",
+                  "values": []
+                }
+              ]
+            },
+            "--private-key-file": {
+              "about": "~/.ssh/my-key",
+              "args": [
+                {
+                  "name": "private-key-file",
+                  "values": []
+                }
+              ]
+            },
+            "--username": {
+              "about": "Meroxa_user \\",
+              "args": [
+                {
+                  "name": "username",
+                  "values": []
+                }
+              ]
+            },
+            "--ca-cert": {
+              "about": "Trusted certificates for verifying resource",
+              "args": [
+                {
+                  "name": "ca-cert",
+                  "values": []
+                }
+              ]
+            },
+            "--client-cert": {
+              "about": "Client certificate for authenticating to the resource",
+              "args": [
+                {
+                  "name": "client-cert",
+                  "values": []
+                }
+              ]
+            },
+            "--env": {
+              "about": "Environment (name or UUID) where resource will be created",
+              "args": [
+                {
+                  "name": "env",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            },
+            "-m": {
+              "about": "Resource metadata",
+              "args": [
+                {
+                  "name": "metadata",
+                  "values": []
+                }
+              ]
+            },
+            "--password": {
+              "about": "Password",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            },
+            "--ssh-private-key": {
+              "about": "SSH tunneling private key",
+              "args": [
+                {
+                  "name": "ssh-private-key",
+                  "values": []
+                }
+              ]
+            },
+            "--ssl": {
+              "about": "Use SSL"
+            }
+          }
+        },
+        "describe": {
+          "about": "Describe resource",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for describe"
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List resources and resource types",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--no-headers": {
+              "about": "Display output without headers"
+            },
+            "--types": {
+              "about": "List resource types"
+            }
+          }
+        },
+        "remove, rm, delete": {
+          "about": "Remove resource",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            },
+            "--help, -h": {
+              "about": "Help for remove"
+            }
+          }
+        },
+        "rotate-tunnel-key": {
+          "about": "Rotate the tunnel key for a resource",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            },
+            "--help, -h": {
+              "about": "Help for rotate-tunnel-key"
+            }
+          }
+        },
+        "update": {
+          "about": "Update a resource",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--ca-cert": {
+              "about": "Trusted certificates for verifying resource",
+              "args": [
+                {
+                  "name": "ca-cert",
+                  "values": []
+                }
+              ]
+            },
+            "--client-cert": {
+              "about": "Client certificate for authenticating to the resource",
+              "args": [
+                {
+                  "name": "client-cert",
+                  "values": []
+                }
+              ]
+            },
+            "--client-key": {
+              "about": "Client private key for authenticating to the resource",
+              "args": [
+                {
+                  "name": "client-key",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for update"
+            },
+            "--metadata, -m": {
+              "about": "New resource metadata",
+              "args": [
+                {
+                  "name": "metadata",
+                  "values": []
+                }
+              ]
+            },
+            "--name": {
+              "about": "New resource name",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--password": {
+              "about": "Password",
+              "args": [
+                {
+                  "name": "password",
+                  "values": []
+                }
+              ]
+            },
+            "--ssh-url": {
+              "about": "SSH tunneling address",
+              "args": [
+                {
+                  "name": "ssh-url",
+                  "values": []
+                }
+              ]
+            },
+            "--ssl": {
+              "about": "Use SSL"
+            },
+            "--token": {
+              "about": "API Token",
+              "args": [
+                {}
+              ]
+            },
+            "--url, -u": {
+              "about": "New resource url",
+              "args": [
+                {
+                  "name": "url",
+                  "values": []
+                }
+              ]
+            },
+            "--username": {
+              "about": "Username",
+              "args": [
+                {
+                  "name": "username",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "validate": {
+          "about": "Validate a resource",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for validate"
+            }
+          }
+        }
+      }
+    },
+    "transforms, transform": {
+      "about": "Manage transforms on Meroxa",
+      "options": {
+        "--help, -h": {
+          "about": "Help for transforms"
+        }
+      },
+      "commands": {
+        "list, ls": {
+          "about": "List transforms",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--no-headers": {
+              "about": "Display output without headers"
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "about": "Display the Meroxa CLI version",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
+        }
+      }
+    },
+    "whoami": {
+      "about": "Display the current logged in user",
+      "options": {
+        "--help, -h": {
+          "about": "Help for whoami"
+        }
+      }
     }
   }
 }

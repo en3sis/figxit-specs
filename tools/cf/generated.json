@@ -1,649 +1,49 @@
 {
-  "about": "Cloudfoundry cli",
   "name": "cf",
+  "checked": "8.19.0",
+  "about": "Cloudfoundry cli",
+  "args": [
+    {
+      "name": "global",
+      "optional": true
+    },
+    {
+      "name": "arguments",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--help, -h": {
+      "about": "Show help"
+    },
+    "-v": {
+      "about": "Print API request diagnostics to stdout"
+    }
+  },
   "commands": {
-    "app, a": {
-      "about": "Display health and status for app",
-      "args": [
-        {
-          "name": "APP_NAME",
-          "about": "The app you want to get health and status for"
-        }
-      ],
+    "config": {
+      "about": "Login,l target,t",
       "options": {
-        "--guid": {
-          "about": "Retrieve and display the given app's guid. All other health and status output for the app is suppressed"
-        }
-      }
-    },
-    "ssh": {
-      "about": "Display health and status for app",
-      "args": [
-        {
-          "name": "APP_NAME",
-          "about": "The app you want to ssh into"
-        }
-      ],
-      "options": {
-        "-v": {
-          "about": "Verbose output"
-        }
-      }
-    },
-    "env": {
-      "about": "Show all env variables for an app",
-      "args": [
-        {
-          "name": "APP_NAME",
-          "about": "The app you want to get env vars for"
-        }
-      ]
-    },
-    "orgs": {
-      "about": "List all orgs"
-    },
-    "--version, version, -v": {
-      "about": "Print the version of cf"
-    },
-    "login": {
-      "about": "Log user in",
-      "options": {
-        "-a": {
-          "about": "API endpoint (e.g. https://api.example.com)",
-          "args": [
-            {
-              "name": "API endpoint",
-              "values": []
-            }
-          ]
+        "--async-timeout": {
+          "about": "Timeout in minutes for async HTTP requests"
         },
-        "-o": {
-          "about": "Org",
-          "args": [
-            {
-              "name": "Org"
-            }
-          ]
+        "--color": {
+          "about": "Enable or disable color in CLI output"
         },
-        "-s": {
-          "about": "Space",
-          "args": [
-            {
-              "name": "Space"
-            }
-          ]
+        "--locale": {
+          "about": "Set default locale"
         },
-        "-p": {
-          "about": "Password",
-          "args": [
-            {
-              "name": "Password",
-              "values": []
-            }
-          ]
-        },
-        "-u": {
-          "about": "Username",
-          "args": [
-            {
-              "name": "Username",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "logout": {
-      "about": "Log user out"
-    },
-    "password": {
-      "about": "Change user password"
-    },
-    "target": {
-      "about": "Set or view the targeted org or space",
-      "options": {
-        "-o": {
-          "about": "Org",
-          "args": [
-            {
-              "name": "Org"
-            }
-          ]
-        },
-        "-s": {
-          "about": "Space",
-          "args": [
-            {
-              "name": "Space"
-            }
-          ]
-        }
-      }
-    },
-    "api": {
-      "about": "Set or view target api url",
-      "args": [
-        {
-          "name": "url",
-          "about": "API endpoint",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--skip-ssl-validation": {
-          "about": "Skip verification of the API endpoint. Not recommended!"
-        },
-        "--unset": {
-          "about": "Remove all api endpoint targeting"
-        }
-      }
-    },
-    "auth": {
-      "about": "Auth user non-interactively",
-      "args": [
-        {
-          "name": "username",
-          "values": []
-        },
-        {
-          "name": "password",
-          "values": []
-        }
-      ]
-    },
-    "apps": {
-      "about": "List all apps in the target space"
-    },
-    "push": {
-      "about": "Push a new app or sync changes to an existing app",
-      "options": {
-        "-b": {
-          "about": "Custom buildpack by name or git url",
-          "args": [
-            {
-              "name": "Buildpack",
-              "values": []
-            }
-          ]
-        },
-        "-c": {
-          "about": "Startup command, set to null to reset to default start command",
-          "args": [
-            {
-              "name": "Command",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "-d": {
-          "about": "Domain",
-          "args": [
-            {
-              "name": "Domain",
-              "values": []
-            }
-          ]
-        },
-        "-o, --docker-image": {
-          "about": "Docker image",
-          "args": [
-            {
-              "name": "Docker image",
-              "values": []
-            }
-          ]
-        },
-        "-f": {
-          "about": "Path to manifest",
-          "args": [
-            {
-              "name": "Path to manifest",
-              "values": []
-            }
-          ]
-        },
-        "-n, --host-name": {
-          "about": "Hostname",
-          "args": [
-            {
-              "name": "Hostname",
-              "values": []
-            }
-          ]
-        },
-        "-i": {
-          "about": "Number of instances",
-          "args": [
-            {
-              "name": "Number of instances",
-              "values": []
-            }
-          ]
-        },
-        "-k": {
-          "about": "Disk limit",
-          "args": [
-            {
-              "name": "Disk limit",
-              "values": []
-            }
-          ]
-        },
-        "-m": {
-          "about": "Memory limit",
-          "args": [
-            {
-              "name": "Memory limit",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "scale": {
-      "about": "Change or view the instance count, disk space limit, and memory limit for an app",
-      "options": {
-        "-f": {
-          "about": "Force restart of app without prompt"
-        },
-        "-i": {
-          "about": "Number of instances",
-          "args": [
-            {
-              "name": "Number of instances",
-              "values": []
-            }
-          ]
-        },
-        "-k": {
-          "about": "Disk limit",
-          "args": [
-            {
-              "name": "Disk limit",
-              "values": []
-            }
-          ]
-        },
-        "-m": {
-          "about": "Memory limit",
-          "args": [
-            {
-              "name": "Memory limit",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "delete": {
-      "about": "Delete an app",
-      "args": [
-        {
-          "name": "APP_NAME",
-          "about": "The app you want to get health and status for"
-        }
-      ],
-      "options": {
-        "-f": {
-          "about": "Force deletion without confirmation"
-        },
-        "-r": {
-          "about": "Also delete any mapped routes"
-        }
-      }
-    },
-    "rename": {
-      "about": "Rename an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "new app name",
-          "values": []
-        }
-      ]
-    },
-    "start": {
-      "about": "Start an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "stop": {
-      "about": "Stop an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "restart": {
-      "about": "Stop all instances of the app, then start them again. This may cause downtime",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "restage": {
-      "about": "Recreate the app's executable artifact using the latest pushed app files and the latest environment (variables, service bindings, buildpack, stack, etc.)",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "restart-app-instance": {
-      "about": "Terminate the running application Instance at the given index and instantiate a new instance of the application with the same index",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "index",
-          "values": []
-        }
-      ]
-    },
-    "run-task": {
-      "about": "Run a one-off task on an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "command",
-          "values": []
-        }
-      ],
-      "options": {
-        "-k": {
-          "about": "Disk limit",
-          "args": [
-            {
-              "name": "Disk limit",
-              "values": []
-            }
-          ]
-        },
-        "-m": {
-          "about": "Memory limit",
-          "args": [
-            {
-              "name": "Memory limit",
-              "values": []
-            }
-          ]
-        },
-        "--name": {
-          "about": "Name for task",
-          "args": [
-            {
-              "name": "Name for task",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "tasks": {
-      "about": "List tasks of an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "terminate-task": {
-      "about": "Terminate a running task of an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "task id",
-          "values": []
-        }
-      ]
-    },
-    "events": {
-      "about": "Show recent app events",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "files": {
-      "about": "Print out a list of files in a directory or the contents of a specific file of an app running on the DEA backend",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "path",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-i": {
-          "about": "Instance",
-          "args": [
-            {
-              "name": "instance",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "logs": {
-      "about": "Trail or show recent logs for an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ],
-      "options": {
-        "--recent": {
-          "about": "Dump recent logs instead of tailing"
-        }
-      }
-    },
-    "set-env": {
-      "about": "Set an environment variable for an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "env var name",
-          "values": []
-        },
-        {
-          "name": "env var value",
-          "values": []
-        }
-      ]
-    },
-    "unset-env": {
-      "about": "Remove an environment variable",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "env var name",
-          "values": []
-        }
-      ]
-    },
-    "stacks": {
-      "about": "List all stacks (a stack is a pre-built file system, including an operating system, that can run apps)"
-    },
-    "copy-source": {
-      "about": "Copies the source code of an application to another existing application (and restarts that application)",
-      "args": [
-        {
-          "name": "source app",
-          "values": []
-        },
-        {
-          "name": "target app",
-          "values": []
-        }
-      ],
-      "options": {
-        "-s": {
-          "about": "Space that contains the target application",
-          "args": [
-            {
-              "name": "space"
-            }
-          ]
-        },
-        "-o": {
-          "about": "Org that contains the target application",
-          "args": [
-            {
-              "name": "org"
-            }
-          ]
-        },
-        "--no-restart": {
-          "about": "Override restart of the application in target environment after copy-source completes"
-        }
-      }
-    },
-    "create-app-manifest": {
-      "about": "Create an app manifest for an app that has been pushed successfully",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ],
-      "options": {
-        "-p": {
-          "about": "Path for file creation",
-          "args": [
-            {
-              "name": "path",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "get-health-check": {
-      "about": "Show the type of health check performed on an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "set-health-check": {
-      "about": "Change type of health check performed on an app",
-      "args": [
-        {
-          "name": "APP_NAME"
-        },
-        {
-          "name": "type of health check",
-          "about": "Process, port or http",
-          "values": []
-        }
-      ]
-    },
-    "enable-ssh": {
-      "about": "Enable ssh for the application",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "disable-ssh": {
-      "about": "Disable ssh for the application",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "ssh-enabled": {
-      "about": "Reports whether SSH is enabled on an application container instance",
-      "args": [
-        {
-          "name": "APP_NAME"
-        }
-      ]
-    },
-    "marketplace": {
-      "about": "List available offerings in the marketplace",
-      "options": {
-        "-s": {
-          "about": "Show plan details for a particular service offering",
-          "args": [
-            {
-              "name": "service",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "services, s": {
-      "about": "List all service instances in the target space"
-    },
-    "create-service": {
-      "about": "Create a service instance",
-      "args": [
-        {
-          "name": "service",
-          "values": []
-        },
-        {
-          "name": "plan",
-          "values": []
-        },
-        {
-          "name": "service instance",
-          "values": []
-        }
-      ],
-      "options": {
-        "-c": {
-          "about": "Valid JSON object containing service-specific configuration parameters, provided either in-line or in a file",
-          "args": [
-            {
-              "name": "JSON object",
-              "values": []
-            }
-          ]
-        },
-        "-t": {
-          "about": "User provided tags",
-          "args": [
-            {
-              "name": "tags",
-              "values": []
-            }
-          ]
+        "--trace": {
+          "about": "Trace HTTP requests by default"
         }
       }
     },
     "update-service": {
-      "about": "Update a service instance",
+      "about": "Delete-service-key,dsk",
       "args": [
         {
-          "name": "service"
+          "name": "SERVICE_INSTANCE"
         }
       ],
       "options": {
@@ -673,6 +73,1196 @@
               "values": []
             }
           ]
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
+        }
+      }
+    },
+    "service": {
+      "about": "Service-key",
+      "args": [
+        {
+          "name": "SERVICE_INSTANCE"
+        }
+      ],
+      "options": {
+        "--guid": {
+          "about": "Retrieve and display the given service instances's guid"
+        },
+        "--params": {
+          "about": "Retrieve and display the given service instances's parameters"
+        }
+      }
+    },
+    "domains": {
+      "about": "Map-route",
+      "options": {
+        "--labels": {
+          "about": "Selector to filter domains by labels"
+        }
+      }
+    },
+    "create-route": {
+      "about": "Unmap-route",
+      "args": [
+        {
+          "name": "DOMAIN"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the HTTP route (required for shared domains)",
+          "args": [
+            {
+              "name": "hostname",
+              "values": []
+            }
+          ]
+        },
+        "--path": {
+          "about": "Path for the HTTP route",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ]
+        },
+        "--port": {
+          "about": "Port for the TCP route (default: random port)",
+          "args": [
+            {
+              "name": "port",
+              "values": []
+            }
+          ]
+        },
+        "--option, -o": {
+          "about": "Set the value of a per-route option"
+        }
+      }
+    },
+    "spaces": {
+      "about": "Create-space,csp set-space-role",
+      "options": {
+        "--labels": {
+          "about": "Selector to filter spaces by labels"
+        }
+      }
+    },
+    "space-users": {
+      "about": "Delete-space unset-space-role",
+      "args": [
+        {
+          "name": "ORG"
+        },
+        {
+          "name": "SPACE"
+        }
+      ]
+    },
+    "apply-manifest": {
+      "args": [
+        {
+          "name": "APP_MANIFEST_PATH"
+        }
+      ],
+      "options": {
+        "-f": {
+          "about": "Path to app manifest"
+        },
+        "--var": {
+          "about": "Variable key value pair for variable substitution, (e.g., name=app1); can specify multiple times"
+        },
+        "--vars-file": {
+          "about": "Path to a variable substitution file for manifest; can specify multiple times"
+        },
+        "--redact-env": {
+          "about": "Do not print values for environment vars set in the application manifest"
+        }
+      }
+    },
+    "org-users": {
+      "about": "Unset-org-role",
+      "args": [
+        {
+          "name": "ORG"
+        }
+      ],
+      "options": {
+        "--all-users, -a": {
+          "about": "List all users with roles in the org or in spaces within the org"
+        }
+      }
+    },
+    "plugins": {
+      "about": "Add-plugin-repo repo-plugins",
+      "options": {
+        "--checksum": {
+          "about": "Compute and show the sha1 value of the plugin binary file"
+        },
+        "--outdated": {
+          "about": "Search the plugin repositories for new versions of installed plugins"
+        }
+      }
+    },
+    "install-plugin": {
+      "about": "List-plugin-repos",
+      "args": [
+        {
+          "name": "PLUGIN_NAME",
+          "about": "Local path to plugin",
+          "values": []
+        }
+      ],
+      "options": {
+        "-f": {
+          "about": "Force install of plugin without confirmation"
+        },
+        "-r": {
+          "about": "Restrict search for plugin to this registered repository",
+          "args": [
+            {
+              "name": "repo name",
+              "values": []
+            },
+            {
+              "name": "plugin name",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "help": {
+      "about": "Show help"
+    },
+    "version, --version, -v": {
+      "about": "Print the version"
+    },
+    "login": {
+      "about": "Log user in",
+      "options": {
+        "-a": {
+          "about": "API endpoint (e.g. https://api.example.com)",
+          "args": [
+            {
+              "name": "API endpoint",
+              "values": []
+            }
+          ]
+        },
+        "-o": {
+          "about": "Org",
+          "args": [
+            {
+              "name": "Org"
+            }
+          ]
+        },
+        "-p": {
+          "about": "Password",
+          "args": [
+            {
+              "name": "Password",
+              "values": []
+            }
+          ]
+        },
+        "-s": {
+          "about": "Space",
+          "args": [
+            {
+              "name": "Space"
+            }
+          ]
+        },
+        "--skip-ssl-validation": {
+          "about": "Skip verification of the API endpoint"
+        },
+        "--sso": {
+          "about": "Prompt for a one-time passcode to login"
+        },
+        "--sso-passcode": {
+          "about": "One-time passcode"
+        },
+        "-u": {
+          "about": "Username",
+          "args": [
+            {
+              "name": "Username",
+              "values": []
+            }
+          ]
+        },
+        "--origin": {
+          "about": "Indicates the identity provider to be used for login"
+        }
+      }
+    },
+    "logout": {
+      "about": "Log user out"
+    },
+    "passwd": {
+      "about": "Change user password"
+    },
+    "target": {
+      "about": "Set or view the targeted org or space",
+      "options": {
+        "-o": {
+          "about": "Organization",
+          "args": [
+            {
+              "name": "Org"
+            }
+          ]
+        },
+        "-s": {
+          "about": "Space",
+          "args": [
+            {
+              "name": "Space"
+            }
+          ]
+        }
+      }
+    },
+    "api": {
+      "about": "Set or view target api url",
+      "args": [
+        {
+          "name": "URL",
+          "optional": true,
+          "about": "API endpoint",
+          "values": []
+        }
+      ],
+      "options": {
+        "--skip-ssl-validation": {
+          "about": "Skip verification of the API endpoint"
+        },
+        "--unset": {
+          "about": "Remove all api endpoint targeting"
+        }
+      }
+    },
+    "auth": {
+      "about": "Authenticate non-interactively",
+      "args": [
+        {
+          "name": "USERNAME",
+          "values": []
+        },
+        {
+          "name": "PASSWORD",
+          "values": []
+        }
+      ],
+      "options": {
+        "--client-credentials": {
+          "about": "Use (non-user) service account (also called client credentials)"
+        },
+        "--origin": {
+          "about": "Indicates the identity provider to be used for authentication"
+        },
+        "--assertion": {
+          "about": "Token based authentication with assertion (user) or in combination with client-credentials (non-user)"
+        }
+      }
+    },
+    "apps": {
+      "about": "List all apps in the target space",
+      "options": {
+        "--labels": {
+          "about": "Selector to filter apps by labels"
+        },
+        "--no-stats": {
+          "about": "Do not retrieve process stats"
+        }
+      }
+    },
+    "app, a": {
+      "about": "Display health and status for an app",
+      "args": [
+        {
+          "name": "APP_NAME",
+          "about": "The app you want to get health and status for"
+        }
+      ],
+      "options": {
+        "--guid": {
+          "about": "Retrieve and display the given app's guid"
+        }
+      }
+    },
+    "create-app": {
+      "about": "Create an Application in the target space",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--app-type": {
+          "about": "App lifecycle type to stage and run the app (Default: buildpack)"
+        },
+        "--buildpack, -b": {
+          "about": "Custom buildpack by name (e.g. my-buildpack), Docker image (e.g. docker://registry/image:tag), Git URL (e.g.…"
+        }
+      }
+    },
+    "push": {
+      "about": "Push a new app or sync changes to an existing app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--app-start-timeout, -t": {
+          "about": "Time (in seconds) allowed to elapse between starting up an app and the first healthy response from the app"
+        },
+        "--buildpack, -b": {
+          "about": "Custom buildpack by name (e.g. my-buildpack) or Git URL (e.g. 'https://github.com/cloudfoundry/java-buildpack.git') or Git URL with a branch…",
+          "args": [
+            {
+              "name": "Buildpack",
+              "values": []
+            }
+          ]
+        },
+        "--disk, -k": {
+          "about": "Disk limit (e.g. 256M, 1024M, 1G)",
+          "args": [
+            {
+              "name": "Disk limit",
+              "values": []
+            }
+          ]
+        },
+        "--docker-image, -o": {
+          "about": "Docker image to use (e.g. user/docker-image-name)",
+          "args": [
+            {
+              "name": "Docker image",
+              "values": []
+            }
+          ]
+        },
+        "--docker-username": {
+          "about": "Repository username; used with password from environment variable CF_DOCKER_PASSWORD"
+        },
+        "--droplet": {
+          "about": "Path to a tgz file with a pre-staged app"
+        },
+        "--endpoint": {
+          "about": "Valid path on the app for an HTTP health check"
+        },
+        "--health-check-type, -u": {
+          "about": "Application health check type"
+        },
+        "--instances, -i": {
+          "about": "Number of instances",
+          "args": [
+            {
+              "name": "Number of instances",
+              "values": []
+            }
+          ]
+        },
+        "--instance-steps": {
+          "about": "An array of percentage steps to deploy when using deployment strategy canary"
+        },
+        "--lifecycle": {
+          "about": "App lifecycle type to stage and run the app"
+        },
+        "--log-rate-limit, -l": {
+          "about": "Log rate limit per second, in bytes (e.g. 128B, 4K, 1M)"
+        },
+        "--manifest, -f": {
+          "about": "Path to manifest",
+          "args": [
+            {
+              "name": "Path to manifest",
+              "values": []
+            }
+          ]
+        },
+        "--max-in-flight": {
+          "about": "Defines the maximum number of instances that will be actively being started"
+        },
+        "--memory, -m": {
+          "about": "Memory limit (e.g. 256M, 1024M, 1G)",
+          "args": [
+            {
+              "name": "Memory limit",
+              "values": []
+            }
+          ]
+        },
+        "--no-manifest": {
+          "about": "Ignore manifest file"
+        },
+        "--no-route": {
+          "about": "Do not map a route to this app"
+        },
+        "--no-start": {
+          "about": "Do not stage and start the app after pushing"
+        },
+        "--no-wait": {
+          "about": "Exit when the first instance of the web process is healthy"
+        },
+        "--path, -p": {
+          "about": "Path to app directory or to a zip file of the contents of the app directory"
+        },
+        "--random-route": {
+          "about": "Create a random route for this app (except when no-route is specified in the manifest)"
+        },
+        "--redact-env": {
+          "about": "Do not print values for environment vars set in the application manifest"
+        },
+        "--stack, -s": {
+          "about": "Stack to use (a stack is a pre-built file system, including an operating system, that can run apps)"
+        },
+        "--start-command, -c": {
+          "about": "Startup command, set to null to reset to default start command",
+          "args": [
+            {
+              "name": "Command",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--strategy": {
+          "about": "Deployment strategy can be canary, rolling or null"
+        },
+        "--task": {
+          "about": "Push an app that is used only to execute tasks"
+        },
+        "--var": {
+          "about": "Variable key value pair for variable substitution, (e.g., name=app1); can specify multiple times"
+        },
+        "--vars-file": {
+          "about": "Path to a variable substitution file for manifest; can specify multiple times"
+        }
+      }
+    },
+    "scale": {
+      "about": "Change or view the instance count, disk space limit, memory limit, and log rate limit for an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force restart of app without prompt"
+        },
+        "--instances, -i": {
+          "about": "Number of instances",
+          "args": [
+            {
+              "name": "Number of instances",
+              "values": []
+            }
+          ]
+        },
+        "-k": {
+          "about": "Disk limit (e.g. 256M, 1024M, 1G)",
+          "args": [
+            {
+              "name": "Disk limit",
+              "values": []
+            }
+          ]
+        },
+        "-l": {
+          "about": "Log rate limit per second, in bytes (e.g. 128B, 4K, 1M)"
+        },
+        "-m": {
+          "about": "Memory limit (e.g. 256M, 1024M, 1G)",
+          "args": [
+            {
+              "name": "Memory limit",
+              "values": []
+            }
+          ]
+        },
+        "--process": {
+          "about": "App process to scale (Default: web)"
+        }
+      }
+    },
+    "delete": {
+      "about": "Delete an app",
+      "args": [
+        {
+          "name": "APP_NAME",
+          "about": "The app you want to get health and status for"
+        }
+      ],
+      "options": {
+        "-f": {
+          "about": "Force deletion without confirmation"
+        },
+        "-r": {
+          "about": "Also delete any mapped routes"
+        }
+      }
+    },
+    "rename": {
+      "about": "Rename an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "NEW_APP_NAME",
+          "values": []
+        }
+      ]
+    },
+    "cancel-deployment": {
+      "about": "Cancel the most recent deployment for an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "continue-deployment": {
+      "about": "Continue the most recent deployment for an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--no-wait": {
+          "about": "Exit when the first instance of the web process is healthy"
+        }
+      }
+    },
+    "start": {
+      "about": "Start an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "stop": {
+      "about": "Stop an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "restart": {
+      "about": "Stop all instances of the app, then start them again",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--instance-steps": {
+          "about": "An array of percentage steps to deploy when using deployment strategy canary"
+        },
+        "--max-in-flight": {
+          "about": "Defines the maximum number of instances that will be actively restarted at any given time"
+        },
+        "--strategy": {
+          "about": "Deployment strategy can be canary, rolling or null"
+        },
+        "--no-wait": {
+          "about": "Exit when the first instance of the web process is healthy"
+        }
+      }
+    },
+    "stage-package": {
+      "about": "Stage a package into a droplet",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--package-guid": {
+          "about": "The guid of the package to stage (default: latest ready package)"
+        }
+      }
+    },
+    "restage": {
+      "about": "Stage the app's latest package into a droplet and restart the app with this new droplet and updated configuration (environment variables,…",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--instance-steps": {
+          "about": "An array of percentage steps to deploy when using deployment strategy canary"
+        },
+        "--max-in-flight": {
+          "about": "Defines the maximum number of instances that will be actively being restaged"
+        },
+        "--no-wait": {
+          "about": "Exit when the first instance of the web process is healthy"
+        },
+        "--strategy": {
+          "about": "Deployment strategy can be canary, rolling or null"
+        }
+      }
+    },
+    "restart-app-instance": {
+      "about": "Stop, then start application instance without updating application environment",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "INDEX",
+          "values": []
+        }
+      ],
+      "options": {
+        "--process": {
+          "about": "Process to restart (Default: web)"
+        }
+      }
+    },
+    "run-task": {
+      "about": "Run a one-off task on an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--command, -c": {
+          "about": "The command to execute"
+        },
+        "-k": {
+          "about": "Disk limit (e.g. 256M, 1024M, 1G)",
+          "args": [
+            {
+              "name": "Disk limit",
+              "values": []
+            }
+          ]
+        },
+        "-l": {
+          "about": "Log rate limit per second, in bytes (e.g. 128B, 4K, 1M)"
+        },
+        "-m": {
+          "about": "Memory limit (e.g. 256M, 1024M, 1G)",
+          "args": [
+            {
+              "name": "Memory limit",
+              "values": []
+            }
+          ]
+        },
+        "--name": {
+          "about": "Name to give the task (generated if omitted)",
+          "args": [
+            {
+              "name": "Name for task",
+              "values": []
+            }
+          ]
+        },
+        "--process": {
+          "about": "Process type to use as a template for command, memory, and disk for the created task"
+        },
+        "--wait, -w": {
+          "about": "Wait for the task to complete before exiting"
+        }
+      }
+    },
+    "task": {
+      "about": "Display a task of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "TASK_ID"
+        }
+      ]
+    },
+    "tasks": {
+      "about": "List tasks of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "terminate-task": {
+      "about": "Terminate a running task of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "TASK_ID",
+          "values": []
+        }
+      ]
+    },
+    "packages": {
+      "about": "List packages of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "create-package": {
+      "about": "Uploads a Package",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--docker-image, -o": {
+          "about": "Docker image to use (e.g. user/docker-image-name)"
+        },
+        "-p": {
+          "about": "Path to app directory or to a zip file of the contents of the app directory"
+        }
+      }
+    },
+    "revision": {
+      "about": "Show details for a specific app revision",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--version": {
+          "about": "The integer representing the specific revision to show"
+        }
+      }
+    },
+    "revisions": {
+      "about": "List revisions of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "rollback": {
+      "about": "Rollback to the specified revision of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "-f": {
+          "about": "Force rollback without confirmation"
+        },
+        "--instance-steps": {
+          "about": "An array of percentage steps to deploy when using deployment strategy canary"
+        },
+        "--max-in-flight": {
+          "about": "Defines the maximum number of instances that will be actively being rolled back"
+        },
+        "--strategy": {
+          "about": "Deployment strategy can be canary or rolling"
+        },
+        "--version": {
+          "about": "Roll back to the specified revision"
+        }
+      }
+    },
+    "droplets": {
+      "about": "List droplets of an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "set-droplet": {
+      "about": "Set the droplet used to run an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "DROPLET_GUID"
+        }
+      ]
+    },
+    "download-droplet": {
+      "about": "Download an application droplet",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--droplet": {
+          "about": "The guid of the droplet to download (default: app's current droplet)"
+        },
+        "--path, -p": {
+          "about": "File path to download droplet to (default: current working directory)"
+        }
+      }
+    },
+    "events": {
+      "about": "Show recent app events",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "logs": {
+      "about": "Tail or show recent logs for an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--recent": {
+          "about": "Dump recent logs instead of tailing"
+        }
+      }
+    },
+    "env": {
+      "about": "Show all env variables for an app",
+      "args": [
+        {
+          "name": "APP_NAME",
+          "about": "The app you want to get env vars for"
+        }
+      ]
+    },
+    "set-env": {
+      "about": "Set an env variable for an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "ENV_VAR_NAME",
+          "values": []
+        },
+        {
+          "name": "ENV_VAR_VALUE",
+          "values": []
+        }
+      ]
+    },
+    "unset-env": {
+      "about": "Remove an env variable from an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "ENV_VAR_NAME",
+          "values": []
+        }
+      ]
+    },
+    "stacks": {
+      "about": "List all stacks (a stack is a pre-built file system, including an operating system, that can run apps) and current state",
+      "options": {
+        "--labels": {
+          "about": "Selector to filter stacks by labels"
+        }
+      }
+    },
+    "stack": {
+      "about": "Show information for a stack (a stack is a pre-built file system, including an operating system, that can run apps) and current state",
+      "args": [
+        {
+          "name": "STACK_NAME"
+        }
+      ],
+      "options": {
+        "--guid": {
+          "about": "Retrieve and display the given stack's guid"
+        }
+      }
+    },
+    "update-stack": {
+      "about": "Transition a stack between the defined states",
+      "args": [
+        {
+          "name": "STACK_NAME"
+        }
+      ],
+      "options": {
+        "--state": {
+          "about": "State to transition the stack to (active, restricted, deprecated, disabled)"
+        },
+        "--reason": {
+          "about": "Optional plain text describing the stack state change"
+        }
+      }
+    },
+    "copy-source": {
+      "about": "Copies the source code of an application to another existing application and restages that application",
+      "args": [
+        {
+          "name": "SOURCE_APP",
+          "values": []
+        },
+        {
+          "name": "DESTINATION_APP",
+          "values": []
+        }
+      ],
+      "options": {
+        "--instance-steps": {
+          "about": "An array of percentage steps to deploy when using deployment strategy canary"
+        },
+        "--max-in-flight": {
+          "about": "Defines the maximum number of instances that will be actively being started"
+        },
+        "--no-wait": {
+          "about": "Exit when the first instance of the web process is healthy"
+        },
+        "--no-restart": {
+          "about": "Do not restage the destination application"
+        },
+        "--organization, -o": {
+          "about": "Org that contains the destination application",
+          "args": [
+            {
+              "name": "org"
+            }
+          ]
+        },
+        "--space, -s": {
+          "about": "Space that contains the destination application",
+          "args": [
+            {
+              "name": "space"
+            }
+          ]
+        },
+        "--strategy": {
+          "about": "Deployment strategy can be canary, rolling or null"
+        }
+      }
+    },
+    "create-app-manifest": {
+      "about": "Create an app manifest for an app that has been pushed successfully",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "-p": {
+          "about": "Specify a path for file creation",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "get-health-check": {
+      "about": "Show the type of health check performed on an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "set-health-check": {
+      "about": "Change type of health check performed on an app's process",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "process | port | http --endpoint PATH",
+          "about": "Process, port or http",
+          "values": []
+        }
+      ],
+      "options": {
+        "--endpoint": {
+          "about": "Path on the app (Default: /)"
+        },
+        "--invocation-timeout": {
+          "about": "Time (in seconds) that controls individual health check invocations"
+        },
+        "--process": {
+          "about": "App process to update (Default: web)"
+        }
+      }
+    },
+    "get-readiness-health-check": {
+      "about": "Show the type of readiness health check performed on an app",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "enable-ssh": {
+      "about": "Enable ssh for the application",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "disable-ssh": {
+      "about": "Disable ssh for the application",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "ssh-enabled": {
+      "about": "Reports whether SSH is enabled on an application container instance",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ]
+    },
+    "ssh": {
+      "about": "SSH to an application container instance",
+      "args": [
+        {
+          "name": "APP_NAME",
+          "about": "The app you want to ssh into"
+        }
+      ],
+      "options": {
+        "--app-instance-index, -i": {
+          "about": "App process instance index (Default: 0)"
+        },
+        "--command, -c": {
+          "about": "Command to run"
+        },
+        "--disable-pseudo-tty, -T": {
+          "about": "Disable pseudo-tty allocation"
+        },
+        "--force-pseudo-tty": {
+          "about": "Force pseudo-tty allocation"
+        },
+        "-L": {
+          "about": "Local port forward specification"
+        },
+        "--process": {
+          "about": "App process name (Default: web)"
+        },
+        "--request-pseudo-tty, -t": {
+          "about": "Request pseudo-tty allocation"
+        },
+        "--skip-host-validation, -k": {
+          "about": "Skip host key validation"
+        },
+        "--skip-remote-execution, -N": {
+          "about": "Do not execute a remote command"
+        }
+      }
+    },
+    "marketplace": {
+      "about": "List available offerings in the marketplace",
+      "options": {
+        "-e": {
+          "about": "Show plan details for a particular service offering"
+        },
+        "-b": {
+          "about": "Only show details for a particular service broker"
+        },
+        "--no-plans": {
+          "about": "Hide plan information for service offerings"
+        },
+        "--show-unavailable": {
+          "about": "Show plans that are not available for use"
+        }
+      }
+    },
+    "services, s": {
+      "about": "List all service instances in the target space",
+      "options": {
+        "--no-apps": {
+          "about": "Do not retrieve bound apps information"
+        }
+      }
+    },
+    "create-service": {
+      "about": "Create a service instance",
+      "args": [
+        {
+          "name": "SERVICE_OFFERING",
+          "values": []
+        },
+        {
+          "name": "PLAN",
+          "values": []
+        },
+        {
+          "name": "SERVICE_INSTANCE",
+          "values": []
+        }
+      ],
+      "options": {
+        "-b": {
+          "about": "Create a service instance from a particular broker"
+        },
+        "-c": {
+          "about": "Valid JSON object containing service-specific configuration parameters, provided either in-line or in a file",
+          "args": [
+            {
+              "name": "JSON object",
+              "values": []
+            }
+          ]
+        },
+        "-t": {
+          "about": "User provided tags",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
+        }
+      }
+    },
+    "upgrade-service": {
+      "about": "Upgrade a service instance to the latest available version of its current service plan",
+      "args": [
+        {
+          "name": "SERVICE_INSTANCE"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force upgrade without asking for confirmation"
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -680,12 +1270,15 @@
       "about": "Delete a service instance",
       "args": [
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         }
       ],
       "options": {
-        "-f": {
+        "--force, -f": {
           "about": "Force deletion without confirmation"
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -693,10 +1286,10 @@
       "about": "Rename a service instance",
       "args": [
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         },
         {
-          "name": "new service instance",
+          "name": "NEW_SERVICE_INSTANCE",
           "values": []
         }
       ]
@@ -705,10 +1298,10 @@
       "about": "Create key for a service instance",
       "args": [
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         },
         {
-          "name": "service key",
+          "name": "SERVICE_KEY",
           "values": []
         }
       ],
@@ -721,6 +1314,9 @@
               "values": []
             }
           ]
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -728,7 +1324,7 @@
       "about": "List keys for a service instance",
       "args": [
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         }
       ]
     },
@@ -736,28 +1332,39 @@
       "about": "Show service key info",
       "args": [
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         },
         {
-          "name": "service key",
+          "name": "SERVICE_KEY",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--guid": {
+          "about": "Retrieve and display the given service-key's guid"
+        },
+        "--json": {
+          "about": "Output credentials as JSON"
+        }
+      }
     },
     "delete-service-key": {
       "about": "Delete a service key",
       "args": [
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         },
         {
-          "name": "service key",
+          "name": "SERVICE_KEY",
           "values": []
         }
       ],
       "options": {
         "-f": {
           "about": "Force deletion without confirmation"
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -768,10 +1375,13 @@
           "name": "APP_NAME"
         },
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         }
       ],
       "options": {
+        "--binding-name": {
+          "about": "Name to expose service instance to app process with (Default: service instance name)"
+        },
         "-c": {
           "about": "Valid JSON object containing service-specific configuration parameters, provided either in-line or in a file",
           "args": [
@@ -780,6 +1390,12 @@
               "values": []
             }
           ]
+        },
+        "--strategy": {
+          "about": "Service binding strategy"
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -790,24 +1406,54 @@
           "name": "APP_NAME"
         },
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         }
-      ]
+      ],
+      "options": {
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
+        },
+        "--guid": {
+          "about": "Only delete the service binding with the specified GUID"
+        }
+      }
+    },
+    "cleanup-outdated-service-bindings": {
+      "about": "Cleans up old service bindings for an app, keeping only the most recent binding for each service instance",
+      "args": [
+        {
+          "name": "APP_NAME"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force deletion without confirmation"
+        },
+        "--keep-last": {
+          "about": "Keep the last N service bindings (default: 1)"
+        },
+        "--service-instance": {
+          "about": "Only delete service bindings for the specified service instance"
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation(s) to complete"
+        }
+      }
     },
     "bind-route-service": {
       "about": "Bind a service instance to an HTTP route",
       "args": [
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         },
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         }
       ],
       "options": {
         "-c": {
-          "about": "Valid JSON object containing service-specific configuration parameters, provided either in-line or in a file",
+          "about": "Valid JSON object containing service-specific configuration parameters, provided inline or in a file",
           "args": [
             {
               "name": "JSON object",
@@ -815,7 +1461,7 @@
             }
           ]
         },
-        "-n, --hostname": {
+        "--hostname, -n": {
           "about": "Hostname used in combination with DOMAIN to specify the route to bind",
           "args": [
             {
@@ -832,6 +1478,9 @@
               "values": []
             }
           ]
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -839,19 +1488,19 @@
       "about": "Unbind a service instance from an HTTP route",
       "args": [
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         },
         {
-          "name": "service instance"
+          "name": "SERVICE_INSTANCE"
         }
       ],
       "options": {
         "-f": {
           "about": "Force unbinding without confirmation"
         },
-        "-n, --hostname": {
-          "about": "Hostname used in combination with DOMAIN to specify the route to bind",
+        "--hostname, -n": {
+          "about": "Hostname used in combination with DOMAIN to specify the route to unbind",
           "args": [
             {
               "name": "hostname",
@@ -860,13 +1509,16 @@
           ]
         },
         "--path": {
-          "about": "Path used in combination with HOSTNAME and DOMAIN to specify the route to bind",
+          "about": "Path used in combination with HOSTNAME and DOMAIN to specify the route to unbind",
           "args": [
             {
               "name": "path",
               "values": []
             }
           ]
+        },
+        "--wait, -w": {
+          "about": "Wait for the operation to complete"
         }
       }
     },
@@ -874,20 +1526,11 @@
       "about": "Make a user-provided service instance available to CF apps",
       "args": [
         {
-          "name": "service instance",
+          "name": "SERVICE_INSTANCE",
           "values": []
         }
       ],
       "options": {
-        "-p": {
-          "about": "Credentials, provided inline or in a file, to be exposed in the VCAP_SERVICES environment variable for bound applications",
-          "args": [
-            {
-              "name": "credentials",
-              "values": []
-            }
-          ]
-        },
         "-l": {
           "about": "URL to which logs for bound applications will be streamed",
           "args": [
@@ -897,14 +1540,26 @@
             }
           ]
         },
+        "-p": {
+          "about": "Credentials, provided inline or in a file, to be exposed in the VCAP_SERVICES environment variable for bound applications",
+          "args": [
+            {
+              "name": "credentials",
+              "values": []
+            }
+          ]
+        },
         "-r": {
-          "about": "URL to which requests for bound routes will be forwarded. Scheme for this URL must be https",
+          "about": "URL to which requests for bound routes will be forwarded",
           "args": [
             {
               "name": "serice url",
               "values": []
             }
           ]
+        },
+        "-t": {
+          "about": "User provided tags"
         }
       }
     },
@@ -912,20 +1567,11 @@
       "about": "Update user-provided service instance",
       "args": [
         {
-          "name": "service instance",
+          "name": "SERVICE_INSTANCE",
           "values": []
         }
       ],
       "options": {
-        "-p": {
-          "about": "Credentials, provided inline or in a file, to be exposed in the VCAP_SERVICES environment variable for bound applications",
-          "args": [
-            {
-              "name": "credentials",
-              "values": []
-            }
-          ]
-        },
         "-l": {
           "about": "URL to which logs for bound applications will be streamed",
           "args": [
@@ -935,14 +1581,75 @@
             }
           ]
         },
+        "-p": {
+          "about": "Credentials, provided inline or in a file, to be exposed in the VCAP_SERVICES environment variable for bound applications",
+          "args": [
+            {
+              "name": "credentials",
+              "values": []
+            }
+          ]
+        },
         "-r": {
-          "about": "URL to which requests for bound routes will be forwarded. Scheme for this URL must be https",
+          "about": "URL to which requests for bound routes will be forwarded",
           "args": [
             {
               "name": "serice url",
               "values": []
             }
           ]
+        },
+        "-t": {
+          "about": "User provided tags"
+        }
+      }
+    },
+    "share-service": {
+      "about": "Share a service instance with another space",
+      "args": [
+        {
+          "name": "SERVICE_INSTANCE"
+        },
+        {
+          "name": "OTHER_SPACE"
+        }
+      ],
+      "options": {
+        "-s": {
+          "about": "The space to share the service instance into"
+        },
+        "-o": {
+          "about": "Org of the other space (Default: targeted org)"
+        }
+      }
+    },
+    "unshare-service": {
+      "about": "Unshare a shared service instance from a space",
+      "args": [
+        {
+          "name": "SERVICE_INSTANCE"
+        },
+        {
+          "name": "OTHER_SPACE"
+        }
+      ],
+      "options": {
+        "-s": {
+          "about": "Space to unshare the service instance from"
+        },
+        "-o": {
+          "about": "Org of the other space (Default: targeted org)"
+        },
+        "-f": {
+          "about": "Force unshare without confirmation"
+        }
+      }
+    },
+    "orgs": {
+      "about": "List all orgs",
+      "options": {
+        "--labels": {
+          "about": "Selector to filter orgs by labels"
         }
       }
     },
@@ -950,12 +1657,12 @@
       "about": "Show org info",
       "args": [
         {
-          "name": "org"
+          "name": "ORG"
         }
       ],
       "options": {
         "--guid": {
-          "about": "Retrieve and display the given org's guid. All other output for the org is suppressed"
+          "about": "Retrieve and display the given org's guid"
         }
       }
     },
@@ -963,19 +1670,13 @@
       "about": "Create an org",
       "args": [
         {
-          "name": "org",
+          "name": "ORG",
           "values": []
         }
       ],
       "options": {
-        "-p": {
-          "about": "Quota to assign to the newly created org (excluding this option results in assignment of default quota)",
-          "args": [
-            {
-              "name": "quota",
-              "values": []
-            }
-          ]
+        "--quota, -q": {
+          "about": "Quota to assign to the newly created org"
         }
       }
     },
@@ -983,7 +1684,7 @@
       "about": "Delete an org",
       "args": [
         {
-          "name": "org"
+          "name": "ORG"
         }
       ],
       "options": {
@@ -996,30 +1697,27 @@
       "about": "Rename an org",
       "args": [
         {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "new org",
+          "name": "NEW_ORG_NAME",
           "values": []
         }
       ]
-    },
-    "spaces": {
-      "about": "List all spaces in an org"
     },
     "space": {
       "about": "Show space info",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE"
         }
       ],
       "options": {
         "--guid": {
-          "about": "Retrieve and display the given org's guid. All other output for the org is suppressed"
+          "about": "Retrieve and display the given space's guid"
         },
         "--security-group-rules": {
-          "about": "Retrieve the rules for all the security groups associated with the space's guid. All other output for the org is suppressed"
+          "about": "Retrieve the rules for all the security groups associated with the space"
         }
       }
     },
@@ -1027,27 +1725,21 @@
       "about": "Create a space",
       "args": [
         {
-          "name": "space",
+          "name": "SPACE",
           "values": []
         }
       ],
       "options": {
         "-o": {
-          "about": "Org",
+          "about": "Organization",
           "args": [
             {
               "name": "org"
             }
           ]
         },
-        "-p": {
-          "about": "Quota to assign to the newly created space",
-          "args": [
-            {
-              "name": "quota",
-              "values": []
-            }
-          ]
+        "--quota, -q": {
+          "about": "Quota to assign to the newly created space"
         }
       }
     },
@@ -1055,10 +1747,13 @@
       "about": "Delete a space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE"
         }
       ],
       "options": {
+        "-f": {
+          "about": "Force deletion without confirmation"
+        },
         "-o": {
           "about": "Delete space within specified org",
           "args": [
@@ -1066,9 +1761,6 @@
               "name": "org"
             }
           ]
-        },
-        "-f": {
-          "about": "Force deletion without confirmation"
         }
       }
     },
@@ -1076,10 +1768,10 @@
       "about": "Rename a space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE"
         },
         {
-          "name": "new space",
+          "name": "NEW_SPACE_NAME",
           "values": []
         }
       ]
@@ -1088,7 +1780,7 @@
       "about": "Allow SSH access for the space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE_NAME"
         }
       ]
     },
@@ -1096,7 +1788,7 @@
       "about": "Disallow SSH access for the space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE_NAME"
         }
       ]
     },
@@ -1104,30 +1796,34 @@
       "about": "Reports whether SSH is allowed in a space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE_NAME"
         }
       ]
     },
-    "domains": {
-      "about": "List domains in the target org"
-    },
-    "create-domain": {
-      "about": "Create a domain in an org for later use",
+    "create-private-domain": {
+      "about": "Create a private domain for a specific org",
       "args": [
         {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "domain",
-          "values": []
+          "name": "DOMAIN"
         }
-      ]
+      ],
+      "options": {
+        "--enforce-route-policies": {
+          "about": "Enable platform-enforced access control for routes on this domain (requires mTLS domain configuration in GoRouter)"
+        },
+        "--scope": {
+          "about": "Operator-level scope boundary for route policies: 'any', 'org', or 'space' (only valid with --enforce-route-policies)"
+        }
+      }
     },
-    "delete-domain": {
-      "about": "Delete a domain",
+    "delete-private-domain": {
+      "about": "Delete a private domain",
       "args": [
         {
-          "name": "space"
+          "name": "DOMAIN"
         }
       ],
       "options": {
@@ -1140,13 +1836,22 @@
       "about": "Create a domain that can be used by all orgs (admin-only)",
       "args": [
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         }
       ],
       "options": {
         "--router-group": {
-          "about": "Routes for this domain will be configured only on the specified router group"
+          "about": "Routes for this domain will use routers in the specified router group"
+        },
+        "--internal": {
+          "about": "Applications that use internal routes communicate directly on the container network"
+        },
+        "--enforce-route-policies": {
+          "about": "Enable platform-enforced access control for routes on this domain (requires mTLS domain configuration in GoRouter)"
+        },
+        "--scope": {
+          "about": "Operator-level scope boundary for route policies: 'any', 'org', or 'space' (only valid with --enforce-route-policies)"
         }
       }
     },
@@ -1154,7 +1859,7 @@
       "about": "Delete a shared domain",
       "args": [
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         }
       ],
@@ -1170,87 +1875,89 @@
     "routes": {
       "about": "List all routes in the current space or the current organization",
       "options": {
-        "--orglevel": {
+        "--org-level": {
           "about": "List all the routes for all spaces of current organization"
+        },
+        "--labels": {
+          "about": "Selector to filter routes by labels"
         }
       }
     },
-    "create-route": {
-      "about": "Create a url route in a space for later use",
+    "route": {
+      "about": "Display route details and mapped destinations",
       "args": [
         {
-          "name": "space"
-        },
-        {
-          "name": "domain",
-          "values": []
+          "name": "DOMAIN"
         }
       ],
       "options": {
         "--hostname, -n": {
-          "about": "Hostname for the HTTP route (required for shared domains)",
-          "args": [
-            {
-              "name": "hostname",
-              "values": []
-            }
-          ]
+          "about": "Hostname used to identify the HTTP route"
         },
         "--path": {
-          "about": "Path for the HTTP route",
-          "args": [
-            {
-              "name": "path",
-              "values": []
-            }
-          ]
+          "about": "Path used to identify the HTTP route"
         },
         "--port": {
-          "about": "Port for the TCP route",
-          "args": [
-            {
-              "name": "port",
-              "values": []
-            }
-          ]
+          "about": "Port used to identify the TCP route"
+        }
+      }
+    },
+    "update-route": {
+      "about": "Update a route by route specific options, e.g. load balancing algorithm",
+      "args": [
+        {
+          "name": "DOMAIN"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the HTTP route (required for shared domains)"
         },
-        "--random-port": {
-          "about": "Create a random port for the TCP route"
+        "--path": {
+          "about": "Path for the HTTP route"
+        },
+        "--option, -o": {
+          "about": "Set the value of a per-route option"
+        },
+        "--remove-option, -r": {
+          "about": "Remove an option with the given name"
         }
       }
     },
     "check-route": {
-      "about": "Perform a simple check to determine whether a route currently exists or not",
+      "about": "Perform a check to determine whether a route currently exists or not",
       "args": [
         {
-          "name": "host",
-          "values": []
-        },
-        {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         }
       ],
       "options": {
+        "--hostname, -n": {
+          "about": "Hostname used to identify the HTTP route"
+        },
         "--path": {
-          "about": "Path for the route",
+          "about": "Path used to identify the HTTP route",
           "args": [
             {
               "name": "path",
               "values": []
             }
           ]
+        },
+        "--port": {
+          "about": "Port used to identify the TCP route"
         }
       }
     },
     "map-route": {
-      "about": "Add a url route to an app",
+      "about": "Map a route to an app",
       "args": [
         {
           "name": "APP_NAME"
         },
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         }
       ],
@@ -1274,7 +1981,7 @@
           ]
         },
         "--port": {
-          "about": "Port for the TCP route",
+          "about": "Port for the TCP route (default: random port)",
           "args": [
             {
               "name": "port",
@@ -1282,19 +1989,25 @@
             }
           ]
         },
-        "--random-port": {
-          "about": "Create a random port for the TCP route"
+        "--app-protocol": {
+          "about": "[Beta flag, subject to change] Protocol for the route destination (default: http1)"
+        },
+        "--app-port": {
+          "about": "[Beta flag, subject to change] App port for the route destination (default: 8080)"
+        },
+        "--option, -o": {
+          "about": "Set the value of a per-route option"
         }
       }
     },
     "unmap-route": {
-      "about": "Remove a url route from an app",
+      "about": "Remove a route from an app",
       "args": [
         {
           "name": "APP_NAME"
         },
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         }
       ],
@@ -1332,13 +2045,16 @@
       "about": "Delete a route",
       "args": [
         {
-          "name": "domain",
+          "name": "DOMAIN",
           "values": []
         }
       ],
       "options": {
+        "-f": {
+          "about": "Force deletion without confirmation"
+        },
         "--hostname, -n": {
-          "about": "Hostname used to identify the HTTP route",
+          "about": "Hostname used to identify the HTTP route (required for shared domains)",
           "args": [
             {
               "name": "hostname",
@@ -1363,17 +2079,359 @@
               "values": []
             }
           ]
-        },
+        }
+      }
+    },
+    "delete-orphaned-routes": {
+      "about": "Delete all orphaned routes in the currently targeted space (i.e. those that are not mapped to an app or service instance)",
+      "options": {
         "-f": {
           "about": "Force deletion without confirmation"
         }
       }
     },
-    "delete-orphaned-routes": {
-      "about": "Delete all orphaned routes (i.e. those that are not mapped to an app)",
+    "update-destination": {
+      "about": "Updates the destination protocol for a route",
+      "args": [
+        {
+          "name": "APP_NAME"
+        },
+        {
+          "name": "DOMAIN"
+        }
+      ],
       "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the HTTP route (required for shared domains)"
+        },
+        "--app-protocol": {
+          "about": "New Protocol for the route destination (http1 or http2)"
+        },
+        "--path": {
+          "about": "Path for the HTTP route"
+        }
+      }
+    },
+    "share-route": {
+      "about": "Share a route in between spaces",
+      "args": [
+        {
+          "name": "DOMAIN"
+        },
+        {
+          "name": "OTHER_SPACE"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the HTTP route (required for shared domains)"
+        },
+        "--path": {
+          "about": "Path for the HTTP route"
+        },
+        "-o": {
+          "about": "The org of the destination space (Default: targeted org)"
+        },
+        "-s": {
+          "about": "The space the route will be shared with (Default: targeted space)"
+        }
+      }
+    },
+    "unshare-route": {
+      "about": "Unshare an existing route from a space",
+      "args": [
+        {
+          "name": "DOMAIN"
+        },
+        {
+          "name": "OTHER_SPACE"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the HTTP route (required for shared domains)"
+        },
+        "--path": {
+          "about": "Path for the HTTP route"
+        },
+        "-o": {
+          "about": "The org of the destination space (Default: targeted org)"
+        },
+        "-s": {
+          "about": "The space to be unshared (Default: targeted space)"
+        }
+      }
+    },
+    "move-route": {
+      "about": "Assign a route to a different space",
+      "args": [
+        {
+          "name": "DOMAIN"
+        },
+        {
+          "name": "OTHER_SPACE"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the HTTP route (required for shared domains)"
+        },
+        "--path": {
+          "about": "Path for the HTTP route"
+        },
+        "-o": {
+          "about": "The org of the destination app (Default: targeted org)"
+        },
+        "-s": {
+          "about": "The space of the destination app (Default: targeted space)"
+        }
+      }
+    },
+    "route-policies": {
+      "about": "List all route policies in the target space",
+      "options": {
+        "--domain, -d": {
+          "about": "Filter by domain name"
+        },
+        "--hostname, -n": {
+          "about": "Filter by hostname"
+        },
+        "--path": {
+          "about": "Filter by path"
+        },
+        "--labels": {
+          "about": "Selector to filter route policies by labels"
+        }
+      }
+    },
+    "add-route-policy": {
+      "about": "Add a route policy to allow specific apps, spaces, or orgs to access a route",
+      "args": [
+        {
+          "name": "DOMAIN"
+        },
+        {
+          "name": "HOSTNAME"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the route"
+        },
+        "--path, -p": {
+          "about": "Path for the route"
+        },
+        "--source-app": {},
+        "--source-space": {},
+        "--source-org": {
+          "args": [
+            {
+              "name": "ORG_NAME"
+            }
+          ]
+        },
+        "--source-any": {},
+        "--source": {
+          "args": [
+            {
+              "name": "SOURCE"
+            }
+          ]
+        }
+      }
+    },
+    "remove-route-policy": {
+      "about": "Remove a route policy from a route",
+      "args": [
+        {
+          "name": "DOMAIN"
+        },
+        {
+          "name": "HOSTNAME"
+        }
+      ],
+      "options": {
+        "--hostname, -n": {
+          "about": "Hostname for the route"
+        },
+        "--path, -p": {
+          "about": "Path for the route"
+        },
         "-f": {
           "about": "Force deletion without confirmation"
+        },
+        "--source-app": {},
+        "--source-space": {},
+        "--source-org": {
+          "args": [
+            {
+              "name": "ORG_NAME"
+            }
+          ]
+        },
+        "--source-any": {},
+        "--source": {
+          "args": [
+            {
+              "name": "SOURCE"
+            }
+          ]
+        }
+      }
+    },
+    "network-policies": {
+      "about": "List direct network traffic policies",
+      "options": {
+        "--source": {
+          "about": "Source app to filter results by"
+        }
+      }
+    },
+    "add-network-policy": {
+      "about": "Create policy to allow direct network traffic from one app to another",
+      "args": [
+        {
+          "name": "SOURCE_APP"
+        },
+        {
+          "name": "DESTINATION_APP"
+        }
+      ],
+      "options": {
+        "--port": {
+          "about": "Port or range of ports for connection to destination app (Default: 8080)"
+        },
+        "--protocol": {
+          "about": "Protocol to connect apps with (Default: tcp)"
+        },
+        "-o": {
+          "about": "The org of the destination app (Default: targeted org)"
+        },
+        "-s": {
+          "about": "The space of the destination app (Default: targeted space)"
+        }
+      }
+    },
+    "remove-network-policy": {
+      "about": "Remove network traffic policy of an app",
+      "args": [
+        {
+          "name": "SOURCE_APP"
+        },
+        {
+          "name": "DESTINATION_APP"
+        },
+        {
+          "name": "tcp | udp"
+        },
+        {
+          "name": "RANGE"
+        }
+      ],
+      "options": {
+        "--port": {
+          "about": "Port or range of ports that destination app is connected with"
+        },
+        "--protocol": {
+          "about": "Protocol that apps are connected with"
+        },
+        "-o": {
+          "about": "The org of the destination app (Default: targeted org)"
+        },
+        "-s": {
+          "about": "The space of the destination app (Default: targeted space)"
+        }
+      }
+    },
+    "buildpacks": {
+      "about": "List all buildpacks",
+      "options": {
+        "--labels": {
+          "about": "Selector to filter buildpacks by labels"
+        },
+        "--lifecycle": {
+          "about": "Filter buildpacks by lifecycle ('buildpack' or 'cnb')"
+        }
+      }
+    },
+    "create-buildpack": {
+      "about": "Create a buildpack",
+      "args": [
+        {
+          "name": "BUILDPACK"
+        },
+        {
+          "name": "PATH"
+        },
+        {
+          "name": "POSITION"
+        }
+      ],
+      "options": {
+        "--disable": {
+          "about": "Disable the buildpack from being used for staging"
+        },
+        "--lifecycle, -l": {
+          "about": "Lifecycle that the buildpack will use ('buildpack' or 'cnb')"
+        }
+      }
+    },
+    "update-buildpack": {
+      "about": "Update a buildpack",
+      "args": [
+        {
+          "name": "BUILDPACK"
+        }
+      ],
+      "options": {
+        "--assign-stack": {
+          "about": "Assign a stack to a buildpack that does not have a stack association"
+        },
+        "--disable": {
+          "about": "Disable the buildpack from being used for staging"
+        },
+        "--enable": {
+          "about": "Enable the buildpack to be used for staging"
+        },
+        "--lock": {
+          "about": "Lock the buildpack to prevent updates"
+        },
+        "--path, -p": {
+          "about": "Path to directory or zip file"
+        },
+        "--position, -i": {
+          "about": "The order in which the buildpacks are checked during buildpack auto-detection"
+        },
+        "--rename": {
+          "about": "Rename an existing buildpack"
+        },
+        "--stack, -s": {
+          "about": "Specify stack to disambiguate buildpacks with the same name"
+        },
+        "--lifecycle, -l": {
+          "about": "Specify lifecycle to disambiguate buildpacks with the same name"
+        },
+        "--unlock": {
+          "about": "Unlock the buildpack to enable updates"
+        }
+      }
+    },
+    "delete-buildpack": {
+      "about": "Delete a buildpack",
+      "args": [
+        {
+          "name": "BUILDPACK"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force deletion without confirmation"
+        },
+        "--stack, -s": {
+          "about": "Specify stack to disambiguate buildpacks with the same name"
+        },
+        "--lifecycle, -l": {
+          "about": "Specify lifecycle to disambiguate buildpacks with the same name"
         }
       }
     },
@@ -1381,11 +2439,11 @@
       "about": "Create a new user",
       "args": [
         {
-          "name": "username",
+          "name": "USERNAME",
           "values": []
         },
         {
-          "name": "password",
+          "name": "PASSWORD",
           "values": []
         }
       ],
@@ -1398,6 +2456,9 @@
               "values": []
             }
           ]
+        },
+        "--password-prompt": {
+          "about": "Prompt interactively for password"
         }
       }
     },
@@ -1405,26 +2466,16 @@
       "about": "Delete a user",
       "args": [
         {
-          "name": "username",
+          "name": "USERNAME",
           "values": []
         }
       ],
       "options": {
         "-f": {
-          "about": "Force deletion without confirmation"
-        }
-      }
-    },
-    "org-users": {
-      "about": "Show org users by role",
-      "args": [
-        {
-          "name": "org"
-        }
-      ],
-      "options": {
-        "-a": {
-          "about": "List all users in the org"
+          "about": "Prompt interactively for password"
+        },
+        "--origin": {
+          "about": "Origin for mapping a user account to a user in an external identity provider"
         }
       }
     },
@@ -1432,278 +2483,252 @@
       "about": "Assign an org role to a user",
       "args": [
         {
-          "name": "username",
+          "name": "USERNAME",
           "values": []
         },
         {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "role",
+          "name": "ROLE",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--client": {
+          "about": "Assign an org role to a client-id of a (non-user) service account"
+        },
+        "--origin": {
+          "about": "Indicates the identity provider to be used for authentication"
+        }
+      }
     },
     "unset-org-role": {
       "about": "Remove an org role from a user",
       "args": [
         {
-          "name": "username",
+          "name": "USERNAME",
           "values": []
         },
         {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "role",
+          "name": "ROLE",
           "values": []
         }
-      ]
-    },
-    "space-users": {
-      "about": "Show space users by role"
+      ],
+      "options": {
+        "--client": {
+          "about": "Unassign an org role for a client-id of a (non-user) service account"
+        },
+        "--origin": {
+          "about": "Indicates the identity provider to be used for authentication"
+        }
+      }
     },
     "set-space-role": {
       "about": "Assign a space role to a user",
       "args": [
         {
-          "name": "username",
+          "name": "USERNAME",
           "values": []
         },
         {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "space"
+          "name": "SPACE"
         },
         {
-          "name": "role",
+          "name": "ROLE",
           "values": []
         }
-      ]
+      ],
+      "options": {
+        "--client": {
+          "about": "Assign a space role to a client-id of a (non-user) service account"
+        },
+        "--origin": {
+          "about": "Indicates the identity provider to be used for authentication"
+        }
+      }
     },
     "unset-space-role": {
       "about": "Remove a space role from a user",
       "args": [
         {
-          "name": "username",
+          "name": "USERNAME",
           "values": []
         },
         {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "space"
+          "name": "SPACE"
         },
         {
-          "name": "role",
+          "name": "ROLE",
           "values": []
+        }
+      ],
+      "options": {
+        "--client": {
+          "about": "Remove space role from a client-id of a (non-user) service account"
+        },
+        "--origin": {
+          "about": "Indicates the identity provider to be used for authentication"
+        }
+      }
+    },
+    "org-quotas": {
+      "about": "List available organization quotas"
+    },
+    "org-quota": {
+      "about": "Show organization quota",
+      "args": [
+        {
+          "name": "QUOTA"
         }
       ]
     },
-    "quotas": {
-      "about": "List available usage quotas"
-    },
-    "quota": {
-      "about": "Show quota info",
+    "set-org-quota": {
+      "about": "Assign a quota to an organization",
       "args": [
         {
-          "name": "quota",
-          "values": []
-        }
-      ]
-    },
-    "set-quota": {
-      "about": "Assign a quota to an org",
-      "args": [
-        {
-          "name": "org"
+          "name": "ORG"
         },
         {
-          "name": "quota",
-          "values": []
+          "name": "QUOTA"
         }
       ]
     },
-    "create-quota": {
-      "about": "Define a new resource quota",
+    "create-org-quota": {
+      "about": "Define a new quota for an organization",
       "args": [
         {
-          "name": "quota",
-          "values": []
+          "name": "ORG_QUOTA"
         }
       ],
       "options": {
         "-a": {
-          "about": "Total number of application instances",
-          "args": [
-            {
-              "name": "number of application instances",
-              "values": []
-            }
-          ]
-        },
-        "-i": {
-          "about": "Maximum amount of memory an application instance can have",
-          "args": [
-            {
-              "name": "instance memory",
-              "values": []
-            }
-          ]
-        },
-        "-m": {
-          "about": "Total amount of memory a space can have",
-          "args": [
-            {
-              "name": "total memory",
-              "values": []
-            }
-          ]
-        },
-        "--reserved-route-ports": {
-          "about": "Maximum number of routes that may be created with reserved ports (Default: 0)",
-          "args": [
-            {
-              "name": "reserved route ports",
-              "values": []
-            }
-          ]
-        },
-        "-s": {
-          "about": "Total number of service instances",
-          "args": [
-            {
-              "name": "service instances",
-              "values": []
-            }
-          ]
-        },
-        "-r": {
-          "about": "Total number of routes",
-          "args": [
-            {
-              "name": "routes",
-              "values": []
-            }
-          ]
+          "about": "Total number of application instances"
         },
         "--allow-paid-service-plans": {
-          "about": "Can provision instances of paid service plans"
+          "about": "Allow provisioning instances of paid service plans"
+        },
+        "-i": {
+          "about": "Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G)"
+        },
+        "-m": {
+          "about": "Total amount of memory all processes can have (e.g. 1024M, 1G, 10G)"
+        },
+        "-r": {
+          "about": "Total number of routes"
+        },
+        "--reserved-route-ports": {
+          "about": "Maximum number of routes that may be created with ports"
+        },
+        "-s": {
+          "about": "Total number of service instances"
+        },
+        "-l": {
+          "about": "Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M)"
         }
       }
     },
-    "delete-quota": {
-      "about": "Delete a quota",
+    "delete-org-quota": {
+      "about": "Delete an organization quota",
       "args": [
         {
-          "name": "quota",
-          "values": []
+          "name": "QUOTA"
         }
       ],
       "options": {
-        "-f": {
+        "--force, -f": {
           "about": "Force deletion without confirmation"
         }
       }
     },
-    "update-quota": {
-      "about": "Update an existing resource quota",
+    "update-org-quota": {
+      "about": "Update an existing organization quota",
       "args": [
         {
-          "name": "quota",
-          "values": []
+          "name": "QUOTA"
         }
       ],
       "options": {
         "-a": {
-          "about": "Total number of application instances",
-          "args": [
-            {
-              "name": "number of application instances",
-              "values": []
-            }
-          ]
-        },
-        "-i": {
-          "about": "Maximum amount of memory an application instance can have",
-          "args": [
-            {
-              "name": "instance memory",
-              "values": []
-            }
-          ]
-        },
-        "-m": {
-          "about": "Total amount of memory a space can have",
-          "args": [
-            {
-              "name": "total memory",
-              "values": []
-            }
-          ]
-        },
-        "--reserved-route-ports": {
-          "about": "Maximum number of routes that may be created with reserved ports (Default: 0)",
-          "args": [
-            {
-              "name": "reserved route ports",
-              "values": []
-            }
-          ]
-        },
-        "-s": {
-          "about": "Total number of service instances",
-          "args": [
-            {
-              "name": "service instances",
-              "values": []
-            }
-          ]
-        },
-        "-r": {
-          "about": "Total number of routes",
-          "args": [
-            {
-              "name": "routes",
-              "values": []
-            }
-          ]
-        },
-        "-n": {
-          "about": "New name",
-          "args": [
-            {
-              "name": "name",
-              "values": []
-            }
-          ]
+          "about": "Total number of application instances"
         },
         "--allow-paid-service-plans": {
-          "about": "Can provision instances of paid service plans"
+          "about": "Allow provisioning instances of paid service plans"
         },
         "--disallow-paid-service-plans": {
-          "about": "Cannot provision instances of paid service plans"
+          "about": "Disallow provisioning instances of paid service plans"
+        },
+        "-i": {
+          "about": "Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G)"
+        },
+        "-m": {
+          "about": "Total amount of memory all processes can have (e.g. 1024M, 1G, 10G)"
+        },
+        "-n": {
+          "about": "New name"
+        },
+        "-r": {
+          "about": "Total number of routes"
+        },
+        "--reserved-route-ports": {
+          "about": "Maximum number of routes that may be created with ports"
+        },
+        "-s": {
+          "about": "Total number of service instances"
+        },
+        "-l": {
+          "about": "Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M)"
         }
       }
     },
+    "share-private-domain": {
+      "about": "Share a private domain with a specific org",
+      "args": [
+        {
+          "name": "ORG"
+        },
+        {
+          "name": "DOMAIN"
+        }
+      ]
+    },
+    "unshare-private-domain": {
+      "about": "Unshare a private domain with a specific org",
+      "args": [
+        {
+          "name": "ORG"
+        },
+        {
+          "name": "DOMAIN"
+        }
+      ]
+    },
     "space-quotas": {
-      "about": "List available space resource quotas"
+      "about": "List available space quotas"
     },
     "space-quota": {
       "about": "Show space quota info",
       "args": [
         {
-          "name": "space quota",
+          "name": "QUOTA",
           "values": []
         }
       ]
     },
     "create-space-quota": {
-      "about": "Define a new space resource quota",
+      "about": "Define a new quota for a space",
       "args": [
         {
-          "name": "quota",
+          "name": "QUOTA",
           "values": []
         }
       ],
@@ -1717,8 +2742,11 @@
             }
           ]
         },
+        "--allow-paid-service-plans": {
+          "about": "Allow provisioning instances of paid service plans"
+        },
         "-i": {
-          "about": "Maximum amount of memory an application instance can have",
+          "about": "Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G)",
           "args": [
             {
               "name": "instance memory",
@@ -1727,7 +2755,7 @@
           ]
         },
         "-m": {
-          "about": "Total amount of memory a space can have",
+          "about": "Total amount of memory all processes can have (e.g. 1024M, 1G, 10G)",
           "args": [
             {
               "name": "total memory",
@@ -1735,8 +2763,17 @@
             }
           ]
         },
+        "-r": {
+          "about": "Total number of routes",
+          "args": [
+            {
+              "name": "routes",
+              "values": []
+            }
+          ]
+        },
         "--reserved-route-ports": {
-          "about": "Maximum number of routes that may be created with reserved ports (Default: 0)",
+          "about": "Maximum number of routes that may be created with ports",
           "args": [
             {
               "name": "reserved route ports",
@@ -1753,17 +2790,8 @@
             }
           ]
         },
-        "-r": {
-          "about": "Total number of routes",
-          "args": [
-            {
-              "name": "routes",
-              "values": []
-            }
-          ]
-        },
-        "--allow-paid-service-plans": {
-          "about": "Can provision instances of paid service plans"
+        "-l": {
+          "about": "Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M)"
         }
       }
     },
@@ -1771,7 +2799,7 @@
       "about": "Update an existing space quota",
       "args": [
         {
-          "name": "space quota",
+          "name": "QUOTA",
           "values": []
         }
       ],
@@ -1785,8 +2813,14 @@
             }
           ]
         },
+        "--allow-paid-service-plans": {
+          "about": "Allow provisioning instances of paid service plans"
+        },
+        "--disallow-paid-service-plans": {
+          "about": "Disallow provisioning instances of paid service plans"
+        },
         "-i": {
-          "about": "Maximum amount of memory an application instance can have",
+          "about": "Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G)",
           "args": [
             {
               "name": "instance memory",
@@ -1795,7 +2829,7 @@
           ]
         },
         "-m": {
-          "about": "Total amount of memory a space can have",
+          "about": "Total amount of memory all processes can have (e.g. 1024M, 1G, 10G)",
           "args": [
             {
               "name": "total memory",
@@ -1803,8 +2837,26 @@
             }
           ]
         },
+        "-n": {
+          "about": "New name",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-r": {
+          "about": "Total number of routes",
+          "args": [
+            {
+              "name": "routes",
+              "values": []
+            }
+          ]
+        },
         "--reserved-route-ports": {
-          "about": "Maximum number of routes that may be created with reserved ports (Default: 0)",
+          "about": "Maximum number of routes that may be created with ports",
           "args": [
             {
               "name": "reserved route ports",
@@ -1821,54 +2873,33 @@
             }
           ]
         },
-        "-r": {
-          "about": "Total number of routes",
-          "args": [
-            {
-              "name": "routes",
-              "values": []
-            }
-          ]
-        },
-        "-n": {
-          "about": "New name",
-          "args": [
-            {
-              "name": "name",
-              "values": []
-            }
-          ]
-        },
-        "--allow-paid-service-plans": {
-          "about": "Can provision instances of paid service plans"
-        },
-        "--disallow-paid-service-plans": {
-          "about": "Cannot provision instances of paid service plans"
+        "-l": {
+          "about": "Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M)"
         }
       }
     },
     "delete-space-quota": {
-      "about": "Delete a space quota definition and unassign the space quota from all spaces",
+      "about": "Delete a space quota",
       "args": [
         {
-          "name": "space quota",
+          "name": "QUOTA",
           "values": []
         }
       ],
       "options": {
-        "-f": {
+        "--force, -f": {
           "about": "Force deletion without confirmation"
         }
       }
     },
     "set-space-quota": {
-      "about": "Assign a space quota definition to a space",
+      "about": "Assign a quota to a space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE"
         },
         {
-          "name": "quota",
+          "name": "QUOTA",
           "values": []
         }
       ]
@@ -1877,19 +2908,464 @@
       "about": "Unassign a quota from a space",
       "args": [
         {
-          "name": "space"
+          "name": "SPACE"
         },
         {
-          "name": "quota",
+          "name": "SPACE_QUOTA",
           "values": []
         }
       ]
+    },
+    "service-brokers": {
+      "about": "List service brokers"
+    },
+    "create-service-broker": {
+      "about": "Create a service broker",
+      "args": [
+        {
+          "name": "SERVICE_BROKER"
+        },
+        {
+          "name": "USERNAME"
+        },
+        {
+          "name": "PASSWORD"
+        },
+        {
+          "name": "URL"
+        }
+      ],
+      "options": {
+        "--space-scoped": {
+          "about": "Make the broker's service plans only visible within the targeted space"
+        },
+        "--update-if-exists": {
+          "about": "If the broker already exists, update it rather than failing"
+        }
+      }
+    },
+    "update-service-broker": {
+      "about": "Update a service broker",
+      "args": [
+        {
+          "name": "SERVICE_BROKER"
+        },
+        {
+          "name": "USERNAME"
+        },
+        {
+          "name": "PASSWORD"
+        },
+        {
+          "name": "URL"
+        }
+      ]
+    },
+    "delete-service-broker": {
+      "about": "Delete a service broker",
+      "args": [
+        {
+          "name": "SERVICE_BROKER"
+        }
+      ],
+      "options": {
+        "-f": {
+          "about": "Force deletion without confirmation"
+        }
+      }
+    },
+    "rename-service-broker": {
+      "about": "Rename a service broker",
+      "args": [
+        {
+          "name": "SERVICE_BROKER"
+        },
+        {
+          "name": "NEW_SERVICE_BROKER"
+        }
+      ]
+    },
+    "purge-service-offering": {
+      "about": "Recursively remove a service offering and child objects from Cloud Foundry database without making requests to a service broker",
+      "args": [
+        {
+          "name": "SERVICE_OFFERING"
+        }
+      ],
+      "options": {
+        "-b": {
+          "about": "Purge a service offering from a particular service broker"
+        },
+        "-f": {
+          "about": "Force deletion without confirmation"
+        }
+      }
+    },
+    "purge-service-instance": {
+      "about": "Recursively remove a service instance and child objects from Cloud Foundry database without making requests to a service broker",
+      "args": [
+        {
+          "name": "SERVICE_INSTANCE"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force deletion without confirmation"
+        }
+      }
+    },
+    "service-access": {
+      "about": "List service access settings",
+      "options": {
+        "-b": {
+          "about": "Access for plans of a particular broker"
+        },
+        "-e": {
+          "about": "Access for plans of a particular service offering"
+        },
+        "-o": {
+          "about": "Plans accessible by a particular organization"
+        }
+      }
+    },
+    "enable-service-access": {
+      "about": "Enable access to a service offering or service plan for one or all orgs",
+      "args": [
+        {
+          "name": "SERVICE_OFFERING"
+        }
+      ],
+      "options": {
+        "-b": {
+          "about": "Enable access to a service offering from a particular service broker"
+        },
+        "-o": {
+          "about": "Enable access for a specified organization"
+        },
+        "-p": {
+          "about": "Enable access to a specified service plan"
+        }
+      }
+    },
+    "disable-service-access": {
+      "about": "Disable access to a service offering or service plan for one or all orgs",
+      "args": [
+        {
+          "name": "SERVICE_OFFERING"
+        }
+      ],
+      "options": {
+        "-b": {
+          "about": "Disable access to a service offering from a particular service broker"
+        },
+        "-o": {
+          "about": "Disable access for a specified organization"
+        },
+        "-p": {
+          "about": "Disable access to a specified service plan"
+        }
+      }
+    },
+    "security-group": {
+      "about": "Show a single security group",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        }
+      ]
+    },
+    "security-groups": {
+      "about": "List all security groups"
+    },
+    "create-security-group": {
+      "about": "Create a security group",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        },
+        {
+          "name": "PATH_TO_JSON_RULES_FILE"
+        }
+      ]
+    },
+    "update-security-group": {
+      "about": "Update a security group",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        },
+        {
+          "name": "PATH_TO_JSON_RULES_FILE"
+        }
+      ]
+    },
+    "delete-security-group": {
+      "about": "Deletes a security group",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        }
+      ],
+      "options": {
+        "--force, -f": {
+          "about": "Force deletion without confirmation"
+        }
+      }
+    },
+    "bind-security-group": {
+      "about": "Bind a security group to a particular space, or all existing spaces of an org",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        },
+        {
+          "name": "ORG"
+        }
+      ],
+      "options": {
+        "--lifecycle": {
+          "about": "Lifecycle phase the group applies to"
+        },
+        "--space": {
+          "about": "Space to bind the security group to"
+        }
+      }
+    },
+    "unbind-security-group": {
+      "about": "Unbind a security group from a space",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        },
+        {
+          "name": "ORG"
+        },
+        {
+          "name": "SPACE"
+        }
+      ],
+      "options": {
+        "--lifecycle": {
+          "about": "Lifecycle phase the group applies to (Default: running)"
+        }
+      }
+    },
+    "bind-staging-security-group": {
+      "about": "Bind a security group to the list of security groups to be used for staging applications globally",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        }
+      ]
+    },
+    "staging-security-groups": {
+      "about": "List security groups globally configured for staging applications"
+    },
+    "unbind-staging-security-group": {
+      "about": "Unbind a security group from the set of security groups for staging applications globally",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        }
+      ]
+    },
+    "bind-running-security-group": {
+      "about": "Bind a security group to the list of security groups to be used for running applications",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        }
+      ]
+    },
+    "running-security-groups": {
+      "about": "List security groups globally configured for running applications"
+    },
+    "unbind-running-security-group": {
+      "about": "Unbind a security group from the set of security groups for running applications globally",
+      "args": [
+        {
+          "name": "SECURITY_GROUP"
+        }
+      ]
+    },
+    "isolation-segments": {
+      "about": "List all isolation segments"
+    },
+    "create-isolation-segment": {
+      "about": "Create an isolation segment",
+      "args": [
+        {
+          "name": "SEGMENT_NAME"
+        }
+      ]
+    },
+    "delete-isolation-segment": {
+      "about": "Delete an isolation segment",
+      "args": [
+        {
+          "name": "SEGMENT_NAME"
+        }
+      ],
+      "options": {
+        "-f": {
+          "about": "Force deletion without confirmation"
+        }
+      }
+    },
+    "enable-org-isolation": {
+      "about": "Entitle an organization to an isolation segment",
+      "args": [
+        {
+          "name": "ORG_NAME"
+        },
+        {
+          "name": "SEGMENT_NAME"
+        }
+      ]
+    },
+    "disable-org-isolation": {
+      "about": "Revoke an organization's entitlement to an isolation segment",
+      "args": [
+        {
+          "name": "ORG_NAME"
+        },
+        {
+          "name": "SEGMENT_NAME"
+        }
+      ]
+    },
+    "set-org-default-isolation-segment": {
+      "about": "Set the default isolation segment used for apps in spaces in an org",
+      "args": [
+        {
+          "name": "ORG_NAME"
+        },
+        {
+          "name": "SEGMENT_NAME"
+        }
+      ]
+    },
+    "reset-org-default-isolation-segment": {
+      "about": "Reset the default isolation segment used for apps in spaces of an org",
+      "args": [
+        {
+          "name": "ORG_NAME"
+        }
+      ]
+    },
+    "set-space-isolation-segment": {
+      "about": "Assign the isolation segment for a space",
+      "args": [
+        {
+          "name": "SPACE_NAME"
+        },
+        {
+          "name": "SEGMENT_NAME"
+        }
+      ]
+    },
+    "reset-space-isolation-segment": {
+      "about": "Reset the space's isolation segment to the org default",
+      "args": [
+        {
+          "name": "SPACE_NAME"
+        }
+      ]
+    },
+    "labels": {
+      "about": "List all labels (key-value pairs) for an API resource",
+      "args": [
+        {
+          "name": "RESOURCE"
+        },
+        {
+          "name": "RESOURCE_NAME"
+        }
+      ],
+      "options": {
+        "--stack, -s": {
+          "about": "Specify stack to disambiguate buildpacks with the same name"
+        },
+        "--lifecycle, -l": {
+          "about": "Specify lifecycle to disambiguate buildpacks with the same name"
+        },
+        "--broker, -b": {
+          "about": "Specify a service broker to disambiguate service offerings or service plans with the same name"
+        },
+        "--offering, -e": {
+          "about": "Specify a service offering to disambiguate service plans with the same name"
+        },
+        "--source": {
+          "about": "Specify a route policy source to disambiguate when a route has multiple policies"
+        }
+      }
+    },
+    "set-label": {
+      "about": "Set a label (key-value pairs) for an API resource",
+      "args": [
+        {
+          "name": "RESOURCE"
+        },
+        {
+          "name": "RESOURCE_NAME"
+        },
+        {
+          "name": "KEY=VALUE",
+          "many": true
+        }
+      ],
+      "options": {
+        "--stack, -s": {
+          "about": "Specify stack to disambiguate buildpacks with the same name"
+        },
+        "--lifecycle, -l": {
+          "about": "Specify lifecycle to disambiguate buildpacks with the same name"
+        },
+        "--broker, -b": {
+          "about": "Specify a service broker to disambiguate service offerings or service plans with the same name"
+        },
+        "--offering, -e": {
+          "about": "Specify a service offering to disambiguate service plans with the same name"
+        },
+        "--source": {
+          "about": "Specify a route policy source to disambiguate when a route has multiple policies"
+        }
+      }
+    },
+    "unset-label": {
+      "about": "Unset a label (key-value pairs) for an API resource",
+      "args": [
+        {
+          "name": "RESOURCE"
+        },
+        {
+          "name": "RESOURCE_NAME"
+        },
+        {
+          "name": "KEY",
+          "many": true
+        }
+      ],
+      "options": {
+        "--stack, -s": {
+          "about": "Specify stack to disambiguate buildpacks with the same name"
+        },
+        "--broker, -b": {
+          "about": "Specify a service broker to disambiguate service offerings or service plans with the same name"
+        },
+        "--offering, -e": {
+          "about": "Specify a service offering to disambiguate service plans with the same name"
+        },
+        "--source": {
+          "about": "Specify a route policy source to disambiguate when a route has multiple policies"
+        }
+      }
     },
     "curl": {
       "about": "Executes a request to the targeted API endpoint",
       "args": [
         {
-          "name": "path",
+          "name": "PATH",
           "about": "Path to curl",
           "values": []
         }
@@ -1922,6 +3398,12 @@
             }
           ]
         },
+        "--fail, -f": {
+          "about": "Server errors return exit code 22"
+        },
+        "-i": {
+          "about": "Include response headers in the output"
+        },
         "--output": {
           "about": "Write curl body to FILE instead of stdout",
           "args": [
@@ -1931,13 +3413,11 @@
             }
           ]
         },
-        "-i": {
-          "about": "Include response headers in the output"
-        }
+        "-iv": {}
       }
     },
     "oauth-token": {
-      "about": "Retrieve and display the OAuth token for the current session"
+      "about": "Display the OAuth token for the current session and refresh the token if necessary"
     },
     "ssh-code": {
       "about": "Get a one time password for ssh clients"
@@ -1946,11 +3426,11 @@
       "about": "Add a new plugin repository",
       "args": [
         {
-          "name": "repo name",
+          "name": "REPO_NAME",
           "values": []
         },
         {
-          "name": "url",
+          "name": "URL",
           "values": []
         }
       ]
@@ -1959,7 +3439,7 @@
       "about": "Remove a plugin repository",
       "args": [
         {
-          "name": "repo name",
+          "name": "REPO_NAME",
           "values": []
         }
       ]
@@ -1981,63 +3461,239 @@
         }
       }
     },
-    "plugins": {
-      "about": "List all available plugin commands",
-      "options": {
-        "--checksum": {
-          "about": "Compute and show the sha1 value of the plugin binary file"
-        }
-      }
-    },
-    "install-plugin": {
-      "about": "Install CLI plugin",
+    "uninstall-plugin": {
+      "about": "Uninstall CLI plugin",
       "args": [
         {
-          "name": "path",
-          "about": "Local path to plugin",
-          "values": []
-        },
-        {
-          "name": "url",
-          "about": "URL for plugin",
+          "name": "PLUGIN-NAME",
           "values": []
         }
-      ],
+      ]
+    },
+    "create-domain": {
+      "about": "Create a domain in an org for later use",
       "options": {
-        "-r": {
-          "about": "Name of a registered repository where the specified plugin is located",
+        "--enforce-route-policies": {
+          "about": "Enable platform-enforced access control for routes on this domain (requires mTLS domain configuration in GoRouter)"
+        },
+        "--scope": {
+          "about": "Operator-level scope boundary for route policies: 'any', 'org', or 'space' (only valid with --enforce-route-policies)"
+        }
+      },
+      "args": [
+        {
+          "name": "org"
+        },
+        {
+          "name": "domain",
+          "values": []
+        }
+      ]
+    },
+    "delete-domain": {
+      "about": "Delete a domain",
+      "options": {
+        "-f": {
+          "about": "Force deletion without confirmation"
+        }
+      },
+      "args": [
+        {
+          "name": "space"
+        }
+      ]
+    },
+    "quotas": {
+      "about": "List available usage quotas"
+    },
+    "quota": {
+      "about": "Show quota info",
+      "args": [
+        {
+          "name": "quota",
+          "values": []
+        }
+      ]
+    },
+    "set-quota": {
+      "about": "Assign a quota to an org",
+      "args": [
+        {
+          "name": "org"
+        },
+        {
+          "name": "quota",
+          "values": []
+        }
+      ]
+    },
+    "create-quota": {
+      "about": "Define a new resource quota",
+      "options": {
+        "-a": {
+          "about": "Total number of application instances",
           "args": [
             {
-              "name": "repo name",
-              "values": []
-            },
-            {
-              "name": "plugin name",
+              "name": "number of application instances",
               "values": []
             }
           ]
         },
-        "-f": {
-          "about": "Force install of plugin without confirmation"
+        "--allow-paid-service-plans": {
+          "about": "Allow provisioning instances of paid service plans"
+        },
+        "-i": {
+          "about": "Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G)",
+          "args": [
+            {
+              "name": "instance memory",
+              "values": []
+            }
+          ]
+        },
+        "-m": {
+          "about": "Total amount of memory all processes can have (e.g. 1024M, 1G, 10G)",
+          "args": [
+            {
+              "name": "total memory",
+              "values": []
+            }
+          ]
+        },
+        "-r": {
+          "about": "Total number of routes",
+          "args": [
+            {
+              "name": "routes",
+              "values": []
+            }
+          ]
+        },
+        "--reserved-route-ports": {
+          "about": "Maximum number of routes that may be created with ports",
+          "args": [
+            {
+              "name": "reserved route ports",
+              "values": []
+            }
+          ]
+        },
+        "-s": {
+          "about": "Total number of service instances",
+          "args": [
+            {
+              "name": "service instances",
+              "values": []
+            }
+          ]
+        },
+        "-l": {
+          "about": "Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M)"
         }
-      }
-    },
-    "uninstall-plugin": {
-      "about": "Uninstall the plugin defined in command argument",
+      },
       "args": [
         {
-          "name": "plugin name",
+          "name": "quota",
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for Cloud Foundry command line tool"
     },
-    "-v": {
-      "about": "Print API request diagnostics to stdout"
+    "delete-quota": {
+      "about": "Delete a quota",
+      "options": {
+        "--force, -f": {
+          "about": "Force deletion without confirmation"
+        }
+      },
+      "args": [
+        {
+          "name": "quota",
+          "values": []
+        }
+      ]
+    },
+    "update-quota": {
+      "about": "Update an existing resource quota",
+      "options": {
+        "-a": {
+          "about": "Total number of application instances",
+          "args": [
+            {
+              "name": "number of application instances",
+              "values": []
+            }
+          ]
+        },
+        "--allow-paid-service-plans": {
+          "about": "Allow provisioning instances of paid service plans"
+        },
+        "--disallow-paid-service-plans": {
+          "about": "Disallow provisioning instances of paid service plans"
+        },
+        "-i": {
+          "about": "Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G)",
+          "args": [
+            {
+              "name": "instance memory",
+              "values": []
+            }
+          ]
+        },
+        "-m": {
+          "about": "Total amount of memory all processes can have (e.g. 1024M, 1G, 10G)",
+          "args": [
+            {
+              "name": "total memory",
+              "values": []
+            }
+          ]
+        },
+        "-n": {
+          "about": "New name",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-r": {
+          "about": "Total number of routes",
+          "args": [
+            {
+              "name": "routes",
+              "values": []
+            }
+          ]
+        },
+        "--reserved-route-ports": {
+          "about": "Maximum number of routes that may be created with ports",
+          "args": [
+            {
+              "name": "reserved route ports",
+              "values": []
+            }
+          ]
+        },
+        "-s": {
+          "about": "Total number of service instances",
+          "args": [
+            {
+              "name": "service instances",
+              "values": []
+            }
+          ]
+        },
+        "-l": {
+          "about": "Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M)"
+        }
+      },
+      "args": [
+        {
+          "name": "quota",
+          "values": []
+        }
+      ]
     }
   }
 }
