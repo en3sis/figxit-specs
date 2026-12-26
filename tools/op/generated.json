@@ -1,9 +1,87 @@
 {
   "name": "op",
-  "about": "Official 1Password CLI",
+  "checked": "2.44.0",
+  "about": "1Password CLI brings 1Password to your terminal",
+  "options": {
+    "--account": {
+      "about": "Select the account to execute the command by account shorthand, sign-in address, account ID, or user ID",
+      "args": [
+        {
+          "name": "account"
+        }
+      ]
+    },
+    "--cache": {
+      "about": "Store and use cached information"
+    },
+    "--config": {
+      "about": "Use this configuration directory",
+      "args": [
+        {
+          "name": "directory"
+        }
+      ]
+    },
+    "--debug": {
+      "about": "Enable debug mode"
+    },
+    "--encoding": {
+      "about": "Use this character encoding type",
+      "args": [
+        {
+          "name": "type",
+          "values": [],
+          "choices": [
+            "UTF-8",
+            "SHIFT_JIS",
+            "gbk"
+          ]
+        }
+      ]
+    },
+    "--format": {
+      "about": "Use this output format",
+      "args": [
+        {
+          "name": "string",
+          "values": [],
+          "choices": [
+            "human-readable",
+            "json"
+          ]
+        }
+      ]
+    },
+    "--help, -h": {
+      "about": "Get help for op"
+    },
+    "--iso-timestamps": {
+      "about": "Format timestamps according to ISO 8601 / RFC 3339"
+    },
+    "--no-color": {
+      "about": "Print output without color"
+    },
+    "--session": {
+      "about": "Authenticate with this session token",
+      "args": [
+        {
+          "name": "token",
+          "values": []
+        }
+      ]
+    },
+    "--version, -v": {
+      "about": "Version for op"
+    }
+  },
   "commands": {
     "account": {
       "about": "Manage your locally configured 1Password accounts",
+      "options": {
+        "--help, -h": {
+          "about": "Help for account"
+        }
+      },
       "commands": {
         "add": {
           "about": "Add an account to sign in to for the first time",
@@ -26,47 +104,77 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for add"
+            },
             "--raw": {
               "about": "Only return the session token"
             },
             "--shorthand": {
-              "about": "Set the short account name",
+              "about": "Set a custom account shorthand for your account",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
               ]
+            },
+            "--signin": {
+              "about": "Immediately sign in to the added account"
             }
           }
         },
         "get": {
-          "about": "Get details about your account"
+          "about": "Get details about your account",
+          "options": {
+            "--help, -h": {
+              "about": "Help for get"
+            }
+          }
         },
         "list, ls": {
-          "about": "List users and accounts set up on this device"
+          "about": "List users and accounts set up on this device",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            }
+          }
         },
         "forget": {
           "about": "Remove a 1Password account from this device",
           "args": [
             {
               "name": "account",
+              "optional": true,
               "values": []
             }
           ],
           "options": {
             "--all": {
               "about": "Forget all authenticated accounts"
+            },
+            "--help, -h": {
+              "about": "Help for forget"
             }
           }
         }
       }
     },
     "connect": {
-      "about": "Manage Connect instances and Connect tokens in your 1Password account",
+      "about": "Manage Connect server instances and tokens in your 1Password account",
+      "options": {
+        "--help, -h": {
+          "about": "Help for connect"
+        }
+      },
       "commands": {
         "group": {
           "about": "Manage group access to Secrets Automation",
+          "options": {
+            "--help, -h": {
+              "about": "Help for group"
+            }
+          },
           "commands": {
             "grant": {
               "about": "Grant a group access to manage Secrets Automation",
@@ -80,6 +188,17 @@
                     {
                       "name": "group",
                       "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for grant"
+                },
+                "--server": {
+                  "about": "The server to grant access to",
+                  "args": [
+                    {
+                      "name": "server"
                     }
                   ]
                 }
@@ -99,6 +218,17 @@
                       "values": []
                     }
                   ]
+                },
+                "--help, -h": {
+                  "about": "Help for revoke"
+                },
+                "--server": {
+                  "about": "The server to revoke access to",
+                  "args": [
+                    {
+                      "name": "server"
+                    }
+                  ]
                 }
               }
             }
@@ -106,18 +236,49 @@
         },
         "server": {
           "about": "Manage Connect servers",
+          "options": {
+            "--help, -h": {
+              "about": "Help for server"
+            }
+          },
           "commands": {
             "create": {
-              "about": "Set up a Connect server"
+              "about": "Set up a Connect server",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Do not prompt for confirmation when overwriting credential files"
+                },
+                "--help, -h": {
+                  "about": "Help for create"
+                },
+                "--vaults": {
+                  "about": "Grant the Connect server access to these vaults",
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true
+                }
+              }
             },
             "get": {
               "about": "Get a Connect server",
               "args": [
                 {
-                  "name": "serverName | serverID",
+                  "name": "serverName | serverID | -",
+                  "optional": true,
                   "values": []
                 }
-              ]
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for get"
+                }
+              }
             },
             "edit": {
               "about": "Rename a Connect server",
@@ -126,36 +287,73 @@
                   "name": "serverName | serverID",
                   "values": []
                 }
-              ]
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for edit"
+                },
+                "--name": {
+                  "about": "Change the server's name",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                }
+              }
             },
             "delete, remove, rm": {
               "about": "Remove a Connect server",
               "args": [
                 {
-                  "name": "serverName | serverID",
+                  "name": "serverName | serverID | -",
+                  "optional": true,
                   "values": []
                 }
-              ]
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for delete"
+                }
+              }
             },
             "list, ls": {
-              "about": "List Connect servers"
+              "about": "List Connect servers",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
             }
           }
         },
         "token": {
-          "about": "Manage Connect tokens",
+          "about": "Manage Connect server tokens",
+          "options": {
+            "--help, -h": {
+              "about": "Help for token"
+            }
+          },
           "commands": {
             "create": {
               "about": "Issue a token for a 1Password Connect server",
+              "args": [
+                {
+                  "name": "tokenName"
+                }
+              ],
               "options": {
                 "--expires-in": {
-                  "about": "Set how long the Connect token is valid for in (s)econds, (m)inutes, or (h)ours",
+                  "about": "Set how long the Connect token is valid for in (s)econds, (m)inutes, (h)ours, (d)ays, and/or (w)eeks",
                   "args": [
                     {
                       "name": "duration",
                       "values": []
                     }
                   ]
+                },
+                "--help, -h": {
+                  "about": "Help for create"
                 },
                 "--server": {
                   "about": "Issue a token for this server",
@@ -165,12 +363,27 @@
                       "values": []
                     }
                   ]
+                },
+                "--vault": {
+                  "about": "Issue a token on these vaults",
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true
                 }
               }
             },
             "edit": {
-              "about": "Rename a Connect token",
+              "about": "Rename a Connect server token",
+              "args": [
+                {
+                  "name": "token"
+                }
+              ],
               "options": {
+                "--help, -h": {
+                  "about": "Help for edit"
+                },
                 "--name": {
                   "about": "Change the token's name",
                   "args": [
@@ -178,6 +391,12 @@
                       "name": "string",
                       "values": []
                     }
+                  ]
+                },
+                "--server": {
+                  "about": "Only look for tokens for this 1Password Connect server",
+                  "args": [
+                    {}
                   ]
                 }
               }
@@ -187,21 +406,54 @@
               "args": [
                 {
                   "name": "token",
+                  "optional": true,
                   "values": []
                 }
-              ]
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for delete"
+                },
+                "--server": {
+                  "about": "Only look for tokens for this 1Password Connect server",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
             },
             "list, ls": {
-              "about": "Get a list of tokens"
+              "about": "Get a list of tokens",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                },
+                "--server": {
+                  "about": "Only list tokens for this Connect server",
+                  "args": [
+                    {
+                      "name": "server"
+                    }
+                  ]
+                }
+              }
             }
           }
         },
         "vault": {
-          "about": "Manage connect server vault access",
+          "about": "Manage Connect server vault access",
+          "options": {
+            "--help, -h": {
+              "about": "Help for vault"
+            }
+          },
           "commands": {
             "grant": {
               "about": "Grant a Connect server access to a vault",
               "options": {
+                "--help, -h": {
+                  "about": "Help for grant"
+                },
                 "--server": {
                   "about": "The server to be granted access",
                   "args": [
@@ -210,18 +462,35 @@
                       "values": []
                     }
                   ]
+                },
+                "--vault": {
+                  "about": "The vault to grant access to",
+                  "args": [
+                    {}
+                  ]
                 }
               }
             },
             "revoke": {
               "about": "Revoke a Connect server's access to a vault",
               "options": {
+                "--help, -h": {
+                  "about": "Help for revoke"
+                },
                 "--server": {
                   "about": "The server to revoke access from",
                   "args": [
                     {
                       "name": "server",
                       "values": []
+                    }
+                  ]
+                },
+                "--vault": {
+                  "about": "The vault to revoke a server's access to",
+                  "args": [
+                    {
+                      "name": "vault"
                     }
                   ]
                 }
@@ -233,12 +502,18 @@
     },
     "document": {
       "about": "Perform CRUD operations on Document items in your vaults",
+      "options": {
+        "--help, -h": {
+          "about": "Help for document"
+        }
+      },
       "commands": {
         "create": {
           "about": "Create a document item",
           "args": [
             {
-              "name": "file",
+              "name": "file | -",
+              "optional": true,
               "values": []
             }
           ],
@@ -251,6 +526,9 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
             },
             "--tags": {
               "about": "Set the tags to the specified (comma-separated) values",
@@ -267,6 +545,14 @@
                 {
                   "name": "title",
                   "values": []
+                }
+              ]
+            },
+            "--vault": {
+              "about": "Save the document in this vault",
+              "args": [
+                {
+                  "name": "vault"
                 }
               ]
             }
@@ -281,15 +567,36 @@
             }
           ],
           "options": {
-            "--include-archive": {
-              "about": "Include document items in the Archive. Can also be set using OP_INCLUDE_ARCHIVE environment variable"
+            "--file-mode": {
+              "about": "Set filemode for the output file",
+              "args": [
+                {
+                  "name": "filemode"
+                }
+              ]
             },
-            "--output": {
+            "--force": {
+              "about": "Forcibly print an unintelligible document to an interactive terminal"
+            },
+            "--help, -h": {
+              "about": "Help for get"
+            },
+            "--include-archive": {
+              "about": "Include document items in the Archive"
+            },
+            "--out-file, -o": {
               "about": "Save the document to the file path instead of stdout",
               "args": [
                 {
-                  "name": "path",
-                  "values": []
+                  "name": "path"
+                }
+              ]
+            },
+            "--vault": {
+              "about": "Look for the document in this vault",
+              "args": [
+                {
+                  "name": "vault"
                 }
               ]
             }
@@ -303,7 +610,8 @@
               "values": []
             },
             {
-              "name": "file",
+              "name": "file | -",
+              "optional": true,
               "values": []
             }
           ],
@@ -317,8 +625,11 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for edit"
+            },
             "--tags": {
-              "about": "Set the tags to the specified (comma-separated) values. An empty value will remove all tags",
+              "about": "Set the tags to the specified (comma-separated) values",
               "args": [
                 {
                   "name": "tags",
@@ -334,6 +645,14 @@
                   "values": []
                 }
               ]
+            },
+            "--vault": {
+              "about": "Look up document in this vault",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ]
             }
           }
         },
@@ -341,21 +660,303 @@
           "about": "Delete or archive a document item",
           "args": [
             {
-              "name": "itemName | itemID",
+              "name": "itemName | itemID | -",
+              "optional": true,
               "values": []
             }
           ],
           "options": {
             "--archive": {
               "about": "Move the document to the Archive"
+            },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--vault": {
+              "about": "Delete the document in this vault",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ]
             }
           }
         },
         "list, ls": {
           "about": "Get a list of documents",
           "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
             "--include-archive": {
-              "about": "Include document items in the Archive. Can also be set using OP_INCLUDE_ARCHIVE environment variable"
+              "about": "Include document items in the Archive"
+            },
+            "--vault": {
+              "about": "Only list documents in this vault",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "about": "Manage your 1Password Environments and their secrets",
+      "options": {
+        "--help, -h": {
+          "about": "Help for environment"
+        }
+      },
+      "commands": {
+        "secret": {
+          "about": "Manage the secrets in a 1Password Environment",
+          "options": {
+            "--help, -h": {
+              "about": "Help for secret"
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a secret in a 1Password Environment",
+              "args": [
+                {
+                  "name": "secretName"
+                }
+              ],
+              "options": {
+                "--concealed": {
+                  "about": "Conceal the secret's value"
+                },
+                "--environment": {
+                  "about": "Create the secret in this 1Password Environment, specified by ID or name",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--format": {
+                  "about": "Use this output format",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for create"
+                },
+                "--reveal": {
+                  "about": "Show the secret's value in the output, even when concealed"
+                },
+                "--value": {
+                  "about": "Set the secret's value",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "get": {
+              "about": "Get a secret from a 1Password Environment",
+              "args": [
+                {
+                  "name": "secretName | -"
+                }
+              ],
+              "options": {
+                "--environment": {
+                  "about": "Get the secret from this 1Password Environment, specified by ID or name",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--format": {
+                  "about": "Use this output format",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for get"
+                },
+                "--reveal": {
+                  "about": "Show the secret's value in the output, even when concealed"
+                }
+              }
+            },
+            "edit": {
+              "about": "Edit a secret in a 1Password Environment",
+              "args": [
+                {
+                  "name": "secretName"
+                }
+              ],
+              "options": {
+                "--concealed": {
+                  "about": "Conceal the secret's value"
+                },
+                "--environment": {
+                  "about": "Edit the secret in this 1Password Environment, specified by ID or name",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--format": {
+                  "about": "Use this output format",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for edit"
+                },
+                "--name": {
+                  "about": "Rename the secret to this name",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--reveal": {
+                  "about": "Show the secret's value in the output, even when concealed"
+                },
+                "--value": {
+                  "about": "Set the secret's value",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "delete, remove, rm": {
+              "about": "Delete a secret from a 1Password Environment",
+              "args": [
+                {
+                  "name": "secretName"
+                }
+              ],
+              "options": {
+                "--environment": {
+                  "about": "Delete the secret from this 1Password Environment, specified by ID or name",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for delete"
+                }
+              }
+            },
+            "list, ls": {
+              "about": "List the secrets in a 1Password Environment",
+              "args": [
+                {
+                  "name": "environmentID | environmentName | -"
+                }
+              ],
+              "options": {
+                "--format": {
+                  "about": "Use this output format",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for list"
+                },
+                "--reveal": {
+                  "about": "Show the secrets' values in the output, even when concealed"
+                }
+              }
+            }
+          }
+        },
+        "create": {
+          "about": "Create a 1Password Environment",
+          "args": [
+            {
+              "name": "environmentName | -"
+            }
+          ],
+          "options": {
+            "--format": {
+              "about": "Use this output format",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            }
+          }
+        },
+        "get": {
+          "about": "Get details about a 1Password Environment",
+          "args": [
+            {
+              "name": "environmentID | environmentName | -"
+            }
+          ],
+          "options": {
+            "--format": {
+              "about": "Use this output format",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for get"
+            }
+          }
+        },
+        "edit": {
+          "about": "Edit a 1Password Environment",
+          "args": [
+            {
+              "name": "environmentID | environmentName | -"
+            }
+          ],
+          "options": {
+            "--format": {
+              "about": "Use this output format",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for edit"
+            },
+            "--name": {
+              "about": "Change the Environment's name",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "delete, remove, rm": {
+          "about": "Delete a 1Password Environment",
+          "args": [
+            {
+              "name": "environmentID | environmentName | -"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List the 1Password Environments you have access to",
+          "options": {
+            "--format": {
+              "about": "Use this output format",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for list"
             }
           }
         }
@@ -363,23 +964,64 @@
     },
     "events-api": {
       "about": "Manage Events API integrations in your 1Password account",
+      "options": {
+        "--help, -h": {
+          "about": "Help for events-api"
+        }
+      },
       "commands": {
         "create": {
-          "about": "Set up an integration with the Events API"
+          "about": "Set up an integration with the Events API",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
+          "options": {
+            "--expires-in": {
+              "about": "Set how the long the events-api token is valid for in (s)econds, (m)inutes, (h)ours, (d)ays, and/or (w)eeks",
+              "args": [
+                {
+                  "name": "duration"
+                }
+              ]
+            },
+            "--features": {
+              "about": "Set the comma-separated list of features the integration token can be used for",
+              "args": [
+                {
+                  "name": "features"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            }
+          }
         }
       }
     },
     "group": {
-      "about": "Perform CRUD operations on the groups of users in your 1Password account",
+      "about": "Manage the groups in your 1Password account",
+      "options": {
+        "--help, -h": {
+          "about": "Help for group"
+        }
+      },
       "commands": {
         "user": {
-          "about": "Manage users in groups",
+          "about": "Manage group membership",
+          "options": {
+            "--help, -h": {
+              "about": "Help for user"
+            }
+          },
           "commands": {
             "grant": {
-              "about": "Grant a user access to a group",
+              "about": "Add a user to a group",
               "options": {
                 "--group": {
-                  "about": "Specify the group to grant the user access to",
+                  "about": "Specify the group to add the user to",
                   "args": [
                     {
                       "name": "string",
@@ -387,38 +1029,71 @@
                     }
                   ]
                 },
+                "--help, -h": {
+                  "about": "Help for grant"
+                },
                 "--role": {
-                  "about": "Specify the user's role as a member or manager. Default: member",
+                  "about": "Specify the user's role as a member or manager",
                   "args": [
                     {
                       "name": "string",
                       "values": []
                     }
+                  ]
+                },
+                "--user": {
+                  "about": "Specify the user to add to the group",
+                  "args": [
+                    {}
                   ]
                 }
               }
             },
             "revoke": {
-              "about": "Revoke a user's access to a vault or group",
+              "about": "Remove a user from a group",
               "options": {
                 "--group": {
-                  "about": "Specify the group to revoke the user's access to",
+                  "about": "Specify the group to remove the user from",
                   "args": [
                     {
                       "name": "string",
                       "values": []
                     }
                   ]
+                },
+                "--help, -h": {
+                  "about": "Help for revoke"
+                },
+                "--user": {
+                  "about": "Specify the user to remove from the group",
+                  "args": [
+                    {}
+                  ]
                 }
               }
             },
             "list, ls": {
-              "about": "Retrieve users that belong to a group"
+              "about": "Retrieve users that belong to a group",
+              "args": [
+                {
+                  "name": "group"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
             }
           }
         },
         "create": {
           "about": "Create a group",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
           "options": {
             "--description": {
               "about": "Set the group's description",
@@ -428,6 +1103,9 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
             }
           }
         },
@@ -435,16 +1113,23 @@
           "about": "Get details about a group",
           "args": [
             {
-              "name": "groupName | groupID",
+              "name": "groupName | groupID | -",
+              "optional": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for get"
+            }
+          }
         },
         "edit": {
           "about": "Edit a group's name or description",
           "args": [
             {
-              "name": "groupName | groupID",
+              "name": "groupName | groupID | -",
+              "optional": true,
               "values": []
             }
           ],
@@ -457,6 +1142,17 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for edit"
+            },
+            "--name": {
+              "about": "Change the group's name",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
             }
           }
         },
@@ -464,20 +1160,37 @@
           "about": "Remove a group",
           "args": [
             {
-              "name": "groupName | groupID",
+              "name": "groupName | groupID | -",
+              "optional": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            }
+          }
         },
         "list, ls": {
           "about": "List groups",
           "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            },
             "--user": {
               "about": "List groups that a user belongs to",
               "args": [
                 {
                   "name": "user",
                   "values": []
+                }
+              ]
+            },
+            "--vault": {
+              "about": "List groups that have direct access to a vault",
+              "args": [
+                {
+                  "name": "vault"
                 }
               ]
             }
@@ -487,26 +1200,59 @@
     },
     "item": {
       "about": "Perform CRUD operations on the 1Password items in your vaults",
+      "options": {
+        "--help, -h": {
+          "about": "Help for item"
+        }
+      },
       "commands": {
         "template": {
           "about": "Manage templates",
+          "options": {
+            "--help, -h": {
+              "about": "Help for template"
+            }
+          },
           "commands": {
             "get": {
               "about": "Get an item template",
               "args": [
                 {
-                  "name": "category",
+                  "name": "category | -",
+                  "optional": true,
                   "values": []
                 }
               ],
               "options": {
-                "-f, --force": {
+                "--file-mode": {
+                  "about": "Set filemode for the output file",
+                  "args": [
+                    {
+                      "name": "filemode"
+                    }
+                  ]
+                },
+                "--force, -f": {
                   "about": "Do not prompt for confirmation"
+                },
+                "--help, -h": {
+                  "about": "Help for get"
+                },
+                "--out-file, -o": {
+                  "about": "Write the template to a file instead of stdout",
+                  "args": [
+                    {}
+                  ]
                 }
               }
             },
             "list, ls": {
-              "about": "Get a list of templates"
+              "about": "Get a list of templates",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
             }
           }
         },
@@ -514,11 +1260,22 @@
           "about": "Create an item",
           "args": [
             {
-              "name": "assignment...",
+              "name": "assignment",
+              "optional": true,
+              "many": true,
               "values": []
             }
           ],
           "options": {
+            "--url": {
+              "about": "Https://www.acme.com/login \\",
+              "args": [
+                {
+                  "name": "URL",
+                  "values": []
+                }
+              ]
+            },
             "--category": {
               "about": "Set the item's category",
               "args": [
@@ -529,17 +1286,30 @@
               ]
             },
             "--dry-run": {
-              "about": "Perform a dry run of the command and output a preview of the resulting item"
+              "about": "Test the command and output a preview of the resulting item"
+            },
+            "--favorite": {
+              "about": "Add item to favorites"
             },
             "--generate-password": {
-              "about": "Give the item a randomly generated password",
+              "about": "Add a randomly-generated password to a Login or Password item",
+              "equals": true,
               "args": [
                 {
                   "name": "recipe",
+                  "optional": true,
                   "values": []
                 }
-              ],
-              "equals": true
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            },
+            "--reveal": {
+              "about": "Don't conceal sensitive fields"
+            },
+            "--ssh-generate-key": {
+              "about": "The type of SSH key to create: Ed25519 or RSA"
             },
             "--tags": {
               "about": "Set the tags to the specified (comma-separated) values",
@@ -551,7 +1321,7 @@
               ]
             },
             "--template": {
-              "about": "Specify the filepath to read an item template from",
+              "about": "Specify the file path to read an item template from",
               "args": [
                 {
                   "name": "string",
@@ -568,12 +1338,11 @@
                 }
               ]
             },
-            "--url": {
-              "about": "Set the URL associated with the item",
+            "--vault": {
+              "about": "Save the item in this vault",
               "args": [
                 {
-                  "name": "URL",
-                  "values": []
+                  "name": "vault"
                 }
               ]
             }
@@ -583,28 +1352,42 @@
           "about": "Get an item's details",
           "args": [
             {
-              "name": "itemName | itemID | shareLink",
+              "name": "itemName | itemID | shareLink | -",
+              "optional": true,
               "values": []
             }
           ],
           "options": {
             "--fields": {
-              "about": "Only return data from these fields. Use 'label=' to get the field by name or 'type=' to filter fields by type",
+              "about": "Return data from specific fields",
               "args": [
                 {
                   "name": "fields",
                   "values": []
                 }
-              ]
+              ],
+              "repeat": true
+            },
+            "--help, -h": {
+              "about": "Help for get"
             },
             "--include-archive": {
-              "about": "Include items in the Archive. Can also be set using OP_INCLUDE_ARCHIVE environment variable"
+              "about": "Include items in the Archive"
             },
             "--otp": {
               "about": "Output the primary one-time password for this item"
             },
+            "--reveal": {
+              "about": "Don't conceal sensitive fields"
+            },
             "--share-link": {
               "about": "Get a shareable link for the item"
+            },
+            "--vault": {
+              "about": "Look for the item in this vault",
+              "args": [
+                {}
+              ]
             }
           }
         },
@@ -616,22 +1399,96 @@
               "values": []
             },
             {
-              "name": "assignment ...",
+              "name": "assignment",
+              "optional": true,
+              "many": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--dry-run": {
+              "about": "Perform a dry run of the command and output a preview of the resulting item"
+            },
+            "--favorite": {
+              "about": "Whether this item is a favorite item"
+            },
+            "--generate-password": {
+              "about": "Give the item a randomly generated password",
+              "equals": true,
+              "args": [
+                {
+                  "name": "recipe",
+                  "optional": true
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for edit"
+            },
+            "--reveal": {
+              "about": "Don't conceal sensitive fields"
+            },
+            "--tags": {
+              "about": "Set the tags to the specified (comma-separated) values",
+              "args": [
+                {
+                  "name": "tags"
+                }
+              ]
+            },
+            "--template": {
+              "about": "Specify the filepath to read an item template from",
+              "args": [
+                {}
+              ]
+            },
+            "--title": {
+              "about": "Set the item's title",
+              "args": [
+                {
+                  "name": "title"
+                }
+              ]
+            },
+            "--url": {
+              "about": "Set the URL associated with the item",
+              "args": [
+                {
+                  "name": "URL"
+                }
+              ]
+            },
+            "--vault": {
+              "about": "Edit the item in this vault",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ]
+            }
+          }
         },
         "delete, remove, rm": {
           "about": "Delete or archive an item",
           "args": [
             {
-              "name": "itemName | itemID | shareLink",
+              "name": "itemName | itemID | shareLink | -",
+              "optional": true,
               "values": []
             }
           ],
           "options": {
             "--archive": {
               "about": "Move the item to the Archive"
+            },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--vault": {
+              "about": "Look for the item in this vault",
+              "args": [
+                {}
+              ]
             }
           }
         },
@@ -647,8 +1504,14 @@
                 }
               ]
             },
+            "--favorite": {
+              "about": "Only list favorite items"
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
             "--include-archive": {
-              "about": "Include items in the Archive. Can also be set using OP_INCLUDE_ARCHIVE environment variable"
+              "about": "Include items in the Archive"
             },
             "--long": {
               "about": "Output a more detailed item list"
@@ -661,6 +1524,43 @@
                   "values": []
                 }
               ]
+            },
+            "--vault": {
+              "about": "Only list items in this vault",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ]
+            }
+          }
+        },
+        "move, mv": {
+          "about": "Move an item between vaults",
+          "args": [
+            {
+              "name": "itemName | itemID | shareLink | -",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--current-vault": {
+              "about": "Vault where the item is currently saved",
+              "args": [
+                {}
+              ]
+            },
+            "--destination-vault": {
+              "about": "The vault you want to move the item to",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for move"
+            },
+            "--reveal": {
+              "about": "Don't conceal sensitive fields"
             }
           }
         },
@@ -680,16 +1580,19 @@
                   "name": "strings",
                   "values": []
                 }
-              ]
+              ],
+              "repeat": true
             },
-            "--expiry": {
-              "about": "Link expiring after the specified duration in (s)econds, (m)inutes, or (h)ours (default 7h)",
+            "--expires-in": {
+              "about": "Expire link after the duration specified in (s)econds, (m)inutes, (h)ours, (d)ays, and/or (w)eeks",
               "args": [
                 {
-                  "name": "duration",
-                  "values": []
+                  "name": "duration"
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for share"
             },
             "--vault": {
               "about": "Look for the item in this vault",
@@ -699,6 +1602,219 @@
                   "values": []
                 }
               ]
+            },
+            "--view-once": {
+              "about": "Expire link after a single view"
+            }
+          }
+        }
+      }
+    },
+    "plugin": {
+      "about": "Manage the shell plugins you use to authenticate third-party CLIs",
+      "options": {
+        "--help, -h": {
+          "about": "Help for plugin"
+        }
+      },
+      "commands": {
+        "credential": {
+          "about": "Manage credentials for shell plugins",
+          "options": {
+            "--help, -h": {
+              "about": "Help for credential"
+            }
+          },
+          "commands": {
+            "import": {
+              "about": "Import credentials for a shell plugin",
+              "args": [
+                {
+                  "name": "plugin-name"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for import"
+                }
+              }
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List all available shell plugins",
+          "options": {
+            "--help, -h": {
+              "about": "Help for list"
+            }
+          }
+        },
+        "clear, reset": {
+          "about": "Clear shell plugin configuration",
+          "args": [
+            {
+              "name": "plugin-name"
+            }
+          ],
+          "options": {
+            "--all": {
+              "about": "Clear all configurations for this plugin that apply to this directory and/or terminal session, including the global default"
+            },
+            "--force, -f": {
+              "about": "Apply immediately without asking for confirmation"
+            },
+            "--help, -h": {
+              "about": "Help for clear"
+            }
+          }
+        },
+        "init": {
+          "about": "Configure a shell plugin",
+          "args": [
+            {
+              "name": "plugin-executable",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for init"
+            }
+          }
+        },
+        "inspect, info": {
+          "about": "Inspect your existing shell plugin configurations",
+          "args": [
+            {
+              "name": "plugin-name",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for inspect"
+            }
+          }
+        },
+        "run": {
+          "about": "Provision credentials from 1Password and run this command",
+          "options": {
+            "--help, -h": {
+              "about": "Help for run"
+            }
+          }
+        }
+      }
+    },
+    "provisioning": {
+      "about": "Manage provisioning integration settings",
+      "options": {
+        "--help, -h": {
+          "about": "Help for provisioning"
+        }
+      },
+      "commands": {
+        "google": {
+          "about": "Manage Google Workspace provisioning for your 1Password account",
+          "options": {
+            "--help, -h": {
+              "about": "Help for google"
+            }
+          },
+          "commands": {
+            "sync": {
+              "about": "Sync selected Google Workspace groups with 1Password",
+              "options": {
+                "--help, -h": {
+                  "about": "Help for sync"
+                },
+                "--integration": {
+                  "about": "UUID of the Google Workspace integration to sync",
+                  "args": [
+                    {
+                      "name": "UUID"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "configure": {
+          "about": "Configure automated provisioning settings for the current account",
+          "options": {
+            "--help, -h": {
+              "about": "Help for configure"
+            },
+            "--token": {
+              "about": "The bearer token as an op:// secret reference (e.g., op://vault/item/field)",
+              "args": [
+                {}
+              ]
+            },
+            "--url": {
+              "about": "The SCIM URL shown in the provisioning details page",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "service-account": {
+      "about": "Manage service accounts",
+      "options": {
+        "--help, -h": {
+          "about": "Help for service-account"
+        }
+      },
+      "commands": {
+        "create": {
+          "about": "Create a service account",
+          "args": [
+            {
+              "name": "serviceAccountName"
+            }
+          ],
+          "options": {
+            "--vault": {
+              "args": [
+                {
+                  "name": "vault-name:permission,permission"
+                }
+              ]
+            },
+            "--can-create-vaults": {
+              "about": "Allow the service account to create new vaults"
+            },
+            "--expires-in": {
+              "about": "Set how long the service account is valid for in (s)econds, (m)inutes, (h)ours, (d)ays, or (w)eeks",
+              "args": [
+                {
+                  "name": "duration"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            },
+            "--raw": {
+              "about": "Only return the service account token"
+            }
+          }
+        },
+        "ratelimit, ratelimits": {
+          "about": "Retrieve rate limit usage for a service account",
+          "args": [
+            {
+              "name": "serviceAccountName | serviceAccountID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for ratelimit"
             }
           }
         }
@@ -706,7 +1822,36 @@
     },
     "user": {
       "about": "Manage users within this 1Password account",
+      "options": {
+        "--help, -h": {
+          "about": "Help for user"
+        }
+      },
       "commands": {
+        "recovery": {
+          "about": "Manage user recovery in your 1Password account",
+          "options": {
+            "--help, -h": {
+              "about": "Help for recovery"
+            }
+          },
+          "commands": {
+            "begin": {
+              "about": "Begin recovery for users in your 1Password account",
+              "args": [
+                {
+                  "name": "email | name | userID",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for begin"
+                }
+              }
+            }
+          }
+        },
         "provision": {
           "about": "Provision a user in the authenticated account",
           "options": {
@@ -719,13 +1864,22 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for provision"
+            },
             "--language": {
-              "about": "Provide the user's account language. (default \"en\")",
+              "about": "Provide the user's account language",
               "args": [
                 {
                   "name": "string",
                   "values": []
                 }
+              ]
+            },
+            "--name": {
+              "about": "Provide the user's name",
+              "args": [
+                {}
               ]
             }
           }
@@ -734,13 +1888,17 @@
           "about": "Confirm a user",
           "args": [
             {
-              "name": "email | name | userID",
+              "name": "email | name | userID | -",
+              "optional": true,
               "values": []
             }
           ],
           "options": {
             "--all": {
               "about": "Confirm all unconfirmed users"
+            },
+            "--help, -h": {
+              "about": "Help for confirm"
             }
           }
         },
@@ -748,19 +1906,29 @@
           "about": "Get details about a user",
           "args": [
             {
-              "name": "email | name | userID | --me",
+              "name": "email | name | userID | --me | -",
+              "optional": true,
+              "values": [],
               "choices": [
                 {
                   "name": "--me",
                   "about": "Get the authenticated user's details"
                 }
-              ],
-              "values": []
+              ]
             }
           ],
           "options": {
             "--fingerprint": {
               "about": "Get the user's public key fingerprint"
+            },
+            "--help, -h": {
+              "about": "Help for get"
+            },
+            "--me": {
+              "about": "Get the authenticated user's details"
+            },
+            "--public-key": {
+              "about": "Get the user's public key"
             }
           }
         },
@@ -768,17 +1936,32 @@
           "about": "Edit a user's name or Travel Mode status",
           "args": [
             {
-              "name": "email | name | userID",
+              "name": "email | name | userID | -",
+              "optional": true,
               "values": []
             }
           ],
           "options": {
+            "--help, -h": {
+              "about": "Help for edit"
+            },
             "--name": {
               "about": "Set the user's name",
               "args": [
                 {
                   "name": "string",
                   "values": []
+                }
+              ]
+            },
+            "--travel-mode": {
+              "about": "Turn Travel Mode on or off for the user",
+              "args": [
+                {
+                  "choices": [
+                    "on",
+                    "off"
+                  ]
                 }
               ]
             }
@@ -788,7 +1971,8 @@
           "about": "Suspend a user",
           "args": [
             {
-              "name": "email | name | userID",
+              "name": "email | name | userID | -",
+              "optional": true,
               "values": []
             }
           ],
@@ -801,6 +1985,9 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for suspend"
             }
           }
         },
@@ -808,19 +1995,31 @@
           "about": "Reactivate a suspended user",
           "args": [
             {
-              "name": "email | name | userID",
+              "name": "email | name | userID | -",
+              "optional": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for reactivate"
+            }
+          }
         },
         "delete, remove, rm": {
           "about": "Remove a user and all their data from the account",
           "args": [
             {
-              "name": "email | name | userID",
+              "name": "email | name | userID | -",
+              "optional": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            }
+          }
         },
         "list, ls": {
           "about": "List users",
@@ -833,6 +2032,17 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--vault": {
+              "about": "List users who have direct access to vault",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ]
             }
           }
         }
@@ -840,13 +2050,32 @@
     },
     "vault": {
       "about": "Manage permissions and perform CRUD operations on your 1Password vaults",
+      "options": {
+        "--help, -h": {
+          "about": "Help for vault"
+        }
+      },
       "commands": {
         "group": {
           "about": "Manage group vault access",
+          "options": {
+            "--help, -h": {
+              "about": "Help for group"
+            }
+          },
           "commands": {
             "grant": {
               "about": "Grant a group permissions to a vault",
               "options": {
+                "--permissions": {
+                  "about": "View_items,create_items,allow_viewing",
+                  "args": [
+                    {
+                      "name": "permissions",
+                      "values": []
+                    }
+                  ]
+                },
                 "--group": {
                   "about": "The group to receive access",
                   "args": [
@@ -856,6 +2085,9 @@
                     }
                   ]
                 },
+                "--help, -h": {
+                  "about": "Help for grant"
+                },
                 "--no-input": {
                   "about": "Do not prompt for input on interactive terminal",
                   "args": [
@@ -865,12 +2097,11 @@
                     }
                   ]
                 },
-                "--permissions": {
-                  "about": "The permissions to grant to the group",
+                "--vault": {
+                  "about": "The vault to grant group permissions to",
                   "args": [
                     {
-                      "name": "permissions",
-                      "values": []
+                      "name": "vault"
                     }
                   ]
                 }
@@ -879,6 +2110,15 @@
             "revoke": {
               "about": "Revoke a portion or the entire access of a group to a vault",
               "options": {
+                "--permissions": {
+                  "about": "View_items,create_items,allow_editing",
+                  "args": [
+                    {
+                      "name": "permissions",
+                      "values": []
+                    }
+                  ]
+                },
                 "--group": {
                   "about": "The group to revoke access from",
                   "args": [
@@ -888,6 +2128,9 @@
                     }
                   ]
                 },
+                "--help, -h": {
+                  "about": "Help for revoke"
+                },
                 "--no-input": {
                   "about": "Do not prompt for input on interactive terminal",
                   "args": [
@@ -897,12 +2140,11 @@
                     }
                   ]
                 },
-                "--permissions": {
-                  "about": "The permissions to revoke from the group",
+                "--vault": {
+                  "about": "The vault to revoke access to",
                   "args": [
                     {
-                      "name": "permissions",
-                      "values": []
+                      "name": "vault"
                     }
                   ]
                 }
@@ -912,33 +2154,47 @@
               "about": "List all the groups that have access to the given vault",
               "args": [
                 {
-                  "name": "vault",
+                  "name": "vault | -",
+                  "optional": true,
                   "values": []
                 }
-              ]
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
             }
           }
         },
         "user": {
           "about": "Manage user vault access",
+          "options": {
+            "--help, -h": {
+              "about": "Help for user"
+            }
+          },
           "commands": {
             "grant": {
               "about": "Grant a user access to a vault",
               "options": {
+                "--permissions": {
+                  "about": "View_items,create_items,allow_viewing",
+                  "args": [
+                    {
+                      "name": "permissions",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for grant"
+                },
                 "--no-input": {
                   "about": "Do not prompt for input on interactive terminal",
                   "args": [
                     {
                       "name": "input",
-                      "values": []
-                    }
-                  ]
-                },
-                "--permissions": {
-                  "about": "The permissions to grant to the user",
-                  "args": [
-                    {
-                      "name": "permissions",
                       "values": []
                     }
                   ]
@@ -951,26 +2207,37 @@
                       "values": []
                     }
                   ]
+                },
+                "--vault": {
+                  "about": "The vault to grant access to",
+                  "args": [
+                    {
+                      "name": "vault"
+                    }
+                  ]
                 }
               }
             },
             "revoke": {
               "about": "Revoke a portion or the entire access of a user to a vault",
               "options": {
+                "--permissions": {
+                  "about": "View_items,create_items,allow_editing",
+                  "args": [
+                    {
+                      "name": "permissions",
+                      "values": []
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Help for revoke"
+                },
                 "--no-input": {
                   "about": "Do not prompt for input on interactive terminal",
                   "args": [
                     {
                       "name": "input",
-                      "values": []
-                    }
-                  ]
-                },
-                "--permissions": {
-                  "about": "The permissions to revoke from the user",
-                  "args": [
-                    {
-                      "name": "permissions",
                       "values": []
                     }
                   ]
@@ -983,23 +2250,50 @@
                       "values": []
                     }
                   ]
+                },
+                "--vault": {
+                  "about": "The vault to revoke access to",
+                  "args": [
+                    {
+                      "name": "vault"
+                    }
+                  ]
                 }
               }
             },
             "list, ls": {
-              "about": "List all users with access to the vault and their permissions"
+              "about": "List all users with access to the vault and their permissions",
+              "args": [
+                {
+                  "name": "vault"
+                }
+              ],
+              "options": {
+                "--help, -h": {
+                  "about": "Help for list"
+                }
+              }
             }
           }
         },
         "create": {
           "about": "Create a new vault",
+          "args": [
+            {
+              "name": "name"
+            }
+          ],
           "options": {
             "--allow-admins-to-manage": {
-              "about": "Set whether admins can manage the vault. Default: false",
+              "about": "Set whether administrators can manage the vault",
               "args": [
                 {
                   "name": "true|false",
-                  "values": []
+                  "values": [],
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
                 }
               ]
             },
@@ -1011,6 +2305,15 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for create"
+            },
+            "--icon": {
+              "about": "Set the vault icon",
+              "args": [
+                {}
+              ]
             }
           }
         },
@@ -1018,16 +2321,23 @@
           "about": "Get details about a vault",
           "args": [
             {
-              "name": "vaultName | vaultID",
+              "name": "vaultName | vaultID | -",
+              "optional": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for get"
+            }
+          }
         },
         "edit": {
-          "about": "Edit a vault's name, description, icon or Travel Mode status",
+          "about": "Edit a vault's name, description, icon, or Travel Mode status",
           "args": [
             {
-              "name": "vaultName | vaultID",
+              "name": "vaultName | vaultID | -",
+              "optional": true,
               "values": []
             }
           ],
@@ -1040,6 +2350,9 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for edit"
             },
             "--icon": {
               "about": "Change the vault's icon",
@@ -1060,11 +2373,15 @@
               ]
             },
             "--travel-mode": {
-              "about": "Turn Travel Mode on or off for the vault. Only vaults with Travel Mode enabled will be accessible while a user has Travel Mode turned on. (default off)",
+              "about": "Turn Travel Mode on or off for the vault",
               "args": [
                 {
                   "name": "on|off",
-                  "values": []
+                  "values": [],
+                  "choices": [
+                    "on",
+                    "off"
+                  ]
                 }
               ]
             }
@@ -1074,10 +2391,16 @@
           "about": "Remove a vault",
           "args": [
             {
-              "name": "vaultName | vaultID",
+              "name": "vaultName | vaultID | -",
+              "optional": true,
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            }
+          }
         },
         "list, ls": {
           "about": "List all vaults in the account",
@@ -1090,22 +2413,88 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--permission": {
+              "about": "List only vaults that the specified user/group has this permission for",
+              "args": [
+                {
+                  "name": "permissions"
+                }
+              ]
+            },
+            "--user": {
+              "about": "List vaults that a given user has access to",
+              "args": [
+                {}
+              ]
             }
           }
         }
       }
     },
     "completion": {
-      "about": "Generate shell completion information"
+      "about": "Generate shell completion information",
+      "args": [
+        {
+          "name": "shell"
+        }
+      ],
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        }
+      }
     },
     "inject": {
-      "about": "Inject secrets into a config file"
-    },
-    "read": {
-      "about": "Read a secret using the secrets reference syntax",
+      "about": "Inject secrets into a config file",
       "options": {
         "--file-mode": {
-          "about": "Set filemode for the output file if it does not yet exist. It is ignored without the --out-file flag. (default 0600)",
+          "about": "Set filemode for the output file",
+          "args": [
+            {
+              "name": "filemode"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Do not prompt for confirmation"
+        },
+        "--help, -h": {
+          "about": "Help for inject"
+        },
+        "--in-file, -i": {
+          "about": "The filename of a template file to inject",
+          "args": [
+            {}
+          ]
+        },
+        "--no-warning": {
+          "about": "Don't print a warning when a secret value could change the structure of the output file"
+        },
+        "--out-file, -o": {
+          "about": "Write the injected template to a file instead of stdout",
+          "args": [
+            {}
+          ]
+        },
+        "--strict": {
+          "about": "Exit with an error if a secret value could change the structure of the output file"
+        }
+      }
+    },
+    "read": {
+      "about": "Read a secret reference",
+      "args": [
+        {
+          "name": "reference"
+        }
+      ],
+      "options": {
+        "--file-mode": {
+          "about": "Set filemode for the output file",
           "args": [
             {
               "name": "filemode",
@@ -1113,43 +2502,68 @@
             }
           ]
         },
-        "-f, --force": {
+        "--force, -f": {
           "about": "Do not prompt for confirmation"
         },
-        "-n, --no-newline": {
+        "--help, -h": {
+          "about": "Help for read"
+        },
+        "--no-newline, -n": {
           "about": "Do not print a new line after the secret"
+        },
+        "--out-file, -o": {
+          "about": "Write the secret to a file instead of stdout",
+          "args": [
+            {}
+          ]
         }
       }
     },
     "run": {
       "about": "Pass secrets as environment variables to a process",
-      "args": [
-        {
-          "name": "command",
-          "values": []
-        }
-      ],
       "options": {
         "--env-file": {
-          "about": "Enable Dotenv integration with specific Dotenv files to parse. For example: --env-file=.env",
+          "about": "Enable Dotenv integration with specific Dotenv files to parse",
           "args": [
             {
               "name": "stringArray",
               "values": []
             }
           ],
-          "equals": true
+          "repeat": true
+        },
+        "--environment": {
+          "about": "Load secrets from one or more 1Password Environments by ID",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Help for run"
         },
         "--no-masking": {
           "about": "Disable masking of secrets on stdout and stderr"
         }
-      }
+      },
+      "args": [
+        {
+          "name": "command",
+          "values": []
+        }
+      ]
     },
     "signin": {
       "about": "Sign in to a 1Password account",
       "options": {
-        "-f, --force": {
+        "--force, -f": {
           "about": "Ignore warnings and print raw output from this command"
+        },
+        "--help, -h": {
+          "about": "Help for signin"
+        },
+        "--raw": {
+          "about": "Only return the session token"
         }
       }
     },
@@ -1161,12 +2575,26 @@
         },
         "--forget": {
           "about": "Remove the details for a 1Password account from this device"
+        },
+        "--help, -h": {
+          "about": "Help for signout"
         }
       }
     },
     "update": {
       "about": "Check for and download updates",
       "options": {
+        "--channel": {
+          "about": "Look for updates from a specific channel",
+          "args": [
+            {
+              "choices": [
+                "stable",
+                "beta"
+              ]
+            }
+          ]
+        },
         "--directory": {
           "about": "Download the update to this ''path''",
           "args": [
@@ -1174,93 +2602,22 @@
               "name": "string"
             }
           ]
+        },
+        "--help, -h": {
+          "about": "Help for update"
         }
       }
     },
     "whoami": {
-      "about": "Get information about a signed-in account"
-    }
-  },
-  "options": {
-    "--account": {
-      "about": "Select the account to execute the command by account shorthand, sign-in address, account ID, or user ID. For a list of available accounts, run 'op account list'. Can be set as the OP_ACCOUNT environment variable",
-      "args": [
-        {
-          "name": "account"
+      "about": "Get information about a signed-in account",
+      "options": {
+        "--help, -h": {
+          "about": "Help for whoami"
         }
-      ],
-      "inherited": true
+      }
     },
-    "--cache": {
-      "about": "Store and use cached information",
-      "inherited": true
-    },
-    "--config": {
-      "about": "Use this configuration directory",
-      "args": [
-        {
-          "name": "directory"
-        }
-      ],
-      "inherited": true
-    },
-    "--debug": {
-      "about": "Output debug logs. Can also be set using $OP_DEBUG environment variable",
-      "inherited": true
-    },
-    "--encoding": {
-      "about": "Use this character encoding type. Default: UTF-8. Supported: SHIFT_JIS, gbk",
-      "args": [
-        {
-          "name": "type",
-          "choices": [
-            "UTF-8",
-            "SHIFT_JIS",
-            "gbk"
-          ],
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "--format": {
-      "about": "Use this output format. Can be 'human-readable' or 'json'. Can be set as the OP_FORMAT environment variable. (default \"human-readable\")",
-      "args": [
-        {
-          "name": "string",
-          "choices": [
-            "human-readable",
-            "json"
-          ],
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-h, --help": {
-      "about": "Get help for op",
-      "inherited": true
-    },
-    "--iso-timestamps": {
-      "about": "Format timestamps according to ISO 8601 / RFC 3339. Can be set as the OP_ISO_TIMESTAMPS environment variable",
-      "inherited": true
-    },
-    "--no-color": {
-      "about": "Print output without color",
-      "inherited": true
-    },
-    "--session": {
-      "about": "Authenticate with this session token. 1Password CLI outputs session tokens for successful 'op signin' commands when biometric unlock is disabled",
-      "args": [
-        {
-          "name": "token",
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-v, --version": {
-      "about": "Version for op"
+    "help": {
+      "about": "Get help for a command"
     }
   }
 }

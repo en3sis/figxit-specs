@@ -1,298 +1,3591 @@
 {
   "name": "encore",
-  "about": "Encore is the fastest way of developing backend applications",
+  "checked": "2.0.6",
+  "about": "The Encore CLI",
+  "options": {
+    "--help, -h": {
+      "about": "Print help"
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
   "commands": {
-    "app": {
-      "about": "Commands to create and link Encore apps",
-      "commands": {
-        "clone": {
-          "about": "Clone an Encore app to your computer"
-        },
-        "create": {
-          "about": "Create a new Encore app",
-          "options": {
-            "--example": {
-              "about": "URL to example code to use",
-              "args": [
-                {
-                  "name": "example",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "link": {
-          "about": "Link an Encore app with the server",
-          "options": {
-            "--force, -f": {
-              "about": "Force link even if the app is already linked"
-            }
-          }
-        }
-      }
-    },
-    "auth": {
-      "about": "Commands to authenticate with Encore",
-      "commands": {
-        "login": {
-          "about": "Log in to Encore",
-          "options": {
-            "--auth-key, -k": {
-              "about": "Auth Key to use for login",
-              "args": [
-                {
-                  "name": "auth-key",
-                  "values": []
-                }
-              ]
-            }
-          }
-        },
-        "logout": {
-          "about": "Logs out the currently logged in user"
-        },
-        "signup": {
-          "about": "Create a new Encore account"
-        },
-        "whoami": {
-          "about": "Show the current logged in user"
-        }
-      }
-    },
-    "check": {
-      "about": "Checks your application for compile-time errors using Encore's compiler",
+    "run": {
+      "about": "Run your application",
       "options": {
-        "--codegen-debug": {
-          "about": "Dump generated code (for debugging Encore's code generation)"
-        }
-      }
-    },
-    "daemon": {
-      "about": "Starts the encore daemon",
-      "commands": {
-        "env": {
-          "about": "Prints Encore environment information"
+        "--services, -s": {
+          "about": "Service-set expression selecting which services to start and keep running while attached (e.g. `users | billing`, `lang(ts)`, `all()`)",
+          "args": [
+            {
+              "name": "SERVICES"
+            }
+          ]
+        },
+        "--watch": {
+          "about": "Watch source files and rebuild affected services on change",
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--ui": {
+          "about": "Output mode: `auto` (TUI on a terminal, else plain), `tui`, or `plain` [default: auto]",
+          "args": [
+            {
+              "choices": [
+                "auto",
+                "tui",
+                "plain"
+              ]
+            }
+          ]
+        },
+        "--json": {
+          "about": "Emit structured NDJSON records instead of formatted text, grouped by entry (requests, startups, reloads)"
+        },
+        "--listen": {
+          "about": "Listen address for the session's app port when opening a new session: a host (`0.0.0.0`) or `host:port` (`0.0.0.0:4000`), overriding…",
+          "args": [
+            {
+              "name": "ADDR",
+              "values": []
+            }
+          ]
+        },
+        "--port, -p": {
+          "about": "App port to bind when opening a new session (see `--listen`)",
+          "args": [
+            {
+              "name": "PORT",
+              "values": []
+            }
+          ]
+        },
+        "--redact": {
+          "about": "Redact sensitive values in local traces, matching deployed environments"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
         }
       },
-      "options": {
-        "--foreground, -f": {
-          "about": "Start the daemon in the foreground"
-        }
-      }
-    },
-    "db": {
-      "about": "Database management commands",
       "commands": {
-        "conn-uri": {
-          "about": "Outputs the database connection string",
+        "new": {
+          "about": "Replace the current session with a new one",
           "options": {
-            "--env, -e": {
-              "about": "Environment name to connect to (such as \"prod\")",
+            "--services, -s": {
+              "about": "Service-set expression selecting which services to start and keep running while attached (e.g. `users | billing`, `lang(ts)`, `all()`)",
               "args": [
                 {
-                  "name": "env",
-                  "values": []
+                  "name": "SERVICES"
                 }
               ]
-            }
-          }
-        },
-        "proxy": {
-          "about": "Sets up a proxy tunnel to the database",
-          "options": {
-            "--env, -e": {
-              "about": "Environment name to connect to (such as \"prod\")",
+            },
+            "--watch": {
+              "about": "Watch source files and rebuild affected services on change",
               "args": [
                 {
-                  "name": "env",
-                  "values": []
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--ui": {
+              "about": "Output mode: `auto` (TUI on a terminal, else plain), `tui`, or `plain` [default: auto]",
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "tui",
+                    "plain"
+                  ]
+                }
+              ]
+            },
+            "--json": {
+              "about": "Emit structured NDJSON records instead of formatted text, grouped by entry (requests, startups, reloads)"
+            },
+            "--listen": {
+              "about": "Listen address for the session's app port when opening a new session: a host (`0.0.0.0`) or `host:port` (`0.0.0.0:4000`), overriding…",
+              "args": [
+                {
+                  "name": "ADDR"
                 }
               ]
             },
             "--port, -p": {
-              "about": "Port to listen on (defaults to a random port)",
+              "about": "App port to bind when opening a new session (see `--listen`)",
               "args": [
                 {
-                  "name": "port",
-                  "values": []
+                  "name": "PORT"
+                }
+              ]
+            },
+            "--redact": {
+              "about": "Redact sensitive values in local traces, matching deployed environments"
+            }
+          }
+        },
+        "attach": {
+          "about": "Attach to an open session",
+          "args": [
+            {
+              "name": "REF",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--services, -s": {
+              "about": "Service-set expression selecting which services to start and keep running while attached (e.g. `users | billing`, `lang(ts)`, `all()`)",
+              "args": [
+                {
+                  "name": "SERVICES"
+                }
+              ]
+            },
+            "--watch": {
+              "about": "Watch source files and rebuild affected services on change",
+              "args": [
+                {
+                  "optional": true,
+                  "choices": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "--ui": {
+              "about": "Output mode: `auto` (TUI on a terminal, else plain), `tui`, or `plain` [default: auto]",
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "tui",
+                    "plain"
+                  ]
+                }
+              ]
+            },
+            "--json": {
+              "about": "Emit structured NDJSON records instead of formatted text, grouped by entry (requests, startups, reloads)"
+            }
+          }
+        },
+        "list": {
+          "about": "List open sessions",
+          "options": {
+            "--json": {
+              "about": "Print sessions as JSON"
+            }
+          }
+        },
+        "stop": {
+          "about": "Stop a session",
+          "args": [
+            {
+              "name": "REF",
+              "optional": true
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "test": {
+      "about": "Run your application's tests",
+      "args": [
+        {
+          "name": "ARGS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--services, -s": {
+          "about": "Service-set expression selecting which services, system test suites, and frontends to test (e.g. `users | billing`, `lang(go)`,…",
+          "args": [
+            {
+              "name": "SERVICES"
+            }
+          ]
+        },
+        "--concurrency, -c": {
+          "about": "Maximum number of services to test in parallel",
+          "args": [
+            {
+              "name": "CONCURRENCY"
+            }
+          ]
+        },
+        "--redact": {
+          "about": "Redact sensitive values in local traces, matching deployed environments"
+        },
+        "--report-dir": {
+          "about": "Write per-service JUnit XML reports and a `manifest.json` summary under DIR",
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ]
+        },
+        "--coverage": {
+          "about": "Collect line coverage and merge all services into `coverage.lcov` inside the report directory"
+        },
+        "--pass-with-no-tests": {
+          "about": "Pass, rather than fail, when none of the selected services, frontends, and system test suites has a test command (a TypeScript service…"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "exec": {
+      "about": "Run a command against your local app",
+      "args": [
+        {
+          "name": "ARGS",
+          "many": true
+        }
+      ],
+      "options": {
+        "--redact": {
+          "about": "Redact sensitive values in local traces, matching deployed environments"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "check": {
+      "about": "Run HTTP checks against a fresh app instance",
+      "args": [
+        {
+          "name": "SPEC",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--timeout": {
+          "about": "How long to wait (in seconds) for the app to become ready before giving up [default: 60]",
+          "args": [
+            {
+              "name": "TIMEOUT"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "build": {
+      "about": "Build your application for deployment",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "dist": {
+          "about": "Build release folders per service",
+          "options": {
+            "--services, -s": {
+              "about": "Service-set expression selecting which services to build (e.g. `users | billing`, `lang(ts)`, or `all()`)",
+              "args": [
+                {
+                  "name": "SERVICES"
+                }
+              ]
+            },
+            "--output": {
+              "about": "Output directory for build artifacts",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ]
+            },
+            "--concurrency, -c": {
+              "about": "Maximum number of services to build in parallel",
+              "args": [
+                {
+                  "name": "CONCURRENCY"
+                }
+              ]
+            },
+            "--platform": {
+              "about": "Target platform (e.g. `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            },
+            "--metadata-out": {
+              "about": "Write build metadata for deployers (`meta`, `repo_info`, `build_info`, and `migrations/<database>/`) into DIR",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--frontends-out": {
+              "about": "Output directory for static frontends (`<DIR>/<name>/`)",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--frontends": {
+              "about": "Static frontends to build by name (comma-separated or repeated)",
+              "args": [
+                {
+                  "name": "NAMES"
+                }
+              ]
+            },
+            "--no-frontends": {
+              "about": "Skip building frontends"
+            },
+            "--build-env": {
+              "about": "TOML file of extra build-time environment variables for services and static frontends, overriding `.env` files",
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            },
+            "--gateway-url-template": {
+              "about": "Every gateway's URL, with `{gateway}` for its name: `https://{gateway}.staging.example.com`",
+              "args": [
+                {
+                  "name": "URL"
+                }
+              ]
+            },
+            "--gateway-url": {
+              "about": "One gateway's URL, over the template's, as `<gateway>=<url>`: a gateway reached at a URL of its own, such as a custom domain",
+              "args": [
+                {
+                  "name": "GATEWAY=URL"
+                }
+              ]
+            },
+            "--include": {
+              "about": "Optional runtime integrations to compile in: `all`, `none`, or a comma-separated list of `category:name` (e.g. `cloud:aws,cloud:gcp`)",
+              "args": [
+                {
+                  "name": "INTEGRATIONS"
+                }
+              ]
+            },
+            "--ui": {
+              "about": "Progress output mode: `auto` (TUI on a terminal, else plain), `tui`, or `plain` [default: auto]",
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "tui",
+                    "plain"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "oci": {
+          "about": "Build OCI image layouts per service",
+          "options": {
+            "--services, -s": {
+              "about": "Service-set expression selecting which services to build",
+              "args": [
+                {
+                  "name": "SERVICES"
+                }
+              ]
+            },
+            "--output": {
+              "about": "Directory to write image layouts into (`<output>/<name>/`)",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Image reference to record for each layout; may include the `{name}` placeholder",
+              "args": [
+                {
+                  "name": "TAG"
+                }
+              ]
+            },
+            "--concurrency, -c": {
+              "about": "Maximum number of images to build in parallel",
+              "args": [
+                {
+                  "name": "CONCURRENCY"
+                }
+              ]
+            },
+            "--platform": {
+              "about": "Target platform (e.g. `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            },
+            "--build-config": {
+              "about": "Path to the image-groups config file",
+              "args": [
+                {
+                  "name": "BUILD_CONFIG"
+                }
+              ]
+            },
+            "--group-by-base-image": {
+              "about": "Ignore `encore.build.toml` and group selected services that share a base image into a single image named after the base"
+            },
+            "--metadata-out": {
+              "about": "Write build metadata for deployers (`meta`, `repo_info`, `build_info`, and `migrations/<database>/`) into DIR",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--frontends-out": {
+              "about": "Also build static frontends into `<DIR>/<name>/`",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--frontends": {
+              "about": "Static frontends to build by name (comma-separated or repeated)",
+              "args": [
+                {
+                  "name": "NAMES"
+                }
+              ]
+            },
+            "--native": {
+              "about": "Assemble images natively without `docker buildx`"
+            },
+            "--build-env": {
+              "about": "TOML file of extra build-time environment variables for services and static frontends, overriding `.env` files",
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            },
+            "--gateway-url-template": {
+              "about": "Every gateway's URL, with `{gateway}` for its name: `https://{gateway}.staging.example.com`",
+              "args": [
+                {
+                  "name": "URL"
+                }
+              ]
+            },
+            "--gateway-url": {
+              "about": "One gateway's URL, over the template's, as `<gateway>=<url>`: a gateway reached at a URL of its own, such as a custom domain",
+              "args": [
+                {
+                  "name": "GATEWAY=URL"
+                }
+              ]
+            },
+            "--include": {
+              "about": "Optional runtime integrations to compile in: `all`, `none`, or a comma-separated list of `category:name` (e.g. `cloud:aws,cloud:gcp`)",
+              "args": [
+                {
+                  "name": "INTEGRATIONS"
+                }
+              ]
+            },
+            "--ui": {
+              "about": "Progress output mode: `auto` (TUI on a terminal, else plain), `tui`, or `plain` [default: auto]",
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "tui",
+                    "plain"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "docker": {
+          "about": "Build Docker images per service",
+          "args": [
+            {
+              "name": "TAG"
+            }
+          ],
+          "options": {
+            "--services, -s": {
+              "about": "Service-set expression selecting which services to build",
+              "args": [
+                {
+                  "name": "SERVICES"
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Image reference; may include the `{name}` placeholder",
+              "args": [
+                {
+                  "name": "TAG"
+                }
+              ]
+            },
+            "--push": {
+              "about": "Push images to the registry named by `--tag` instead of loading into the local Docker daemon"
+            },
+            "--concurrency, -c": {
+              "about": "Maximum number of images to build in parallel",
+              "args": [
+                {
+                  "name": "CONCURRENCY"
+                }
+              ]
+            },
+            "--platform": {
+              "about": "Target platform (e.g. `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            },
+            "--build-config": {
+              "about": "Path to the image-groups config file",
+              "args": [
+                {
+                  "name": "BUILD_CONFIG"
+                }
+              ]
+            },
+            "--group-by-base-image": {
+              "about": "Ignore `encore.build.toml` and group selected services that share a base image into a single image named after the base"
+            },
+            "--metadata-out": {
+              "about": "Write build metadata for deployers (`meta`, `repo_info`, `build_info`, and `migrations/<database>/`) into DIR",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--native": {
+              "about": "Assemble images natively without `docker buildx`"
+            },
+            "--build-env": {
+              "about": "TOML file of extra build-time environment variables for services and static frontends, overriding `.env` files",
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            },
+            "--gateway-url-template": {
+              "about": "Every gateway's URL, with `{gateway}` for its name: `https://{gateway}.staging.example.com`",
+              "args": [
+                {
+                  "name": "URL"
+                }
+              ]
+            },
+            "--gateway-url": {
+              "about": "One gateway's URL, over the template's, as `<gateway>=<url>`: a gateway reached at a URL of its own, such as a custom domain",
+              "args": [
+                {
+                  "name": "GATEWAY=URL"
+                }
+              ]
+            },
+            "--include": {
+              "about": "Optional runtime integrations to compile in: `all`, `none`, or a comma-separated list of `category:name` (e.g. `cloud:aws,cloud:gcp`)",
+              "args": [
+                {
+                  "name": "INTEGRATIONS"
+                }
+              ]
+            },
+            "--ui": {
+              "about": "Progress output mode: `auto` (TUI on a terminal, else plain), `tui`, or `plain` [default: auto]",
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "tui",
+                    "plain"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "infracfg": {
+          "about": "Generate infra configs for self-hosted environments",
+          "args": [
+            {
+              "name": "DIR",
+              "many": true
+            }
+          ],
+          "options": {
+            "--service-url": {
+              "about": "URL template for reaching each image's services (`{image}` is replaced with the image name) [default: http://{image}:8080]",
+              "args": [
+                {
+                  "name": "URL"
+                }
+              ]
+            },
+            "--auth-key-env": {
+              "about": "Environment variable holding the signing key for inter-container calls [default: ENCORE_SERVICE_AUTH_KEY]",
+              "args": [
+                {
+                  "name": "VAR"
+                }
+              ]
+            },
+            "--unsigned": {
+              "about": "Leave inter-container calls unsigned"
+            },
+            "--output, -o": {
+              "about": "Output file path instead of stdout (`{image}` is required when generating multiple configs)",
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ]
+            },
+            "--env-type": {
+              "about": "Target environment type: development, preview, or production [default: production]",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--env": {
+              "about": "Target environment name (selects which `<config>.@<name>.config.*` overlays apply) [default: self-hosted]",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "service": {
+      "about": "Manage services",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List services",
+          "options": {
+            "--json": {
+              "about": "Output services as JSON"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "new": {
+          "about": "Add a service from a template",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--template, -t": {
+              "about": "Template ID to use, skipping template search",
+              "args": [
+                {
+                  "name": "TEMPLATE"
+                }
+              ]
+            },
+            "--describe, -d": {
+              "about": "Describe what the service should do to match a template",
+              "args": [
+                {
+                  "name": "DESCRIBE"
+                }
+              ]
+            },
+            "--lang, -l": {
+              "about": "Filter templates by language",
+              "args": [
+                {
+                  "choices": [
+                    "go",
+                    "typescript",
+                    "rust",
+                    "python"
+                  ]
+                }
+              ]
+            },
+            "--category, -c": {
+              "about": "Filter templates by category",
+              "args": [
+                {
+                  "choices": [
+                    "integration",
+                    "framework",
+                    "demo"
+                  ]
+                }
+              ]
+            },
+            "--dir": {
+              "about": "Directory to create the service in, relative to the current directory",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--ui": {
+              "about": "Output and template selection mode [default: auto]",
+              "args": [
+                {
+                  "choices": [
+                    "auto",
+                    "tui",
+                    "plain",
+                    "json"
+                  ]
+                }
+              ]
+            },
+            "--no-install": {
+              "about": "Skip installing dependencies and print the install commands instead"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "config": {
+      "about": "Manage config values",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List declared configs",
+          "options": {
+            "--json": {
+              "about": "Print the list as JSON"
+            }
+          }
+        },
+        "show": {
+          "about": "Show the resolved value of a config",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--env-type": {
+              "about": "Environment type: local (used by `encore run`), test, development, preview, or production",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--env": {
+              "about": "Environment name whose `@<name>` overlays apply",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--user": {
+              "about": "Include user overrides (`<name>.user.config.*`; included by default only for `local`)"
+            },
+            "--no-user": {
+              "about": "Exclude user overrides"
+            },
+            "--json": {
+              "about": "Print the response as JSON"
+            }
+          }
+        },
+        "schema": {
+          "about": "Print the JSON Schema for a config",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--url": {
+              "about": "Print the daemon URL serving this config's schema instead of the schema itself"
+            }
+          }
+        },
+        "set": {
+          "about": "Set a config value",
+          "args": [
+            {
+              "name": "NAME"
+            },
+            {
+              "name": "PATH"
+            },
+            {
+              "name": "VALUE"
+            }
+          ],
+          "options": {
+            "--string": {
+              "about": "Store the value as a string even if it parses as JSON"
+            },
+            "--base": {
+              "about": "Edit the base config file (`<name>.config.toml`), which applies to all environments"
+            },
+            "--env-type": {
+              "about": "Edit an environment-type overlay (`<name>.<type>.config.toml`)",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--env": {
+              "about": "Edit a named-environment overlay (`<name>.@<env>.config.toml`)",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--user": {
+              "about": "Edit the user override file (`<name>.user.config.toml`, default)"
+            }
+          }
+        },
+        "unset": {
+          "about": "Remove a config value",
+          "args": [
+            {
+              "name": "NAME"
+            },
+            {
+              "name": "PATH"
+            }
+          ],
+          "options": {
+            "--base": {
+              "about": "Edit the base config file (`<name>.config.toml`), which applies to all environments"
+            },
+            "--env-type": {
+              "about": "Edit an environment-type overlay (`<name>.<type>.config.toml`)",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--env": {
+              "about": "Edit a named-environment overlay (`<name>.@<env>.config.toml`)",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--user": {
+              "about": "Edit the user override file (`<name>.user.config.toml`, default)"
+            }
+          }
+        },
+        "link": {
+          "about": "Link config files to their JSON Schemas",
+          "args": [
+            {
+              "name": "NAMES",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--check": {
+              "about": "Report which files would change without modifying them, exiting non-zero if any would"
+            }
+          }
+        },
+        "validate": {
+          "about": "Validate config files",
+          "args": [
+            {
+              "name": "NAMES",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--env-type": {
+              "about": "Environment type: local (used by `encore run`), test, development, preview, or production",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--env": {
+              "about": "Environment name whose `@<name>` overlays apply",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--user": {
+              "about": "Include user overrides (`<name>.user.config.*`; included by default only for `local`)"
+            },
+            "--no-user": {
+              "about": "Exclude user overrides"
+            },
+            "--value-file": {
+              "about": "Validate a standalone TOML or JSON file against the single named config",
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ]
+            },
+            "--layer": {
+              "about": "With --value-file, validate as a partial overlay (required fields may be omitted)"
+            },
+            "--json": {
+              "about": "Print the result as JSON"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "secret": {
+      "about": "Manage secrets",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List secrets",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--user": {
+              "about": "Show only local user secrets without contacting the Encore Platform"
+            },
+            "--service, -s": {
+              "about": "Show only secrets declared by this service",
+              "args": [
+                {
+                  "name": "SERVICE"
+                }
+              ]
+            },
+            "--app": {
+              "about": "Show only app-wide secrets"
+            },
+            "--missing": {
+              "about": "Show only declared secrets missing values and exit non-zero if any are found"
+            },
+            "--json": {
+              "about": "Print output as JSON"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "set": {
+          "about": "Set a secret value",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--user": {
+              "about": "Set a local user secret in `secrets.user.toml` (default)"
+            },
+            "--service, -s": {
+              "about": "Set a secret scoped to this service instead of app-wide",
+              "args": [
+                {
+                  "name": "SERVICE"
+                }
+              ]
+            },
+            "--undeclared": {
+              "about": "Skip checking whether the secret is declared in the app"
+            },
+            "--type, -t": {
+              "about": "Environment types to set the value for (comma-separated)",
+              "args": [
+                {
+                  "name": "TYPES"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Specific environments to set the value for (comma-separated)",
+              "args": [
+                {
+                  "name": "NAMES"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "unset": {
+          "about": "Remove a secret value",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--user": {
+              "about": "Remove the local user secret from `secrets.user.toml` (default)"
+            },
+            "--service, -s": {
+              "about": "Remove a secret scoped to this service instead of app-wide (same as `service.Name`)",
+              "args": [
+                {
+                  "name": "SERVICE"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "Environment types covered by the value to remove (comma-separated)",
+              "args": [
+                {
+                  "name": "TYPES"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Specific environments covered by the value to remove (comma-separated)",
+              "args": [
+                {
+                  "name": "NAMES"
+                }
+              ]
+            },
+            "--group": {
+              "about": "Remove a secret value by group ID (from `encore secret list <name>`)",
+              "args": [
+                {
+                  "name": "GROUP-ID"
+                }
+              ]
+            },
+            "--yes, -y": {
+              "about": "Skip confirmation prompt when removing a value from the Encore Platform"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "policy": {
+      "about": "Check the app against its policies",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "check": {
+          "about": "Check the app against its policies",
+          "options": {
+            "--json": {
+              "about": "Print the report as JSON"
+            }
+          }
+        },
+        "list": {
+          "about": "List the app's policies",
+          "options": {
+            "--json": {
+              "about": "Print the list as JSON"
+            }
+          }
+        },
+        "eval": {
+          "about": "Evaluate a CEL expression against the app",
+          "args": [
+            {
+              "name": "EXPRESSION"
+            }
+          ],
+          "options": {
+            "--subject": {
+              "about": "Subject bound to `self` (for example, \"service:billing\"); omit to access only `app` and `domain`",
+              "args": [
+                {
+                  "name": "SUBJECT"
+                }
+              ]
+            },
+            "--domain": {
+              "about": "Domain ID bound to `domain` (defaults to the app root) [default: \"\"]",
+              "args": [
+                {
+                  "name": "DOMAIN"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Print the result as JSON"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "gen": {
+      "about": "Generate code for your application",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "clients": {
+          "about": "Generate typed service clients",
+          "options": {
+            "--services, -s": {
+              "about": "Service-set expression selecting which consumer services to regenerate clients for (e.g. `users | billing` or `lang(go)`)",
+              "args": [
+                {
+                  "name": "SERVICES"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "openapi": {
+          "about": "Write an OpenAPI document of the app's HTTP APIs",
+          "options": {
+            "--services, -s": {
+              "about": "Service-set expression selecting the services to describe (e.g. `users | billing` or `lang(go)`)",
+              "args": [
+                {
+                  "name": "SERVICES"
+                }
+              ]
+            },
+            "--gateway, -g": {
+              "about": "Describe the services as this gateway exposes them, rather than as they serve their APIs themselves",
+              "args": [
+                {
+                  "name": "GATEWAY"
+                }
+              ]
+            },
+            "--output, -o": {
+              "about": "Write the document to this file rather than stdout",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ]
+            },
+            "--yaml": {
+              "about": "Write YAML rather than JSON"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "migrate": {
+      "about": "Migrate a backend to Encore with a coding agent",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "status": {
+          "about": "Show migration progress",
+          "options": {
+            "--json": {
+              "about": "Output the migration record as JSON"
+            }
+          }
+        },
+        "answer": {
+          "about": "Answer a migration question",
+          "args": [
+            {
+              "name": "QUESTION"
+            },
+            {
+              "name": "ANSWER",
+              "many": true
+            }
+          ]
+        },
+        "pause": {
+          "about": "Pause the migration"
+        },
+        "resume": {
+          "about": "Resume a paused migration",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "complete": {
+          "about": "Mark the migration complete"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "postgres": {
+      "about": "Manage Postgres databases",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "shell": {
+          "about": "Connect to a database via psql",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ],
+          "options": {
+            "--database, -d": {
+              "about": "Encore name of the database to connect to",
+              "args": [
+                {
+                  "name": "DATABASE"
+                }
+              ]
+            },
+            "--shadow": {
+              "about": "Connect to the shadow database (an empty database Encore never migrates, used by tools like Prisma Migrate)"
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Connect to the databases of this environment on the Encore Platform instead of the local ones: its name or its id, as the Platform Dashboard…",
+              "args": [
+                {
+                  "name": "ENV"
+                }
+              ]
+            },
+            "--write": {
+              "about": "With --env, connect with write privileges"
+            },
+            "--admin": {
+              "about": "With --env, connect with admin privileges: schema changes too"
+            },
+            "--superuser": {
+              "about": "With --env, connect as the database server's superuser"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "conn-uri": {
+          "about": "Print a database connection string",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ],
+          "options": {
+            "--database, -d": {
+              "about": "Encore name of the database to connect to",
+              "args": [
+                {
+                  "name": "DATABASE"
+                }
+              ]
+            },
+            "--shadow": {
+              "about": "Return the shadow database connection string (an empty database Encore never migrates, used by tools like Prisma Migrate)"
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Connect to the databases of this environment on the Encore Platform instead of the local ones: its name or its id, as the Platform Dashboard…",
+              "args": [
+                {
+                  "name": "ENV"
+                }
+              ]
+            },
+            "--write": {
+              "about": "With --env, connect with write privileges"
+            },
+            "--admin": {
+              "about": "With --env, connect with admin privileges: schema changes too"
+            },
+            "--superuser": {
+              "about": "With --env, connect as the database server's superuser"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "proxy": {
+          "about": "Run a local proxy to the databases",
+          "options": {
+            "--port, -p": {
+              "about": "Local TCP port to listen on (0 assigns an available port) [default: 0]",
+              "args": [
+                {
+                  "name": "PORT"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Connect to the databases of this environment on the Encore Platform instead of the local ones: its name or its id, as the Platform Dashboard…",
+              "args": [
+                {
+                  "name": "ENV"
+                }
+              ]
+            },
+            "--write": {
+              "about": "With --env, connect with write privileges"
+            },
+            "--admin": {
+              "about": "With --env, connect with admin privileges: schema changes too"
+            },
+            "--superuser": {
+              "about": "With --env, connect as the database server's superuser"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "migrate": {
+          "about": "Run database migrations",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ],
+          "options": {
+            "--database, -d": {
+              "about": "Encore name of the database to migrate",
+              "args": [
+                {
+                  "name": "DATABASE"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--up": {
+              "about": "Apply all pending migrations, or up to N migrations (`--up=N`)",
+              "equals": true,
+              "args": [
+                {
+                  "name": "N",
+                  "optional": true
+                }
+              ]
+            },
+            "--down": {
+              "about": "Revert all applied migrations, or up to N migrations (`--down=N`)",
+              "equals": true,
+              "args": [
+                {
+                  "name": "N",
+                  "optional": true
+                }
+              ]
+            },
+            "--to": {
+              "about": "Migrate up or down to schema version N",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--set": {
+              "about": "Set the recorded schema version to N without running migrations",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "version": {
+          "about": "Print a database's schema version",
+          "args": [
+            {
+              "name": "DATABASE"
+            }
+          ],
+          "options": {
+            "--database, -d": {
+              "about": "Encore name of the database to inspect",
+              "args": [
+                {
+                  "name": "DATABASE"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "list": {
+          "about": "List databases",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "query": {
+          "about": "Run a SQL query",
+          "args": [
+            {
+              "name": "QUERY"
+            }
+          ],
+          "options": {
+            "--database, -d": {
+              "about": "Encore name of the database to query",
+              "args": [
+                {
+                  "name": "DATABASE"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "reset": {
+          "about": "Reset local databases",
+          "options": {
+            "--database, -d": {
+              "about": "Encore name of a database to reset (repeatable)",
+              "args": [
+                {
+                  "name": "DATABASE"
+                }
+              ]
+            },
+            "--all": {
+              "about": "Reset all databases declared by the application"
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "upgrade": {
+          "about": "Upgrade local databases to this Encore Postgres version",
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose cluster to upgrade (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "clickhouse": {
+      "about": "Manage ClickHouse databases",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "shell": {
+          "about": "Open an interactive shell for a ClickHouse database",
+          "args": [
+            {
+              "name": "DATABASE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose server to use (defaults to the app's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "conn-uri": {
+          "about": "Print the connection URI for a ClickHouse database",
+          "args": [
+            {
+              "name": "DATABASE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--access": {
+              "about": "Access level to connect with (defaults to superuser)",
+              "args": [
+                {
+                  "choices": [
+                    "read",
+                    "write",
+                    "admin"
+                  ]
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace whose server to use (defaults to the app's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
                 }
               ]
             }
           }
         },
         "reset": {
-          "about": "Resets the databases for the given services. Use --all to reset all databases",
+          "about": "Reset ClickHouse databases",
+          "args": [
+            {
+              "name": "DATABASES",
+              "optional": true,
+              "many": true
+            }
+          ],
           "options": {
             "--all": {
-              "about": "Reset all services in the application"
-            }
-          }
-        },
-        "shell": {
-          "about": "Connects to the database via psql shell",
-          "options": {
-            "--env, -e": {
-              "about": "Environment name to connect to (such as \"prod\")",
-              "args": [
-                {
-                  "name": "env",
-                  "values": []
-                }
-              ]
-            }
-          }
-        }
-      }
-    },
-    "eject": {
-      "about": "Eject provides ways to eject your application to migrate away from using Encore",
-      "commands": {
-        "docker": {
-          "about": "Docker builds a portable docker image of your Encore application",
-          "options": {
-            "--base": {
-              "about": "Base image to build from",
-              "args": [
-                {
-                  "name": "base",
-                  "values": []
-                }
-              ]
+              "about": "Reset all ClickHouse databases in the app"
             },
-            "--push, -p": {
-              "about": "Push image to remote repository"
-            }
-          }
-        }
-      }
-    },
-    "gen": {
-      "about": "Code generation commands",
-      "commands": {
-        "client": {
-          "about": "Generates an API client for your app",
-          "options": {
-            "--env, -e": {
-              "about": "The environment to fetch the API for (defaults to the primary environment)",
+            "--namespace, -n": {
+              "about": "Infra namespace whose server to use (defaults to the app's namespace)",
               "args": [
                 {
-                  "name": "env",
-                  "values": []
-                }
-              ]
-            },
-            "--lang, -l": {
-              "about": "The language to generate code for (\"typescript\" and \"go\" are supported)",
-              "args": [
-                {
-                  "name": "lang",
-                  "values": []
-                }
-              ]
-            },
-            "--output, -o": {
-              "about": "The filename to write the generated client code to",
-              "args": [
-                {
-                  "name": "output"
+                  "name": "NAMESPACE"
                 }
               ]
             }
           }
         },
-        "wrappers": {
-          "about": "Generates user-facing wrapper code"
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "object": {
+      "about": "Manage object storage",
+      "options": {
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "list-buckets": {
+          "about": "List buckets",
+          "options": {
+            "--namespace, -n": {
+              "about": "The infra namespace whose stored data to report usage for (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "list": {
+          "about": "List objects in a bucket",
+          "args": [
+            {
+              "name": "BUCKET"
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket to list",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--prefix, -p": {
+              "about": "Only list objects whose key starts with this prefix",
+              "args": [
+                {
+                  "name": "PREFIX"
+                }
+              ]
+            },
+            "--limit, -l": {
+              "about": "The maximum number of objects to list (0 means no limit) [default: 0]",
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ]
+            },
+            "--recursive, -r": {
+              "about": "List every object instead of rolling keys up into folders"
+            }
+          }
+        },
+        "stat": {
+          "about": "Show object metadata",
+          "args": [
+            {
+              "name": "KEY"
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket holding the object",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "cat": {
+          "about": "Print an object to stdout",
+          "args": [
+            {
+              "name": "KEY"
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket holding the object",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "download": {
+          "about": "Download an object",
+          "args": [
+            {
+              "name": "KEY"
+            },
+            {
+              "name": "DEST",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket holding the object",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "upload": {
+          "about": "Upload a file",
+          "args": [
+            {
+              "name": "SRC"
+            },
+            {
+              "name": "KEY",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket to upload to",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete objects",
+          "args": [
+            {
+              "name": "KEY",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket to delete from",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--prefix, -p": {
+              "about": "Delete every object whose key starts with this prefix",
+              "args": [
+                {
+                  "name": "PREFIX"
+                }
+              ]
+            },
+            "--recursive, -r": {
+              "about": "Permit deleting more than one object (required to clear a whole bucket)"
+            }
+          }
+        },
+        "du": {
+          "about": "Show bucket storage usage",
+          "args": [
+            {
+              "name": "BUCKET"
+            }
+          ],
+          "options": {
+            "--bucket, -b": {
+              "about": "The Encore name of the bucket to measure",
+              "args": [
+                {
+                  "name": "BUCKET"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "The infra namespace whose cluster to use (defaults to the app's automatically-derived namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--prefix, -p": {
+              "about": "Only measure objects whose key starts with this prefix",
+              "args": [
+                {
+                  "name": "PREFIX"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "pubsub": {
+      "about": "Manage Pub/Sub",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List topics and subscriptions",
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "queue": {
+          "about": "List pending messages for a subscription",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "SUBSCRIPTION"
+            }
+          ],
+          "options": {
+            "--state": {
+              "about": "Only include messages in these states",
+              "args": [
+                {
+                  "choices": [
+                    "waiting",
+                    "retrying",
+                    "in-flight",
+                    "dead"
+                  ]
+                }
+              ]
+            },
+            "--limit, -l": {
+              "about": "Maximum number of messages to list [default: 100]",
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "history": {
+          "about": "List published message history",
+          "args": [
+            {
+              "name": "TOPIC",
+              "optional": true
+            },
+            {
+              "name": "SUBSCRIPTION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--before": {
+              "about": "Only include messages published before this message ID",
+              "args": [
+                {
+                  "name": "BEFORE"
+                }
+              ]
+            },
+            "--limit, -l": {
+              "about": "Maximum number of messages to list [default: 20]",
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "show": {
+          "about": "Show details for a single message",
+          "args": [
+            {
+              "name": "ID"
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "publish": {
+          "about": "Publish a message to a topic",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "MESSAGE"
+            }
+          ],
+          "options": {
+            "--attr": {
+              "about": "Message attribute as `key=value` (repeatable)",
+              "args": [
+                {
+                  "name": "ATTRS"
+                }
+              ]
+            },
+            "--ordering-key": {
+              "about": "Ordering key (required for ordered topics)",
+              "args": [
+                {
+                  "name": "ORDERING_KEY"
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "pause": {
+          "about": "Pause message delivery",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "SUBSCRIPTION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "resume": {
+          "about": "Resume message delivery",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "SUBSCRIPTION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "discard": {
+          "about": "Discard queued messages",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "SUBSCRIPTION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--id": {
+              "about": "Message ID to target (repeatable)",
+              "args": [
+                {
+                  "name": "IDS"
+                }
+              ]
+            },
+            "--state": {
+              "about": "Only target messages in this state (repeatable)",
+              "args": [
+                {
+                  "choices": [
+                    "waiting",
+                    "retrying",
+                    "in-flight",
+                    "dead"
+                  ]
+                }
+              ]
+            },
+            "--all": {
+              "about": "Discard all queued messages when no `--id` or `--state` filter is given"
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "release": {
+          "about": "Redeliver dead or retrying messages",
+          "args": [
+            {
+              "name": "TOPIC"
+            },
+            {
+              "name": "SUBSCRIPTION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--id": {
+              "about": "Message ID to target (repeatable)",
+              "args": [
+                {
+                  "name": "IDS"
+                }
+              ]
+            },
+            "--state": {
+              "about": "Only target messages in this state (repeatable)",
+              "args": [
+                {
+                  "choices": [
+                    "waiting",
+                    "retrying",
+                    "in-flight",
+                    "dead"
+                  ]
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "purge": {
+          "about": "Purge completed message history",
+          "args": [
+            {
+              "name": "TOPIC",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--namespace, -n": {
+              "about": "Infra namespace whose broker to use (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "cron": {
+      "about": "Trigger cron jobs",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      },
+      "commands": {
+        "trigger": {
+          "about": "Trigger a cron job immediately",
+          "args": [
+            {
+              "name": "JOB"
+            }
+          ],
+          "options": {
+            "--execution-id": {
+              "about": "Execution ID to send (defaults to a new ID; reuse an ID to simulate a retry)",
+              "args": [
+                {
+                  "name": "EXECUTION_ID"
+                }
+              ]
+            },
+            "--no-rebuild": {
+              "about": "Run against currently running services without rebuilding stale ones first"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "namespace": {
+      "about": "Manage infrastructure namespaces",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List infra namespaces"
+        },
+        "fork": {
+          "about": "Fork an infra namespace",
+          "args": [
+            {
+              "name": "PARENT"
+            },
+            {
+              "name": "NAMESPACE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--replace": {
+              "about": "Overwrite an existing namespace and discard its current data"
+            }
+          }
+        },
+        "empty": {
+          "about": "Empty an infra namespace",
+          "args": [
+            {
+              "name": "NAMESPACE",
+              "optional": true
+            }
+          ]
+        },
+        "delete": {
+          "about": "Delete an infra namespace",
+          "args": [
+            {
+              "name": "NAMESPACE"
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "status": {
+      "about": "Show application status",
+      "options": {
+        "--json": {
+          "about": "Print status as JSON"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
     "logs": {
-      "about": "Streams logs from your application",
+      "about": "Show application logs",
+      "args": [
+        {
+          "name": "ENTRY",
+          "optional": true
+        }
+      ],
       "options": {
-        "--env, -e": {
-          "about": "Environment name to stream logs from (defaults to the production environment)",
+        "--errors": {
+          "about": "Show only entries with errors"
+        },
+        "--svc": {
+          "about": "Show only entries involving this service",
           "args": [
             {
-              "name": "env",
-              "values": []
+              "name": "SERVICE"
+            }
+          ]
+        },
+        "--since": {
+          "about": "Show only entries from the given duration ago (e.g. `30s`, `5m`, `2h`, `1d`)",
+          "args": [
+            {
+              "name": "DURATION"
+            }
+          ]
+        },
+        "--session": {
+          "about": "Session offset to inspect: 0 is the latest, 1 is the previous one [default: 0]",
+          "args": [
+            {
+              "name": "N"
             }
           ]
         },
         "--json": {
-          "about": "Whether to print logs in raw JSON format"
+          "about": "Output raw NDJSON records (or raw platform log lines with `--env`) instead of formatted text"
+        },
+        "--include-internal": {
+          "about": "Include Encore runtime logs from the local session"
+        },
+        "--all": {
+          "about": "Include routine service startup output and session lifecycle events omitted by default"
+        },
+        "--env, -e": {
+          "about": "Stream logs from a deployed environment by name or ID (defaults to the app's primary environment if omitted)",
+          "args": [
+            {
+              "name": "ENV",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--quiet, -q": {
+          "about": "With `--env`, suppress the connection status notice"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
-    "run": {
-      "about": "Runs your application",
+    "trace": {
+      "about": "Inspect traces",
       "options": {
-        "--debug": {
-          "about": "Compile for debugging (disables some optimizations)"
-        },
-        "--listen": {
-          "about": "Address to listen on (for example \"0.0.0.0:4000\")",
-          "args": [
-            {
-              "name": "listen",
-              "values": []
-            }
-          ]
-        },
-        "--port, -p": {
-          "about": "Port to listen on",
-          "args": [
-            {
-              "name": "port",
-              "values": []
-            }
-          ]
-        },
-        "--tunnel": {
-          "about": "Create a tunnel to your machine for others to test against"
-        },
-        "--watch, -w": {
-          "about": "Watch for changes and live-reload"
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
         }
-      }
-    },
-    "secret": {
-      "about": "Secret management commands",
+      },
       "commands": {
-        "set": {
-          "about": "Sets a secret value",
+        "list": {
+          "about": "List recent traces",
           "options": {
-            "--dev, -d": {
-              "about": "To set the secret for development use"
+            "--limit, -l": {
+              "about": "Maximum number of traces to show [default: 50]",
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ]
             },
-            "--prod, -p": {
-              "about": "To set the secret for production use"
+            "--namespace, -n": {
+              "about": "Infra namespace to query (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--test": {
+              "about": "List traces from the app's system test session instead of the main session"
             }
           }
+        },
+        "get": {
+          "about": "Print a trace",
+          "args": [
+            {
+              "name": "TRACE_ID"
+            }
+          ],
+          "options": {
+            "--include-internal": {
+              "about": "Include hidden Encore runtime spans and logs"
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to query (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            },
+            "--test": {
+              "about": "Read a trace from the app's system test session instead of the main session"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
-    "test": {
-      "about": "Tests your application"
+    "metrics": {
+      "about": "Inspect metrics",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List recent metrics",
+          "options": {
+            "--since": {
+              "about": "Time window for summary stats up to now (e.g. `30s`, `5m`, `1h`) [default: 5m]",
+              "args": [
+                {
+                  "name": "DURATION"
+                }
+              ]
+            },
+            "--watch, -w": {
+              "about": "Refresh output every INTERVAL (e.g. `200ms`, `1s`, `1m`; defaults to `5s` when no interval is given)",
+              "args": [
+                {
+                  "name": "INTERVAL",
+                  "optional": true
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to query (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Print a metric",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--attr": {
+              "about": "Filter series by attribute (`key=value`, repeatable)",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            },
+            "--since": {
+              "about": "Time window for summary stats up to now (e.g. `30s`, `5m`, `1h`) [default: 5m]",
+              "args": [
+                {
+                  "name": "DURATION"
+                }
+              ]
+            },
+            "--group-by": {
+              "about": "Group series by these comma-separated attribute keys (e.g. `http.route,service.name`); an empty value aggregates all series",
+              "args": [
+                {
+                  "name": "KEYS"
+                }
+              ]
+            },
+            "--limit": {
+              "about": "Maximum number of series to show (most active first) [default: 20]",
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ]
+            },
+            "--points": {
+              "about": "Print individual data points in the window instead of summary stats"
+            },
+            "--watch, -w": {
+              "about": "Refresh output every INTERVAL (e.g. `200ms`, `1s`, `1m`; defaults to `5s` when no interval is given)",
+              "args": [
+                {
+                  "name": "INTERVAL",
+                  "optional": true
+                }
+              ]
+            },
+            "--namespace, -n": {
+              "about": "Infra namespace to query (defaults to the workspace's namespace)",
+              "args": [
+                {
+                  "name": "NAMESPACE"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "dashboard": {
+      "about": "Open the development dashboard",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "worktree": {
+      "about": "Inspect worktrees",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List worktrees",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "resolve": {
+          "about": "Resolve a worktree reference",
+          "args": [
+            {
+              "name": "REFERENCE"
+            }
+          ],
+          "options": {
+            "--root": {
+              "about": "Print only the resolved app root (useful for `cd \"$(...)\"`)"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "auth": {
+      "about": "Authenticate with the Encore Platform",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "login": {
+          "about": "Log in to the Encore Platform",
+          "options": {
+            "--auth-key, -k": {
+              "about": "Authenticate with an auth key instead of a browser",
+              "args": [
+                {
+                  "name": "AUTH_KEY",
+                  "optional": true,
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "logout": {
+          "about": "Log out of the Encore Platform",
+          "options": {
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "whoami": {
+          "about": "Show the currently logged-in user",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "deploy": {
+      "about": "Deploy to the Encore Platform and inspect rollouts",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "new": {
+          "about": "Deploy to a cloud environment",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--app": {
+              "about": "App to deploy (defaults to the app in the current directory)",
+              "args": [
+                {
+                  "name": "SLUG"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Environment to deploy to",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--commit": {
+              "about": "Commit to deploy",
+              "args": [
+                {
+                  "name": "COMMIT"
+                }
+              ]
+            },
+            "--branch": {
+              "about": "Branch to deploy at its latest pushed commit",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--redeploy": {
+              "about": "Redeploy the commit currently running in the environment"
+            },
+            "--skip-tests": {
+              "about": "Skip running tests during the build"
+            },
+            "--force-rebuild": {
+              "about": "Build from scratch without cached build artifacts"
+            },
+            "--force-redeploy": {
+              "about": "Restart and re-release all services, even unchanged ones"
+            },
+            "--wait": {
+              "about": "Follow the deploy until it finishes and exit non-zero on failure"
+            },
+            "--logs": {
+              "about": "Stream deploy logs as it runs (implies --wait)"
+            },
+            "--timeout": {
+              "about": "Stop waiting after this duration when using --wait (e.g. `90s`, `20m`, `1h`); the deploy continues in the background",
+              "args": [
+                {
+                  "name": "DURATION"
+                }
+              ]
+            },
+            "--format, -f": {
+              "about": "Output format [default: text]",
+              "args": [
+                {
+                  "choices": [
+                    "text",
+                    "json"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "list": {
+          "about": "List deploys",
+          "options": {
+            "--app": {
+              "about": "App to list deploys for (defaults to the app in the current directory)",
+              "args": [
+                {
+                  "name": "SLUG"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Filter deploys to this environment",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--state": {
+              "about": "Filter deploys by state",
+              "args": [
+                {
+                  "choices": [
+                    "running",
+                    "succeeded",
+                    "failed"
+                  ]
+                }
+              ]
+            },
+            "--limit, -n": {
+              "about": "Maximum number of deploys to show (1–100) [default: 20]",
+              "args": [
+                {
+                  "name": "LIMIT"
+                }
+              ]
+            },
+            "--format, -f": {
+              "about": "Output format [default: text]",
+              "args": [
+                {
+                  "choices": [
+                    "text",
+                    "json"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "logs": {
+          "about": "Show logs for a deploy",
+          "args": [
+            {
+              "name": "DEPLOY",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--app": {
+              "about": "App to show logs for (defaults to the app in the current directory)",
+              "args": [
+                {
+                  "name": "SLUG"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Environment whose newest deploy logs to show (when no deploy is specified)",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Print raw log records as newline-delimited JSON"
+            }
+          }
+        },
+        "wait": {
+          "about": "Wait for a deploy to finish",
+          "args": [
+            {
+              "name": "DEPLOY",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--app": {
+              "about": "App to wait on (defaults to the app in the current directory)",
+              "args": [
+                {
+                  "name": "SLUG"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Environment whose running deploy to follow (when no deploy is specified)",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--logs": {
+              "about": "Stream deploy logs as it runs"
+            },
+            "--timeout": {
+              "about": "Stop waiting after this duration (e.g. `90s`, `20m`, `1h`); the deploy continues in the background",
+              "args": [
+                {
+                  "name": "DURATION"
+                }
+              ]
+            },
+            "--format, -f": {
+              "about": "Output format [default: text]",
+              "args": [
+                {
+                  "choices": [
+                    "text",
+                    "json"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "env": {
+      "about": "List environments on the Encore Platform",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      },
+      "commands": {
+        "list": {
+          "about": "List environments",
+          "options": {
+            "--app": {
+              "about": "The app, defaulting to the one in this directory",
+              "args": [
+                {
+                  "name": "SLUG"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Print the environments as JSON"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "platform": {
+      "about": "Connect this app to the Encore Platform",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "kubernetes, k8s": {
+          "about": "Manage Kubernetes clusters",
+          "commands": {
+            "configure": {
+              "about": "Configure kubectl for an environment",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ],
+              "options": {
+                "--env, -e": {
+                  "about": "Environment name as shown in the Platform Dashboard",
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Print help (see more with '--help')"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "link": {
+          "about": "Connect this app to the Encore Platform",
+          "options": {
+            "--attach": {
+              "about": "Link to an existing app instead of creating one",
+              "args": [
+                {
+                  "name": "APP_ID",
+                  "optional": true
+                }
+              ]
+            },
+            "--new": {
+              "about": "Create a new app on the Encore Platform, replacing any recorded ID"
+            },
+            "--name": {
+              "about": "Name for the new app (defaults to the directory name)",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--org": {
+              "about": "Organization to create the new app in",
+              "args": [
+                {
+                  "name": "ORG"
+                }
+              ]
+            },
+            "--force, -f": {
+              "about": "Replace the recorded app ID when attaching to a different app"
+            },
+            "--github": {
+              "about": "Deploy from GitHub instead of push-to-deploy",
+              "args": [
+                {
+                  "name": "OWNER[/NAME]",
+                  "optional": true
+                }
+              ]
+            },
+            "--no-remote": {
+              "about": "Skip adding the `encore` git remote"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "app": {
+      "about": "Create and initialize Encore apps",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "init": {
+          "about": "Initialize an Encore app in an existing directory",
+          "args": [
+            {
+              "name": "DIR",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--llm-rules": {
+              "about": "Agent instruction files to write: `agentsmd`, `cursor`, `claudecode`, `vscode`, `zed`, or `none` (repeatable)",
+              "args": [
+                {
+                  "name": "TOOL"
+                }
+              ]
+            },
+            "--attach": {
+              "about": "Link the app to an app on the Encore Platform, as `encore platform link --attach` does",
+              "args": [
+                {
+                  "name": "APP_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "new": {
+          "about": "Create a new Encore app",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--template": {
+              "about": "Start from a template, by its ID",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            "--llm-rules": {
+              "about": "Agent instruction files to write: `agentsmd`, `cursor`, `claudecode`, `vscode`, `zed`, or `none` (repeatable)",
+              "args": [
+                {
+                  "name": "TOOL"
+                }
+              ]
+            },
+            "--attach": {
+              "about": "Link the new app to an app on the Encore Platform, as `encore platform link --attach` does",
+              "args": [
+                {
+                  "name": "APP_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "llm-rules": {
+      "about": "Install LLM instruction files for an existing app",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "init": {
+          "about": "Install agent instruction files for this app",
+          "options": {
+            "--llm-rules, -r": {
+              "about": "Agent or editor to configure (repeatable)",
+              "args": [
+                {
+                  "name": "TOOL"
+                }
+              ]
+            },
+            "--lang": {
+              "about": "Language instructions to include (repeatable)",
+              "args": [
+                {
+                  "choices": [
+                    "go",
+                    "typescript",
+                    "rust",
+                    "python"
+                  ]
+                }
+              ]
+            },
+            "--force": {
+              "about": "Overwrite existing instruction files instead of preserving them"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
     },
     "version": {
-      "about": "Reports the current version of the encore application",
+      "about": "Print Encore version or upgrade the CLI",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
       "commands": {
-        "update": {
-          "about": "Checks for an update of encore and, if one is available, runs the appropriate command to update it"
+        "upgrade": {
+          "about": "Upgrade Encore to the latest release on its channel",
+          "options": {
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
-    "vpn": {
-      "about": "VPN management commands",
+    "v1": {
+      "about": "Run a command on Encore v1, installing it if needed"
+    },
+    "component": {
+      "about": "Manage Encore's optional components",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')",
+          "inherited": true
+        }
+      },
       "commands": {
-        "start": {
-          "about": "Sets up a secure connection to private environments"
+        "list": {
+          "about": "List components",
+          "args": [
+            {
+              "name": "PREFIX",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--platform": {
+              "about": "List components for a target platform (for example `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Output as JSON"
+            }
+          }
         },
-        "status": {
-          "about": "Determines the status of the VPN connection"
+        "add": {
+          "about": "Install components",
+          "args": [
+            {
+              "name": "NAMES",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--platform": {
+              "about": "Install components for a target platform (for example `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            }
+          }
         },
-        "stop": {
-          "about": "Stops the VPN connection"
+        "remove, rm": {
+          "about": "Remove installed components",
+          "args": [
+            {
+              "name": "NAMES",
+              "many": true
+            }
+          ],
+          "options": {
+            "--platform": {
+              "about": "Remove components only for this platform (for example `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            },
+            "--force": {
+              "about": "Remove a Postgres build even if a database cluster uses it"
+            }
+          }
+        },
+        "prune": {
+          "about": "Remove unused components",
+          "options": {
+            "--dry-run": {
+              "about": "Show what would be removed without deleting anything"
+            },
+            "--all": {
+              "about": "Remove all unused components regardless of when they were last used"
+            }
+          }
+        },
+        "path": {
+          "about": "Print the installation path of a component",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--platform": {
+              "about": "Target platform (for example `linux/amd64`)",
+              "args": [
+                {
+                  "name": "PLATFORM"
+                }
+              ]
+            },
+            "--install": {
+              "about": "Install the component first if it is not installed"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "settings": {
+      "about": "Manage Encore settings",
+      "options": {
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "path, p": {
+          "about": "Print the path to a settings file",
+          "options": {
+            "--user": {
+              "about": "Target user-level settings"
+            },
+            "--app": {
+              "about": "Target app-level settings"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "get, g": {
+          "about": "Get a setting value",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "list, l": {
+          "about": "List settings",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--user": {
+              "about": "Only list user-level settings"
+            },
+            "--app": {
+              "about": "Only list app-level settings"
+            }
+          }
+        },
+        "set, s": {
+          "about": "Set a setting value",
+          "args": [
+            {
+              "name": "NAME"
+            },
+            {
+              "name": "VALUE"
+            }
+          ],
+          "options": {
+            "--user": {
+              "about": "Target user-level settings"
+            },
+            "--app": {
+              "about": "Target app-level settings"
+            }
+          }
+        },
+        "unset, u": {
+          "about": "Unset a setting",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ],
+          "options": {
+            "--user": {
+              "about": "Target user-level settings"
+            },
+            "--app": {
+              "about": "Target app-level settings"
+            }
+          }
+        },
+        "edit, e": {
+          "about": "Open a settings file in your editor",
+          "options": {
+            "--user": {
+              "about": "Target user-level settings"
+            },
+            "--app": {
+              "about": "Target app-level settings"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "telemetry": {
+      "about": "Show telemetry status",
+      "options": {
+        "--verbose, -v": {
+          "about": "Also show this install's anonymous ID",
+          "inherited": true
+        },
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "disable": {
+          "about": "Disable telemetry reporting"
+        },
+        "enable": {
+          "about": "Enable telemetry reporting"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "daemon": {
+      "about": "Start the Encore daemon",
+      "options": {
+        "--foreground, -f": {
+          "about": "Run the daemon in the foreground instead of daemonizing"
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "mcp": {
+      "about": "Serve local and Encore Platform tools over stdio, or manage MCP clients",
+      "options": {
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
+      "commands": {
+        "login": {
+          "about": "Sign in to Encore Cloud MCP or review and change its permissions",
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "list": {
+          "about": "List MCP clients that have connected to your apps",
+          "options": {
+            "--json": {
+              "about": "Print clients as JSON"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "explain": {
+      "about": "Explain an Encore error code",
+      "args": [
+        {
+          "name": "CODE"
+        }
+      ],
+      "options": {
+        "--lang": {
+          "about": "Show the explanation tailored to this language [default: ts]",
+          "args": [
+            {
+              "choices": [
+                "ts",
+                "go"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate shell tab completions",
+      "options": {
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Print a Bash completion script to stdout"
+        },
+        "fish": {
+          "about": "Print a Fish completion script to stdout"
+        },
+        "powershell": {
+          "about": "Print a PowerShell completion script to stdout"
+        },
+        "zsh": {
+          "about": "Print a Zsh completion script to stdout"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
@@ -417,22 +3710,6 @@
           }
         }
       }
-    }
-  },
-  "options": {
-    "--verbose, -v": {
-      "about": "Verbose output",
-      "args": [
-        {
-          "name": "verbose",
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "--help, -h": {
-      "about": "Display help",
-      "inherited": true
     }
   }
 }

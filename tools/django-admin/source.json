@@ -1,4 +1,13 @@
 {
-  "version": {},
-  "read": "manual"
+  "version": {
+    "pypi": "Django"
+  },
+  "fetch": [
+    "uv tool install \"Django==$VERSION\"",
+    "bin/django-admin startproject demo project",
+    "mv bin/django-admin bin/django-admin-real",
+    "printf '%s\\n' '#!/bin/bash' 'export DJANGO_SETTINGS_MODULE=demo.settings PYTHONPATH=/home/linuxbrew/.linuxbrew/project' 'exec /home/linuxbrew/.linuxbrew/bin/django-admin-real \"$@\"' > bin/django-admin",
+    "chmod +x bin/django-admin"
+  ],
+  "read": "help"
 }

@@ -1,42 +1,139 @@
 {
   "name": "zapier",
-  "about": "The Zapier CLI is a developer-focused way to create and maintain Zapier integrations. See more at https://github.com/zapier/zapier-platform",
+  "checked": "19.4.0",
+  "about": "The CLI for managing integrations in Zapier Developer Platform",
   "commands": {
-    "analytics": {
-      "about": "Show the status of the analytics that are collected. Also used to change what is collected",
+    "cache": {
+      "about": "Interact with your integration's cache data"
+    },
+    "canary": {
+      "about": "Create a new canary deployment, diverting a specified percentage of traffic from one version to another for a specified duration",
       "options": {
-        "-m, --mode": {
-          "about": "Choose how much information to share. Anonymous mode drops the OS type and Zapier user id, but keeps command info. Identifying information is used only for debugging purposes",
+        "--user": {
+          "about": "And --account-id flags"
+        }
+      }
+    },
+    "delete": {
+      "about": "Delete your entire integration or a specific integration version"
+    },
+    "env": {
+      "about": "Interact with your integration's environment"
+    },
+    "team": {
+      "about": "Add, remove, or get team members of your integration"
+    },
+    "users": {
+      "about": "Add, remove, or get invited users of your integration"
+    },
+    "analytics": {
+      "about": "Show the status of the analytics that are collected",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--mode, -m": {
+          "about": "Choose how much information to share",
           "args": [
             {
-              "name": "mode",
+              "name": "option",
+              "values": [],
               "choices": [
                 "enabled",
                 "anonymous",
                 "disabled"
-              ],
-              "values": []
+              ]
             }
           ]
-        },
-        "-d, --debug": {
+        }
+      }
+    },
+    "apps": {
+      "about": "List integrations you have admin access to",
+      "options": {
+        "--debug, -d": {
           "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "autocomplete": {
+      "about": "Display autocomplete installation instructions",
+      "options": {
+        "--refresh-cache, -r": {
+          "about": "Refresh cache (ignores displaying instructions)"
         }
       }
     },
     "build": {
       "about": "Build a pushable zip from the current directory",
       "options": {
-        "--disable-dependency-detection": {
-          "about": "Disable \"smart\" file inclusion. By default, Zapier only includes files that are required by `index.js`. If you (or your dependencies) require files dynamically (such as with `require(someVar)`), then you may see \"Cannot find module\" errors. Disabling this may make your `build.zip` too large. If that's the case, try using the `includeInBuild` option in your `.zapierapprc`. See the docs about `includeInBuild` for more info"
-        },
-        "-d, --debug": {
+        "--debug, -d": {
           "about": "Show extra debugging output"
+        },
+        "--disable-dependency-detection": {
+          "about": "Disable \"smart\" file inclusion"
+        },
+        "--skip-dep-install": {
+          "about": "[alias: --skip-npm-install] Skips installing a fresh copy of dependencies for shorter build time"
         }
       }
     },
     "convert": {
-      "about": "Convert a Legacy Web Builder app or Visual Builder integration to a CLI integration",
+      "about": "Convert a Visual Builder integration to a CLI integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--description": {
+          "about": "The integration description, which will be used for the package.json description",
+          "args": [
+            {}
+          ]
+        },
+        "--integrationId, -i": {
+          "about": "To get the integration/app ID, go to \"https://developer.zapier.com\", click on an integration, and copy the number directly after \"/app/\" in…",
+          "args": [
+            {}
+          ]
+        },
+        "--json, -j": {
+          "about": "The JSON definition to use, as alternative for reading from a Visual Builder integration",
+          "args": [
+            {}
+          ]
+        },
+        "--title, -t": {
+          "about": "The integration title, which will be snake-cased for the package.json name",
+          "args": [
+            {}
+          ]
+        },
+        "--version, -v": {
+          "about": "Convert a specific version",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ]
+        }
+      },
       "args": [
         {
           "name": "integrationId",
@@ -47,47 +144,26 @@
           "name": "path",
           "about": "Relative to your current path - IE: `.` for current directory"
         }
-      ],
-      "options": {
-        "-v, --version": {
-          "about": "Convert a specific version. Required when converting a Visual Builder integration",
-          "args": [
-            {
-              "name": "version",
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "delete:integration, delete:app": {
-      "about": "Delete your integration (including all versions)",
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "delete:version": {
-      "about": "Delete a specific version of your integration",
-      "args": [
-        {
-          "name": "version",
-          "about": "Specify the version to delete. It must have no users or Zaps",
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
+      ]
     },
     "deprecate": {
       "about": "Mark a non-production version of your integration as deprecated, with removal by a certain date",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Skip confirmation prompt"
+        },
+        "--reason, -r": {
+          "about": "Reason for deprecation",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      },
       "args": [
         {
           "name": "version",
@@ -99,656 +175,29 @@
           "about": "The date (YYYY-MM-DD) when Zapier will make the specified version unavailable",
           "values": []
         }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
+      ]
     },
     "describe": {
-      "about": "Describe the current integraiton",
+      "about": "Describe the current integration",
       "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
           "args": [
             {
-              "name": "format",
+              "name": "option",
+              "values": [],
               "choices": [
                 "plain",
                 "json",
                 "raw",
                 "row",
                 "table"
-              ],
-              "values": []
+              ]
             }
           ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "env:get": {
-      "about": "Get environment variables for a version",
-      "args": [
-        {
-          "name": "version",
-          "about": "The version to get the environment for",
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "env:set": {
-      "about": "Set environment variables for a version",
-      "args": [
-        {
-          "name": "version",
-          "about": "The version to set the environment for. Values are copied forward when a new version is created, but this command will only ever affect the specified version",
-          "values": []
-        },
-        {
-          "name": "key-value pairs...",
-          "about": "The key-value pairs to set. Keys are case-insensitive. Each pair should be space separated and pairs should be separated by an `=`. For example: `A=123 B=456`",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "env:unset": {
-      "about": "Unset environment variables for a version",
-      "args": [
-        {
-          "name": "version",
-          "about": "The version to set the environment for",
-          "values": []
-        },
-        {
-          "name": "keys...",
-          "about": "The keys to unset. Keys are case-insensitive",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "history": {
-      "about": "Get the history of your integration",
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "init": {
-      "about": "Initialize a new Zapier integration with a project template",
-      "args": [
-        {
-          "name": "path",
-          "about": "Where to create the new integration. If the directory doesn't exist, it will be created. If the directory isn't empty, we'll ask for confirmation"
-        }
-      ],
-      "options": {
-        "-t, --template": {
-          "about": "The template to start your integration with",
-          "args": [
-            {
-              "name": "template",
-              "choices": [
-                "basic-auth",
-                "callback",
-                "custom-auth",
-                "digest-auth",
-                "dynamic-dropdown",
-                "files",
-                "minimal",
-                "oauth1-trello",
-                "oauth2",
-                "search-or-create",
-                "session-auth",
-                "typescript"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "integrations, apps": {
-      "about": "List integrations you have admin access to",
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "link": {
-      "about": "Link the current directory with an existing integration",
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "login": {
-      "about": "Configure your `~/.zapierrc` with a deploy key",
-      "options": {
-        "-s, --sso": {
-          "about": "Use this flag if you log into Zapier a Single Sign-On (SSO) button and don't have a Zapier password"
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "logout": {
-      "about": "Deactivate your active deploy key and reset `~/.zapierrc`",
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "logs": {
-      "about": "Print recent logs",
-      "options": {
-        "-v, --version": {
-          "about": "Filter logs to the specified version",
-          "args": [
-            {
-              "name": "version",
-              "values": []
-            }
-          ]
-        },
-        "-s, --status": {
-          "about": "Filter logs to only see errors or successes",
-          "args": [
-            {
-              "name": "status",
-              "choices": [
-                "any",
-                "success",
-                "error"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-t, --type": {
-          "about": "See logs of the specified type",
-          "args": [
-            {
-              "name": "type",
-              "choices": [
-                "console",
-                "bundle",
-                "http"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--detailed": {
-          "about": "See extra info, like request/response body and headers"
-        },
-        "-u, --user": {
-          "about": "Only show logs for this user. Defaults to your account",
-          "args": [
-            {
-              "name": "user",
-              "values": []
-            }
-          ]
-        },
-        "--limit": {
-          "about": "Cap the number of logs returned. Max is 50 (also the default)",
-          "args": [
-            {
-              "name": "limit",
-              "values": []
-            }
-          ]
-        },
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "migrate": {
-      "about": "Migrate users from one version of your integration to another",
-      "args": [
-        {
-          "name": "fromVersion",
-          "about": "The version FROM which to migrate users",
-          "values": []
-        },
-        {
-          "name": "toVersion",
-          "about": "The version TO which to migrate users",
-          "values": []
-        },
-        {
-          "name": "percent",
-          "about": "Percentage (between 1 and 100) of users to migrate",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--user": {
-          "about": "Migrate only this user",
-          "args": [
-            {
-              "name": "user",
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "promote": {
-      "about": "Promote a specific version to public access",
-      "args": [
-        {
-          "name": "version",
-          "about": "The version you want promote",
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "push": {
-      "about": "Build and upload the current integration",
-      "options": {
-        "--disable-dependency-detection": {
-          "about": "Disable \"smart\" file inclusion. By default, Zapier only includes files that are required by `index.js`. If you (or your dependencies) require files dynamically (such as with `require(someVar)`), then you may see \"Cannot find module\" errors. Disabling this may make your `build.zip` too large. If that's the case, try using the `includeInBuild` option in your `.zapierapprc`. See the docs about `includeInBuild` for more info"
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "register": {
-      "about": "Register a new integration in your account",
-      "args": [
-        {
-          "name": "title",
-          "about": "Your integrations's public title. Asked interactively if not present",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "scaffold": {
-      "about": "Add a starting trigger, create, search, or resource to your integration",
-      "args": [
-        {
-          "name": "actionType",
-          "choices": [
-            "trigger",
-            "search",
-            "create",
-            "resource"
-          ],
-          "values": []
-        },
-        {
-          "name": "noun",
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --dest": {
-          "about": "Specify the new file's directory. Use this flag when you want to create a different folder structure such as `src/triggers` instead of the default `triggers`. Defaults to `[triggers|searches|creates]/{noun}`",
-          "args": [
-            {
-              "name": "dest"
-            }
-          ]
-        },
-        "--test-dest": {
-          "about": "Specify the new test file's directory. Use this flag when you want to create a different folder structure such as `src/triggers` instead of the default `triggers`. Defaults to `test/[triggers|searches|creates]/{noun}`",
-          "args": [
-            {
-              "name": "test-dest"
-            }
-          ]
-        },
-        "-e, --entry": {
-          "about": "Supply the path to your integration's root (`index.js`). Only needed if your `index.js` is in a subfolder, like `src`",
-          "args": [
-            {
-              "name": "entry"
-            }
-          ]
-        },
-        "-f, --force": {
-          "about": "Should we overwrite an existing trigger/search/create file?"
-        },
-        "--no-help": {
-          "about": "When scaffolding, should we skip adding helpful intro comments? Useful if this isn't your first rodeo"
-        },
-        "--debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "team:invite, team:add": {
-      "about": "Add a team member to your integration",
-      "args": [
-        {
-          "name": "email",
-          "about": "The user to be invited. If they don't have a Zapier account, they'll be prompted to create one",
-          "values": []
-        },
-        {
-          "name": "role",
-          "about": "The level the invited team member should be at. Admins can edit everything and get email updates. Subscribers only get email updates",
-          "choices": [
-            "admin",
-            "subscriber"
-          ],
-          "values": []
-        },
-        {
-          "name": "message",
-          "about": "A message sent in the email to your team member, if you need to provide context. Wrap the message in quotes to ensure spaces get saved",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "team:list, team:get": {
-      "about": "Get team members involved with your integration",
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "team:remove, team:delete": {
-      "about": "Remove a team member from all versions of your integration",
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "test": {
-      "about": "Test your integration via the \"test\" script in your \"package.json\"",
-      "options": {
-        "--skip-validate": {
-          "about": "Forgo running `zapier validate` before tests are run. This will speed up tests if you're modifying functionality of an existing integration rather than adding new actions"
-        },
-        "--yarn": {
-          "about": "Use `yarn` instead of `npm`. This happens automatically if there's a `yarn.lock` file, but you can manually force `yarn` if you run tests from a sub-directory"
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "upload": {
-      "about": "Upload the latest build of your integration to Zapier",
-      "options": {
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "users:invite, users:add": {
-      "about": "Add a user to some or all versions of your integration",
-      "args": [
-        {
-          "name": "email",
-          "about": "The user to be invited. If they don't have a Zapier account, they'll be prompted to create one",
-          "values": []
-        },
-        {
-          "name": "version",
-          "about": "A version string (like 1.2.3). Optional, used only if you want to invite a user to a specific version instead of all versions",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --force": {
-          "about": "Skip confirmation. Useful for running programmatically"
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "users:list, users:get": {
-      "about": "Get a list of users who have been invited to your integration",
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "users:links": {
-      "about": "Get a list of links that are used to invite users to your integration",
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "users:remove, users:delete": {
-      "about": "Remove a user from all versions of your integration",
-      "args": [
-        {
-          "name": "email",
-          "about": "The user to be removed",
-          "values": []
-        }
-      ],
-      "options": {
-        "-f, --force": {
-          "about": "Skips confirmation. Useful for running programmatically"
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "validate": {
-      "about": "Validate your integration",
-      "options": {
-        "--without-style": {
-          "about": "Forgo pinging the Zapier server to run further checks"
-        },
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
-        }
-      }
-    },
-    "versions": {
-      "about": "List the versions of your integration available for use in the Zapier editor",
-      "options": {
-        "-f, --format": {
-          "about": "Change the way structured data is presented. If \"json\" or \"raw\", you can pipe the output of the command into other tools, such as jq",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "plain",
-                "json",
-                "raw",
-                "row",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-d, --debug": {
-          "about": "Show extra debugging output"
         }
       }
     },
@@ -767,6 +216,1022 @@
           "about": "See all commands in CLI"
         }
       }
+    },
+    "history": {
+      "about": "Get the history of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "init": {
+      "about": "Initialize a new Zapier integration with a project template",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--language, -l": {
+          "about": "Choose the language to use for your new integration",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--module, -m": {
+          "about": "Choose module type: CommonJS or ES Modules",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        "--template, -t": {
+          "about": "The template to start your integration with",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "basic-auth",
+                "callback",
+                "custom-auth",
+                "digest-auth",
+                "dynamic-dropdown",
+                "files",
+                "minimal",
+                "oauth1-trello",
+                "oauth2",
+                "search-or-create",
+                "session-auth",
+                "typescript"
+              ]
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "path",
+          "about": "Where to create the new integration. If the directory doesn't exist, it will be created. If the directory isn't empty, we'll ask for confirmation"
+        }
+      ]
+    },
+    "integrations": {
+      "about": "List integrations you have admin access to",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invoke": {
+      "about": "Invoke an authentication method, a trigger, or a create/search action locally or remotely",
+      "options": {
+        "--authentication-id, -a": {
+          "about": "EXPERIMENTAL: Instead of using the local .env file, use the production authentication data with the given authentication ID (aka the \"app…",
+          "args": [
+            {}
+          ]
+        },
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--inputData, -i": {
+          "about": "The input data to pass to the action",
+          "args": [
+            {}
+          ]
+        },
+        "--page, -p": {
+          "about": "Set bundle.meta.page",
+          "args": [
+            {}
+          ]
+        },
+        "--remote, -r": {
+          "about": "Run your trigger/action remotely on Zapier production servers instead of locally"
+        },
+        "--version, -v": {
+          "about": "Only used when `--remote` is set",
+          "args": [
+            {}
+          ]
+        },
+        "--timezone, -z": {
+          "about": "[default: America/Chicago] Set the default timezone for datetime field interpretation",
+          "args": [
+            {}
+          ]
+        },
+        "--isFillingDynamicDropdown": {
+          "about": "Set bundle.meta.isFillingDynamicDropdown to true"
+        },
+        "--isLoadingSample": {
+          "about": "Set bundle.meta.isLoadingSample to true"
+        },
+        "--isPopulatingDedupe": {
+          "about": "Set bundle.meta.isPopulatingDedupe to true"
+        },
+        "--limit": {
+          "about": "[default: -1] Set bundle.meta.limit",
+          "args": [
+            {}
+          ]
+        },
+        "--local-port": {
+          "about": "[default: 9000] Only used by `auth start` subcommand",
+          "args": [
+            {}
+          ]
+        },
+        "--non-interactive": {
+          "about": "Do not show interactive prompts"
+        },
+        "--paging-token": {
+          "about": "Set bundle.meta.paging_token",
+          "args": [
+            {}
+          ]
+        },
+        "--redirect-uri": {
+          "about": "[default: http://localhost:9000] Only used by `auth start` subcommand",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "jobs": {
+      "about": "Lists ongoing migration or promotion jobs for the current integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      }
+    },
+    "legacy": {
+      "about": "Mark a non-production version of your integration as legacy",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Skip confirmation prompt"
+        }
+      }
+    },
+    "link": {
+      "about": "Link the current directory with an existing integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "login": {
+      "about": "Configure your `~/.zapierrc` with a deploy key",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--sso, -s": {
+          "about": "Use this flag if you log into Zapier a Single Sign-On (SSO) button and don't have a Zapier password"
+        }
+      }
+    },
+    "logout": {
+      "about": "Deactivate your active deploy key and reset `~/.zapierrc`",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "logs": {
+      "about": "Print recent logs",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        },
+        "--status, -s": {
+          "about": "[default: any] Filter logs to only see errors or successes <options: any|success|error>",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "any",
+                "success",
+                "error"
+              ]
+            }
+          ]
+        },
+        "--type, -t": {
+          "about": "[default: console] See logs of the specified type <options: console|bundle|http>",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "console",
+                "bundle",
+                "http"
+              ]
+            }
+          ]
+        },
+        "--user, -u": {
+          "about": "[default: me] Only show logs for this user",
+          "args": [
+            {
+              "name": "user",
+              "values": []
+            }
+          ]
+        },
+        "--version, -v": {
+          "about": "Filter logs to the specified version",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ]
+        },
+        "--detailed": {
+          "about": "See extra info, like request/response body and headers"
+        },
+        "--limit": {
+          "about": "[default: 50] Cap the number of logs returned",
+          "args": [
+            {
+              "name": "limit",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "migrate": {
+      "about": "Migrate a percentage of users or a single user from one version of your integration to another",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--yes, -y": {
+          "about": "Automatically answer \"yes\" to any prompts"
+        },
+        "--account": {
+          "about": "Migrates a user's private and shared Zaps under the user's individual and organization accounts",
+          "args": [
+            {}
+          ]
+        },
+        "--user": {
+          "about": "Migrates a user's private Zaps under the user's individual account, excluding organization accounts",
+          "args": [
+            {
+              "name": "user",
+              "values": []
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "fromVersion",
+          "about": "The version FROM which to migrate users",
+          "values": []
+        },
+        {
+          "name": "toVersion",
+          "about": "The version TO which to migrate users",
+          "values": []
+        },
+        {
+          "name": "percent",
+          "about": "Percentage (between 1 and 100) of users to migrate",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "promote": {
+      "about": "Promote a specific version to public access",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--yes, -y": {
+          "about": "Automatically answer \"yes\" to any prompts"
+        }
+      },
+      "args": [
+        {
+          "name": "version",
+          "about": "The version you want promote",
+          "values": []
+        }
+      ]
+    },
+    "pull": {
+      "about": "Retrieve and update your local integration files with the promoted version (or latest version if not public)",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "push": {
+      "about": "Build and upload the current integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--disable-dependency-detection": {
+          "about": "Disable \"smart\" file inclusion"
+        },
+        "--skip-dep-install": {
+          "about": "[alias: --skip-npm-install] Skips installing a fresh copy of dependencies for shorter build time"
+        },
+        "--snapshot": {
+          "about": "Pass in a label to create a snapshot version of this integration for development and testing purposes",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "register": {
+      "about": "Register a new integration in your account, or update the existing one if a `.zapierapprc` file is found",
+      "args": [
+        {
+          "name": "title",
+          "about": "Your integrations's public title. Asked interactively if not present",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "scaffold": {
+      "about": "Add a starting trigger, create, search, or resource to your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output",
+          "args": [
+            {
+              "name": "dest"
+            }
+          ]
+        },
+        "--dest": {
+          "about": "Specify the new file's directory",
+          "args": [
+            {
+              "name": "dest"
+            }
+          ]
+        },
+        "--entry, -e": {
+          "about": "Supply the path to your integration's entry point (`index.js` or `src/index.ts`)",
+          "args": [
+            {
+              "name": "entry"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "Should we overwrite an existing trigger/search/create file?"
+        },
+        "--no-help": {
+          "about": "When scaffolding, should we skip adding helpful intro comments? Useful if this isn't your first rodeo"
+        },
+        "--test-dest": {
+          "about": "Specify the new test file's directory",
+          "args": [
+            {
+              "name": "test-dest"
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "actionType",
+          "values": [],
+          "choices": [
+            "trigger",
+            "search",
+            "create",
+            "resource"
+          ]
+        },
+        {
+          "name": "noun",
+          "values": []
+        }
+      ]
+    },
+    "test": {
+      "about": "Test your integration via the \"test\" script in your \"package.json\"",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--pnpm": {
+          "about": "Use `pnpm` instead of `npm`"
+        },
+        "--skip-validate": {
+          "about": "Forgo running `zapier-platform validate` before tests are run"
+        },
+        "--yarn": {
+          "about": "Use `yarn` instead of `npm`"
+        }
+      }
+    },
+    "upload": {
+      "about": "Upload the latest build of your integration to Zapier",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "validate": {
+      "about": "Validate your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        },
+        "--fail-for-publishing": {
+          "about": "Exit with a non-zero code when a check would block promoting or publishing this integration"
+        },
+        "--skip-build": {
+          "about": "Skip running the _zapier-build script before validation"
+        },
+        "--without-style": {
+          "about": "Forgo pinging the Zapier server to run further checks"
+        }
+      }
+    },
+    "version": {
+      "about": "CLI version: 19.4.0"
+    },
+    "versions": {
+      "about": "List the versions of your integration available for use in Zapier automations",
+      "options": {
+        "--all, -a": {
+          "about": "List all versions, including deprecated versions"
+        },
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "env:get": {
+      "about": "Get environment variables for a version",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "version",
+          "about": "The version to get the environment for",
+          "values": []
+        }
+      ]
+    },
+    "env:set": {
+      "about": "Set environment variables for a version",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Force the update of environment variables regardless if the app version is production or not"
+        }
+      },
+      "args": [
+        {
+          "name": "version",
+          "about": "The version to set the environment for. Values are copied forward when a new version is created, but this command will only ever affect the specified version",
+          "values": []
+        },
+        {
+          "name": "key-value pairs...",
+          "about": "The key-value pairs to set. Keys are case-insensitive. Each pair should be space separated and pairs should be separated by an `=`. For example: `A=123 B=456`",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "env:unset": {
+      "about": "Unset environment variables for a version",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Force the update of environment variables regardless if the app version is production or not"
+        }
+      },
+      "args": [
+        {
+          "name": "version",
+          "about": "The version to set the environment for",
+          "values": []
+        },
+        {
+          "name": "keys...",
+          "about": "The keys to unset. Keys are case-insensitive",
+          "optional": true,
+          "many": true,
+          "values": []
+        }
+      ]
+    },
+    "delete:app": {
+      "about": "Delete your integration (including all versions)",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "delete:integration": {
+      "about": "Delete your integration (including all versions)",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "delete:version": {
+      "about": "Delete a specific version of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      },
+      "args": [
+        {
+          "name": "version",
+          "about": "Specify the version to delete. It must have no users or Zaps",
+          "values": []
+        }
+      ]
+    },
+    "canary:create": {
+      "about": "Create a new canary deployment, diverting a specified percentage of traffic from one version to another for a specified duration",
+      "options": {
+        "--account-id, -a": {
+          "about": "The account ID to target",
+          "args": [
+            {}
+          ]
+        },
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--duration": {
+          "about": "(required) Duration of the canary in seconds",
+          "args": [
+            {}
+          ]
+        },
+        "--force-include-all, -f": {
+          "about": "Overrides any default filters the canary system imposes"
+        },
+        "--percent, -p": {
+          "about": "(required) Percent of traffic to route to new version",
+          "args": [
+            {}
+          ]
+        },
+        "--user, -u": {
+          "about": "Canary this user (email) across all accounts, unless `account-id` is specified",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "canary:delete": {
+      "about": "Delete an active canary deployment"
+    },
+    "canary:list": {
+      "about": "List all active canary deployments",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      }
+    },
+    "cache:clear": {
+      "about": "Clear the cache data for a major version",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "team:add": {
+      "about": "Add a team member to your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "about": "The user to be invited. If they don't have a Zapier account, they'll be prompted to create one",
+          "values": []
+        },
+        {
+          "name": "role",
+          "about": "The level the invited team member should be at. Admins can edit everything and get email updates. Subscribers only get email updates",
+          "values": [],
+          "choices": [
+            "admin",
+            "subscriber"
+          ]
+        },
+        {
+          "name": "message",
+          "about": "A message sent in the email to your team member, if you need to provide context. Wrap the message in quotes to ensure spaces get saved",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "team:delete": {
+      "about": "Remove a team member from all versions of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "team:get": {
+      "about": "Get team members involved with your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "team:invite": {
+      "about": "Add a team member to your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "about": "The user to be invited. If they don't have a Zapier account, they'll be prompted to create one",
+          "values": []
+        },
+        {
+          "name": "role",
+          "about": "The level the invited team member should be at. Admins can edit everything and get email updates. Subscribers only get email updates",
+          "values": [],
+          "choices": [
+            "admin",
+            "subscriber"
+          ]
+        },
+        {
+          "name": "message",
+          "about": "A message sent in the email to your team member, if you need to provide context. Wrap the message in quotes to ensure spaces get saved",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "team:list": {
+      "about": "Get team members involved with your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "team:remove": {
+      "about": "Remove a team member from all versions of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        }
+      }
+    },
+    "users:add": {
+      "about": "Add a user to some or all versions of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Skip confirmation"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "about": "The user to be invited. If they don't have a Zapier account, they'll be prompted to create one",
+          "values": []
+        },
+        {
+          "name": "version",
+          "about": "A version string (like 1.2.3). Optional, used only if you want to invite a user to a specific version instead of all versions",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "users:delete": {
+      "about": "Remove a user from all versions of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Skips confirmation"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "about": "The user to be removed",
+          "values": []
+        }
+      ]
+    },
+    "users:get": {
+      "about": "Get a list of users who have been invited to your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "users:invite": {
+      "about": "Add a user to some or all versions of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Skip confirmation"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "about": "The user to be invited. If they don't have a Zapier account, they'll be prompted to create one",
+          "values": []
+        },
+        {
+          "name": "version",
+          "about": "A version string (like 1.2.3). Optional, used only if you want to invite a user to a specific version instead of all versions",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "users:links": {
+      "about": "Get a list of links that are used to invite users to your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "users:list": {
+      "about": "Get a list of users who have been invited to your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--format, -f": {
+          "about": "[default: table] Change the way structured data is presented",
+          "args": [
+            {
+              "name": "option",
+              "values": [],
+              "choices": [
+                "plain",
+                "json",
+                "raw",
+                "row",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "users:remove": {
+      "about": "Remove a user from all versions of your integration",
+      "options": {
+        "--debug, -d": {
+          "about": "Show extra debugging output"
+        },
+        "--force, -f": {
+          "about": "Skips confirmation"
+        }
+      },
+      "args": [
+        {
+          "name": "email",
+          "about": "The user to be removed",
+          "values": []
+        }
+      ]
     }
   }
 }
