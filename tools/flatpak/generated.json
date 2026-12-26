@@ -1,0 +1,3445 @@
+{
+  "name": "flatpak",
+  "checked": "1.16.6",
+  "options": {
+    "--help, -h": {
+      "about": "Show help options",
+      "inherited": true
+    },
+    "--version": {
+      "about": "Print version information and exit"
+    },
+    "--default-arch": {
+      "about": "Print default arch and exit"
+    },
+    "--supported-arches": {
+      "about": "Print supported arches and exit"
+    },
+    "--gl-drivers": {
+      "about": "Print active gl drivers and exit"
+    },
+    "--installations": {
+      "about": "Print paths for system installations and exit"
+    },
+    "--print-updated-env": {
+      "about": "Print the updated environment needed to run flatpaks"
+    },
+    "--print-system-only": {
+      "about": "Only include the system installation with --print-updated-env"
+    },
+    "--verbose, -v": {
+      "about": "Show debug information, -vv for more detail",
+      "inherited": true
+    },
+    "--ostree-verbose": {
+      "about": "Show OSTree debug information",
+      "inherited": true
+    }
+  },
+  "commands": {
+    "install": {
+      "about": "Install an application or runtime",
+      "args": [
+        {
+          "name": "LOCATION/REMOTE",
+          "optional": true
+        },
+        {
+          "name": "REF",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to install for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--no-pull": {
+          "about": "Don't pull, only install from local cache"
+        },
+        "--no-deploy": {
+          "about": "Don't deploy, only download to local cache"
+        },
+        "--no-related": {
+          "about": "Don't install related refs"
+        },
+        "--no-deps": {
+          "about": "Don't verify/install runtime dependencies"
+        },
+        "--no-auto-pin": {
+          "about": "Don't automatically pin explicit installs"
+        },
+        "--no-static-deltas": {
+          "about": "Don't use static deltas"
+        },
+        "--runtime": {
+          "about": "Look for runtime with the specified name"
+        },
+        "--app": {
+          "about": "Look for app with the specified name"
+        },
+        "--include-sdk": {
+          "about": "Additionally install the SDK used to build the given refs"
+        },
+        "--include-debug": {
+          "about": "Additionally install the debug info for the given refs and their dependencies"
+        },
+        "--bundle": {
+          "about": "Assume LOCATION is a .flatpak single-file bundle"
+        },
+        "--from": {
+          "about": "Assume LOCATION is a .flatpakref application description"
+        },
+        "--gpg-file": {
+          "about": "Check bundle signatures with GPG key from FILE (- for stdin)",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--subpath": {
+          "about": "Only install this subpath",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--assumeyes, -y": {
+          "about": "Automatically answer yes for all questions"
+        },
+        "--reinstall": {
+          "about": "Uninstall first if already installed"
+        },
+        "--noninteractive": {
+          "about": "Produce minimal output and don't ask questions"
+        },
+        "--or-update": {
+          "about": "Update install if already installed"
+        },
+        "--sideload-repo": {
+          "about": "Use this local repo for sideloads",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        }
+      }
+    },
+    "update": {
+      "about": "Update an installed application or runtime",
+      "args": [
+        {
+          "name": "REF",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to update for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--commit": {
+          "about": "Commit to deploy",
+          "args": [
+            {
+              "name": "COMMIT"
+            }
+          ]
+        },
+        "--force-remove": {
+          "about": "Remove old files even if running"
+        },
+        "--no-pull": {
+          "about": "Don't pull, only update from local cache"
+        },
+        "--no-deploy": {
+          "about": "Don't deploy, only download to local cache"
+        },
+        "--no-related": {
+          "about": "Don't update related refs"
+        },
+        "--no-deps": {
+          "about": "Don't verify/install runtime dependencies"
+        },
+        "--no-static-deltas": {
+          "about": "Don't use static deltas"
+        },
+        "--runtime": {
+          "about": "Look for runtime with the specified name"
+        },
+        "--app": {
+          "about": "Look for app with the specified name"
+        },
+        "--appstream": {
+          "about": "Update appstream for remote"
+        },
+        "--subpath": {
+          "about": "Only update this subpath",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--assumeyes, -y": {
+          "about": "Automatically answer yes for all questions"
+        },
+        "--noninteractive": {
+          "about": "Produce minimal output and don't ask questions"
+        },
+        "--sideload-repo": {
+          "about": "Use this local repo for sideloads",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        }
+      }
+    },
+    "uninstall": {
+      "about": "Uninstall an installed application or runtime",
+      "args": [
+        {
+          "name": "REF",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to uninstall",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--keep-ref": {
+          "about": "Keep ref in local repository"
+        },
+        "--no-related": {
+          "about": "Don't uninstall related refs"
+        },
+        "--force-remove": {
+          "about": "Remove files even if running"
+        },
+        "--runtime": {
+          "about": "Look for runtime with the specified name"
+        },
+        "--app": {
+          "about": "Look for app with the specified name"
+        },
+        "--all": {
+          "about": "Uninstall all"
+        },
+        "--unused": {
+          "about": "Uninstall unused"
+        },
+        "--delete-data": {
+          "about": "Delete app data"
+        },
+        "--assumeyes, -y": {
+          "about": "Automatically answer yes for all questions"
+        },
+        "--noninteractive": {
+          "about": "Produce minimal output and don't ask questions"
+        }
+      }
+    },
+    "mask": {
+      "about": "Mask out updates and automatic installation",
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--remove": {
+          "about": "Remove matching masks"
+        }
+      }
+    },
+    "pin": {
+      "about": "Pin a runtime to prevent automatic removal",
+      "args": [
+        {
+          "name": "PATTERN",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--remove": {
+          "about": "Remove matching pins"
+        }
+      }
+    },
+    "list": {
+      "about": "List installed apps and/or runtimes",
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--show-details, -d": {
+          "about": "Show extra information"
+        },
+        "--runtime": {
+          "about": "List installed runtimes"
+        },
+        "--app": {
+          "about": "List installed applications"
+        },
+        "--arch": {
+          "about": "Arch to show",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--all, -a": {
+          "about": "List all refs (including locale/debug)"
+        },
+        "--app-runtime": {
+          "about": "List all applications using RUNTIME",
+          "args": [
+            {
+              "name": "RUNTIME"
+            }
+          ]
+        }
+      }
+    },
+    "info": {
+      "about": "Show info for installed app or runtime",
+      "args": [
+        {
+          "name": "NAME"
+        },
+        {
+          "name": "BRANCH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--arch": {
+          "about": "Arch to use",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--user": {
+          "about": "Show user installations"
+        },
+        "--system": {
+          "about": "Show system-wide installations"
+        },
+        "--installation": {
+          "about": "Show specific system-wide installations",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--show-ref, -r": {
+          "about": "Show ref"
+        },
+        "--show-commit, -c": {
+          "about": "Show commit"
+        },
+        "--show-origin, -o": {
+          "about": "Show origin"
+        },
+        "--show-size, -s": {
+          "about": "Show size"
+        },
+        "--show-metadata, -m": {
+          "about": "Show metadata"
+        },
+        "--show-runtime": {
+          "about": "Show runtime"
+        },
+        "--show-sdk": {
+          "about": "Show sdk"
+        },
+        "--show-permissions, -M": {
+          "about": "Show permissions"
+        },
+        "--file-access": {
+          "about": "Query file access",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--show-extensions, -e": {
+          "about": "Show extensions"
+        },
+        "--show-location, -l": {
+          "about": "Show location"
+        }
+      }
+    },
+    "history": {
+      "about": "Show history",
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--since": {
+          "about": "Only show changes after TIME",
+          "args": [
+            {
+              "name": "TIME"
+            }
+          ]
+        },
+        "--until": {
+          "about": "Only show changes before TIME",
+          "args": [
+            {
+              "name": "TIME"
+            }
+          ]
+        },
+        "--reverse": {
+          "about": "Show newest entries first"
+        }
+      }
+    },
+    "config": {
+      "about": "Configure flatpak",
+      "args": [
+        {
+          "name": "KEY",
+          "optional": true
+        },
+        {
+          "name": "VALUE",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--list": {
+          "about": "List configuration keys and values"
+        },
+        "--get": {
+          "about": "Get configuration for KEY"
+        },
+        "--set": {
+          "about": "Set configuration for KEY to VALUE"
+        },
+        "--unset": {
+          "about": "Unset configuration for KEY"
+        }
+      }
+    },
+    "repair": {
+      "about": "Repair flatpak installation",
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Don't make any changes"
+        },
+        "--reinstall-all": {
+          "about": "Reinstall all refs"
+        }
+      }
+    },
+    "create-usb": {
+      "about": "Put applications or runtimes onto removable media",
+      "args": [
+        {
+          "name": "MOUNT-PATH"
+        },
+        {
+          "name": "REF",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--app": {
+          "about": "Look for app with the specified name"
+        },
+        "--arch": {
+          "about": "Arch to copy",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--destination-repo": {
+          "about": "Use custom repository directory within the mount",
+          "args": [
+            {
+              "name": "DEST"
+            }
+          ]
+        },
+        "--runtime": {
+          "about": "Look for runtime with the specified name"
+        },
+        "--allow-partial": {
+          "about": "Allow partial commits in the created repo"
+        }
+      }
+    },
+    "search": {
+      "about": "Search for remote apps/runtimes",
+      "args": [
+        {
+          "name": "TEXT"
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to search for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        }
+      }
+    },
+    "run": {
+      "about": "Run an application",
+      "args": [
+        {
+          "name": "APP"
+        },
+        {
+          "name": "ARGUMENT",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--help-all": {
+          "about": "Show all help options"
+        },
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to use",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--command": {
+          "about": "Command to run",
+          "args": [
+            {
+              "name": "COMMAND"
+            }
+          ]
+        },
+        "--cwd": {
+          "about": "Directory to run the command in",
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ]
+        },
+        "--branch": {
+          "about": "Branch to use",
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ]
+        },
+        "--devel, -d": {
+          "about": "Use development runtime"
+        },
+        "--runtime": {
+          "about": "Runtime to use",
+          "args": [
+            {
+              "name": "RUNTIME"
+            }
+          ]
+        },
+        "--runtime-version": {
+          "about": "Runtime version to use",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ]
+        },
+        "--log-session-bus": {
+          "about": "Log session bus calls"
+        },
+        "--log-system-bus": {
+          "about": "Log system bus calls"
+        },
+        "--log-a11y-bus": {
+          "about": "Log accessibility bus calls"
+        },
+        "--no-a11y-bus": {
+          "about": "Don't proxy accessibility bus calls"
+        },
+        "--a11y-bus": {
+          "about": "Proxy accessibility bus calls (default except when sandboxed)"
+        },
+        "--no-session-bus": {
+          "about": "Don't proxy session bus calls"
+        },
+        "--session-bus": {
+          "about": "Proxy session bus calls (default except when sandboxed)"
+        },
+        "--no-documents-portal": {
+          "about": "Don't start portals"
+        },
+        "--file-forwarding": {
+          "about": "Enable file forwarding"
+        },
+        "--commit": {
+          "about": "Run specified commit"
+        },
+        "--runtime-commit": {
+          "about": "Use specified runtime commit"
+        },
+        "--sandbox": {
+          "about": "Run completely sandboxed"
+        },
+        "--die-with-parent, -p": {
+          "about": "Kill processes when the parent process dies"
+        },
+        "--parent-pid": {
+          "about": "Use PID as parent pid for sharing namespaces",
+          "args": [
+            {
+              "name": "PID"
+            }
+          ]
+        },
+        "--parent-expose-pids": {
+          "about": "Make processes visible in parent namespace"
+        },
+        "--parent-share-pids": {
+          "about": "Share process ID namespace with parent"
+        },
+        "--instance-id-fd": {
+          "about": "Write the instance ID to the given file descriptor"
+        },
+        "--app-path": {
+          "about": "Use PATH instead of the app's /app",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--app-fd": {
+          "about": "Use FD instead of the app's /app",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--usr-path": {
+          "about": "Use PATH instead of the runtime's /usr",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ]
+        },
+        "--usr-fd": {
+          "about": "Use FD instead of the runtime's /usr",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--bind-fd": {
+          "about": "Bind mount the file or directory referred to by FD to its canonicalized path",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--ro-bind-fd": {
+          "about": "Bind mount the file or directory referred to by FD read-only to its canonicalized path",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--share": {
+          "about": "Share with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--unshare": {
+          "about": "Unshare with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--socket": {
+          "about": "Expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--nosocket": {
+          "about": "Don't expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--device": {
+          "about": "Expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--nodevice": {
+          "about": "Don't expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--allow": {
+          "about": "Allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--disallow": {
+          "about": "Don't allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--filesystem": {
+          "about": "Expose filesystem to app (:ro for read-only)",
+          "args": [
+            {
+              "name": "FILESYSTEM[:ro]"
+            }
+          ]
+        },
+        "--nofilesystem": {
+          "about": "Don't expose filesystem to app",
+          "args": [
+            {
+              "name": "FILESYSTEM"
+            }
+          ]
+        },
+        "--env": {
+          "about": "Set environment variable",
+          "args": [
+            {
+              "name": "VAR=VALUE"
+            }
+          ]
+        },
+        "--env-fd": {
+          "about": "Read environment variables in env -0 format from FD",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--unset-env": {
+          "about": "Remove variable from environment",
+          "args": [
+            {
+              "name": "VAR"
+            }
+          ]
+        },
+        "--own-name": {
+          "about": "Allow app to own name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--talk-name": {
+          "about": "Allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--no-talk-name": {
+          "about": "Don't allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-own-name": {
+          "about": "Allow app to own name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-talk-name": {
+          "about": "Allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-no-talk-name": {
+          "about": "Don't allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--a11y-own-name": {
+          "about": "Allow app to own name on the a11y bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--add-policy": {
+          "about": "Add generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--remove-policy": {
+          "about": "Remove generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--usb": {
+          "about": "Add USB device to enumerables",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--nousb": {
+          "about": "Add USB device to hidden list",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--usb-list": {
+          "about": "A list of USB devices that are enumerable",
+          "args": [
+            {
+              "name": "LIST"
+            }
+          ]
+        },
+        "--usb-list-file": {
+          "about": "File containing a list of USB devices to make enumerable",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        },
+        "--persist": {
+          "about": "Persist home directory subpath",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        }
+      }
+    },
+    "override": {
+      "about": "Override permissions for an application",
+      "args": [
+        {
+          "name": "APP",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--help-all": {
+          "about": "Show all help options"
+        },
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--reset": {
+          "about": "Remove existing overrides"
+        },
+        "--show": {
+          "about": "Show existing overrides"
+        },
+        "--share": {
+          "about": "Share with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--unshare": {
+          "about": "Unshare with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--socket": {
+          "about": "Expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--nosocket": {
+          "about": "Don't expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--device": {
+          "about": "Expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--nodevice": {
+          "about": "Don't expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--allow": {
+          "about": "Allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--disallow": {
+          "about": "Don't allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--filesystem": {
+          "about": "Expose filesystem to app (:ro for read-only)",
+          "args": [
+            {
+              "name": "FILESYSTEM[:ro]"
+            }
+          ]
+        },
+        "--nofilesystem": {
+          "about": "Don't expose filesystem to app",
+          "args": [
+            {
+              "name": "FILESYSTEM"
+            }
+          ]
+        },
+        "--env": {
+          "about": "Set environment variable",
+          "args": [
+            {
+              "name": "VAR=VALUE"
+            }
+          ]
+        },
+        "--env-fd": {
+          "about": "Read environment variables in env -0 format from FD",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--unset-env": {
+          "about": "Remove variable from environment",
+          "args": [
+            {
+              "name": "VAR"
+            }
+          ]
+        },
+        "--own-name": {
+          "about": "Allow app to own name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--talk-name": {
+          "about": "Allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--no-talk-name": {
+          "about": "Don't allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-own-name": {
+          "about": "Allow app to own name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-talk-name": {
+          "about": "Allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-no-talk-name": {
+          "about": "Don't allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--a11y-own-name": {
+          "about": "Allow app to own name on the a11y bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--add-policy": {
+          "about": "Add generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--remove-policy": {
+          "about": "Remove generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--usb": {
+          "about": "Add USB device to enumerables",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--nousb": {
+          "about": "Add USB device to hidden list",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--usb-list": {
+          "about": "A list of USB devices that are enumerable",
+          "args": [
+            {
+              "name": "LIST"
+            }
+          ]
+        },
+        "--usb-list-file": {
+          "about": "File containing a list of USB devices to make enumerable",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        },
+        "--persist": {
+          "about": "Persist home directory subpath",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        }
+      }
+    },
+    "make-current": {
+      "about": "Specify default version to run",
+      "args": [
+        {
+          "name": "APP"
+        },
+        {
+          "name": "BRANCH"
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to make current for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        }
+      }
+    },
+    "enter": {
+      "about": "Enter the namespace of a running application",
+      "args": [
+        {
+          "name": "INSTANCE"
+        },
+        {
+          "name": "ARGUMENT",
+          "optional": true,
+          "many": true
+        }
+      ]
+    },
+    "ps": {
+      "about": "Enumerate running applications"
+    },
+    "kill": {
+      "about": "Stop a running application",
+      "args": [
+        {
+          "name": "INSTANCE"
+        }
+      ]
+    },
+    "documents": {
+      "about": "List exported files",
+      "args": [
+        {
+          "name": "APPID",
+          "optional": true
+        }
+      ]
+    },
+    "document-export": {
+      "about": "Grant an application access to a specific file",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "options": {
+        "--unique, -u": {
+          "about": "Create a unique document reference"
+        },
+        "--transient, -t": {
+          "about": "Make the document transient for the current session"
+        },
+        "--noexist, -n": {
+          "about": "Don't require the file to exist already"
+        },
+        "--allow-read, -r": {
+          "about": "Give the app read permissions"
+        },
+        "--allow-write, -w": {
+          "about": "Give the app write permissions"
+        },
+        "--allow-delete, -d": {
+          "about": "Give the app delete permissions"
+        },
+        "--allow-grant-permission, -g": {
+          "about": "Give the app permissions to grant further permissions"
+        },
+        "--forbid-read": {
+          "about": "Revoke read permissions of the app"
+        },
+        "--forbid-write": {
+          "about": "Revoke write permissions of the app"
+        },
+        "--forbid-delete": {
+          "about": "Revoke delete permissions of the app"
+        },
+        "--forbid-grant-permission": {
+          "about": "Revoke the permission to grant further permissions"
+        },
+        "--app, -a": {
+          "about": "Add permissions for this app",
+          "args": [
+            {
+              "name": "APPID"
+            }
+          ]
+        }
+      }
+    },
+    "document-unexport": {
+      "about": "Revoke access to a specific file",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "options": {
+        "--doc-id": {
+          "about": "Specify the document ID"
+        }
+      }
+    },
+    "document-info": {
+      "about": "Show information about a specific file",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ]
+    },
+    "permissions": {
+      "about": "List permissions",
+      "args": [
+        {
+          "name": "TABLE",
+          "optional": true
+        },
+        {
+          "name": "ID",
+          "optional": true
+        }
+      ]
+    },
+    "permission-remove": {
+      "about": "Remove item from permission store",
+      "args": [
+        {
+          "name": "TABLE"
+        },
+        {
+          "name": "ID"
+        },
+        {
+          "name": "APP_ID",
+          "optional": true
+        }
+      ]
+    },
+    "permission-set": {
+      "about": "Set permissions",
+      "args": [
+        {
+          "name": "TABLE"
+        },
+        {
+          "name": "ID"
+        },
+        {
+          "name": "APP_ID"
+        },
+        {
+          "name": "PERMISSION",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--data": {
+          "about": "Associate DATA with the entry",
+          "args": [
+            {
+              "name": "DATA"
+            }
+          ]
+        }
+      }
+    },
+    "permission-show": {
+      "about": "Show app permissions",
+      "args": [
+        {
+          "name": "APP_ID"
+        }
+      ]
+    },
+    "permission-reset": {
+      "about": "Reset app permissions",
+      "args": [
+        {
+          "name": "APP_ID"
+        }
+      ],
+      "options": {
+        "--all": {
+          "about": "Reset all permissions"
+        }
+      }
+    },
+    "remotes": {
+      "about": "List all configured remotes",
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--show-details, -d": {
+          "about": "Show remote details"
+        },
+        "--show-disabled": {
+          "about": "Show disabled remotes"
+        }
+      }
+    },
+    "remote-add": {
+      "about": "Add a new remote repository (by URL)",
+      "args": [
+        {
+          "name": "NAME"
+        },
+        {
+          "name": "LOCATION"
+        }
+      ],
+      "options": {
+        "--no-gpg-verify": {
+          "about": "Disable GPG verification"
+        },
+        "--no-enumerate": {
+          "about": "Mark the remote as don't enumerate"
+        },
+        "--no-use-for-deps": {
+          "about": "Mark the remote as don't use for deps"
+        },
+        "--prio": {
+          "about": "Set priority (default 1, higher is more prioritized)",
+          "args": [
+            {
+              "name": "PRIORITY"
+            }
+          ]
+        },
+        "--subset": {
+          "about": "The named subset to use for this remote",
+          "args": [
+            {
+              "name": "SUBSET"
+            }
+          ]
+        },
+        "--title": {
+          "about": "A nice name to use for this remote",
+          "args": [
+            {
+              "name": "TITLE"
+            }
+          ]
+        },
+        "--comment": {
+          "about": "A one-line comment for this remote",
+          "args": [
+            {
+              "name": "COMMENT"
+            }
+          ]
+        },
+        "--description": {
+          "about": "A full-paragraph description for this remote",
+          "args": [
+            {
+              "name": "DESCRIPTION"
+            }
+          ]
+        },
+        "--homepage": {
+          "about": "URL for a website for this remote",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--icon": {
+          "about": "URL for an icon for this remote",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--default-branch": {
+          "about": "Default branch to use for this remote",
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ]
+        },
+        "--collection-id": {
+          "about": "Collection ID",
+          "args": [
+            {
+              "name": "COLLECTION-ID"
+            }
+          ]
+        },
+        "--gpg-import": {
+          "about": "Import GPG key from FILE (- for stdin)",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--filter": {
+          "about": "Set path to local filter FILE",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--disable": {
+          "about": "Disable the remote"
+        },
+        "--authenticator-name": {
+          "about": "Name of authenticator",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--authenticator-option": {
+          "about": "Authenticator option",
+          "args": [
+            {
+              "name": "KEY=VALUE"
+            }
+          ]
+        },
+        "--authenticator-install": {
+          "about": "Autoinstall authenticator"
+        },
+        "--no-authenticator-install": {
+          "about": "Don't autoinstall authenticator"
+        },
+        "--no-follow_redirect": {
+          "about": "Don't follow the redirect set in the summary file"
+        },
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--if-not-exists": {
+          "about": "Do nothing if the provided remote exists"
+        },
+        "--from": {
+          "about": "LOCATION specifies a configuration file, not the repo location"
+        }
+      }
+    },
+    "remote-modify": {
+      "about": "Modify properties of a configured remote",
+      "args": [
+        {
+          "name": "NAME"
+        }
+      ],
+      "options": {
+        "--no-gpg-verify": {
+          "about": "Disable GPG verification"
+        },
+        "--no-enumerate": {
+          "about": "Mark the remote as don't enumerate"
+        },
+        "--no-use-for-deps": {
+          "about": "Mark the remote as don't use for deps"
+        },
+        "--prio": {
+          "about": "Set priority (default 1, higher is more prioritized)",
+          "args": [
+            {
+              "name": "PRIORITY"
+            }
+          ]
+        },
+        "--title": {
+          "about": "A nice name to use for this remote",
+          "args": [
+            {
+              "name": "TITLE"
+            }
+          ]
+        },
+        "--comment": {
+          "about": "A one-line comment for this remote",
+          "args": [
+            {
+              "name": "COMMENT"
+            }
+          ]
+        },
+        "--description": {
+          "about": "A full-paragraph description for this remote",
+          "args": [
+            {
+              "name": "DESCRIPTION"
+            }
+          ]
+        },
+        "--homepage": {
+          "about": "URL for a website for this remote",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--icon": {
+          "about": "URL for an icon for this remote",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--default-branch": {
+          "about": "Default branch to use for this remote",
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ]
+        },
+        "--collection-id": {
+          "about": "Collection ID",
+          "args": [
+            {
+              "name": "COLLECTION-ID"
+            }
+          ]
+        },
+        "--gpg-import": {
+          "about": "Import GPG key from FILE (- for stdin)",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--no-filter": {
+          "about": "Disable local filter"
+        },
+        "--filter": {
+          "about": "Set path to local filter FILE",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--disable": {
+          "about": "Disable the remote"
+        },
+        "--authenticator-name": {
+          "about": "Name of authenticator",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--authenticator-option": {
+          "about": "Authenticator options",
+          "args": [
+            {
+              "name": "KEY=VALUE"
+            }
+          ]
+        },
+        "--authenticator-install": {
+          "about": "Autoinstall authenticator"
+        },
+        "--no-authenticator-install": {
+          "about": "Don't autoinstall authenticator"
+        },
+        "--follow-redirect": {
+          "about": "Follow the redirect set in the summary file"
+        },
+        "--no-follow-redirect": {
+          "about": "Don't follow the redirect set in the summary file"
+        },
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--gpg-verify": {
+          "about": "Enable GPG verification"
+        },
+        "--enumerate": {
+          "about": "Mark the remote as enumerate"
+        },
+        "--use-for-deps": {
+          "about": "Mark the remote as used for dependencies"
+        },
+        "--url": {
+          "about": "Set a new url",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--subset": {
+          "about": "Set a new subset to use",
+          "args": [
+            {
+              "name": "SUBSET"
+            }
+          ]
+        },
+        "--enable": {
+          "about": "Enable the remote"
+        },
+        "--update-metadata": {
+          "about": "Update extra metadata from the summary file"
+        }
+      }
+    },
+    "remote-delete": {
+      "about": "Delete a configured remote",
+      "args": [
+        {
+          "name": "NAME"
+        }
+      ],
+      "options": {
+        "--force": {
+          "about": "Remove remote even if in use"
+        },
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        }
+      }
+    },
+    "remote-ls": {
+      "about": "List contents of a configured remote",
+      "args": [
+        {
+          "name": "REMOTE",
+          "optional": true
+        },
+        {
+          "name": "or",
+          "optional": true
+        },
+        {
+          "name": "URI",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--show-details, -d": {
+          "about": "Show arches and branches"
+        },
+        "--runtime": {
+          "about": "Show only runtimes"
+        },
+        "--app": {
+          "about": "Show only apps"
+        },
+        "--updates": {
+          "about": "Show only those where updates are available"
+        },
+        "--arch": {
+          "about": "Limit to this arch (* for all)",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--all, -a": {
+          "about": "List all refs (including locale/debug)"
+        },
+        "--app-runtime": {
+          "about": "List all applications using RUNTIME",
+          "args": [
+            {
+              "name": "RUNTIME"
+            }
+          ]
+        },
+        "--cached": {
+          "about": "Use local caches even if they are stale"
+        },
+        "--sideloaded": {
+          "about": "Only list refs available as sideloads"
+        }
+      }
+    },
+    "remote-info": {
+      "about": "Show information about a remote app or runtime",
+      "args": [
+        {
+          "name": "REMOTE"
+        },
+        {
+          "name": "REF"
+        }
+      ],
+      "options": {
+        "--user, -u": {
+          "about": "Work on the user installation"
+        },
+        "--system": {
+          "about": "Work on the system-wide installation (default)"
+        },
+        "--installation": {
+          "about": "Work on a non-default system-wide installation",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Arch to install for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--commit": {
+          "about": "Commit to show info for",
+          "args": [
+            {
+              "name": "COMMIT"
+            }
+          ]
+        },
+        "--runtime": {
+          "about": "Look for runtime with the specified name"
+        },
+        "--app": {
+          "about": "Look for app with the specified name"
+        },
+        "--log": {
+          "about": "Display log"
+        },
+        "--show-ref, -r": {
+          "about": "Show ref"
+        },
+        "--show-commit, -c": {
+          "about": "Show commit"
+        },
+        "--show-parent, -p": {
+          "about": "Show parent"
+        },
+        "--show-metadata, -m": {
+          "about": "Show metadata"
+        },
+        "--show-runtime": {
+          "about": "Show runtime"
+        },
+        "--show-sdk": {
+          "about": "Show sdk"
+        },
+        "--cached": {
+          "about": "Use local caches even if they are stale"
+        },
+        "--sideloaded": {
+          "about": "Only list refs available as sideloads"
+        }
+      }
+    },
+    "build-init": {
+      "about": "Initialize a directory for building",
+      "args": [
+        {
+          "name": "DIRECTORY"
+        },
+        {
+          "name": "APPNAME"
+        },
+        {
+          "name": "SDK"
+        },
+        {
+          "name": "RUNTIME"
+        },
+        {
+          "name": "BRANCH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--arch": {
+          "about": "Arch to use",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--var, -v": {
+          "about": "Initialize var from named runtime",
+          "args": [
+            {
+              "name": "RUNTIME"
+            }
+          ]
+        },
+        "--base": {
+          "about": "Initialize apps from named app",
+          "args": [
+            {
+              "name": "APP"
+            }
+          ]
+        },
+        "--base-version": {
+          "about": "Specify version for --base",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ]
+        },
+        "--base-extension": {
+          "about": "Include this base extension",
+          "args": [
+            {
+              "name": "EXTENSION"
+            }
+          ]
+        },
+        "--extension-tag": {
+          "about": "Extension tag to use if building extension",
+          "args": [
+            {
+              "name": "EXTENSION_TAG"
+            }
+          ]
+        },
+        "--writable-sdk, -w": {
+          "about": "Initialize /usr with a writable copy of the sdk"
+        },
+        "--type": {
+          "about": "Specify the build type (app, runtime, extension)",
+          "args": [
+            {
+              "name": "TYPE"
+            }
+          ]
+        },
+        "--tag": {
+          "about": "Add a tag",
+          "args": [
+            {
+              "name": "TAG"
+            }
+          ]
+        },
+        "--sdk-extension": {
+          "about": "Include this sdk extension in /usr",
+          "args": [
+            {
+              "name": "EXTENSION"
+            }
+          ]
+        },
+        "--extension": {
+          "about": "Add extension point info",
+          "args": [
+            {
+              "name": "NAME=VARIABLE[=VALUE]"
+            }
+          ]
+        },
+        "--sdk-dir": {
+          "about": "Where to store sdk (defaults to 'usr')",
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ]
+        },
+        "--update": {
+          "about": "Re-initialize the sdk/var"
+        },
+        "--verbose": {
+          "about": "Show debug information, -vv for more detail"
+        }
+      }
+    },
+    "build": {
+      "about": "Run a build command inside the build dir",
+      "args": [
+        {
+          "name": "DIRECTORY"
+        },
+        {
+          "name": "ARGUMENT",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--help-all": {
+          "about": "Show all help options"
+        },
+        "--runtime, -r": {
+          "about": "Use Platform runtime rather than Sdk"
+        },
+        "--readonly": {
+          "about": "Make destination readonly"
+        },
+        "--bind-mount": {
+          "about": "Add bind mount",
+          "args": [
+            {
+              "name": "DEST=SRC"
+            }
+          ]
+        },
+        "--build-dir": {
+          "about": "Start build in this directory",
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ]
+        },
+        "--sdk-dir": {
+          "about": "Where to look for custom sdk dir (defaults to 'usr')",
+          "args": [
+            {
+              "name": "DIR"
+            }
+          ]
+        },
+        "--metadata": {
+          "about": "Use alternative file for the metadata",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--die-with-parent, -p": {
+          "about": "Kill processes when the parent process dies"
+        },
+        "--with-appdir": {
+          "about": "Export application homedir directory to build"
+        },
+        "--log-session-bus": {
+          "about": "Log session bus calls"
+        },
+        "--log-system-bus": {
+          "about": "Log system bus calls"
+        },
+        "--share": {
+          "about": "Share with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--unshare": {
+          "about": "Unshare with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--socket": {
+          "about": "Expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--nosocket": {
+          "about": "Don't expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--device": {
+          "about": "Expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--nodevice": {
+          "about": "Don't expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--allow": {
+          "about": "Allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--disallow": {
+          "about": "Don't allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--filesystem": {
+          "about": "Expose filesystem to app (:ro for read-only)",
+          "args": [
+            {
+              "name": "FILESYSTEM[:ro]"
+            }
+          ]
+        },
+        "--nofilesystem": {
+          "about": "Don't expose filesystem to app",
+          "args": [
+            {
+              "name": "FILESYSTEM"
+            }
+          ]
+        },
+        "--env": {
+          "about": "Set environment variable",
+          "args": [
+            {
+              "name": "VAR=VALUE"
+            }
+          ]
+        },
+        "--env-fd": {
+          "about": "Read environment variables in env -0 format from FD",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--unset-env": {
+          "about": "Remove variable from environment",
+          "args": [
+            {
+              "name": "VAR"
+            }
+          ]
+        },
+        "--own-name": {
+          "about": "Allow app to own name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--talk-name": {
+          "about": "Allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--no-talk-name": {
+          "about": "Don't allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-own-name": {
+          "about": "Allow app to own name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-talk-name": {
+          "about": "Allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-no-talk-name": {
+          "about": "Don't allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--a11y-own-name": {
+          "about": "Allow app to own name on the a11y bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--add-policy": {
+          "about": "Add generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--remove-policy": {
+          "about": "Remove generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--usb": {
+          "about": "Add USB device to enumerables",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--nousb": {
+          "about": "Add USB device to hidden list",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--usb-list": {
+          "about": "A list of USB devices that are enumerable",
+          "args": [
+            {
+              "name": "LIST"
+            }
+          ]
+        },
+        "--usb-list-file": {
+          "about": "File containing a list of USB devices to make enumerable",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        },
+        "--persist": {
+          "about": "Persist home directory subpath",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        }
+      }
+    },
+    "build-finish": {
+      "about": "Finish a build dir for export",
+      "args": [
+        {
+          "name": "DIRECTORY"
+        }
+      ],
+      "options": {
+        "--help-all": {
+          "about": "Show all help options"
+        },
+        "--command": {
+          "about": "Command to set",
+          "args": [
+            {
+              "name": "COMMAND"
+            }
+          ]
+        },
+        "--require-version": {
+          "about": "Flatpak version to require",
+          "args": [
+            {
+              "name": "MAJOR.MINOR.MICRO"
+            }
+          ]
+        },
+        "--no-exports": {
+          "about": "Don't process exports"
+        },
+        "--extra-data": {
+          "about": "Extra data info"
+        },
+        "--extension": {
+          "about": "Add extension point info",
+          "args": [
+            {
+              "name": "NAME=VARIABLE[=VALUE]"
+            }
+          ]
+        },
+        "--remove-extension": {
+          "about": "Remove extension point info",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--extension-priority": {
+          "about": "Set extension priority (only for extensions)",
+          "args": [
+            {
+              "name": "VALUE"
+            }
+          ]
+        },
+        "--sdk": {
+          "about": "Change the sdk used for the app",
+          "args": [
+            {
+              "name": "SDK"
+            }
+          ]
+        },
+        "--runtime": {
+          "about": "Change the runtime used for the app",
+          "args": [
+            {
+              "name": "RUNTIME"
+            }
+          ]
+        },
+        "--metadata": {
+          "about": "Set generic metadata option",
+          "args": [
+            {
+              "name": "GROUP=KEY[=VALUE]"
+            }
+          ]
+        },
+        "--no-inherit-permissions": {
+          "about": "Don't inherit permissions from runtime"
+        },
+        "--share": {
+          "about": "Share with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--unshare": {
+          "about": "Unshare with host",
+          "args": [
+            {
+              "name": "SHARE"
+            }
+          ]
+        },
+        "--socket": {
+          "about": "Expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--nosocket": {
+          "about": "Don't expose socket to app",
+          "args": [
+            {
+              "name": "SOCKET"
+            }
+          ]
+        },
+        "--device": {
+          "about": "Expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--nodevice": {
+          "about": "Don't expose device to app",
+          "args": [
+            {
+              "name": "DEVICE"
+            }
+          ]
+        },
+        "--allow": {
+          "about": "Allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--disallow": {
+          "about": "Don't allow feature",
+          "args": [
+            {
+              "name": "FEATURE"
+            }
+          ]
+        },
+        "--filesystem": {
+          "about": "Expose filesystem to app (:ro for read-only)",
+          "args": [
+            {
+              "name": "FILESYSTEM[:ro]"
+            }
+          ]
+        },
+        "--nofilesystem": {
+          "about": "Don't expose filesystem to app",
+          "args": [
+            {
+              "name": "FILESYSTEM"
+            }
+          ]
+        },
+        "--env": {
+          "about": "Set environment variable",
+          "args": [
+            {
+              "name": "VAR=VALUE"
+            }
+          ]
+        },
+        "--env-fd": {
+          "about": "Read environment variables in env -0 format from FD",
+          "args": [
+            {
+              "name": "FD"
+            }
+          ]
+        },
+        "--unset-env": {
+          "about": "Remove variable from environment",
+          "args": [
+            {
+              "name": "VAR"
+            }
+          ]
+        },
+        "--own-name": {
+          "about": "Allow app to own name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--talk-name": {
+          "about": "Allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--no-talk-name": {
+          "about": "Don't allow app to talk to name on the session bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-own-name": {
+          "about": "Allow app to own name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-talk-name": {
+          "about": "Allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--system-no-talk-name": {
+          "about": "Don't allow app to talk to name on the system bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--a11y-own-name": {
+          "about": "Allow app to own name on the a11y bus",
+          "args": [
+            {
+              "name": "DBUS_NAME"
+            }
+          ]
+        },
+        "--add-policy": {
+          "about": "Add generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--remove-policy": {
+          "about": "Remove generic policy option",
+          "args": [
+            {
+              "name": "SUBSYSTEM.KEY=VALUE"
+            }
+          ]
+        },
+        "--usb": {
+          "about": "Add USB device to enumerables",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--nousb": {
+          "about": "Add USB device to hidden list",
+          "args": [
+            {
+              "name": "VENDOR_ID:PRODUCT_ID"
+            }
+          ]
+        },
+        "--usb-list": {
+          "about": "A list of USB devices that are enumerable",
+          "args": [
+            {
+              "name": "LIST"
+            }
+          ]
+        },
+        "--usb-list-file": {
+          "about": "File containing a list of USB devices to make enumerable",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        },
+        "--persist": {
+          "about": "Persist home directory subpath",
+          "args": [
+            {
+              "name": "FILENAME"
+            }
+          ]
+        }
+      }
+    },
+    "build-export": {
+      "about": "Export a build dir to a repository",
+      "args": [
+        {
+          "name": "LOCATION"
+        },
+        {
+          "name": "DIRECTORY"
+        },
+        {
+          "name": "BRANCH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--subject, -s": {
+          "about": "One line subject",
+          "args": [
+            {
+              "name": "SUBJECT"
+            }
+          ]
+        },
+        "--body, -b": {
+          "about": "Full description",
+          "args": [
+            {
+              "name": "BODY"
+            }
+          ]
+        },
+        "--arch": {
+          "about": "Architecture to export for (must be host compatible)",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--runtime, -r": {
+          "about": "Commit runtime (/usr), not /app"
+        },
+        "--update-appstream": {
+          "about": "Update the appstream branch"
+        },
+        "--no-update-summary": {
+          "about": "Don't update the summary"
+        },
+        "--files": {
+          "about": "Use alternative directory for the files",
+          "args": [
+            {
+              "name": "SUBDIR"
+            }
+          ]
+        },
+        "--metadata": {
+          "about": "Use alternative file for the metadata",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--gpg-sign": {
+          "about": "GPG Key ID to sign the commit with",
+          "args": [
+            {
+              "name": "KEY-ID"
+            }
+          ]
+        },
+        "--exclude": {
+          "about": "Files to exclude",
+          "args": [
+            {
+              "name": "PATTERN"
+            }
+          ]
+        },
+        "--include": {
+          "about": "Excluded files to include",
+          "args": [
+            {
+              "name": "PATTERN"
+            }
+          ]
+        },
+        "--gpg-homedir": {
+          "about": "GPG Homedir to use when looking for keyrings",
+          "args": [
+            {
+              "name": "HOMEDIR"
+            }
+          ]
+        },
+        "--subset": {
+          "about": "Add to a named subset",
+          "args": [
+            {
+              "name": "SUBSET"
+            }
+          ]
+        },
+        "--end-of-life": {
+          "about": "Mark build as end-of-life",
+          "args": [
+            {
+              "name": "REASON"
+            }
+          ]
+        },
+        "--end-of-life-rebase": {
+          "about": "Mark build as end-of-life, to be replaced with the given ID",
+          "args": [
+            {
+              "name": "ID"
+            }
+          ]
+        },
+        "--token-type": {
+          "about": "Set type of token needed to install this commit",
+          "args": [
+            {
+              "name": "VAL"
+            }
+          ]
+        },
+        "--timestamp": {
+          "about": "Override the timestamp of the commit",
+          "args": [
+            {
+              "name": "TIMESTAMP"
+            }
+          ]
+        },
+        "--collection-id": {
+          "about": "Collection ID",
+          "args": [
+            {
+              "name": "COLLECTION-ID"
+            }
+          ]
+        },
+        "--disable-fsync": {
+          "about": "Do not invoke fsync()"
+        },
+        "--disable-sandbox": {
+          "about": "Do not sandbox icon validator"
+        },
+        "--no-summary-index": {
+          "about": "Don't generate a summary index"
+        }
+      }
+    },
+    "build-bundle": {
+      "about": "Create a bundle file from a ref in a local repository",
+      "args": [
+        {
+          "name": "LOCATION"
+        },
+        {
+          "name": "FILENAME"
+        },
+        {
+          "name": "NAME"
+        },
+        {
+          "name": "BRANCH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--runtime": {
+          "about": "Export runtime instead of app"
+        },
+        "--arch": {
+          "about": "Arch to bundle for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--repo-url": {
+          "about": "Url for repo",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--runtime-repo": {
+          "about": "Url for runtime flatpakrepo file",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--gpg-keys": {
+          "about": "Add GPG key from FILE (- for stdin)",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--gpg-sign": {
+          "about": "GPG Key ID to sign the OCI image with",
+          "args": [
+            {
+              "name": "KEY-ID"
+            }
+          ]
+        },
+        "--gpg-homedir": {
+          "about": "GPG Homedir to use when looking for keyrings",
+          "args": [
+            {
+              "name": "HOMEDIR"
+            }
+          ]
+        },
+        "--from-commit": {
+          "about": "OSTree commit to create a delta bundle from",
+          "args": [
+            {
+              "name": "COMMIT"
+            }
+          ]
+        },
+        "--oci": {
+          "about": "Export oci image instead of flatpak bundle"
+        }
+      }
+    },
+    "build-import-bundle": {
+      "about": "Import a bundle file",
+      "args": [
+        {
+          "name": "LOCATION"
+        },
+        {
+          "name": "FILENAME"
+        }
+      ],
+      "options": {
+        "--ref": {
+          "about": "Override the ref used for the imported bundle",
+          "args": [
+            {
+              "name": "REF"
+            }
+          ]
+        },
+        "--oci": {
+          "about": "Import oci image instead of flatpak bundle"
+        },
+        "--gpg-sign": {
+          "about": "GPG Key ID to sign the commit with",
+          "args": [
+            {
+              "name": "KEY-ID"
+            }
+          ]
+        },
+        "--gpg-homedir": {
+          "about": "GPG Homedir to use when looking for keyrings",
+          "args": [
+            {
+              "name": "HOMEDIR"
+            }
+          ]
+        },
+        "--update-appstream": {
+          "about": "Update the appstream branch"
+        },
+        "--no-update-summary": {
+          "about": "Don't update the summary"
+        },
+        "--no-summary-index": {
+          "about": "Don't generate a summary index"
+        }
+      }
+    },
+    "build-sign": {
+      "about": "Sign an application or runtime",
+      "args": [
+        {
+          "name": "LOCATION"
+        },
+        {
+          "name": "ID",
+          "optional": true
+        },
+        {
+          "name": "BRANCH",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--arch": {
+          "about": "Arch to install for",
+          "args": [
+            {
+              "name": "ARCH"
+            }
+          ]
+        },
+        "--runtime": {
+          "about": "Look for runtime with the specified name"
+        },
+        "--gpg-sign": {
+          "about": "GPG Key ID to sign the commit with",
+          "args": [
+            {
+              "name": "KEY-ID"
+            }
+          ]
+        },
+        "--gpg-homedir": {
+          "about": "GPG Homedir to use when looking for keyrings",
+          "args": [
+            {
+              "name": "HOMEDIR"
+            }
+          ]
+        }
+      }
+    },
+    "build-update-repo": {
+      "about": "Update the summary file in a repository",
+      "args": [
+        {
+          "name": "LOCATION"
+        }
+      ],
+      "options": {
+        "--redirect-url": {
+          "about": "Redirect this repo to a new URL",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--title": {
+          "about": "A nice name to use for this repository",
+          "args": [
+            {
+              "name": "TITLE"
+            }
+          ]
+        },
+        "--comment": {
+          "about": "A one-line comment for this repository",
+          "args": [
+            {
+              "name": "COMMENT"
+            }
+          ]
+        },
+        "--description": {
+          "about": "A full-paragraph description for this repository",
+          "args": [
+            {
+              "name": "DESCRIPTION"
+            }
+          ]
+        },
+        "--homepage": {
+          "about": "URL for a website for this repository",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--icon": {
+          "about": "URL for an icon for this repository",
+          "args": [
+            {
+              "name": "URL"
+            }
+          ]
+        },
+        "--default-branch": {
+          "about": "Default branch to use for this repository",
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ]
+        },
+        "--collection-id": {
+          "about": "Collection ID",
+          "args": [
+            {
+              "name": "COLLECTION-ID"
+            }
+          ]
+        },
+        "--deploy-sideload-collection-id": {
+          "about": "Permanently deploy collection ID to client remote configurations, only for sideload support"
+        },
+        "--deploy-collection-id": {
+          "about": "Permanently deploy collection ID to client remote configurations"
+        },
+        "--authenticator-name": {
+          "about": "Name of authenticator for this repository",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--authenticator-install": {
+          "about": "Autoinstall authenticator for this repository"
+        },
+        "--no-authenticator-install": {
+          "about": "Don't autoinstall authenticator for this repository"
+        },
+        "--authenticator-option": {
+          "about": "Authenticator option",
+          "args": [
+            {
+              "name": "KEY=VALUE"
+            }
+          ]
+        },
+        "--gpg-import": {
+          "about": "Import new default GPG public key from FILE",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ]
+        },
+        "--gpg-sign": {
+          "about": "GPG Key ID to sign the summary with",
+          "args": [
+            {
+              "name": "KEY-ID"
+            }
+          ]
+        },
+        "--gpg-homedir": {
+          "about": "GPG Homedir to use when looking for keyrings",
+          "args": [
+            {
+              "name": "HOMEDIR"
+            }
+          ]
+        },
+        "--generate-static-deltas": {
+          "about": "Generate delta files"
+        },
+        "--no-update-summary": {
+          "about": "Don't update the summary"
+        },
+        "--no-update-appstream": {
+          "about": "Don't update the appstream branch"
+        },
+        "--static-delta-jobs": {
+          "about": "Max parallel jobs when creating deltas (default: NUMCPUs)",
+          "args": [
+            {
+              "name": "NUM-JOBS"
+            }
+          ]
+        },
+        "--static-delta-ignore-ref": {
+          "about": "Don't create deltas matching refs",
+          "args": [
+            {
+              "name": "PATTERN"
+            }
+          ]
+        },
+        "--prune": {
+          "about": "Prune unused objects"
+        },
+        "--prune-dry-run": {
+          "about": "Prune but don't actually remove anything"
+        },
+        "--prune-depth": {
+          "about": "Only traverse DEPTH parents for each commit (default: -1=infinite)",
+          "args": [
+            {
+              "name": "DEPTH"
+            }
+          ]
+        },
+        "--no-summary-index": {
+          "about": "Don't generate a summary index"
+        }
+      }
+    },
+    "build-commit-from": {
+      "about": "Create new commit based on existing ref",
+      "args": [
+        {
+          "name": "DST-REPO"
+        },
+        {
+          "name": "DST-REF",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--src-repo": {
+          "about": "Source repo dir",
+          "args": [
+            {
+              "name": "SRC-REPO"
+            }
+          ]
+        },
+        "--src-ref": {
+          "about": "Source repo ref",
+          "args": [
+            {
+              "name": "SRC-REF"
+            }
+          ]
+        },
+        "--untrusted": {
+          "about": "Do not trust SRC-REPO"
+        },
+        "--force": {
+          "about": "Always commit, even if same content"
+        },
+        "--extra-collection-id": {
+          "about": "Add an extra collection id ref and binding",
+          "args": [
+            {
+              "name": "COLLECTION-ID"
+            }
+          ]
+        },
+        "--subset": {
+          "about": "Add to a named subset",
+          "args": [
+            {
+              "name": "SUBSET"
+            }
+          ]
+        },
+        "--subject, -s": {
+          "about": "One line subject",
+          "args": [
+            {
+              "name": "SUBJECT"
+            }
+          ]
+        },
+        "--body, -b": {
+          "about": "Full description",
+          "args": [
+            {
+              "name": "BODY"
+            }
+          ]
+        },
+        "--update-appstream": {
+          "about": "Update the appstream branch"
+        },
+        "--no-update-summary": {
+          "about": "Don't update the summary"
+        },
+        "--gpg-sign": {
+          "about": "GPG Key ID to sign the commit with",
+          "args": [
+            {
+              "name": "KEY-ID"
+            }
+          ]
+        },
+        "--gpg-homedir": {
+          "about": "GPG Homedir to use when looking for keyrings",
+          "args": [
+            {
+              "name": "HOMEDIR"
+            }
+          ]
+        },
+        "--end-of-life": {
+          "about": "Mark build as end-of-life",
+          "args": [
+            {
+              "name": "REASON"
+            }
+          ]
+        },
+        "--end-of-life-rebase": {
+          "about": "Mark refs matching the OLDID prefix as end-of-life, to be replaced with the given NEWID",
+          "args": [
+            {
+              "name": "OLDID=NEWID"
+            }
+          ]
+        },
+        "--token-type": {
+          "about": "Set type of token needed to install this commit",
+          "args": [
+            {
+              "name": "VAL"
+            }
+          ]
+        },
+        "--timestamp": {
+          "about": "Override the timestamp of the commit (NOW for current time)",
+          "args": [
+            {
+              "name": "TIMESTAMP"
+            }
+          ]
+        },
+        "--disable-fsync": {
+          "about": "Do not invoke fsync()"
+        },
+        "--no-summary-index": {
+          "about": "Don't generate a summary index"
+        }
+      }
+    },
+    "repo": {
+      "about": "Show information about a repo",
+      "args": [
+        {
+          "name": "LOCATION"
+        }
+      ],
+      "options": {
+        "--info": {
+          "about": "Print general information about the repository"
+        },
+        "--branches": {
+          "about": "List the branches in the repository"
+        },
+        "--metadata": {
+          "about": "Print metadata for a branch",
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ]
+        },
+        "--commits": {
+          "about": "Show commits for a branch",
+          "args": [
+            {
+              "name": "BRANCH"
+            }
+          ]
+        },
+        "--subsets": {
+          "about": "Print information about the repo subsets"
+        },
+        "--subset": {
+          "about": "Limit information to subsets with this prefix"
+        }
+      }
+    }
+  }
+}
