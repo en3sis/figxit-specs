@@ -1,13 +1,64 @@
 {
   "name": "minectl",
+  "checked": "0.61.0",
   "about": "Create Minecraft Server on different cloud provider",
+  "options": {
+    "--headless": {
+      "about": "Set this value to if mincetl is called by a CI system",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Help for minectl"
+    },
+    "--log-encoding": {
+      "about": "Set the log encoding: console|json (default: console) (default \"console\")",
+      "args": [
+        {
+          "name": "log-encoding",
+          "values": [],
+          "choices": [
+            "console",
+            "json"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--verbose": {
+      "about": "Enable verbose logging: debug|info|warn|error|dpanic|panic|fatal",
+      "args": [
+        {
+          "name": "verbose",
+          "values": [],
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error",
+            "dpanic",
+            "panic",
+            "fatal"
+          ]
+        }
+      ],
+      "inherited": true
+    }
+  },
   "commands": {
     "completion": {
       "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        }
+      },
       "commands": {
         "bash": {
           "about": "Generate the autocompletion script for bash",
           "options": {
+            "--help, -h": {
+              "about": "Help for bash"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
             }
@@ -16,6 +67,9 @@
         "fish": {
           "about": "Generate the autocompletion script for fish",
           "options": {
+            "--help, -h": {
+              "about": "Help for fish"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
             }
@@ -24,6 +78,9 @@
         "powershell": {
           "about": "Generate the autocompletion script for powershell",
           "options": {
+            "--help, -h": {
+              "about": "Help for powershell"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
             }
@@ -32,6 +89,9 @@
         "zsh": {
           "about": "Generate the autocompletion script for zsh",
           "options": {
+            "--help, -h": {
+              "about": "Help for zsh"
+            },
             "--no-descriptions": {
               "about": "Disable completion descriptions"
             }
@@ -42,7 +102,15 @@
     "create": {
       "about": "Create an Minecraft Server",
       "options": {
-        "--filename, -f": {
+        "--filename": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "server-do.yaml"
+            }
+          ]
+        },
+        "-f": {
           "about": "Location of the manifest file",
           "args": [
             {
@@ -50,19 +118,22 @@
             }
           ]
         },
+        "--help, -h": {
+          "about": "Help for create"
+        },
         "--wait, -w": {
-          "about": "Wait for Minecraft Server is started"
+          "about": "Wait for Minecraft Server is started (default true)"
         }
       }
     },
     "delete": {
       "about": "Delete an Minecraft Server",
       "options": {
-        "--filename, -f": {
+        "--filename": {
           "about": "Location of the manifest file",
           "args": [
             {
-              "name": "filename"
+              "name": "server-do.yaml"
             }
           ]
         },
@@ -70,170 +141,24 @@
           "about": "Contains the server id",
           "args": [
             {
-              "name": "id",
+              "name": "xxx-xxx-xxx-xxx",
               "values": []
             }
           ]
+        },
+        "-f": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "filename"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for delete"
         },
         "--yes, -y": {
           "about": "Automatically delete the server"
-        }
-      }
-    },
-    "list": {
-      "about": "List all Minecraft Server",
-      "options": {
-        "--provider, -p": {
-          "about": "The cloud provider - civo|scaleway|do|hetzner|akamai|ovh|equinix|gce|vultr|azure|oci|ionos|aws|vexxhost|multipass|exoscale",
-          "args": [
-            {
-              "name": "provider",
-              "choices": [
-                "civo",
-                "scaleway",
-                "do",
-                "hetzner",
-                "linode",
-                "ovh",
-                "equinix",
-                "gce",
-                "vultr",
-                "azure",
-                "oci",
-                "ionos",
-                "aws",
-                "vexxhost",
-                "multipass",
-                "exoscale"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--region, -r": {
-          "about": "The region (gce: zone) for your cloud provider - civo|gce",
-          "args": [
-            {
-              "name": "region",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "plugins": {
-      "about": "Manage your plugins for a specific server",
-      "options": {
-        "--destination, -d": {
-          "about": "Plugin destination folder",
-          "args": [
-            {
-              "name": "destination"
-            }
-          ]
-        },
-        "--filename, -f": {
-          "about": "Location of the manifest file",
-          "args": [
-            {
-              "name": "filename"
-            }
-          ]
-        },
-        "--id": {
-          "about": "Contains the server id",
-          "args": [
-            {
-              "name": "id",
-              "values": []
-            }
-          ]
-        },
-        "--plugin, -p": {
-          "about": "Location of the plugin",
-          "args": [
-            {
-              "name": "plugin"
-            }
-          ]
-        },
-        "--ssh-key, -k": {
-          "about": "Specify a specific path for the SSH key",
-          "args": [
-            {
-              "name": "ssh-key",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "rcon": {
-      "about": "RCON client to your Minecraft server",
-      "options": {
-        "--filename, -f": {
-          "about": "Location of the manifest file",
-          "args": [
-            {
-              "name": "filename"
-            }
-          ]
-        },
-        "--id": {
-          "about": "Contains the server id",
-          "args": [
-            {
-              "name": "id",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "update": {
-      "about": "Update an Minecraft Server",
-      "options": {
-        "--filename, -f": {
-          "about": "Location of the manifest file",
-          "args": [
-            {
-              "name": "filename"
-            }
-          ]
-        },
-        "--id": {
-          "about": "Contains the server id",
-          "args": [
-            {
-              "name": "id",
-              "values": []
-            }
-          ]
-        },
-        "--ssh-key, -k": {
-          "about": "Specify a specific path for the SSH key",
-          "args": [
-            {
-              "name": "ssh-key",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "version": {
-      "about": "Display the clients version information"
-    },
-    "wizard": {
-      "about": "Calls the minectl wizard to create interactively a minectl 🗺 config",
-      "options": {
-        "--output, -o": {
-          "about": "Output folder for the configuration file for minectl 🗺 (default: ~/.minectl)",
-          "args": [
-            {
-              "name": "output"
-            }
-          ]
         }
       }
     },
@@ -282,49 +207,259 @@
           "about": "Calls the minectl wizard to create interactively a minectl 🗺 config"
         }
       }
-    }
-  },
-  "options": {
-    "--headless": {
-      "about": "Set this value to if mincetl is called by a CI system. Enables logging and disables human-readable output rendering (default: false)",
-      "inherited": true
     },
-    "--log-encoding": {
-      "about": "Set the log encoding: console|json (default: console)",
-      "args": [
-        {
-          "name": "log-encoding",
-          "choices": [
-            "console",
-            "json"
-          ],
-          "values": []
+    "list": {
+      "about": "List all Minecraft Server",
+      "options": {
+        "--provider": {
+          "about": "Civo \\",
+          "args": [
+            {
+              "name": "provider",
+              "values": [],
+              "choices": [
+                "civo",
+                "scaleway",
+                "do",
+                "hetzner",
+                "linode",
+                "ovh",
+                "equinix",
+                "gce",
+                "vultr",
+                "azure",
+                "oci",
+                "ionos",
+                "aws",
+                "vexxhost",
+                "multipass",
+                "exoscale"
+              ]
+            }
+          ]
+        },
+        "--region": {
+          "about": "The region (gce: zone) for your cloud provider - civo|gce",
+          "args": [
+            {
+              "name": "LON1",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for list"
+        },
+        "-p": {
+          "about": "The cloud provider - civo|scaleway|do|hetzner|akamai|ovh|equinix|gce|vultr|azure|oci|ionos|aws|vexxhost|multipass|exoscale",
+          "args": [
+            {
+              "name": "provider",
+              "values": [],
+              "choices": [
+                "civo",
+                "scaleway",
+                "do",
+                "hetzner",
+                "linode",
+                "ovh",
+                "equinix",
+                "gce",
+                "vultr",
+                "azure",
+                "oci",
+                "ionos",
+                "aws",
+                "vexxhost",
+                "multipass",
+                "exoscale"
+              ]
+            }
+          ]
+        },
+        "-r": {
+          "about": "The region (gce: zone) for your cloud provider - civo|gce",
+          "args": [
+            {
+              "name": "region",
+              "values": []
+            }
+          ]
         }
-      ],
-      "inherited": true
+      }
     },
-    "--verbose": {
-      "about": "Enable verbose logging: debug|info|warn|error|dpanic|panic|fatal",
-      "args": [
-        {
-          "name": "verbose",
-          "choices": [
-            "debug",
-            "info",
-            "warn",
-            "error",
-            "dpanic",
-            "panic",
-            "fatal"
-          ],
-          "values": []
+    "plugins": {
+      "about": "Manage your plugins for a specific server",
+      "options": {
+        "--filename": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "server-do.yaml"
+            }
+          ]
+        },
+        "--id": {
+          "about": "Contains the server id",
+          "args": [
+            {
+              "name": "xxx-xxx-xxx-xxx",
+              "values": []
+            }
+          ]
+        },
+        "--plugin": {
+          "about": "Location of the plugin",
+          "args": [
+            {
+              "name": "plugin.jar"
+            }
+          ]
+        },
+        "--destination": {
+          "about": "/minecraft/mods",
+          "args": [
+            {
+              "name": "destination"
+            }
+          ]
+        },
+        "-d": {
+          "about": "Plugin destination folder",
+          "args": [
+            {
+              "name": "destination"
+            }
+          ]
+        },
+        "-f": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "filename"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for plugins"
+        },
+        "-p": {
+          "about": "Location of the plugin",
+          "args": [
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        "--ssh-key, -k": {
+          "about": "Specify a specific path for the SSH key",
+          "args": [
+            {
+              "name": "ssh-key",
+              "values": []
+            }
+          ]
         }
-      ],
-      "inherited": true
+      }
     },
-    "--help, -h": {
-      "about": "Display help",
-      "inherited": true
+    "rcon": {
+      "about": "RCON client to your Minecraft server",
+      "options": {
+        "--filename": {
+          "about": "Server-do.yaml \\",
+          "args": [
+            {
+              "name": "filename"
+            }
+          ]
+        },
+        "--id": {
+          "about": "Contains the server id",
+          "args": [
+            {
+              "name": "xxxx",
+              "values": []
+            }
+          ]
+        },
+        "-f": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "filename"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for rcon"
+        }
+      }
+    },
+    "update": {
+      "about": "Update an Minecraft Server",
+      "options": {
+        "--filename": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "server-do.yaml"
+            }
+          ]
+        },
+        "--id": {
+          "about": "Contains the server id",
+          "args": [
+            {
+              "name": "xxx-xxx-xxx-xxx",
+              "values": []
+            }
+          ]
+        },
+        "-f": {
+          "about": "Location of the manifest file",
+          "args": [
+            {
+              "name": "filename"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for update"
+        },
+        "--ssh-key, -k": {
+          "about": "Specify a specific path for the SSH key",
+          "args": [
+            {
+              "name": "ssh-key",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "version": {
+      "about": "Display the clients version information",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
+        }
+      }
+    },
+    "wizard": {
+      "about": "Calls the minectl wizard to create interactively a minectl config",
+      "options": {
+        "--help, -h": {
+          "about": "Help for wizard"
+        },
+        "--output, -o": {
+          "about": "Output folder for the configuration file for minectl (default: ~/.minectl)",
+          "args": [
+            {
+              "name": "output"
+            }
+          ]
+        }
+      }
     }
   }
 }

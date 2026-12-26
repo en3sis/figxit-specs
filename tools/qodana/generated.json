@@ -1,11 +1,148 @@
 {
   "name": "qodana",
+  "checked": "2026.3.4",
   "about": "Run Qodana as fast as possible, with minimum effort required",
+  "options": {
+    "--disable-update-checks": {
+      "about": "Disable check for updates",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Help for qodana"
+    },
+    "--log-level": {
+      "about": "Set log-level for output (default \"error\")",
+      "args": [
+        {}
+      ],
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Version for qodana"
+    }
+  },
   "commands": {
-    "init": {
-      "about": "Configure project for Qodana",
+    "cloc": {
+      "about": "Calculate lines of code for projects with boyter/scc",
       "options": {
-        "-i, --project-dir": {
+        "--help, -h": {
+          "about": "Help for cloc"
+        },
+        "--output, -o": {
+          "about": "Output format, can be [tabular, wide, json, csv, csv-stream, cloc-yaml, html, html-table, sql, sql-insert, openmetrics] (default \"tabular\")",
+          "args": [
+            {}
+          ]
+        },
+        "--project-dir, -i": {
+          "about": "Project directory, can be specified multiple times to check multiple projects, if not specified, current directory will be used",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash",
+          "options": {
+            "--help, -h": {
+              "about": "Help for bash"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "fish": {
+          "about": "Generate the autocompletion script for fish",
+          "options": {
+            "--help, -h": {
+              "about": "Help for fish"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell",
+          "options": {
+            "--help, -h": {
+              "about": "Help for powershell"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh",
+          "options": {
+            "--help, -h": {
+              "about": "Help for zsh"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        }
+      }
+    },
+    "contributors": {
+      "about": "Calculate active project contributors",
+      "options": {
+        "--days, -d": {
+          "about": "Number of days since when to calculate the number of active contributors (default 90)",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for contributors"
+        },
+        "--output, -o": {
+          "about": "Output format, can be tabular or json (default \"tabular\")",
+          "args": [
+            {}
+          ]
+        },
+        "--project-dir, -i": {
+          "about": "Project directory, can be specified multiple times to check multiple projects, if not specified, current directory will be used",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command"
+    },
+    "init": {
+      "about": "Configure a project for Qodana",
+      "options": {
+        "--config": {
+          "about": "Set a custom configuration file instead of 'qodana.yaml'",
+          "args": [
+            {}
+          ]
+        },
+        "--force, -f": {
+          "about": "Force initialization (overwrite existing valid qodana.yaml)"
+        },
+        "--help, -h": {
+          "about": "Help for init"
+        },
+        "--project-dir, -i": {
           "about": "Root directory of the project to configure (default \".\")",
           "args": [
             {
@@ -15,11 +152,96 @@
         }
       }
     },
-    "scan": {
-      "about": "Scan a project with Qodana",
+    "pull": {
+      "about": "Pull latest version of linter",
       "options": {
-        "-a, --analysis-id": {
-          "about": "Unique report identifier (GUID) to be used by Qodana Cloud",
+        "--config": {
+          "about": "Set a custom configuration file instead of 'qodana.yaml'",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for pull"
+        },
+        "--image": {
+          "about": "Image to pull",
+          "args": [
+            {}
+          ]
+        },
+        "--linter, -l": {
+          "about": "Override linter to use",
+          "args": [
+            {}
+          ]
+        },
+        "--project-dir, -i": {
+          "about": "Root directory of the inspected project (default \".\")",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "scan": {
+      "about": "Scan project with Qodana",
+      "options": {
+        "--linter, -l": {
+          "about": "Defines the linter to be used for analysis",
+          "args": [
+            {
+              "name": "string",
+              "values": [],
+              "choices": [
+                "qodana-jvm-community",
+                "qodana-jvm",
+                "qodana-jvm-android",
+                "qodana-android",
+                "qodana-php",
+                "qodana-python-community",
+                "qodana-python",
+                "qodana-js",
+                "qodana-cdnet",
+                "qodana-dotnet",
+                "qodana-ruby",
+                "qodana-cpp",
+                "qodana-go",
+                "qodana-rust",
+                "qodana-clang",
+                "qodana-poly"
+              ]
+            }
+          ]
+        },
+        "--within-docker": {
+          "about": "Defines if analysis is performed within a docker container or not",
+          "args": [
+            {}
+          ]
+        },
+        "--image": {
+          "about": "Defines an image to be used for analysis execution",
+          "args": [
+            {}
+          ]
+        },
+        "--project-dir, -i": {
+          "about": "Root directory of the inspected project (default \".\")",
+          "args": [
+            {
+              "name": "string"
+            }
+          ]
+        },
+        "--repository-root": {
+          "about": "Path to the root of the Git repository",
+          "args": [
+            {}
+          ]
+        },
+        "--results-dir, -o": {
+          "about": "Override directory to save Qodana inspection results to (default <userCacheDir>/JetBrains/<linter>/results)",
           "args": [
             {
               "name": "string",
@@ -27,7 +249,67 @@
             }
           ]
         },
-        "-b, --baseline": {
+        "--cache-dir": {
+          "about": "Override cache directory (default <userCacheDir>/JetBrains/<linter>/cache)",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        },
+        "--report-dir, -r": {
+          "about": "Override directory to save Qodana HTML report to (default <userCacheDir>/JetBrains/<linter>/results/report)",
+          "args": [
+            {}
+          ]
+        },
+        "--print-problems": {
+          "about": "Print all found problems by Qodana in the CLI output"
+        },
+        "--code-climate": {
+          "about": "Generate a Code Climate report in SARIF format (compatible with GitLab code Quality), will be saved to the results directory (default true…"
+        },
+        "--bitbucket-insights": {
+          "about": "Send the results BitBucket Code Insights, no additional configuration required if ran in BitBucket Pipelines (default true if Qodana is…"
+        },
+        "--clear-cache": {
+          "about": "Clear the local Qodana cache before running the analysis"
+        },
+        "--show-report, -w": {
+          "about": "Serve HTML report on port"
+        },
+        "--port": {
+          "about": "Port to serve the report on (DEPRECATED, use --show-report-port instead)",
+          "args": [
+            {
+              "name": "int",
+              "values": []
+            }
+          ]
+        },
+        "--show-report-port": {
+          "about": "Port to serve the report on",
+          "args": [
+            {}
+          ]
+        },
+        "--config": {
+          "about": "Set a custom configuration file instead of 'qodana.yaml'",
+          "args": [
+            {}
+          ]
+        },
+        "--analysis-id, -a": {
+          "about": "Unique report identifier (GUID) to be used by Qodana Cloud (default \"a6714dab-c377-4463-8412-c7051d1c79cb\")",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        },
+        "--baseline, -b": {
           "about": "Provide the path to an existing SARIF report to be used in the baseline state calculation",
           "args": [
             {
@@ -39,8 +321,14 @@
         "--baseline-include-absent": {
           "about": "Include in the output report the results from the baseline run that are absent in the current run"
         },
-        "--cache-dir": {
-          "about": "Override cache directory (default <userCacheDir>/JetBrains/<linter>/cache)",
+        "--full-history, --commit": {
+          "about": "Go through the full commit history and run the analysis on each commit"
+        },
+        "--diff-end": {
+          "about": "Commit to start a diff run from"
+        },
+        "--fail-threshold": {
+          "about": "Set the number of problems that will serve as a quality gate",
           "args": [
             {
               "name": "string",
@@ -48,27 +336,17 @@
             }
           ]
         },
-        "-c, --changes": {
-          "about": "Override the docker image to be used for the analysis"
-        },
-        "--clear-cache": {
-          "about": "Clear the local Qodana cache before running the analysis"
+        "--report-coverage-problems": {
+          "about": "Report coverage problems",
+          "args": [
+            {}
+          ]
         },
         "--disable-sanity": {
           "about": "Skip running the inspections configured by the sanity profile"
         },
-        "-e, --env": {
-          "about": "Define additional environment variables for the Qodana container (you can use the flag multiple times). CLI is not reading full host environment variables and does not pass it to the Qodana container for security reasons",
-          "args": [
-            {
-              "name": "stringArray",
-              "values": []
-            }
-          ],
-          "repeat": true
-        },
-        "--fail-threshold": {
-          "about": "Set the number of problems that will serve as a quality gate. If this number is reached, the inspection run is terminated with a non-zero exit code",
+        "--only-directory, -d": {
+          "about": "Directory inside the project-dir directory must be inspected",
           "args": [
             {
               "name": "string",
@@ -76,28 +354,7 @@
             }
           ]
         },
-        "-l, --linter": {
-          "about": "Override linter to use",
-          "args": [
-            {
-              "name": "string",
-              "values": []
-            }
-          ]
-        },
-        "--port": {
-          "about": "Port to serve the report on (default 8080)",
-          "args": [
-            {
-              "name": "int",
-              "values": []
-            }
-          ]
-        },
-        "--print-problems": {
-          "about": "Print all found problems by Qodana in the CLI output"
-        },
-        "-n, --profile-name": {
+        "--profile-name, -n": {
           "about": "Profile name defined in the project",
           "args": [
             {
@@ -106,7 +363,7 @@
             }
           ]
         },
-        "-p, --profile-path": {
+        "--profile-path, -p": {
           "about": "Path to the profile file",
           "args": [
             {
@@ -114,47 +371,18 @@
             }
           ]
         },
-        "-i, --project-dir": {
-          "about": "Root directory of the inspected project (default \".\")",
-          "args": [
-            {
-              "name": "string"
-            }
-          ]
-        },
-        "--property": {
-          "about": "Set a JVM property to be used while running Qodana using the --property property.name=value1,value2,...,valueN notation",
-          "args": [
-            {
-              "name": "stringArray",
-              "values": []
-            }
-          ]
-        },
-        "-o, --results-dir": {
-          "about": "Override directory to save Qodana inspection results to (default <userCacheDir>/JetBrains/<linter>/results)",
-          "args": [
-            {
-              "name": "string",
-              "values": []
-            }
-          ]
-        },
         "--run-promo": {
-          "about": "Set to 'true' to have the application run the inspections configured by the promo profile; set to 'false' otherwise (default: 'true' only if Qodana is executed with the default profile)",
+          "about": "Set to 'true' to have the application run the inspections configured by the promo profile; set to 'false' otherwise (default: 'true' only if…",
           "args": [
             {
               "name": "string",
+              "values": [],
               "choices": [
                 "true",
                 "false"
-              ],
-              "values": []
+              ]
             }
           ]
-        },
-        "-s, --save-report": {
-          "about": "Generate HTML report (default true)"
         },
         "--script": {
           "about": "Override the run scenario (default \"default\")",
@@ -165,44 +393,109 @@
             }
           ]
         },
-        "--send-report": {
-          "about": "Send the inspection report to Qodana Cloud, requires the '--token' option to be specified"
-        },
-        "-w, --show-report": {
-          "about": "Serve HTML report on port"
-        },
-        "--skip-pull": {
-          "about": "Skip pulling the latest Qodana container"
-        },
-        "-d, --source-directory": {
-          "about": "Directory inside the project-dir directory must be inspected. If not specified, the whole project is inspected",
+        "--coverage-dir": {
+          "about": "Directory with coverage data to process",
           "args": [
-            {
-              "name": "string",
-              "values": []
-            }
+            {}
           ]
         },
-        "--stub-profile": {
-          "about": "Absolute path to the fallback profile file. This option is applied in case the profile was not specified using any available options",
+        "--apply-fixes": {
+          "about": "Apply all available quick-fixes, including cleanup"
+        },
+        "--cleanup": {
+          "about": "Run project cleanup"
+        },
+        "--property": {
+          "about": "Set a JVM property to be used while running Qodana using the --property property.name=value1,value2,...,valueN notation",
           "args": [
             {
-              "name": "string",
+              "name": "stringArray",
               "values": []
             }
+          ],
+          "repeat": true
+        },
+        "--save-report, -s": {
+          "about": "Generate HTML report (default true)"
+        },
+        "--timeout": {
+          "about": "Qodana analysis time limit in milliseconds",
+          "args": [
+            {}
           ]
         },
-        "-u, --user": {
-          "about": "User to run Qodana container as. Please specify user id – '$UID' or user id and group id $(id -u):$(id -g). Use 'root' to run as the root user (default: the current user)",
+        "--timeout-exit-code": {
+          "about": "See timeout option (default 1)",
+          "args": [
+            {}
+          ]
+        },
+        "--diff-start": {
+          "about": "Commit to start a diff run from",
+          "args": [
+            {}
+          ]
+        },
+        "--reverse": {
+          "about": "Override the default run-scenario for diff runs to always use the reverse-scoped script"
+        },
+        "--no-statistics": {
+          "about": "[qodana-clang/qodana-dotnet] Disable sending anonymous statistics"
+        },
+        "--air-gapped": {
+          "about": "Run in a network with no access to the internet: the linter does not update the statistics schema and does not upload statistics"
+        },
+        "--compile-commands": {
+          "about": "[qodana-clang specific] Path to compile_commands.json",
+          "args": [
+            {}
+          ]
+        },
+        "--clang-args": {
+          "about": "[qodana-clang specific] Extra arguments for clang",
+          "args": [
+            {}
+          ]
+        },
+        "--solution": {
+          "about": "[qodana-cdnet specific] Relative path to solution file",
+          "args": [
+            {}
+          ]
+        },
+        "--project": {
+          "about": "[qodana-cdnet specific] Relative path to project file",
+          "args": [
+            {}
+          ]
+        },
+        "--configuration": {
+          "about": "[qodana-cdnet specific] Build configuration",
+          "args": [
+            {}
+          ]
+        },
+        "--platform": {
+          "about": "[qodana-cdnet specific] Build platform",
+          "args": [
+            {}
+          ]
+        },
+        "--no-build": {
+          "about": "[qodana-cdnet specific] Do not build the project before analysis"
+        },
+        "--env, -e": {
+          "about": "Only for container runs",
           "args": [
             {
-              "name": "string",
+              "name": "stringArray",
               "values": []
             }
-          ]
+          ],
+          "repeat": true
         },
-        "-v, --volume": {
-          "about": "Define additional volumes for the Qodana container (you can use the flag multiple times)",
+        "--volume, -v": {
+          "about": "Only for container runs",
           "args": [
             {
               "name": "string",
@@ -210,16 +503,90 @@
             }
           ],
           "repeat": true
+        },
+        "--user, -u": {
+          "about": "Only for container runs",
+          "args": [
+            {
+              "name": "string",
+              "values": []
+            }
+          ]
+        },
+        "--skip-pull": {
+          "about": "Only for container runs"
+        },
+        "--help, -h": {
+          "about": "Help for scan"
+        }
+      }
+    },
+    "send": {
+      "about": "Send a Qodana report to Cloud",
+      "options": {
+        "--analysis-id, -a": {
+          "about": "Unique report identifier (GUID) to be used by Qodana Cloud (default \"17d9f9c0-45d6-4901-9a1a-d317b2baa4fa\")",
+          "args": [
+            {}
+          ]
+        },
+        "--config": {
+          "about": "Set a custom configuration file instead of 'qodana.yaml'",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for send"
+        },
+        "--linter, -l": {
+          "about": "Override linter to use",
+          "args": [
+            {}
+          ]
+        },
+        "--project-dir, -i": {
+          "about": "Root directory of the inspected project (default \".\")",
+          "args": [
+            {}
+          ]
+        },
+        "--report-dir, -r": {
+          "about": "Override directory to save Qodana HTML report to (default <userCacheDir>/JetBrains/<linter>/results/report)",
+          "args": [
+            {}
+          ]
+        },
+        "--results-dir, -o": {
+          "about": "Override directory to save Qodana inspection results to (default <userCacheDir>/JetBrains/<linter>/results)",
+          "args": [
+            {}
+          ]
         }
       }
     },
     "show": {
-      "about": "Show Qodana report",
+      "about": "Show a Qodana report",
       "options": {
-        "-d, --dir-only": {
+        "--config": {
+          "about": "Set a custom configuration file instead of 'qodana.yaml'",
+          "args": [
+            {}
+          ]
+        },
+        "--dir-only, -d": {
           "about": "Open report directory only, don't serve it"
         },
-        "-p, --port": {
+        "--help, -h": {
+          "about": "Help for show"
+        },
+        "--linter, -l": {
+          "about": "Override linter to use",
+          "args": [
+            {}
+          ]
+        },
+        "--port, -p": {
           "about": "Specify port to serve report at (default 8080)",
           "args": [
             {
@@ -228,7 +595,7 @@
             }
           ]
         },
-        "-i, --project-dir": {
+        "--project-dir, -i": {
           "about": "Root directory of the inspected project (default \".\")",
           "args": [
             {
@@ -236,12 +603,18 @@
             }
           ]
         },
-        "-r, --report-dir": {
-          "about": "Specify HTML report path (the one with index.html inside) (default <userCacheDir>/JetBrains/<linter>/results/report)",
+        "--report-dir, -r": {
+          "about": "Override directory to save Qodana HTML report to (default <userCacheDir>/JetBrains/<linter>/results/report)",
           "args": [
             {
               "name": "string"
             }
+          ]
+        },
+        "--results-dir, -o": {
+          "about": "Override directory to save Qodana inspection results to (default <userCacheDir>/JetBrains/<linter>/results)",
+          "args": [
+            {}
           ]
         }
       }
@@ -249,8 +622,11 @@
     "view": {
       "about": "View SARIF files in CLI",
       "options": {
-        "-f, --sarif-file": {
-          "about": "Path to the SARIF file (default \"./qodana.sarif.json\")",
+        "--help, -h": {
+          "about": "Help for view"
+        },
+        "--sarif-file, -f": {
+          "about": "Path to the SARIF file (default \"qodana.sarif.json\")",
           "args": [
             {
               "name": "string"
@@ -258,15 +634,6 @@
           ]
         }
       }
-    }
-  },
-  "options": {
-    "-h, --help": {
-      "about": "Show help page for command",
-      "inherited": true
-    },
-    "-v, --version": {
-      "about": "Version for Qodana"
     }
   }
 }

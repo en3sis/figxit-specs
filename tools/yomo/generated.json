@@ -1,75 +1,131 @@
 {
   "name": "yomo",
-  "about": "CLI interface for YoMo",
+  "checked": "2.1.9",
+  "about": "A QUIC-based runtime for AI-LLM tool routing and serverless execution",
+  "options": {
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
   "commands": {
+    "serve": {
+      "about": "Serve a YoMo Service (Zipper)",
+      "options": {
+        "--config, -c": {
+          "about": "Path to the YoMo server configuration file",
+          "args": [
+            {
+              "name": "CONFIG"
+            }
+          ]
+        }
+      }
+    },
     "init": {
-      "about": "Initial an example StreamFunction",
+      "about": "Initialize a YoMo Tool project",
       "args": [
         {
-          "name": "function name",
+          "name": "OUTPUT_DIR",
+          "optional": true,
           "about": "StreamFunction name to initialize locally",
           "values": []
         }
       ],
       "options": {
-        "--rx": {
-          "about": "Generate Rx code template"
-        }
-      }
-    },
-    "build": {
-      "about": "Build a StreamFunction to WebAssembly",
-      "args": [
-        {
-          "name": ".go file",
-          "about": "The .go file to build"
-        }
-      ],
-      "options": {
-        "--target": {
-          "about": "Build to wasm or binary",
+        "--language, -l": {
+          "about": "Tool language template [default: node]",
           "args": [
             {
-              "name": "wasm",
-              "values": []
-            },
-            {
-              "name": "binary",
-              "values": []
-            }
-          ]
-        },
-        "-m, --modfile": {
-          "about": "Custom go.mod filepath",
-          "args": [
-            {
-              "name": "module"
+              "choices": [
+                "node",
+                "go"
+              ]
             }
           ]
         }
       }
     },
     "run": {
-      "about": "Run a wasm stream function",
+      "about": "Run a YoMo Tool",
       "args": [
         {
-          "name": ".wasm file",
+          "name": "SERVERLESS_DIR",
+          "optional": true,
           "about": "The .wasm file to run"
         }
       ],
       "options": {
-        "-z, --zipper": {
-          "about": "Zipper endpoint this StreamFunction will connect to"
+        "--name, -n": {
+          "about": "The serverless tool name [env: YOMO_TOOL_NAME=]",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
         },
-        "-n, --name": {
-          "about": "Specify the name of this StreamFunction"
+        "--zipper, -z": {
+          "about": "YoMo-Zipper endpoint address [env: YOMO_ZIPPER=] [default: 127.0.0.1:9000]",
+          "args": [
+            {
+              "name": "ZIPPER"
+            }
+          ]
+        },
+        "--credential, -c": {
+          "about": "Client credential payload [env: YOMO_CREDENTIAL=] [default: \"\"]",
+          "args": [
+            {
+              "name": "CREDENTIAL"
+            }
+          ]
+        },
+        "--tls-ca-cert-file": {
+          "about": "Path to the tls CA certificate file [env: YOMO_TLS_CA_CERT_FILE=]",
+          "args": [
+            {
+              "name": "TLS_CA_CERT_FILE"
+            }
+          ]
+        },
+        "--tls-cert-file": {
+          "about": "Path to the tls client certificate file (for mutual TLS mode) [env: YOMO_TLS_CERT_FILE=]",
+          "args": [
+            {
+              "name": "TLS_CERT_FILE"
+            }
+          ]
+        },
+        "--tls-key-file": {
+          "about": "Path to the tls client key file (for mutual TLS mode) [env: YOMO_TLS_KEY_FILE=]",
+          "args": [
+            {
+              "name": "TLS_KEY_FILE"
+            }
+          ]
+        },
+        "--tls-mutual": {
+          "about": "Option to enable mutual TLS mode [env: YOMO_TLS_MUTUAL=]"
+        },
+        "--language, -l": {
+          "about": "Tool language: node/go (auto-detect when omitted) [env: YOMO_TOOL_LANGUAGE=]",
+          "args": [
+            {
+              "name": "LANGUAGE",
+              "choices": [
+                "node",
+                "go"
+              ]
+            }
+          ]
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for yomo"
+    },
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
     }
   }
 }

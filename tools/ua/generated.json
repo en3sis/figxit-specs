@@ -1,106 +1,30 @@
 {
-  "about": "Manage Ubuntu Pro services from Canonical",
   "name": "ua",
+  "checked": "38",
+  "about": "Manage Ubuntu Pro services from Canonical",
+  "options": {
+    "--help, -h": {
+      "about": "Displays help on pro and command line options"
+    },
+    "--debug": {
+      "about": "Show all debug log messages to console"
+    },
+    "--version": {
+      "about": "Show version of pro"
+    }
+  },
   "commands": {
-    "attach": {
-      "about": "Connect an Ubuntu Pro support contract to this machine",
-      "args": [
-        {
-          "name": "token",
-          "about": "Auth token. Not required if specified in --attach-config file",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--no-auto-enable": {
-          "about": "Disable the automatic enablement of recommended entitlements"
-        },
-        "--attach-config": {
-          "about": "Provide a file with configuration options",
-          "args": [
-            {
-              "name": "file path"
-            }
-          ],
-          "equals": true
-        }
-      }
-    },
-    "collect-logs": {
-      "about": "Create a tarball with all relevant logs and debug data",
-      "options": {
-        "-o, --output": {
-          "about": "Path for tarball. Uses ua_logs.tar.gz in current directory if not specified",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
-        }
-      }
-    },
-    "detach": {
-      "about": "Remove Ubuntu Pro from this machine"
-    },
-    "disable": {
-      "about": "Disable this machine's access to an Ubuntu Pro service",
-      "args": [
-        {
-          "name": "service",
-          "values": [],
-          "choices": [
-            "cc-eal",
-            "cis",
-            "esm",
-            "fips",
-            "fips-updates",
-            "livepatch",
-            "ros",
-            "ros-updates"
-          ]
-        }
-      ]
-    },
-    "enable": {
-      "about": "Activate and configure this machine's access to an Ubuntu Pro service",
-      "args": [
-        {
-          "name": "service",
-          "values": [],
-          "choices": [
-            "cc-eal",
-            "cis",
-            "esm",
-            "fips",
-            "fips-updates",
-            "livepatch",
-            "ros",
-            "ros-updates"
-          ]
-        }
-      ]
-    },
-    "fix": {
-      "about": "Fix a CVE or USN on the system by upgrading the appropriate package(s)",
-      "args": [
-        {
-          "name": "security issue",
-          "values": []
-        }
-      ]
-    },
-    "refresh": {
-      "about": "Refresh contract and service details from Canonical"
-    },
-    "security-status": {
-      "about": "Show security updates for packages in the system, including all available ESM related content"
-    },
     "status": {
-      "about": "Report current status of Ubuntu Pro services on system",
+      "about": "Current status of all Ubuntu Pro services",
       "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--wait": {
+          "about": "Block waiting on pro to complete"
+        },
         "--format": {
-          "about": "Output format",
+          "about": "Output in the specified format (default: tabular)",
           "args": [
             {
               "values": [],
@@ -110,20 +34,348 @@
                 "yaml"
               ]
             }
-          ],
-          "equals": true
+          ]
         },
         "--simulate-with-token": {
+          "about": "Simulate the output status using a provided token",
           "args": [
             {
-              "name": "token",
+              "name": "TOKEN",
               "values": []
             }
           ]
         },
         "--all": {
-          "about": "Include beta and unavailable services"
+          "about": "Include unavailable and beta services"
         }
+      }
+    },
+    "attach": {
+      "about": "Attach this machine to an Ubuntu Pro subscription",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--no-auto-enable": {
+          "about": "Do not enable any recommended services automatically"
+        },
+        "--attach-config": {
+          "about": "Use the provided attach config file instead of passing the token on the cli",
+          "args": [
+            {
+              "name": "ATTACH_CONFIG"
+            }
+          ]
+        },
+        "--format": {
+          "about": "Output in the specified format (default: cli)",
+          "args": [
+            {
+              "choices": [
+                "cli",
+                "json"
+              ]
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "token",
+          "about": "Auth token. Not required if specified in --attach-config file",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "enable": {
+      "about": "Enable a specific Ubuntu Pro service on this machine",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--access-only": {
+          "about": "Do not auto-install packages"
+        },
+        "--assume-yes": {
+          "about": "Do not prompt for confirmation before performing the enable"
+        },
+        "--auto": {
+          "about": "Enable all default services"
+        },
+        "--beta": {
+          "about": "Allow beta service to be enabled"
+        },
+        "--format": {
+          "about": "Output in the specified format (default: cli)",
+          "args": [
+            {
+              "choices": [
+                "cli",
+                "json"
+              ]
+            }
+          ]
+        },
+        "--variant": {
+          "about": "The name of the variant to use when enabling the service",
+          "args": [
+            {
+              "name": "VARIANT"
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "service",
+          "values": [],
+          "choices": [
+            "cc-eal",
+            "cis",
+            "esm",
+            "fips",
+            "fips-updates",
+            "livepatch",
+            "ros",
+            "ros-updates"
+          ]
+        }
+      ]
+    },
+    "system": {
+      "about": "Show system information related to Pro services",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        }
+      },
+      "commands": {
+        "reboot-required": {
+          "about": "Does the system need to be rebooted",
+          "options": {
+            "--help, -h": {
+              "about": "Show this help message and exit"
+            }
+          }
+        }
+      }
+    },
+    "security-status": {
+      "about": "List available security updates for the system",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--format": {
+          "about": "Output in the specified format (default: text)",
+          "args": [
+            {
+              "choices": [
+                "json",
+                "yaml",
+                "text"
+              ]
+            }
+          ]
+        },
+        "--thirdparty": {
+          "about": "List and present information about third-party packages"
+        },
+        "--unavailable": {
+          "about": "List and present information about unavailable packages"
+        },
+        "--esm-infra": {
+          "about": "List and present information about esm-infra packages"
+        },
+        "--esm-apps": {
+          "about": "List and present information about esm-apps packages"
+        }
+      }
+    },
+    "cve": {
+      "about": "Show information about a CVE",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        }
+      }
+    },
+    "cves": {
+      "about": "List the vulnerabilities that affect the system",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--unfixable": {
+          "about": "List only vulnerabilities without a fix available"
+        },
+        "--fixable": {
+          "about": "List only vulnerabilities with a fix available"
+        }
+      }
+    },
+    "fix": {
+      "about": "Check for and mitigate the impact of a CVE/USN on this system",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--dry-run": {
+          "about": "If used, fix will not actually run but will display everything that will happen on the machine during the command"
+        },
+        "--no-related": {
+          "about": "If used, when fixing a USN, the command will not try to also fix related USNs to the target USN"
+        }
+      },
+      "args": [
+        {
+          "name": "security issue",
+          "values": []
+        }
+      ]
+    },
+    "collect-logs": {
+      "about": "Collect Pro logs and debug information",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--output, -o": {
+          "about": "Tarball where the logs will be stored",
+          "args": [
+            {
+              "name": "OUTPUT"
+            }
+          ]
+        }
+      }
+    },
+    "api": {
+      "about": "Calls the Client API endpoints",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--show-progress": {
+          "about": "For endpoints that support progress updates, show each progress update on a new line in JSON format"
+        },
+        "--args": {
+          "about": "[OPTIONS ...] Options to pass to the API endpoint, formatted as key=value"
+        },
+        "--data": {
+          "about": "Arguments in JSON format to the API endpoint",
+          "args": [
+            {
+              "name": "DATA"
+            }
+          ]
+        }
+      }
+    },
+    "auto-attach": {
+      "about": "Automatically attach on supported platforms",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        }
+      }
+    },
+    "config": {
+      "about": "Manage Ubuntu Pro configuration on this machine",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "show": {
+          "about": "Show customizable configuration settings"
+        },
+        "set": {
+          "about": "Set and apply Ubuntu Pro configuration settings"
+        },
+        "unset": {
+          "about": "Unset an Ubuntu Pro configuration setting, restoring the default value"
+        }
+      }
+    },
+    "detach": {
+      "about": "Remove this machine from an Ubuntu Pro subscription",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--assume-yes": {
+          "about": "Do not prompt for confirmation before performing the detach"
+        },
+        "--format": {
+          "about": "Output in the specified format (default: cli)",
+          "args": [
+            {
+              "choices": [
+                "cli",
+                "json"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "disable": {
+      "about": "Disable a specific Ubuntu Pro service on this machine",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit"
+        },
+        "--assume-yes": {
+          "about": "Do not prompt for confirmation before performing the disable"
+        },
+        "--format": {
+          "about": "Output in the specified format (default: cli)",
+          "args": [
+            {
+              "choices": [
+                "cli",
+                "json"
+              ]
+            }
+          ]
+        },
+        "--purge": {
+          "about": "Disable the service and remove/downgrade related packages (experimental)"
+        }
+      },
+      "args": [
+        {
+          "name": "service",
+          "values": [],
+          "choices": [
+            "cc-eal",
+            "cis",
+            "esm",
+            "fips",
+            "fips-updates",
+            "livepatch",
+            "ros",
+            "ros-updates"
+          ]
+        }
+      ]
+    },
+    "refresh": {
+      "about": "Refresh Ubuntu Pro services",
+      "options": {
+        "--help, -h": {
+          "about": "Show this help message and exit",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "contract": {},
+        "config": {},
+        "messages": {}
       }
     }
   }

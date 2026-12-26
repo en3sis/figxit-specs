@@ -1,43 +1,78 @@
 {
-  "about": "Wez's Terminal Emulator",
   "name": "wezterm",
+  "checked": "20240203-110809-5046fc22",
+  "about": "Wez's Terminal Emulator",
+  "options": {
+    "--skip-config, -n": {
+      "about": "Skip loading wezterm.lua"
+    },
+    "--config-file": {
+      "about": "Specify the configuration file to use, overrides the normal configuration file resolution",
+      "args": [
+        {
+          "name": "CONFIG_FILE"
+        }
+      ]
+    },
+    "--config": {
+      "about": "Override specific configuration values",
+      "args": [
+        {
+          "name": "name=value",
+          "values": []
+        }
+      ]
+    },
+    "--help, -h": {
+      "about": "Print help"
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
   "commands": {
-    "start": {
+    "start, -e": {
       "about": "Start the GUI, optionally running an alternative program",
       "args": [
         {
-          "name": "prog",
+          "name": "PROG",
           "optional": true,
           "many": true,
           "values": []
         }
       ],
       "options": {
+        "--no-auto-connect": {
+          "about": "If true, do not connect to domains marked as connect_automatically in your wezterm configuration file"
+        },
+        "--always-new-process": {
+          "about": "If enabled, don't try to ask an existing wezterm GUI instance to start the command"
+        },
+        "--new-tab": {
+          "about": "When spawning into an existing GUI instance, spawn a new tab into the active window rather than spawn a new window"
+        },
         "--cwd": {
           "about": "Specify the current working directory for the initially spawned program",
           "args": [
             {
-              "name": "cwd",
-              "optional": true
+              "name": "CWD"
             }
           ]
         },
         "--class": {
-          "about": "Override the default windowing system class. The default is \"org.wezfurlong.wezterm\". Under X11 and Windows this changes the window class. Under Wayland this changes the app_id. This changes the class for all windows spawned by this instance of wezterm, including error, update and ssh authentication dialogs",
+          "about": "Override the default windowing system class",
           "args": [
             {
-              "name": "class",
-              "optional": true,
+              "name": "CLASS",
               "values": []
             }
           ]
         },
         "--workspace": {
-          "about": "Override the default workspace with the provided name. The default is \"default\"",
+          "about": "Override the default workspace with the provided name",
           "args": [
             {
-              "name": "workspace",
-              "optional": true,
+              "name": "WORKSPACE",
               "values": []
             }
           ]
@@ -46,20 +81,24 @@
           "about": "Override the position for the initial window launched by this process",
           "args": [
             {
-              "name": "position",
-              "optional": true,
+              "name": "POSITION",
               "values": []
             }
           ]
         },
-        "--no-auto-connect": {
-          "about": "If true, do not connect to domains marked as connect_automatically in your wezterm configuration file"
+        "--domain": {
+          "about": "Name of the multiplexer domain section from the configuration to which you'd like to connect",
+          "args": [
+            {
+              "name": "DOMAIN"
+            }
+          ]
         },
-        "--always-new-process": {
-          "about": "If enabled, don't try to ask an existing wezterm GUI instance to start the command. Instead, always start the GUI in this invocation of wezterm so that you can wait for the command to complete by waiting for this wezterm process to finish"
+        "--attach": {
+          "about": "When used with --domain, if the domain already has running panes, wezterm will simply attach and will NOT spawn the specified PROG"
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
@@ -67,35 +106,34 @@
       "about": "Establish an ssh session",
       "args": [
         {
-          "name": "user-at-host-and-port",
+          "name": "USER_AT_HOST_AND_PORT",
           "values": []
         },
         {
-          "name": "prog",
+          "name": "PROG",
           "optional": true,
           "many": true,
           "values": []
         }
       ],
       "options": {
-        "-o, --ssh-option": {
-          "about": "Override specific SSH configuration options. `wezterm ssh` is able to parse some (but not all!) options from your `~/.ssh/config` and `/etc/ssh/ssh_config` files. This command line switch allows you to override or otherwise specify ssh_config style options",
+        "--ssh-option, -o": {
+          "about": "Override specific SSH configuration options",
           "args": [
             {
               "name": "name=value",
-              "optional": true,
-              "many": true,
               "values": []
             }
-          ],
-          "repeat": true
+          ]
+        },
+        "-v": {
+          "about": "Enable verbose ssh protocol tracing"
         },
         "--class": {
-          "about": "Override the default windowing system class. The default is \"org.wezfurlong.wezterm\". Under X11 and Windows this changes the window class. Under Wayland this changes the app_id. This changes the class for all windows spawned by this instance of wezterm, including error, update and ssh authentication dialogs",
+          "about": "Override the default windowing system class",
           "args": [
             {
-              "name": "class",
-              "optional": true,
+              "name": "CLASS",
               "values": []
             }
           ]
@@ -104,17 +142,13 @@
           "about": "Override the position for the initial window launched by this process",
           "args": [
             {
-              "name": "position",
-              "optional": true,
+              "name": "POSITION",
               "values": []
             }
           ]
         },
-        "-v": {
-          "about": "Enable verbose ssh protocol tracing. The trace information is printed to the stderr stream of the process"
-        },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
@@ -122,27 +156,25 @@
       "about": "Open a serial port",
       "args": [
         {
-          "name": "port",
+          "name": "PORT",
           "values": []
         }
       ],
       "options": {
         "--baud": {
-          "about": "Set the baud rate. The default is 9600 baud",
+          "about": "Set the baud rate",
           "args": [
             {
-              "name": "baud",
-              "optional": true,
+              "name": "BAUD",
               "values": []
             }
           ]
         },
         "--class": {
-          "about": "Override the default windowing system class. The default is \"org.wezfurlong.wezterm\". Under X11 and Windows this changes the window class. Under Wayland this changes the app_id. This changes the class for all windows spawned by this instance of wezterm, including error, update and ssh authentication dialogs",
+          "about": "Override the default windowing system class",
           "args": [
             {
-              "name": "class",
-              "optional": true,
+              "name": "CLASS",
               "values": []
             }
           ]
@@ -151,14 +183,13 @@
           "about": "Override the position for the initial window launched by this process",
           "args": [
             {
-              "name": "position",
-              "optional": true,
+              "name": "POSITION",
               "values": []
             }
           ]
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
@@ -166,33 +197,34 @@
       "about": "Connect to wezterm multiplexer",
       "args": [
         {
-          "name": "domain-name",
+          "name": "DOMAIN_NAME",
           "values": []
         },
         {
-          "name": "prog",
+          "name": "PROG",
           "optional": true,
           "many": true,
           "values": []
         }
       ],
       "options": {
+        "--new-tab": {
+          "about": "When spawning into an existing GUI instance, spawn a new tab into the active window rather than spawn a new window"
+        },
         "--class": {
-          "about": "Override the default windowing system class. The default is \"org.wezfurlong.wezterm\". Under X11 and Windows this changes the window class. Under Wayland this changes the app_id. This changes the class for all windows spawned by this instance of wezterm, including error, update and ssh authentication dialogs",
+          "about": "Override the default windowing system class",
           "args": [
             {
-              "name": "class",
-              "optional": true,
+              "name": "CLASS",
               "values": []
             }
           ]
         },
         "--workspace": {
-          "about": "Override the default workspace with the provided name. The default is \"default\"",
+          "about": "Override the default workspace with the provided name",
           "args": [
             {
-              "name": "workspace",
-              "optional": true,
+              "name": "WORKSPACE",
               "values": []
             }
           ]
@@ -201,80 +233,104 @@
           "about": "Override the position for the initial window launched by this process",
           "args": [
             {
-              "name": "position",
-              "optional": true,
+              "name": "POSITION",
               "values": []
             }
           ]
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
     "ls-fonts": {
       "about": "Display information about fonts",
       "options": {
+        "--list-system": {
+          "about": "Whether to list all fonts available to the system"
+        },
         "--text": {
           "about": "Explain which fonts are used to render the supplied text string",
           "args": [
             {
-              "name": "text",
-              "optional": true,
+              "name": "TEXT",
               "values": []
             }
           ]
         },
-        "--list-system": {
-          "about": "Whether to list all fonts available to the system"
+        "--codepoints": {
+          "about": "Explain which fonts are used to render the specified unicode code point sequence",
+          "args": [
+            {
+              "name": "CODEPOINTS"
+            }
+          ]
         },
         "--rasterize-ascii": {
-          "about": "Show rasterized glyphs for the text in --text using ascii blocks"
+          "about": "Show rasterized glyphs for the text in --text or --codepoints using ascii blocks"
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help"
         }
       }
     },
     "show-keys": {
       "about": "Show key assignments",
       "options": {
+        "--lua": {
+          "about": "Show the keys as lua config statements"
+        },
         "--key-table": {
           "about": "In lua mode, show only the named key table",
           "args": [
             {
-              "name": "key-table",
-              "optional": true,
+              "name": "KEY_TABLE",
               "values": []
             }
           ]
         },
-        "--lua": {
-          "about": "Show the keys as lua config statements"
-        },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help"
         }
       }
     },
     "cli": {
       "about": "Interact with experimental mux server",
+      "options": {
+        "--no-auto-start": {
+          "about": "Don't automatically start the server"
+        },
+        "--prefer-mux": {
+          "about": "Prefer connecting to a background mux server"
+        },
+        "--class": {
+          "about": "When connecting to a gui instance, if you started the gui with `--class SOMETHING`, you should also pass that same value here in order for…",
+          "args": [
+            {
+              "name": "CLASS",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      },
       "commands": {
         "list": {
           "about": "List windows, tabs and panes",
           "options": {
             "--format": {
-              "about": "Controls the output format. \"table\" and \"json\" are possible formats",
+              "about": "Controls the output format",
               "args": [
                 {
-                  "name": "format",
-                  "optional": true,
+                  "name": "FORMAT",
                   "values": []
                 }
               ]
             },
-            "-h, --help": {
-              "about": "Print help information"
+            "--help, -h": {
+              "about": "Print help"
             }
           }
         },
@@ -282,33 +338,35 @@
           "about": "List clients",
           "options": {
             "--format": {
-              "about": "Controls the output format. \"table\" and \"json\" are possible formats",
+              "about": "Controls the output format",
               "args": [
                 {
-                  "name": "format",
-                  "optional": true,
+                  "name": "FORMAT",
                   "values": []
                 }
               ]
             },
-            "-h, --help": {
-              "about": "Print help information"
+            "--help, -h": {
+              "about": "Print help"
             }
           }
         },
         "proxy": {
           "about": "Start rpc proxy pipe",
           "options": {
-            "-h, --help": {
-              "about": "Print help information"
+            "--help, -h": {
+              "about": "Print help"
             }
           }
         },
         "tlscreds": {
           "about": "Obtain tls credentials",
           "options": {
-            "-h, --help": {
-              "about": "Print help information"
+            "--pem": {
+              "about": "Output a PEM file encoded copy of the credentials"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
             }
           }
         },
@@ -316,31 +374,19 @@
           "about": "Move a pane into a new tab",
           "options": {
             "--pane-id": {
-              "about": "Specify the pane that should be moved. The default is to use the current pane based on the environment variable WEZTERM_PANE",
+              "about": "Specify the pane that should be moved",
               "args": [
                 {
-                  "name": "pane-id",
-                  "optional": true,
+                  "name": "PANE_ID",
                   "values": []
                 }
               ]
             },
             "--window-id": {
-              "about": "Specify the window into which the new tab will be created. If omitted, the window associated with the current pane is used",
+              "about": "Specify the window into which the new tab will be created",
               "args": [
                 {
-                  "name": "window-id",
-                  "optional": true,
-                  "values": []
-                }
-              ]
-            },
-            "--workspace": {
-              "about": "If creating a new window, override the default workspace name with the provided name. The default name is \"default\"",
-              "args": [
-                {
-                  "name": "workspace",
-                  "optional": true,
+                  "name": "WINDOW_ID",
                   "values": []
                 }
               ]
@@ -348,16 +394,25 @@
             "--new-window": {
               "about": "Create tab in a new window, rather than the window currently containing the pane"
             },
-            "-h, --help": {
-              "about": "Print help information"
+            "--workspace": {
+              "about": "If creating a new window, override the default workspace name with the provided name",
+              "args": [
+                {
+                  "name": "WORKSPACE",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
             }
           }
         },
         "split-pane": {
-          "about": "Split the current pane. Outputs the pane-id for the newly created pane on success",
+          "about": "Split the current pane",
           "args": [
             {
-              "name": "prog",
+              "name": "PROG",
               "optional": true,
               "many": true,
               "values": []
@@ -365,56 +420,16 @@
           ],
           "options": {
             "--pane-id": {
-              "about": "Specify the pane that should be split. The default is to use the current pane based on the environment variable WEZTERM_PANE",
+              "about": "Specify the pane that should be split",
               "args": [
                 {
-                  "name": "pane-id",
-                  "optional": true,
-                  "values": []
-                }
-              ]
-            },
-            "--cells": {
-              "about": "The number of cells that the new split should have. If omitted, 50% of the available space is used",
-              "args": [
-                {
-                  "name": "cells",
-                  "optional": true,
-                  "values": []
-                }
-              ]
-            },
-            "--percent": {
-              "about": "Specify the number of cells that the new split should have, expressed as a percentage of the available space",
-              "args": [
-                {
-                  "name": "percent",
-                  "optional": true,
-                  "values": []
-                }
-              ]
-            },
-            "--cwd": {
-              "about": "Specify the current working directory for the initially spawned program",
-              "args": [
-                {
-                  "name": "cwd",
-                  "optional": true
-                }
-              ]
-            },
-            "--move-pane-id": {
-              "about": "Instead of spawning a new command, move the specified pane into the newly created split",
-              "args": [
-                {
-                  "name": "move-pane-id",
-                  "optional": true,
+                  "name": "PANE_ID",
                   "values": []
                 }
               ]
             },
             "--horizontal": {
-              "about": "Equivalent to `--right`. If neither this nor any other direction is specified, the default is equivalent to `--bottom`"
+              "about": "Equivalent to `--right`"
             },
             "--left": {
               "about": "Split horizontally, with the new pane on the left"
@@ -431,47 +446,20 @@
             "--top-level": {
               "about": "Rather than splitting the active pane, split the entire window"
             },
-            "-h, --help": {
-              "about": "Print help information"
-            }
-          }
-        },
-        "spawn": {
-          "about": "Spawn a command into a new window or tab. Outputs the pane-id for the newly created pane on success",
-          "args": [
-            {
-              "name": "prog",
-              "optional": true,
-              "many": true,
-              "values": []
-            }
-          ],
-          "options": {
-            "--pane-id": {
-              "about": "Specify the current pane. The default is to use the current pane based on the environment variable WEZTERM_PANE. The pane is used to determine the current domain and window",
+            "--cells": {
+              "about": "The number of cells that the new split should have",
               "args": [
                 {
-                  "name": "pane-id",
-                  "optional": true,
+                  "name": "CELLS",
                   "values": []
                 }
               ]
             },
-            "--domain-name": {
+            "--percent": {
+              "about": "Specify the number of cells that the new split should have, expressed as a percentage of the available space",
               "args": [
                 {
-                  "name": "domain-name",
-                  "optional": true,
-                  "values": []
-                }
-              ]
-            },
-            "--window-id": {
-              "about": "Specify the window into which to spawn a tab. If omitted, the window associated with the current pane is used. Cannot be used with `--workspace` or `--new-window`",
-              "args": [
-                {
-                  "name": "window-id",
-                  "optional": true,
+                  "name": "PERCENT",
                   "values": []
                 }
               ]
@@ -480,17 +468,57 @@
               "about": "Specify the current working directory for the initially spawned program",
               "args": [
                 {
-                  "name": "cwd",
-                  "optional": true
+                  "name": "CWD"
                 }
               ]
             },
-            "--workspace": {
-              "about": "When creating a new window, override the default workspace name with the provided name. The default name is \"default\"",
+            "--move-pane-id": {
+              "about": "Instead of spawning a new command, move the specified pane into the newly created split",
               "args": [
                 {
-                  "name": "workspace",
-                  "optional": true,
+                  "name": "MOVE_PANE_ID",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "spawn": {
+          "about": "Spawn a command into a new window or tab Outputs the pane-id for the newly created pane on success",
+          "args": [
+            {
+              "name": "PROG",
+              "optional": true,
+              "many": true,
+              "values": []
+            }
+          ],
+          "options": {
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID",
+                  "values": []
+                }
+              ]
+            },
+            "--domain-name": {
+              "args": [
+                {
+                  "name": "DOMAIN_NAME",
+                  "values": []
+                }
+              ]
+            },
+            "--window-id": {
+              "about": "Specify the window into which to spawn a tab",
+              "args": [
+                {
+                  "name": "WINDOW_ID",
                   "values": []
                 }
               ]
@@ -498,27 +526,43 @@
             "--new-window": {
               "about": "Spawn into a new window, rather than a new tab"
             },
-            "-h, --help": {
-              "about": "Print help information"
+            "--cwd": {
+              "about": "Specify the current working directory for the initially spawned program",
+              "args": [
+                {
+                  "name": "CWD"
+                }
+              ]
+            },
+            "--workspace": {
+              "about": "When creating a new window, override the default workspace name with the provided name",
+              "args": [
+                {
+                  "name": "WORKSPACE",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
             }
           }
         },
         "send-text": {
-          "about": "Send text to a pane as though it were pasted. If bracketed paste mode is enabled in the pane, then the text will be sent as a bracketed paste",
+          "about": "Send text to a pane as though it were pasted",
           "args": [
             {
-              "name": "text",
+              "name": "TEXT",
               "optional": true,
               "values": []
             }
           ],
           "options": {
             "--pane-id": {
-              "about": "Specify the target pane. The default is to use the current pane based on the environment variable WEZTERM_PANE",
+              "about": "Specify the target pane",
               "args": [
                 {
-                  "name": "pane-id",
-                  "optional": true,
+                  "name": "PANE_ID",
                   "values": []
                 }
               ]
@@ -526,8 +570,317 @@
             "--no-paste": {
               "about": "Send the text directly, rather than as a bracketed paste"
             },
-            "-h, --help": {
-              "about": "Print help information"
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "get-text": {
+          "about": "Retrieves the textual content of a pane and output it to stdout",
+          "options": {
+            "--pane-id": {
+              "about": "Specify the target pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--start-line": {
+              "about": "The starting line number",
+              "args": [
+                {
+                  "name": "START_LINE"
+                }
+              ]
+            },
+            "--end-line": {
+              "about": "The ending line number",
+              "args": [
+                {
+                  "name": "END_LINE"
+                }
+              ]
+            },
+            "--escapes": {
+              "about": "Include escape sequences that color and style the text"
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "activate-pane-direction": {
+          "about": "Activate an adjacent pane in the specified direction",
+          "args": [
+            {
+              "name": "DIRECTION",
+              "choices": [
+                "Up",
+                "Down",
+                "Left",
+                "Right",
+                "Next",
+                "Prev"
+              ]
+            }
+          ],
+          "options": {
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "get-pane-direction": {
+          "about": "Determine the adjacent pane in the specified direction",
+          "args": [
+            {
+              "name": "DIRECTION",
+              "choices": [
+                "Up",
+                "Down",
+                "Left",
+                "Right",
+                "Next",
+                "Prev"
+              ]
+            }
+          ],
+          "options": {
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "kill-pane": {
+          "about": "Kill a pane",
+          "options": {
+            "--pane-id": {
+              "about": "Specify the target pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "activate-pane": {
+          "about": "Activate (focus) a pane",
+          "options": {
+            "--pane-id": {
+              "about": "Specify the target pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "adjust-pane-size": {
+          "about": "Adjust the size of a pane directionally",
+          "args": [
+            {
+              "name": "DIRECTION"
+            }
+          ],
+          "options": {
+            "--pane-id": {
+              "about": "Specify the target pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--amount": {
+              "about": "Specify the number of cells to resize by, defaults to 1",
+              "args": [
+                {
+                  "name": "AMOUNT"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "activate-tab": {
+          "about": "Activate a tab",
+          "options": {
+            "--tab-id": {
+              "about": "Specify the target tab by its id",
+              "args": [
+                {
+                  "name": "TAB_ID"
+                }
+              ]
+            },
+            "--tab-index": {
+              "about": "Specify the target tab by its index within the window that holds the current pane",
+              "args": [
+                {
+                  "name": "TAB_INDEX"
+                }
+              ]
+            },
+            "--tab-relative": {
+              "about": "Specify the target tab by its relative offset",
+              "args": [
+                {
+                  "name": "TAB_RELATIVE"
+                }
+              ]
+            },
+            "--no-wrap": {
+              "about": "When used with tab-relative, prevents wrapping around and will instead clamp to the left-most when moving left or right-most when moving…"
+            },
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "set-tab-title": {
+          "about": "Change the title of a tab",
+          "args": [
+            {
+              "name": "TITLE"
+            }
+          ],
+          "options": {
+            "--tab-id": {
+              "about": "Specify the target tab by its id",
+              "args": [
+                {
+                  "name": "TAB_ID"
+                }
+              ]
+            },
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "set-window-title": {
+          "about": "Change the title of a window",
+          "args": [
+            {
+              "name": "TITLE"
+            }
+          ],
+          "options": {
+            "--window-id": {
+              "about": "Specify the target window by its id",
+              "args": [
+                {
+                  "name": "WINDOW_ID"
+                }
+              ]
+            },
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "rename-workspace": {
+          "about": "Rename a workspace",
+          "args": [
+            {
+              "name": "NEW_WORKSPACE"
+            }
+          ],
+          "options": {
+            "--workspace": {
+              "about": "Specify the workspace to rename",
+              "args": [
+                {
+                  "name": "WORKSPACE"
+                }
+              ]
+            },
+            "--pane-id": {
+              "about": "Specify the current pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          }
+        },
+        "zoom-pane": {
+          "about": "Zoom, unzoom, or toggle zoom state",
+          "options": {
+            "--pane-id": {
+              "about": "Specify the target pane",
+              "args": [
+                {
+                  "name": "PANE_ID"
+                }
+              ]
+            },
+            "--zoom": {
+              "about": "Zooms the pane if it wasn't already zoomed"
+            },
+            "--unzoom": {
+              "about": "Unzooms the pane if it was zoomed"
+            },
+            "--toggle": {
+              "about": "Toggles the zoom state of the pane"
+            },
+            "--help, -h": {
+              "about": "Print help"
             }
           }
         },
@@ -541,63 +894,117 @@
             }
           ]
         }
-      },
-      "options": {
-        "--class": {
-          "about": "When connecting to a gui instance, if you started the gui with `--class SOMETHING`, you should also pass that same value here in order for the client to find the correct gui instance",
-          "args": [
-            {
-              "name": "class",
-              "optional": true,
-              "values": []
-            }
-          ]
-        },
-        "--no-auto-start": {
-          "about": "Don't automatically start the server"
-        },
-        "--prefer-mux": {
-          "about": "Prefer connecting to a background mux server. The default is to prefer connecting to a running wezterm gui instance"
-        },
-        "-h, --help": {
-          "about": "Print help information"
-        }
       }
     },
     "imgcat": {
       "about": "Output an image to the terminal",
       "args": [
         {
-          "name": "file-name",
+          "name": "FILE_NAME",
           "optional": true
         }
       ],
       "options": {
         "--width": {
-          "about": "Specify the display width; defaults to \"auto\" which automatically selects an appropriate size. You may also use an integer value `N` to specify the number of cells, or `Npx` to specify the number of pixels, or `N%` to size relative to the terminal width",
+          "about": "Specify the display width; defaults to \"auto\" which automatically selects an appropriate size",
           "args": [
             {
-              "name": "width",
-              "optional": true,
+              "name": "WIDTH",
               "values": []
             }
           ]
         },
         "--height": {
-          "about": "Specify the display height; defaults to \"auto\" which automatically selects an appropriate size. You may also use an integer value `N` to specify the number of cells, or `Npx` to specify the number of pixels, or `N%` to size relative to the terminal height",
+          "about": "Specify the display height; defaults to \"auto\" which automatically selects an appropriate size",
           "args": [
             {
-              "name": "height",
-              "optional": true,
+              "name": "HEIGHT",
               "values": []
             }
           ]
         },
         "--no-preserve-aspect-ratio": {
-          "about": "Do not respect the aspect ratio. The default is to respect the aspect ratio"
+          "about": "Do not respect the aspect ratio"
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--position": {
+          "about": "Set the cursor position prior to displaying the image",
+          "args": [
+            {
+              "name": "POSITION"
+            }
+          ]
+        },
+        "--no-move-cursor": {
+          "about": "Do not move the cursor after displaying the image"
+        },
+        "--hold": {
+          "about": "Wait for enter to be pressed after displaying the image"
+        },
+        "--tmux-passthru": {
+          "about": "How to manage passing the escape through to tmux",
+          "args": [
+            {
+              "name": "TMUX_PASSTHRU",
+              "choices": [
+                "disable",
+                "enable",
+                "detect"
+              ]
+            }
+          ]
+        },
+        "--max-pixels": {
+          "about": "Set the maximum number of pixels per image frame",
+          "args": [
+            {
+              "name": "MAX_PIXELS"
+            }
+          ]
+        },
+        "--no-resample": {
+          "about": "Do not resample images whose frames are larger than the max-pixels value"
+        },
+        "--resample-format": {
+          "about": "Specify the image format to use to encode resampled/resized images",
+          "args": [
+            {
+              "name": "RESAMPLE_FORMAT",
+              "choices": [
+                "png",
+                "jpeg",
+                "input"
+              ]
+            }
+          ]
+        },
+        "--resample-filter": {
+          "about": "Specify the filtering technique used when resizing/resampling images",
+          "args": [
+            {
+              "name": "RESAMPLE_FILTER",
+              "choices": [
+                "nearest",
+                "triangle",
+                "catmull-rom",
+                "gaussian",
+                "lanczos3"
+              ]
+            }
+          ]
+        },
+        "--resize": {
+          "about": "Pre-process the image to resize it to the specified dimensions, expressed as eg: 800x600 (width x height)",
+          "args": [
+            {
+              "name": "WIDTHxHEIGHT"
+            }
+          ]
+        },
+        "--show-resample-timing": {
+          "about": "When resampling or resizing, display some diagnostics around the timing/performance of that operation"
+        },
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       }
     },
@@ -605,18 +1012,31 @@
       "about": "Advise the terminal of the current working directory by emitting an OSC 7 escape sequence",
       "args": [
         {
-          "name": "cwd",
+          "name": "CWD",
           "optional": true
         },
         {
-          "name": "host",
+          "name": "HOST",
           "optional": true,
           "values": []
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print help information"
+        "--tmux-passthru": {
+          "about": "How to manage passing the escape through to tmux",
+          "args": [
+            {
+              "name": "TMUX_PASSTHRU",
+              "choices": [
+                "disable",
+                "enable",
+                "detect"
+              ]
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help"
         }
       }
     },
@@ -624,14 +1044,23 @@
       "about": "Record a terminal session as an asciicast",
       "args": [
         {
-          "name": "prog",
+          "name": "PROG",
           "optional": true,
+          "many": true,
           "values": []
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print help information"
+        "--cwd": {
+          "about": "Start in the specified directory, instead of the default_cwd defined by your wezterm configuration",
+          "args": [
+            {
+              "name": "CWD"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help"
         }
       }
     },
@@ -639,7 +1068,7 @@
       "about": "Replay an asciicast terminal session",
       "args": [
         {
-          "name": "cast-file",
+          "name": "CAST_FILE",
           "values": []
         }
       ],
@@ -647,19 +1076,30 @@
         "--explain": {
           "about": "Explain what is being sent/received"
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--explain-only": {
+          "about": "Don't replay, just show the explanation"
+        },
+        "--cat": {
+          "about": "Just emit raw escape sequences all at once, with no timing information"
+        },
+        "--help, -h": {
+          "about": "Print help"
         }
       }
     },
     "shell-completion": {
       "about": "Generate shell completion information",
+      "args": [
+        {
+          "name": "SHELL"
+        }
+      ],
       "options": {
         "--shell": {
           "about": "Which shell to generate for",
           "args": [
             {
-              "name": "shell",
+              "name": "SHELL",
               "values": [],
               "choices": [
                 "bash",
@@ -672,8 +1112,8 @@
             }
           ]
         },
-        "-h, --help": {
-          "about": "Print help information"
+        "--help, -h": {
+          "about": "Print help"
         }
       }
     },
@@ -686,38 +1126,6 @@
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "--config-file": {
-      "about": "Specify the configuration file to use, overrides the normal configuration file resolution",
-      "args": [
-        {
-          "name": "config-file",
-          "optional": true
-        }
-      ]
-    },
-    "--config": {
-      "about": "Override specific configuration values",
-      "args": [
-        {
-          "name": "name=value",
-          "optional": true,
-          "many": true,
-          "values": []
-        }
-      ],
-      "repeat": true
-    },
-    "-h, --help": {
-      "about": "Print help information"
-    },
-    "-V, --version": {
-      "about": "Print version information"
-    },
-    "-n": {
-      "about": "Skip loading wezterm.lua"
     }
   }
 }

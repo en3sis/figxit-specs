@@ -1,53 +1,48 @@
 {
   "name": "code",
-  "about": "Visual Studio Code",
+  "checked": "1.151.1",
+  "about": "To read from stdin, append '-' (e.g. 'ps aux | grep code | code -')",
   "args": [
     {
+      "name": "paths",
+      "optional": true,
       "many": true
     }
   ],
   "options": {
-    "-": {
-      "about": "Read from stdin (e.g. 'ps aux | grep code | code -')"
-    },
-    "-d, --diff": {
-      "about": "Compare two files with each other",
+    "--diff, -d": {
+      "about": "<file> Compare two files with each other",
       "args": [
-        {
-          "name": "file"
-        },
         {
           "name": "file"
         }
       ]
     },
-    "-m, --merge": {
-      "about": "Perform a three-way merge by providing paths for two modified versions of a file, the common origin of both modified versions and the output file to save merge results",
+    "--merge, -m": {
+      "about": "<path2> <base> <result> Perform a three-way merge by providing paths for two modified versions of a file, the common origin of both modified…",
       "args": [
         {
           "name": "path1"
-        },
-        {
-          "name": "path2"
-        },
-        {
-          "name": "base"
-        },
-        {
-          "name": "result"
         }
       ]
     },
-    "-a, --add": {
+    "--add, -a": {
       "about": "Add folder(s) to the last active window",
       "args": [
         {
-          "name": "folder",
-          "many": true
+          "name": "folder"
         }
       ]
     },
-    "-g, --goto": {
+    "--remove": {
+      "about": "Remove folder(s) from the last active window",
+      "args": [
+        {
+          "name": "folder"
+        }
+      ]
+    },
+    "--goto, -g": {
       "about": "Open a file at the path on the specified line and character position",
       "args": [
         {
@@ -55,13 +50,16 @@
         }
       ]
     },
-    "-n, --new-window": {
+    "--new-window, -n": {
       "about": "Force to open a new window"
     },
-    "-r, --reuse-window": {
+    "--reuse-window, -r": {
       "about": "Force to open a file or folder in an already opened window"
     },
-    "-w, --wait": {
+    "--agents": {
+      "about": "Opens the agents window"
+    },
+    "--wait, -w": {
       "about": "Wait for the files to be closed before returning"
     },
     "--locale": {
@@ -69,6 +67,7 @@
       "args": [
         {
           "name": "locale",
+          "values": [],
           "choices": [
             {
               "name": "en",
@@ -126,13 +125,12 @@
               "name": "tr",
               "about": "Turkish"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--user-data-dir": {
-      "about": "Specifies the directory that user data is kept in. Can be used to open multiple distinct instances of Code",
+      "about": "Specifies the directory that user data is kept in",
       "args": [
         {
           "name": "dir"
@@ -140,15 +138,15 @@
       ]
     },
     "--profile": {
-      "about": "Opens the provided folder or workspace with the given profile and associates the profile with the workspace. If the profile does not exist, a new empty one is created. A folder or workspace must be provided for the profile to take effect",
+      "about": "Opens the provided folder or workspace with the given profile and associates the profile with the workspace",
       "args": [
         {
-          "name": "settingsProfileName",
+          "name": "profileName",
           "values": []
         }
       ]
     },
-    "-h, --help": {
+    "--help, -h": {
       "about": "Print usage"
     },
     "--extensions-dir": {
@@ -170,6 +168,7 @@
       "args": [
         {
           "name": "category",
+          "values": [],
           "choices": [
             "azure",
             "data science",
@@ -189,16 +188,15 @@
             "themes",
             "visualization",
             "other"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--install-extension": {
-      "about": "Installs or updates an extension. The argument is either an extension id or a path to a VSIX. The identifier of an extension is '${publisher}.${name}'. Use '--force' argument to update to latest version. To install a specific version provide '@${version}'. For example: 'vscode.csharp@1.2.3'",
+      "about": "Installs or updates an extension",
       "args": [
         {
-          "name": "extension-id[@version] | path-to-vsix",
+          "name": "ext-id | path",
           "values": []
         }
       ]
@@ -210,25 +208,43 @@
       "about": "Uninstalls an extension",
       "args": [
         {
-          "name": "extension-id",
+          "name": "ext-id",
           "values": []
         }
       ]
     },
-    "--enable-proposed-api": {
-      "about": "Enables proposed API features for extensions. Can receive one or more extension IDs to enable individually"
+    "--update-extensions": {
+      "about": "Update the installed extensions"
     },
-    "-v, --version": {
+    "--enable-proposed-api": {
+      "about": "Enables proposed API features for extensions",
+      "args": [
+        {
+          "name": "ext-id"
+        }
+      ]
+    },
+    "--add-mcp": {
+      "about": "Adds a Model Context Protocol server definition to the user profile",
+      "args": [
+        {
+          "name": "json"
+        }
+      ]
+    },
+    "--version, -v": {
       "about": "Print version"
     },
     "--verbose": {
-      "about": "Print verbose output (implies --wait)"
+      "about": "Print verbose output (implies --wait)",
+      "inherited": true
     },
     "--log": {
-      "about": "Log level to use. Default is 'info' when unspecified",
+      "about": "Log level to use",
       "args": [
         {
           "name": "level",
+          "values": [],
           "choices": [
             "critical",
             "error",
@@ -237,12 +253,12 @@
             "debug",
             "trace",
             "off"
-          ],
-          "values": []
+          ]
         }
-      ]
+      ],
+      "inherited": true
     },
-    "-s, --status": {
+    "--status, -s": {
       "about": "Print process usage and diagnostics information"
     },
     "--prof-startup": {
@@ -252,10 +268,10 @@
       "about": "Disable all installed extensions"
     },
     "--disable-extension": {
-      "about": "Disable an extension",
+      "about": "Disable the provided extension",
       "args": [
         {
-          "name": "extension-id",
+          "name": "ext-id",
           "values": []
         }
       ]
@@ -264,18 +280,18 @@
       "about": "Turn sync on or off",
       "args": [
         {
-          "name": "sync",
+          "name": "on | off",
           "about": "Whether to enable sync",
+          "values": [],
           "choices": [
             "on",
             "off"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--inspect-extensions": {
-      "about": "Allow debugging and profiling of extensions. Check the developer tools for the connection URI",
+      "about": "Allow debugging and profiling of extensions",
       "args": [
         {
           "name": "port",
@@ -284,7 +300,7 @@
       ]
     },
     "--inspect-brk-extensions": {
-      "about": "Allow debugging and profiling of extensions with the extension host being paused after start. Check the developer tools for the connection URI",
+      "about": "Allow debugging and profiling of extensions with the extension host being paused after start",
       "args": [
         {
           "name": "port",
@@ -292,21 +308,721 @@
         }
       ]
     },
+    "--disable-lcd-text": {
+      "about": "Disable LCD font rendering"
+    },
     "--disable-gpu": {
       "about": "Disable GPU hardware acceleration"
     },
-    "--max-memory": {
-      "about": "Max memory size for a window (in Mbytes)",
+    "--disable-chromium-sandbox": {
+      "about": "Use this option only when there is requirement to launch the application as sudo user on Linux or when running as an elevated user in an…"
+    },
+    "--locate-shell-integration-path": {
+      "about": "Print the path to a terminal shell integration script",
       "args": [
         {
-          "name": "memory",
-          "about": "Memory in megabytes",
-          "values": []
+          "name": "shell"
         }
       ]
     },
     "--telemetry": {
       "about": "Shows all telemetry events which VS code collects"
+    },
+    "--transient": {
+      "about": "Run with temporary data and extension directories, as if launched for the first time"
+    }
+  },
+  "commands": {
+    "chat": {
+      "about": "Pass in a prompt to run in a chat session in the current working directory",
+      "options": {
+        "--mode, -m": {
+          "about": "The mode to use for the chat session",
+          "args": [
+            {
+              "name": "mode"
+            }
+          ]
+        },
+        "--add-file, -a": {
+          "about": "Add files as context to the chat session",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        },
+        "--maximize": {
+          "about": "Maximize the chat session view"
+        },
+        "--reuse-window, -r": {
+          "about": "Force to use the last active window for the chat session"
+        },
+        "--new-window, -n": {
+          "about": "Force to open an empty window for the chat session"
+        },
+        "--profile": {
+          "about": "Opens the provided folder or workspace with the given profile and associates the profile with the workspace",
+          "args": [
+            {
+              "name": "profileName"
+            }
+          ]
+        }
+      }
+    },
+    "serve-web": {
+      "about": "Run a server that displays the editor UI in browsers",
+      "options": {
+        "--host": {
+          "about": "Host to listen on, defaults to 'localhost'",
+          "args": [
+            {
+              "name": "HOST"
+            }
+          ]
+        },
+        "--socket-path": {
+          "args": [
+            {
+              "name": "SOCKET_PATH"
+            }
+          ]
+        },
+        "--port": {
+          "about": "Port to listen on",
+          "args": [
+            {
+              "name": "PORT"
+            }
+          ]
+        },
+        "--connection-token": {
+          "about": "A secret that must be included with all requests",
+          "args": [
+            {
+              "name": "CONNECTION_TOKEN"
+            }
+          ]
+        },
+        "--connection-token-file": {
+          "about": "A file containing a secret that must be included with all requests",
+          "args": [
+            {
+              "name": "CONNECTION_TOKEN_FILE"
+            }
+          ]
+        },
+        "--without-connection-token": {
+          "about": "Run without a connection token"
+        },
+        "--accept-server-license-terms": {
+          "about": "If set, the user accepts the server license terms and the server will be started without a user prompt"
+        },
+        "--server-base-path": {
+          "about": "Specifies the path under which the web UI and the code server is provided",
+          "args": [
+            {
+              "name": "SERVER_BASE_PATH"
+            }
+          ]
+        },
+        "--server-data-dir": {
+          "about": "Specifies the directory that server data is kept in",
+          "args": [
+            {
+              "name": "SERVER_DATA_DIR"
+            }
+          ]
+        },
+        "--default-folder": {
+          "about": "The workspace folder to open when no input is specified in the browser URL",
+          "args": [
+            {
+              "name": "DEFAULT_FOLDER"
+            }
+          ]
+        },
+        "--default-workspace": {
+          "about": "The workspace to open when no input is specified in the browser URL",
+          "args": [
+            {
+              "name": "DEFAULT_WORKSPACE"
+            }
+          ]
+        },
+        "--disable-telemetry": {
+          "about": "Disables telemetry"
+        },
+        "--commit-id": {
+          "about": "Use a specific commit SHA for the client",
+          "args": [
+            {
+              "name": "COMMIT_ID"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help"
+        }
+      }
+    },
+    "agent": {
+      "about": "Start and interact with AI agent hosts",
+      "options": {
+        "--host": {
+          "about": "Host the agent host should bind on",
+          "args": [
+            {
+              "name": "HOST"
+            }
+          ]
+        },
+        "--port": {
+          "about": "Port the agent host should bind on",
+          "args": [
+            {
+              "name": "PORT"
+            }
+          ]
+        },
+        "--connection-token": {
+          "about": "A secret that must be included with all requests",
+          "args": [
+            {
+              "name": "CONNECTION_TOKEN"
+            }
+          ]
+        },
+        "--connection-token-file": {
+          "about": "A file containing a secret that must be included with all requests",
+          "args": [
+            {
+              "name": "CONNECTION_TOKEN_FILE"
+            }
+          ]
+        },
+        "--without-connection-token": {
+          "about": "Run without a connection token"
+        },
+        "--server-data-dir": {
+          "about": "Specifies the directory that server data is kept in",
+          "args": [
+            {
+              "name": "SERVER_DATA_DIR"
+            }
+          ]
+        },
+        "--user-data-dir": {
+          "about": "Overrides the resolved user data directory used to home the local agent-host endpoint registry…",
+          "args": [
+            {
+              "name": "USER_DATA_DIR"
+            }
+          ]
+        },
+        "--replace": {
+          "about": "Stop any agent host already running on this machine and start a fresh one"
+        },
+        "--new-instance": {
+          "about": "Always start a brand new standalone supervisor, even if one is already registered and would normally be reused"
+        },
+        "--foreground": {
+          "about": "Run a newly started agent host supervisor in the foreground instead of detaching it, keeping its logs attached to this terminal and stopping…"
+        },
+        "--tunnel": {
+          "about": "Alias for `code tunnel`: expose remote editor and agent host access"
+        },
+        "--github-environment": {
+          "about": "Register this agent host as a GitHub environment"
+        },
+        "--github-environment-root": {
+          "about": "Restrict access to a project directory",
+          "args": [
+            {
+              "name": "GITHUB_ENVIRONMENT_ROOT"
+            }
+          ]
+        },
+        "--name": {
+          "about": "Sets the machine name for the tunnel or GitHub environment",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--random-name": {
+          "about": "Randomly name the machine for the tunnel"
+        },
+        "--accept-server-license-terms": {
+          "about": "Accept the server license terms when starting a tunnel or GitHub environment"
+        },
+        "--idle-timeout": {
+          "about": "Automatically terminate this supervisor once no client has been connected for this many seconds",
+          "args": [
+            {
+              "name": "IDLE_TIMEOUT"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "sandbox": {
+          "about": "Manage sandbox certificate trust on this computer as the current OS user",
+          "commands": {
+            "ca": {
+              "about": "Manage the credential-proxy CA in this user's COPILOT_HOME",
+              "options": {
+                "--accept-server-license-terms": {
+                  "about": "Accept the VS Code Server license terms without prompting",
+                  "inherited": true
+                },
+                "--help, -h": {
+                  "about": "Print help",
+                  "inherited": true
+                }
+              },
+              "commands": {
+                "create": {
+                  "about": "Create the CA if missing, without changing OS trust"
+                },
+                "trust": {
+                  "about": "Trust this user's existing CA",
+                  "options": {
+                    "--yes": {
+                      "about": "Confirm changing OS trust without a CLI confirmation"
+                    }
+                  }
+                },
+                "remove": {
+                  "about": "Remove OS trust for this user's CA, retaining the stored CA and private key",
+                  "options": {
+                    "--yes": {
+                      "about": "Confirm removing OS trust without a CLI confirmation"
+                    }
+                  }
+                },
+                "status": {
+                  "about": "Check OS trust without changing the CA"
+                },
+                "help": {
+                  "about": "Print this message or the help of the given subcommand(s)"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "host": {
+          "about": "Start an agent host server, with optional remote access",
+          "options": {
+            "--host": {
+              "about": "Host the agent host should bind on",
+              "args": [
+                {
+                  "name": "HOST"
+                }
+              ]
+            },
+            "--port": {
+              "about": "Port the agent host should bind on",
+              "args": [
+                {
+                  "name": "PORT"
+                }
+              ]
+            },
+            "--connection-token": {
+              "about": "A secret that must be included with all requests",
+              "args": [
+                {
+                  "name": "CONNECTION_TOKEN"
+                }
+              ]
+            },
+            "--connection-token-file": {
+              "about": "A file containing a secret that must be included with all requests",
+              "args": [
+                {
+                  "name": "CONNECTION_TOKEN_FILE"
+                }
+              ]
+            },
+            "--without-connection-token": {
+              "about": "Run without a connection token"
+            },
+            "--server-data-dir": {
+              "about": "Specifies the directory that server data is kept in",
+              "args": [
+                {
+                  "name": "SERVER_DATA_DIR"
+                }
+              ]
+            },
+            "--user-data-dir": {
+              "about": "Overrides the resolved user data directory used to home the local agent-host endpoint registry…",
+              "args": [
+                {
+                  "name": "USER_DATA_DIR"
+                }
+              ]
+            },
+            "--replace": {
+              "about": "Stop any agent host already running on this machine and start a fresh one"
+            },
+            "--new-instance": {
+              "about": "Always start a brand new standalone supervisor, even if one is already registered and would normally be reused"
+            },
+            "--foreground": {
+              "about": "Run a newly started agent host supervisor in the foreground instead of detaching it, keeping its logs attached to this terminal and stopping…"
+            },
+            "--tunnel": {
+              "about": "Alias for `code tunnel`: expose remote editor and agent host access"
+            },
+            "--github-environment": {
+              "about": "Register this agent host as a GitHub environment"
+            },
+            "--github-environment-root": {
+              "about": "Restrict access to a project directory",
+              "args": [
+                {
+                  "name": "GITHUB_ENVIRONMENT_ROOT"
+                }
+              ]
+            },
+            "--name": {
+              "about": "Sets the machine name for the tunnel or GitHub environment",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--random-name": {
+              "about": "Randomly name the machine for the tunnel"
+            },
+            "--accept-server-license-terms": {
+              "about": "Accept the server license terms when starting a tunnel or GitHub environment"
+            },
+            "--idle-timeout": {
+              "about": "Automatically terminate this supervisor once no client has been connected for this many seconds",
+              "args": [
+                {
+                  "name": "IDLE_TIMEOUT"
+                }
+              ]
+            }
+          }
+        },
+        "ps": {
+          "about": "List active sessions on a running agent host",
+          "options": {
+            "--user-data-dir": {
+              "about": "Directory containing the shared agent host registry used for automatic discovery",
+              "args": [
+                {
+                  "name": "USER_DATA_DIR"
+                }
+              ]
+            },
+            "--address": {
+              "about": "WebSocket address of a running agent host (e.g. ws://127.0.0.1:1234?tkn=secret)",
+              "args": [
+                {
+                  "name": "ADDRESS"
+                }
+              ]
+            },
+            "--tunnel": {
+              "about": "Connect via a named dev tunnel instead of the local address",
+              "args": [
+                {
+                  "name": "TUNNEL"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Output results as JSON instead of a human-readable table"
+            },
+            "--all, -a": {
+              "about": "Show all sessions, including idle and archived ones"
+            }
+          }
+        },
+        "stop": {
+          "about": "Cancel the active turn of a session",
+          "args": [
+            {
+              "name": "SESSION"
+            }
+          ],
+          "options": {
+            "--user-data-dir": {
+              "about": "Directory containing the shared agent host registry used for automatic discovery",
+              "args": [
+                {
+                  "name": "USER_DATA_DIR"
+                }
+              ]
+            },
+            "--address": {
+              "about": "WebSocket address of a running agent host (e.g. ws://127.0.0.1:1234?tkn=secret)",
+              "args": [
+                {
+                  "name": "ADDRESS"
+                }
+              ]
+            },
+            "--tunnel": {
+              "about": "Connect via a named dev tunnel instead of the local address",
+              "args": [
+                {
+                  "name": "TUNNEL"
+                }
+              ]
+            }
+          }
+        },
+        "kill": {
+          "about": "Forcefully kill the running agent host process tree",
+          "options": {
+            "--user-data-dir": {
+              "about": "Directory containing the shared agent host registry used for automatic discovery",
+              "args": [
+                {
+                  "name": "USER_DATA_DIR"
+                }
+              ]
+            },
+            "--instance-id": {
+              "about": "Instance ID of the standalone agent host to kill, as shown when multiple are running",
+              "args": [
+                {
+                  "name": "INSTANCE_ID"
+                }
+              ]
+            }
+          }
+        },
+        "logs": {
+          "about": "Stream live session events",
+          "args": [
+            {
+              "name": "SESSION"
+            }
+          ],
+          "options": {
+            "--user-data-dir": {
+              "about": "Directory containing the shared agent host registry used for automatic discovery",
+              "args": [
+                {
+                  "name": "USER_DATA_DIR"
+                }
+              ]
+            },
+            "--address": {
+              "about": "WebSocket address of a running agent host (e.g. ws://127.0.0.1:1234?tkn=secret)",
+              "args": [
+                {
+                  "name": "ADDRESS"
+                }
+              ]
+            },
+            "--tunnel": {
+              "about": "Connect via a named dev tunnel instead of the local address",
+              "args": [
+                {
+                  "name": "TUNNEL"
+                }
+              ]
+            }
+          }
+        },
+        "endpoints": {
+          "about": "Print every live agent host endpoint as a single JSON document",
+          "options": {
+            "--user-data-dir": {
+              "about": "Overrides the resolved user data directory used to locate the shared agent host registry",
+              "args": [
+                {
+                  "name": "USER_DATA_DIR"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "tunnel": {
+      "about": "Make the current machine accessible from vscode.dev or other machines through a secure tunnel",
+      "options": {
+        "--install-extension": {
+          "about": "Requests that extensions be preloaded and installed on connecting servers",
+          "args": [
+            {
+              "name": "INSTALL_EXTENSION"
+            }
+          ]
+        },
+        "--server-data-dir": {
+          "about": "Specifies the directory that server data is kept in",
+          "args": [
+            {
+              "name": "SERVER_DATA_DIR"
+            }
+          ]
+        },
+        "--extensions-dir": {
+          "about": "Set the root path for extensions",
+          "args": [
+            {
+              "name": "EXTENSIONS_DIR"
+            }
+          ]
+        },
+        "--reconnection-grace-time": {
+          "about": "Reconnection grace time in seconds",
+          "args": [
+            {
+              "name": "RECONNECTION_GRACE_TIME"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print help",
+          "inherited": true
+        },
+        "--random-name": {
+          "about": "Randomly name machine for port forwarding service"
+        },
+        "--no-sleep": {
+          "about": "Prevents the machine going to sleep while this command runs"
+        },
+        "--name": {
+          "about": "Sets the machine name for port forwarding service",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "--accept-server-license-terms": {
+          "about": "If set, the user accepts the server license terms and the server will be started without a user prompt"
+        }
+      },
+      "commands": {
+        "prune": {
+          "about": "Delete all servers which are currently not running"
+        },
+        "kill": {
+          "about": "Stops any running tunnel on the system"
+        },
+        "restart": {
+          "about": "Restarts any running tunnel on the system"
+        },
+        "status": {
+          "about": "Gets whether there is a tunnel running on the current machine"
+        },
+        "rename": {
+          "about": "Rename the name of this machine associated with port forwarding service",
+          "args": [
+            {
+              "name": "NAME"
+            }
+          ]
+        },
+        "unregister": {
+          "about": "Remove this machine's association with the port forwarding service"
+        },
+        "user": {
+          "commands": {
+            "login": {
+              "about": "Log in to port forwarding service",
+              "options": {
+                "--access-token": {
+                  "about": "An access token to store for authentication [env: VSCODE_CLI_ACCESS_TOKEN=]",
+                  "args": [
+                    {
+                      "name": "ACCESS_TOKEN"
+                    }
+                  ]
+                },
+                "--refresh-token": {
+                  "about": "An access token to store for authentication [env: VSCODE_CLI_REFRESH_TOKEN=]",
+                  "args": [
+                    {
+                      "name": "REFRESH_TOKEN"
+                    }
+                  ]
+                },
+                "--provider": {
+                  "about": "The auth provider to use",
+                  "args": [
+                    {
+                      "choices": [
+                        "microsoft",
+                        "github"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "logout": {
+              "about": "Log out of port forwarding service"
+            },
+            "show": {
+              "about": "Show the account that's logged into port forwarding service"
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "service": {
+          "about": "(Preview) Manages the tunnel when installed as a system service",
+          "commands": {
+            "install": {
+              "about": "Installs or re-installs the tunnel service on the machine",
+              "options": {
+                "--accept-server-license-terms": {
+                  "about": "If set, the user accepts the server license terms and the server will be started without a user prompt"
+                },
+                "--name": {
+                  "about": "Sets the machine name for port forwarding service",
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ]
+                }
+              }
+            },
+            "uninstall": {
+              "about": "Uninstalls and stops the tunnel service"
+            },
+            "log": {
+              "about": "Shows logs for the running service"
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
     }
   }
 }

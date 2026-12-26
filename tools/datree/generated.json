@@ -1,33 +1,59 @@
 {
   "name": "datree",
-  "about": "Datree can be used on the command line to run policies against Kubernetes manifests YAML files or Helm charts",
+  "checked": "1.9.19",
+  "about": "Datree is a policy management tool for your Kubernetes",
+  "options": {
+    "--help, -h": {
+      "about": "Help for datree"
+    }
+  },
   "commands": {
     "completion": {
-      "about": "Generate completion script for bash,zsh,fish,powershell"
+      "about": "Generate completion script for bash,zsh,fish,powershell",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "bash": {},
+        "zsh": {},
+        "fish": {},
+        "powershell": {}
+      }
     },
     "config": {
-      "about": "Internal configuration management for datree config file",
+      "about": "Configuration management",
+      "options": {
+        "--help, -h": {
+          "about": "Help for config"
+        }
+      },
       "commands": {
         "get": {
           "about": "Get configuration value",
           "options": {
-            "-h, --help": {
-              "about": "Get value for specific key from datree config.yaml file. Defaults to $HOME/.datree/config.yaml"
+            "--help, -h": {
+              "about": "Help for get"
             }
           }
         },
         "set": {
           "about": "Set configuration value",
           "options": {
-            "-h, --help": {
-              "about": "Apply value for specific key in datree config.yaml file. Defaults to $HOME/.datree/config.yaml"
+            "--help, -h": {
+              "about": "Help for set"
             }
           }
         }
-      },
+      }
+    },
+    "docs, documentation": {
+      "about": "Open datree documentation page",
       "options": {
-        "-h, --help": {
-          "about": "Help for config"
+        "--help, -h": {
+          "about": "Help for docs"
         }
       }
     },
@@ -40,29 +66,46 @@
       ]
     },
     "kustomize": {
-      "about": "Generate kustomization files from manifests",
+      "about": "Render resources defined in a kustomization.yaml file and run a policy check against them",
+      "options": {
+        "--help, -h": {
+          "about": "Help for kustomize"
+        }
+      },
       "commands": {
         "test": {
-          "about": "Test kustomization files",
+          "about": "Execute datree test for kustomize build <args>",
+          "args": [
+            {
+              "name": "args"
+            }
+          ],
           "options": {
+            "--exclude": {
+              "about": "Exclude paths pattern (regex)",
+              "args": [
+                {}
+              ]
+            },
             "--help, -h": {
-              "about": "Help for 'test'"
+              "about": "Help for test"
             },
             "--ignore-missing-schemas": {
               "about": "Ignore missing schemas when executing schema validation step"
             },
             "--no-record": {
-              "about": "Do not send policy checks metadata to the backend"
+              "about": "Don’t send policy checks metadata to the backend"
             },
             "--only-k8s-files": {
-              "about": "Evaluate only valid yaml files with the properties 'apiVersion' and 'kind'. Ignore everything else"
+              "about": "Evaluate only valid yaml files with the properties 'apiVersion' and 'kind'"
             },
-            "-o, --output": {
-              "about": "Define output format (simple, yaml, json, xml, JUnit)",
+            "--output, -o": {
+              "about": "Define output format (simple, yaml, json, xml, JUnit, sarif)",
               "args": [
                 {
                   "name": "output",
                   "about": "Output format",
+                  "values": [],
                   "choices": [
                     {
                       "name": "simple",
@@ -84,12 +127,14 @@
                       "name": "junit",
                       "about": "JUnit output"
                     }
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
-            "-p, --policy": {
+            "--permissive-schema": {
+              "about": "Perform non-strict schema validation (i.e. allow additional properties)"
+            },
+            "--policy, -p": {
               "about": "Policy name to run against",
               "args": [
                 {
@@ -105,6 +150,18 @@
                 {}
               ]
             },
+            "--quiet": {
+              "about": "Don't print skipped rules messages"
+            },
+            "--save-rendered": {
+              "about": "Don't delete rendered files after the policy check (e.g. helm, kustomize)"
+            },
+            "--save-results": {
+              "about": "Enter the path to the directory where you want to save the output file",
+              "args": [
+                {}
+              ]
+            },
             "--schema-location": {
               "about": "Override schemas location search path (can be specified multiple times)",
               "args": [
@@ -113,62 +170,74 @@
                   "about": "String array",
                   "values": []
                 }
+              ],
+              "repeat": true
+            },
+            "--schema-version, -s": {
+              "about": "Set kubernetes version to validate against",
+              "args": [
+                {}
               ]
             },
-            "-s, --schema-version": {
-              "about": "Set kubernetes version to validate against. Defaults to 1.19.0"
+            "--skip-validation": {
+              "about": "Skip validation step",
+              "args": [
+                {}
+              ]
             },
             "--verbose": {
               "about": "Display 'How to Fix' link"
             }
           }
         }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "Help for kustomize"
-        }
       }
     },
     "publish": {
-      "about": "Publish policies configuration for given <fileName>. Input should be the path to the Policy-as-Code yaml configuration file. ## Note You need to first enable Policy-as-Code (PaC) on the settings page in the dashboard",
+      "about": "Publish policies configuration for given <fileName>",
       "args": [
         {
-          "name": "file path"
+          "name": "fileName"
         }
       ],
       "options": {
-        "-h, --help": {
+        "--help, -h": {
           "about": "Help for publish"
         }
       }
     },
     "test": {
-      "about": "Trigger a policy check, provide a Kubernetes configuration file path or a glob pattern",
+      "about": "Execute static analysis for given <pattern>",
       "args": [
         {
-          "name": "file path"
+          "name": "pattern"
         }
       ],
       "options": {
+        "--exclude": {
+          "about": "Exclude paths pattern (regex)",
+          "args": [
+            {}
+          ]
+        },
         "--help, -h": {
-          "about": "Help for 'test'"
+          "about": "Help for test"
         },
         "--ignore-missing-schemas": {
           "about": "Ignore missing schemas when executing schema validation step"
         },
         "--no-record": {
-          "about": "Do not send policy checks metadata to the backend"
+          "about": "Don’t send policy checks metadata to the backend"
         },
         "--only-k8s-files": {
-          "about": "Evaluate only valid yaml files with the properties 'apiVersion' and 'kind'. Ignore everything else"
+          "about": "Evaluate only valid yaml files with the properties 'apiVersion' and 'kind'"
         },
-        "-o, --output": {
-          "about": "Define output format (simple, yaml, json, xml, JUnit)",
+        "--output, -o": {
+          "about": "Define output format (simple, yaml, json, xml, JUnit, sarif)",
           "args": [
             {
               "name": "output",
               "about": "Output format",
+              "values": [],
               "choices": [
                 {
                   "name": "simple",
@@ -190,12 +259,14 @@
                   "name": "junit",
                   "about": "JUnit output"
                 }
-              ],
-              "values": []
+              ]
             }
           ]
         },
-        "-p, --policy": {
+        "--permissive-schema": {
+          "about": "Perform non-strict schema validation (i.e. allow additional properties)"
+        },
+        "--policy, -p": {
           "about": "Policy name to run against",
           "args": [
             {
@@ -211,6 +282,18 @@
             {}
           ]
         },
+        "--quiet": {
+          "about": "Don't print skipped rules messages"
+        },
+        "--save-rendered": {
+          "about": "Don't delete rendered files after the policy check (e.g. helm, kustomize)"
+        },
+        "--save-results": {
+          "about": "Enter the path to the directory where you want to save the output file",
+          "args": [
+            {}
+          ]
+        },
         "--schema-location": {
           "about": "Override schemas location search path (can be specified multiple times)",
           "args": [
@@ -219,23 +302,41 @@
               "about": "String array",
               "values": []
             }
+          ],
+          "repeat": true
+        },
+        "--schema-version, -s": {
+          "about": "Set kubernetes version to validate against",
+          "args": [
+            {}
           ]
         },
-        "-s, --schema-version": {
-          "about": "Set kubernetes version to validate against. Defaults to 1.19.0"
+        "--skip-validation": {
+          "about": "Skip validation step",
+          "args": [
+            {}
+          ]
         },
         "--verbose": {
           "about": "Display 'How to Fix' link"
         }
       }
     },
+    "upgrade": {
+      "about": "Upgrade datree to the latest version",
+      "options": {
+        "--help, -h": {
+          "about": "Help for upgrade"
+        }
+      }
+    },
     "version": {
-      "about": "Print the version number"
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for datree"
+      "about": "Print the version number",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
+        }
+      }
     }
   }
 }

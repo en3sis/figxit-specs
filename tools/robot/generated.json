@@ -1,35 +1,33 @@
 {
   "name": "robot",
-  "about": "CLI for running Robot Framework automation tests",
-  "args": [
-    {
-      "name": "robot script",
-      "many": true
-    }
-  ],
+  "checked": "7.5.1",
+  "about": "Robot Framework -- A generic automation framework",
   "options": {
-    "-h, -?, --help": {
-      "about": "Print usage instructions"
-    },
     "--rpa": {
-      "about": "Turn on the generic automation mode. Mainly affects terminology so that \"test\" is replaced with \"task\" in logs and reports"
+      "about": "Turn on the generic automation mode"
     },
-    "-F, --extension": {
+    "--language": {
+      "about": "Lang * Activate localization"
+    },
+    "--extension, -F": {
       "about": "Parse only files with this extension when executing a directory",
       "args": [
         {
           "name": "extension",
           "about": "File extensions divided by colon",
+          "values": [],
           "choices": [
             "txt",
             "robot:txt"
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-N, --name": {
-      "about": "Set a name of the top level suite",
+    "--parseinclude, -I": {
+      "about": "Pattern * Parse only files matching `pattern`"
+    },
+    "--name, -N": {
+      "about": "Set the name of the top level suite",
       "args": [
         {
           "name": "name",
@@ -37,11 +35,16 @@
         }
       ]
     },
-    "-D, --doc": {
-      "about": "Set a documentation of the top level suite"
+    "--doc, -D": {
+      "about": "Set the documentation of the top level suite",
+      "args": [
+        {
+          "name": "documentation"
+        }
+      ]
     },
-    "-M, --metadata": {
-      "about": "Set metadata of the top level suite",
+    "--metadata, -M": {
+      "about": "Name:value * Set metadata of the top level suite",
       "args": [
         {
           "name": "name:value",
@@ -49,8 +52,8 @@
         }
       ]
     },
-    "-G, --settag": {
-      "about": "Sets given tag to all executed tests",
+    "--settag, -G": {
+      "about": "Tag * Sets given tag(s) to all executed tests",
       "args": [
         {
           "name": "tag",
@@ -58,8 +61,8 @@
         }
       ]
     },
-    "-t, --test": {
-      "about": "Select tests by name or by long name containing also parent suite name like `Parent.Test`",
+    "--test, -t": {
+      "about": "Name * Select tests by name or by long name containing also parent suite name like `Parent.Test`",
       "args": [
         {
           "name": "name"
@@ -67,15 +70,15 @@
       ]
     },
     "--task": {
-      "about": "Alias to --test. Especially applicable with --rpa",
+      "about": "Name * Alias to --test",
       "args": [
         {
           "name": "name"
         }
       ]
     },
-    "-s, --suite": {
-      "about": "Select suites by name",
+    "--suite, -s": {
+      "about": "Name * Select suites by name",
       "args": [
         {
           "name": "name",
@@ -83,35 +86,35 @@
         }
       ]
     },
-    "-i, --include": {
-      "about": "Select test cases by tag",
+    "--include, -i": {
+      "about": "Tag * Select tests by tag",
       "args": [
         {
           "name": "tag"
         }
       ]
     },
-    "-e, --exclude": {
-      "about": "Select test cases not to run by tag",
+    "--exclude, -e": {
+      "about": "Tag * Select test cases not to run by tag",
       "args": [
         {
           "name": "tag"
         }
       ]
     },
-    "-R, --rerunfailed": {
+    "--rerunfailed, -R": {
       "about": "Select failed tests from an earlier output file to be re-executed",
       "args": [
         {
-          "name": "output file"
+          "name": "output"
         }
       ]
     },
-    "-S, --rerunfailedsuites": {
+    "--rerunfailedsuites, -S": {
       "about": "Select failed suites from an earlier output file to be re-executed",
       "args": [
         {
-          "name": "output file"
+          "name": "output"
         }
       ]
     },
@@ -119,7 +122,7 @@
       "about": "Executes suite even if it contains no tests"
     },
     "--skip": {
-      "about": "Tests having given tag will be skipped",
+      "about": "Tag * Tests having given tag will be skipped",
       "args": [
         {
           "name": "tag"
@@ -127,89 +130,92 @@
       ]
     },
     "--skiponfailure": {
-      "about": "Tests having given tag will be skipped if they fail",
+      "about": "Tag * Tests having given tag will be skipped if they fail",
       "args": [
         {
           "name": "tag"
         }
       ]
     },
-    "-v, --variable": {
-      "about": "Set variables in the test data",
+    "--variable, -v": {
+      "about": "Name:value * Set variables in the test data",
       "args": [
         {
           "name": "variable"
         }
       ]
     },
-    "-V, --variablefile": {
-      "about": "Python or YAML file file to read variables from",
+    "--variablefile, -V": {
+      "about": "Path * Python or YAML file file to read variables from",
       "args": [
         {
           "name": "file"
         }
       ]
     },
-    "-d, --outputdir": {
-      "about": "Where to create output files. The default is the directory where tests are run from",
+    "--outputdir, -d": {
+      "about": "Where to create output files",
       "args": [
         {
-          "name": "directory"
+          "name": "dir"
         }
       ]
     },
-    "-o, --output": {
-      "about": "XML output file relative to --outputdir unless given as an absolute path. Default: output.xml",
+    "--output, -o": {
+      "about": "XML output file",
       "args": [
         {
           "name": "file",
+          "values": [],
           "choices": [
             "output.xml"
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-l, --log": {
-      "about": "HTML log file. Can be disabled by giving a special value `NONE`. Default: log.html",
+    "--legacyoutput": {
+      "about": "Create XML output file in format compatible with Robot Framework 6.x and earlier"
+    },
+    "--log, -l": {
+      "about": "HTML log file",
       "args": [
         {
           "name": "file",
+          "values": [],
           "choices": [
             "log.html",
             "NONE"
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-r, --report": {
-      "about": "HTML report file. Can be disabled with `NONE` similarly as --log. Default: report.html",
+    "--report, -r": {
+      "about": "HTML report file",
       "args": [
         {
           "name": "file",
+          "values": [],
           "choices": [
             "report.html",
             "NONE"
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-x, --xunit": {
-      "about": "XUnit compatible result file. Not created unless this option is specified",
+    "--xunit, -x": {
+      "about": "XUnit compatible result file",
       "args": [
         {
           "name": "file",
+          "values": [],
           "choices": [
             "xunit.xml"
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-b, --debugfile": {
-      "about": "Debug file written during execution. Not created unless this option is specified",
+    "--debugfile, -b": {
+      "about": "Debug file written during execution",
       "args": [
         {
           "name": "file",
@@ -217,14 +223,14 @@
         }
       ]
     },
-    "-T, --timestampoutputs": {
-      "about": "Adds timestamp in a format `YYYYMMDD-hhmmss` to all generated output files between their basename and extension"
+    "--timestampoutputs, -T": {
+      "about": "When this option is used, timestamp in a format `YYYYMMDD-hhmmss` is added to all generated output files between their basename and…"
     },
     "--splitlog": {
       "about": "Split the log file into smaller pieces that open in browsers transparently"
     },
     "--logtitle": {
-      "about": "Title for the generated log file. The default title is `<SuiteName> Log.`",
+      "about": "Title for the generated log file",
       "args": [
         {
           "name": "title",
@@ -233,7 +239,7 @@
       ]
     },
     "--reporttitle": {
-      "about": "Title for the generated report file. The default title is `<SuiteName> Report`",
+      "about": "Title for the generated report file",
       "args": [
         {
           "name": "title",
@@ -242,7 +248,7 @@
       ]
     },
     "--reportbackground": {
-      "about": "Background colors to use in the report file. Given in format `passed:failed:skipped` where the `:skipped` part can be omitted",
+      "about": "Background colors to use in the report file",
       "args": [
         {
           "name": "colors",
@@ -251,10 +257,11 @@
       ]
     },
     "--maxerrorlines": {
-      "about": "Maximum number of error message lines to show in report when tests fail. Default is 40, minimum is 10 and `NONE` can be used to show the full message",
+      "about": "Maximum number of error message lines to show in report when tests fail",
       "args": [
         {
           "name": "lines",
+          "values": [],
           "choices": [
             {
               "name": "40",
@@ -271,16 +278,16 @@
               "name": "NONE",
               "about": "Unlimited number of lines. Shows the full message"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--maxassignlength": {
-      "about": "Maximum number of characters to show in log when variables are assigned. Zero or negative values can be used to avoid showing assigned values at all. Default is 200",
+      "about": "Maximum number of characters to show in log when variables are assigned",
       "args": [
         {
           "name": "characters",
+          "values": [],
           "choices": [
             {
               "name": "200",
@@ -292,16 +299,16 @@
               "name": "0",
               "about": "No values at all"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-L, --loglevel": {
+    "--loglevel, -L": {
       "about": "Threshold level for logging",
       "args": [
         {
           "name": "level",
+          "values": [],
           "choices": [
             "TRACE",
             "DEBUG",
@@ -315,8 +322,7 @@
               "name": "NONE",
               "show": "NONE (no logging)"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
@@ -330,7 +336,7 @@
       ]
     },
     "--tagstatinclude": {
-      "about": "Include only matching tags in `Statistics by Tag` in log and report",
+      "about": "Tag * Include only matching tags in `Statistics by Tag` in log and report",
       "args": [
         {
           "name": "tag"
@@ -338,7 +344,7 @@
       ]
     },
     "--tagstatexclude": {
-      "about": "Exclude matching tags from `Statistics by Tag`",
+      "about": "Tag * Exclude matching tags from `Statistics by Tag`",
       "args": [
         {
           "name": "tag"
@@ -346,7 +352,7 @@
       ]
     },
     "--tagstatcombine": {
-      "about": "Create combined statistics based on tags. These statistics are added into `Statistics by Tag`",
+      "about": "Tags:name * Create combined statistics based on tags",
       "args": [
         {
           "name": "tags:name"
@@ -354,7 +360,7 @@
       ]
     },
     "--tagdoc": {
-      "about": "Add documentation to tags matching the given pattern",
+      "about": "Pattern:doc * Add documentation to tags matching the given pattern",
       "args": [
         {
           "name": "pattern:doc"
@@ -362,7 +368,7 @@
       ]
     },
     "--tagstatlink": {
-      "about": "Add external links into `Statistics by Tag`. Pattern can use `*`, `?` and `[]` as wildcards",
+      "about": "Pattern:link:title * Add external links into `Statistics by Tag`",
       "args": [
         {
           "name": "pattern:link:title"
@@ -370,10 +376,11 @@
       ]
     },
     "--expandkeywords": {
-      "about": "Matching keywords will be automatically expanded in the log file",
+      "about": "Name:<pattern>|tag:<pattern> * Matching keywords will be automatically expanded in the log file",
       "args": [
         {
           "name": "pattern",
+          "values": [],
           "choices": [
             {
               "name": "name:<pattern>",
@@ -383,16 +390,16 @@
               "name": "tag:<pattern>",
               "insert": "tag:"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--removekeywords": {
-      "about": "Remove keyword data from the generated log file",
+      "about": "All|passed|for|wuks|name:<pattern>|tag:<pattern> * Remove keyword data from the generated log file",
       "args": [
         {
           "name": "pattern",
+          "values": [],
           "choices": [
             {
               "name": "all",
@@ -422,16 +429,16 @@
               "name": "tag:<pattern>",
               "insert": "tag:"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--flattenkeywords": {
-      "about": "Flattens matching keywords in the generated log file",
+      "about": "For|while|iteration|name:<pattern>|tag:<pattern> * Flattens matching keywords in the generated log file",
       "args": [
         {
           "name": "pattern",
+          "values": [],
           "choices": [
             {
               "name": "for",
@@ -453,27 +460,17 @@
               "name": "tag:<pattern>",
               "insert": "tag:"
             }
-          ],
-          "values": []
-        }
-      ]
-    },
-    "--listener": {
-      "about": "A class for monitoring test execution. Gets notifications e.g. when tests start and end",
-      "args": [
-        {
-          "name": "class",
-          "values": []
+          ]
         }
       ]
     },
     "--nostatusrc": {
-      "about": "Sets the return code to zero regardless of failures in test cases. Error codes are returned normally"
+      "about": "Sets the return code to zero regardless of failures in test cases"
     },
     "--dryrun": {
-      "about": "Sets the return code to zero regardless of failures in test cases. Error codes are returned normally"
+      "about": "Verifies test data and runs tests so that library keywords are not executed"
     },
-    "-X, --exitonfailure": {
+    "--exitonfailure, -X": {
       "about": "Stops test execution if any test fails"
     },
     "--exitonerror": {
@@ -487,32 +484,27 @@
       "args": [
         {
           "name": "type",
+          "values": [],
           "choices": [
-            {
-              "name": "all",
-              "about": "Randomizes both suites and tests"
-            },
-            {
-              "name": "suites",
-              "about": "Randomizes suites"
-            },
-            {
-              "name": "tests",
-              "about": "Randomizes tests"
-            },
-            {
-              "name": "none",
-              "about": "No randomization (default)",
-              "show": "none (default)",
-              "priority": 76
-            }
-          ],
+            "all",
+            "suites",
+            "tests",
+            "none"
+          ]
+        }
+      ]
+    },
+    "--listener": {
+      "about": "Listener * Class or module for monitoring test execution",
+      "args": [
+        {
+          "name": "class",
           "values": []
         }
       ]
     },
     "--prerunmodifier": {
-      "about": "Class to programmatically modify the suite structure before execution",
+      "about": "Modifier * Class to programmatically modify the suite structure before execution",
       "args": [
         {
           "name": "class",
@@ -521,7 +513,7 @@
       ]
     },
     "--prerebotmodifier": {
-      "about": "Class to programmatically modify the result model before creating reports and logs",
+      "about": "Modifier * Class to programmatically modify the result model before creating reports and logs",
       "args": [
         {
           "name": "class",
@@ -529,11 +521,15 @@
         }
       ]
     },
+    "--parser": {
+      "about": "Parser * Custom parser class or module"
+    },
     "--console": {
       "about": "How to report execution on the console",
       "args": [
         {
-          "name": "type",
+          "name": "console",
+          "values": [],
           "choices": [
             {
               "name": "verbose",
@@ -553,94 +549,101 @@
               "name": "none",
               "about": "No output whatsoever"
             }
-          ],
-          "values": []
+          ]
         }
       ]
-    },
-    "-., --dotted": {
-      "about": "Shortcut for `--console dotted`"
     },
     "--quiet": {
       "about": "Shortcut for `--console quiet`"
     },
-    "-W, --consolewidth": {
-      "about": "Width of the console output. Default is 78",
+    "--consolewidth, -W": {
+      "about": "Width of the console output",
       "args": [
         {
           "name": "chars",
+          "values": [],
           "choices": [
             {
               "name": "78",
               "show": "78 (default)",
               "priority": 76
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-C, --consolecolors": {
+    "--consolecolors, -C": {
       "about": "Use colors on console output or not",
       "args": [
         {
           "name": "option",
+          "values": [],
           "choices": [
-            {
-              "name": "auto",
-              "about": "Use colors when output not redirected (default)",
-              "show": "auto (default)",
-              "priority": 76
-            },
-            {
-              "name": "on",
-              "about": "Always use colors"
-            },
-            {
-              "name": "ansi",
-              "about": "Like `on` but use ANSI colors also on Windows"
-            },
-            {
-              "name": "off",
-              "about": "Disable colors altogether"
-            }
-          ],
-          "values": []
+            "auto",
+            "on",
+            "ansi",
+            "off"
+          ]
         }
       ]
     },
-    "-K, --consolemarkers": {
+    "--consolelinks": {
+      "about": "Control making paths to results files hyperlinks",
+      "args": [
+        {
+          "choices": [
+            "auto",
+            "off"
+          ]
+        }
+      ]
+    },
+    "--consolemarkers, -K": {
       "about": "Show markers on the console when top level keywords in a test case end",
       "args": [
         {
           "name": "option",
+          "values": [],
           "choices": [
             "auto",
             "on",
             "off"
-          ],
-          "values": []
+          ]
         }
       ]
     },
-    "-P, --pythonpath": {
-      "about": "Additional locations (directories, ZIPs) where to search libraries and other extensions when they are imported",
+    "--pythonpath, -P": {
+      "about": "Path * Additional locations (directories, ZIPs) where to search libraries and other extensions when they are imported",
       "args": [
         {
           "name": "path"
         }
       ]
     },
-    "-A, --argumentfile": {
-      "about": "Text file to read more arguments from. Use special path `STDIN` to read contents from the standard input stream",
+    "--argumentfile, -A": {
+      "about": "Path * Text file to read more arguments from",
       "args": [
         {
           "name": "path"
         }
       ]
+    },
+    "-h, --help": {
+      "about": "-? --help Print usage instructions"
     },
     "--version": {
       "about": "Print version information"
     }
-  }
+  },
+  "commands": {
+    "paths": {
+      "about": "Try --help for usage information"
+    }
+  },
+  "args": [
+    {
+      "name": "robot script",
+      "many": true
+    }
+  ]
 }

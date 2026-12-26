@@ -1,12 +1,19 @@
 {
   "name": "swc",
-  "about": "SWC is a super-fast compiler written in rust; producing widely-supported javascript from modern standards and typescript",
+  "checked": "0.8.2",
+  "about": "Beta version of @swc/cli is now available via 'swcx' command",
+  "args": [
+    {
+      "name": "files",
+      "many": true
+    }
+  ],
   "options": {
     "--filename, -f": {
-      "about": "Filename to use when reading from stdin. This will be used in source maps and errors",
+      "about": "Filename to use when reading from stdin - this will be used in source-maps, errors etc",
       "args": [
         {
-          "name": "FILE",
+          "name": "filename",
           "about": "Path to the file"
         }
       ]
@@ -15,31 +22,42 @@
       "about": "Path to a .swcrc file to use",
       "args": [
         {
-          "name": "CONFIG_FILE",
+          "name": "path",
           "about": "Path to a .swcrc file to use"
         }
       ]
     },
-    "--env-name": {
-      "about": "The name of the 'env' to use when loading configs and plugins. Defaults to the value of SWC_ENV, or else NODE_ENV, or else development",
+    "--cli-config-file": {
+      "about": "Path to a JSON file containing CLI options",
       "args": [
         {
-          "name": "ENV_NAME",
+          "name": "path"
+        }
+      ]
+    },
+    "--env-name": {
+      "about": "The name of the 'env' to use when loading configs and plugins",
+      "args": [
+        {
+          "name": "name",
           "about": "The name of the 'env' to use when loading configs and plugins. Defaults to the value of SWC_ENV, or else NODE_ENV, or else development",
+          "values": [],
           "choices": [
             "production",
             "development",
             "test"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--no-swcrc": {
       "about": "Whether or not to look up .swcrc files"
     },
+    "--delete-dir-on-start": {
+      "about": "Whether or not delete output directory on start"
+    },
     "--ignore": {
-      "about": "List of glob paths to not compile",
+      "about": "List of glob paths to **not** compile",
       "args": [
         {
           "name": "PATH",
@@ -48,7 +66,7 @@
       ]
     },
     "--only": {
-      "about": "List of glob paths to only compile",
+      "about": "List of glob paths to **only** compile",
       "args": [
         {
           "name": "PATH",
@@ -57,7 +75,7 @@
       ]
     },
     "--watch, -w": {
-      "about": "Watch for changes and recompile"
+      "about": "Recompile files on changes"
     },
     "--quiet, -q": {
       "about": "Suppress compilation output"
@@ -68,18 +86,18 @@
         {
           "name": "SOURCE_MAP",
           "about": "Source map type",
+          "values": [],
           "choices": [
             "true",
             "false",
             "inline",
             "both"
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--source-map-target": {
-      "about": "Define the file for the source map",
+      "about": "Set `file` on returned source map",
       "args": [
         {
           "name": "FILE",
@@ -88,16 +106,24 @@
       ]
     },
     "--source-file-name": {
-      "about": "Set sources[0] on returned source map"
+      "about": "Set `sources[0]` on returned source map",
+      "args": [
+        {}
+      ]
     },
     "--source-root": {
-      "about": "The root from which all sources are relative"
+      "about": "The root from which all sources are relative",
+      "args": [
+        {
+          "name": "filename"
+        }
+      ]
     },
     "--out-file, -o": {
       "about": "Compile all input files into a single file",
       "args": [
         {
-          "name": "OUTPUT_FILE",
+          "name": "out",
           "about": "The output file"
         }
       ]
@@ -106,13 +132,22 @@
       "about": "Compile an input directory of modules into an output directory",
       "args": [
         {
-          "name": "OUTPUT_DIR",
+          "name": "out",
           "about": "The output directory"
         }
       ]
     },
+    "--out-file-extension": {
+      "about": "Use a specific extension for the output files",
+      "args": [
+        {}
+      ]
+    },
     "--copy-files, -D": {
-      "about": "When compiling a directory, copy over non-compilable files"
+      "about": "When compiling a directory copy over non-compilable files"
+    },
+    "--strip-leading-paths": {
+      "about": "Remove the leading directory (including all parent relative paths) when building the final output path"
     },
     "--include-dotfiles": {
       "about": "Include dotfiles when compiling and copying non-compilable files"
@@ -121,19 +156,36 @@
       "about": "Override a config from .swcrc file",
       "args": [
         {
-          "name": "CONFIG_FILE",
+          "name": "config",
           "about": "Path to .swcrc file"
         }
       ]
     },
     "--sync": {
-      "about": "Invoke swc synchronously. Useful for debugging"
+      "about": "Invoke swc synchronously"
+    },
+    "--workers": {
+      "about": "The number of workers to use for parallel processing",
+      "args": [
+        {
+          "name": "number"
+        }
+      ]
     },
     "--log-watch-compilation": {
-      "about": "Log a message when a watched file is successfully compiled"
+      "about": "Log a message when a watched file is successfully compiled (default: true)"
     },
     "--extensions": {
-      "about": "Log a message when a watched file is successfully compiled"
+      "about": "Use specific extensions",
+      "args": [
+        {}
+      ]
+    },
+    "--version, -V": {
+      "about": "Output the version number"
+    },
+    "--help, -h": {
+      "about": "Display help for command"
     }
   }
 }

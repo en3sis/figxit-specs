@@ -1,250 +1,81 @@
 {
   "name": "ampx",
+  "checked": "1.10.1",
   "about": "CLI for Amplify Gen 2",
+  "options": {
+    "--debug": {
+      "about": "Print debug logs to the console [default: false]",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Show help",
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Show version number"
+    }
+  },
   "commands": {
-    "sandbox": {
-      "about": "Deploy to your personal cloud sandbox",
-      "commands": {
-        "delete": {
-          "about": "Delete your personal cloud sandbox",
-          "options": {
-            "--name": {
-              "about": "Name to distinguish between sandbox environments",
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
-              ]
-            },
-            "--profile": {
-              "about": "AWS profile name",
-              "args": [
-                {
-                  "name": "profile",
-                  "values": []
-                }
-              ]
-            },
-            "-y, --yes": {
-              "about": "Do not ask for confirmation before deleting"
-            }
-          }
-        },
-        "secret": {
-          "about": "Manage backend secrets for your personal cloud sandbox",
-          "commands": {
-            "set": {
-              "about": "Set a secret",
-              "args": [
-                {
-                  "name": "secret_name",
-                  "values": []
-                }
-              ],
-              "options": {
-                "--profile": {
-                  "about": "AWS profile name",
-                  "args": [
-                    {
-                      "name": "profile",
-                      "values": []
-                    }
-                  ]
-                }
-              }
-            },
-            "remove": {
-              "about": "Remove a secret",
-              "args": [
-                {
-                  "name": "secret_name",
-                  "values": []
-                }
-              ],
-              "options": {
-                "--profile": {
-                  "about": "AWS profile name",
-                  "args": [
-                    {
-                      "name": "profile",
-                      "values": []
-                    }
-                  ]
-                }
-              }
-            },
-            "list": {
-              "about": "List all available secrets",
-              "options": {
-                "--profile": {
-                  "about": "AWS profile name",
-                  "args": [
-                    {
-                      "name": "profile",
-                      "values": []
-                    }
-                  ]
-                }
-              }
-            },
-            "get": {
-              "about": "View details of a secret",
-              "args": [
-                {
-                  "name": "secret_name",
-                  "values": []
-                }
-              ],
-              "options": {
-                "--profile": {
-                  "about": "AWS profile name",
-                  "args": [
-                    {
-                      "name": "profile",
-                      "values": []
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      },
+    "generate": {
+      "about": "Generates post deployment artifacts",
       "options": {
-        "--dir-to-watch": {
-          "about": "Directory to watch for file changes",
-          "args": [
-            {
-              "name": "directory"
-            }
-          ]
-        },
-        "--exclude": {
-          "about": "Paths or glob patterns to ignore",
-          "args": [
-            {
-              "name": "pattern",
-              "values": []
-            }
-          ],
-          "repeat": true
-        },
-        "--identifier": {
-          "about": "Name to distinguish between sandbox environments",
-          "args": [
-            {
-              "name": "name",
-              "values": []
-            }
-          ]
-        },
-        "--outputs-out-dir": {
-          "about": "Directory where client config file is written",
-          "args": [
-            {
-              "name": "directory"
-            }
-          ]
-        },
-        "--outputs-format": {
-          "about": "Format of the client config file",
-          "args": [
-            {
-              "name": "format",
-              "choices": [
-                "json",
-                "dart"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--outputs-version": {
-          "about": "Version of the configuration",
-          "args": [
-            {
-              "name": "version",
-              "choices": [
-                "0",
-                "1"
-              ],
-              "values": []
-            }
-          ]
-        },
         "--profile": {
-          "about": "AWS profile name",
+          "about": "An AWS profile name",
           "args": [
             {
               "name": "profile",
               "values": []
             }
-          ]
-        },
-        "--stream-function-logs": {
-          "about": "Stream function execution logs",
-          "args": [
-            {
-              "name": "boolean",
-              "choices": [
-                "true",
-                "false"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--logs-filter": {
-          "about": "Regex pattern to filter logs",
-          "args": [
-            {
-              "name": "pattern",
-              "values": []
-            }
           ],
-          "repeat": true
-        },
-        "--logs-out-file": {
-          "about": "File to append streaming logs",
-          "args": [
-            {
-              "name": "file"
-            }
-          ]
+          "inherited": true
         }
-      }
-    },
-    "generate": {
-      "about": "Generate supplemental information or code",
+      },
       "commands": {
         "outputs": {
-          "about": "Generate backend outputs file",
+          "about": "Generates Amplify backend outputs",
           "options": {
-            "--profile": {
-              "about": "AWS profile name",
+            "--stack": {
+              "about": "A stack name that contains an Amplify backend",
+              "args": [
+                {}
+              ]
+            },
+            "--app-id": {
+              "about": "The Amplify App ID of the project",
               "args": [
                 {
-                  "name": "profile",
+                  "name": "app_id",
+                  "values": []
+                }
+              ]
+            },
+            "--branch": {
+              "about": "A git branch of the Amplify project",
+              "args": [
+                {
+                  "name": "branch_name",
                   "values": []
                 }
               ]
             },
             "--format": {
-              "about": "Format of the configuration",
+              "about": "The format which the configuration should be exported i nto",
               "args": [
                 {
                   "name": "format",
+                  "values": [],
                   "choices": [
+                    "mjs",
                     "json",
+                    "json-mobile",
+                    "ts",
                     "dart"
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
             "--out-dir": {
-              "about": "Directory where config is written",
+              "about": "A path to directory where config is written",
               "args": [
                 {
                   "name": "directory"
@@ -256,39 +87,80 @@
               "args": [
                 {
                   "name": "version",
+                  "values": [],
                   "choices": [
                     "0",
                     "1"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--branch": {
-              "about": "Git branch name",
-              "args": [
-                {
-                  "name": "branch_name",
-                  "values": []
-                }
-              ]
-            },
-            "--app-id": {
-              "about": "Amplify App ID",
-              "args": [
-                {
-                  "name": "app_id",
-                  "values": []
+                  ]
                 }
               ]
             }
           }
         },
-        "graphql-client-code": {
-          "about": "Generate GraphQL statements and types",
+        "forms": {
+          "about": "Generates UI forms",
           "options": {
+            "--stack": {
+              "about": "A stack name that contains an Amplify backend",
+              "args": [
+                {}
+              ]
+            },
+            "--app-id": {
+              "about": "The Amplify App ID of the project",
+              "args": [
+                {}
+              ]
+            },
+            "--branch": {
+              "about": "A git branch of the Amplify project",
+              "args": [
+                {}
+              ]
+            },
+            "--out-dir": {
+              "about": "A path to directory where generated forms are written",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            },
+            "--models": {
+              "about": "Model name to generate",
+              "args": [
+                {
+                  "name": "model",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            }
+          }
+        },
+        "graphql-client-code": {
+          "about": "Generates graphql API code",
+          "options": {
+            "--stack": {
+              "about": "A stack name that contains an Amplify backend",
+              "args": [
+                {}
+              ]
+            },
+            "--app-id": {
+              "about": "The Amplify App ID of the project",
+              "args": [
+                {}
+              ]
+            },
+            "--branch": {
+              "about": "A git branch of the Amplify project",
+              "args": [
+                {}
+              ]
+            },
             "--out": {
-              "about": "Directory where config is written",
+              "about": "A path to directory where config is written",
               "args": [
                 {
                   "name": "directory"
@@ -296,56 +168,57 @@
               ]
             },
             "--format": {
-              "about": "Format of the GraphQL client code",
+              "about": "The format that the GraphQL client c ode should be generated in",
               "args": [
                 {
                   "name": "format",
+                  "values": [],
                   "choices": [
                     "modelgen",
                     "graphql-codegen",
                     "introspection"
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
             "--model-target": {
-              "about": "Modelgen export target",
+              "about": "The modelgen export target",
               "args": [
                 {
                   "name": "target",
+                  "values": [],
                   "choices": [
                     "java",
                     "swift",
                     "javascript",
                     "typescript",
                     "dart"
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
             "--statement-target": {
-              "about": "Graphql codegen statement export target",
+              "about": "The graphql-codegen statement export target",
               "args": [
                 {
                   "name": "target",
+                  "values": [],
                   "choices": [
                     "javascript",
                     "graphql",
                     "flow",
                     "typescript",
                     "angular"
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
             "--type-target": {
-              "about": "Graphql-codegen type export target",
+              "about": "The optional graphql-codegen type ex port target",
               "args": [
                 {
                   "name": "target",
+                  "values": [],
                   "choices": [
                     "json",
                     "swift",
@@ -354,114 +227,307 @@
                     "scala",
                     "flow-modern",
                     "angular"
-                  ],
-                  "values": []
+                  ]
                 }
               ]
             },
-            "--all": {
-              "about": "Show hidden options"
+            "--model-generate-index-rules": {
+              "about": "Adds key/index details to iOS models"
             },
-            "--profile": {
-              "about": "AWS profile name",
-              "args": [
-                {
-                  "name": "profile",
-                  "values": []
-                }
-              ]
+            "--model-emit-auth-provider": {
+              "about": "Adds auth provider details to iOS mo dels"
             },
-            "--debug": {
-              "about": "Print debug logs to the console"
+            "--model-respect-primary-key-attribut": {
+              "about": "If enabled, Datastore queries will r"
+            },
+            "--model-generate-models-for-lazy-loa": {
+              "about": "Generates lazy model type definition"
+            },
+            "--model-add-timestamp-fields": {
+              "about": "Add read-only timestamp fields in mo delgen"
+            },
+            "--model-handle-list-nullability-tran": {
+              "about": "Configure the nullability of the Lis"
             },
             "--statement-max-depth": {
-              "about": "Maximum depth of the generated GraphQL statements",
+              "about": "Determines how deeply nested to gene rate graphql statements",
               "args": [
                 {
                   "name": "integer",
                   "values": []
                 }
               ]
+            },
+            "--statement-typename-introspection": {
+              "about": "Determines whether to include defaul t __typename for all generated state ments"
+            },
+            "--type-multiple-swift-files": {
+              "about": "Determines whether or not to generat e a single API.swift, or multiple pe r-model swift files"
             }
           }
         },
-        "forms": {
-          "about": "Generate React form components",
+        "schema-from-database": {
+          "about": "Generates typescript data schema from a SQ L database",
           "options": {
-            "--out-dir": {
-              "about": "Directory where generated forms are written",
+            "--stack": {
+              "about": "A stack name that contains an Amplify backend",
               "args": [
-                {
-                  "name": "directory"
-                }
+                {}
               ]
             },
-            "--models": {
-              "about": "Model names to generate",
+            "--app-id": {
+              "about": "The Amplify App ID of the project",
               "args": [
-                {
-                  "name": "model",
-                  "values": []
-                }
-              ],
-              "repeat": true
+                {}
+              ]
             },
-            "--profile": {
-              "about": "AWS profile name",
+            "--branch": {
+              "about": "A git branch of the Amplify project",
               "args": [
-                {
-                  "name": "profile",
-                  "values": []
-                }
+                {}
+              ]
+            },
+            "--out": {
+              "about": "A path to directory where generated schema is wri tten",
+              "args": [
+                {}
+              ]
+            },
+            "--connection-uri-secret": {
+              "about": "Amplify secret name for the database connection u ri",
+              "args": [
+                {}
+              ]
+            },
+            "--ssl-cert-secret": {
+              "about": "Amplify secret name for the ssl certificate",
+              "args": [
+                {}
               ]
             }
           }
         }
-      },
+      }
+    },
+    "sandbox": {
+      "about": "Starts sandbox, watch mode for Amplify backend deplo yments",
       "options": {
-        "--stack": {
-          "about": "CloudFormation stack name",
+        "--stream-function-logs": {
+          "about": "Whether to stream function execution logs",
           "args": [
             {
-              "name": "stack_name",
+              "name": "boolean",
+              "values": [],
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "--logs-filter": {
+          "about": "Regex pattern to filter logs from only matched fun ctions",
+          "args": [
+            {
+              "name": "pattern",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--logs-out-file": {
+          "about": "File to append the streaming logs",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "--dir-to-watch": {
+          "about": "Directory to watch for file changes",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--exclude": {
+          "about": "An array of paths or glob patterns to ignore",
+          "args": [
+            {
+              "name": "pattern",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--identifier": {
+          "about": "An optional identifier to distinguish between different sandboxes",
+          "args": [
+            {
+              "name": "name",
               "values": []
             }
           ]
         },
-        "--app-id": {
-          "about": "Amplify App ID",
+        "--outputs-format": {
+          "about": "Amplify_outputs file format",
           "args": [
             {
-              "name": "app_id",
-              "values": []
+              "name": "format",
+              "values": [],
+              "choices": [
+                "mjs",
+                "json",
+                "json-mobile",
+                "ts",
+                "dart"
+              ]
             }
           ]
         },
-        "--branch": {
-          "about": "Git branch name",
+        "--outputs-version": {
+          "about": "Version of the configuration",
           "args": [
             {
-              "name": "branch_name",
-              "values": []
+              "name": "version",
+              "values": [],
+              "choices": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        "--outputs-out-dir": {
+          "about": "A path to directory where amplify_outputs is written",
+          "args": [
+            {
+              "name": "directory"
             }
           ]
         },
         "--profile": {
-          "about": "AWS profile name",
+          "about": "An AWS profile name",
           "args": [
             {
               "name": "profile",
               "values": []
             }
-          ]
+          ],
+          "inherited": true
+        },
+        "--once": {
+          "about": "Execute a single sandbox deployment without watching fo r future file changes"
+        },
+        "--express": {
+          "about": "Deploy using CloudFormation/CDK Express mode for faster sandbox deployments"
+        }
+      },
+      "commands": {
+        "delete": {
+          "about": "Deletes sandbox environment",
+          "options": {
+            "--identifier": {
+              "about": "An optional identifier to distinguish between different sand boxes",
+              "args": [
+                {}
+              ]
+            },
+            "--yes, -y": {
+              "about": "Do not ask for confirmation before deleting the sandbox envi ronment"
+            }
+          }
+        },
+        "secret": {
+          "about": "Manage sandbox secrets",
+          "options": {
+            "--identifier": {
+              "about": "An optional identifier to distinguish between different sand boxes",
+              "args": [
+                {}
+              ],
+              "inherited": true
+            }
+          },
+          "commands": {
+            "set": {
+              "about": "Set a sandbox secret",
+              "args": [
+                {
+                  "name": "secret_name",
+                  "values": []
+                }
+              ]
+            },
+            "remove": {
+              "about": "Remove a sandbox secret",
+              "options": {
+                "--all": {
+                  "about": "Remove all secrets"
+                }
+              },
+              "args": [
+                {
+                  "name": "secret_name",
+                  "values": []
+                }
+              ]
+            },
+            "get": {
+              "about": "Get a sandbox secret",
+              "args": [
+                {
+                  "name": "secret_name",
+                  "values": []
+                }
+              ]
+            },
+            "list": {
+              "about": "List all sandbox secrets"
+            }
+          }
+        },
+        "seed": {
+          "about": "Seeds sandbox environment",
+          "options": {
+            "--identifier": {
+              "about": "An optional identifier to distinguish between different sand boxes",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "commands": {
+            "generate-policy": {
+              "about": "Generates policy for seeding",
+              "options": {
+                "--debug": {
+                  "about": "Print debug logs to the console [default: false]"
+                },
+                "--identifier": {
+                  "about": "An optional identifier to distinguish between different sand boxes",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--profile": {
+                  "about": "An AWS profile name",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Show help"
+                }
+              }
+            }
+          }
         }
       }
     },
-    "info": {
-      "about": "Generate system information for troubleshooting"
-    },
     "pipeline-deploy": {
-      "about": "Deploy Amplify project in a CI/CD pipeline",
+      "about": "Command to deploy backends in a custom CI/CD pipelin e. This command is not intended to be used locally",
       "options": {
         "--branch": {
           "about": "Name of the git branch being deployed",
@@ -482,7 +548,7 @@
           ]
         },
         "--outputs-out-dir": {
-          "about": "Directory where client config file is written",
+          "about": "A path to directory where amplify_outputs is written",
           "args": [
             {
               "name": "directory"
@@ -494,32 +560,199 @@
           "args": [
             {
               "name": "version",
+              "values": [],
               "choices": [
                 "0",
                 "1"
-              ],
-              "values": []
+              ]
+            }
+          ]
+        },
+        "--outputs-format": {
+          "about": "Amplify_outputs file format",
+          "args": [
+            {
+              "choices": [
+                "mjs",
+                "json",
+                "json-mobile",
+                "ts",
+                "dart"
+              ]
             }
           ]
         }
       }
-    }
-  },
-  "options": {
-    "--help": {
-      "about": "Display help information"
     },
-    "--version, -v": {
-      "about": "Display version information"
-    },
-    "--profile": {
-      "about": "AWS profile name",
-      "args": [
-        {
-          "name": "profile",
-          "values": []
+    "deploy": {
+      "about": "Deploy Amplify backend resources without Amplify Hos ting",
+      "options": {
+        "--identifier": {
+          "about": "Unique identifier for this deployment",
+          "args": [
+            {}
+          ]
+        },
+        "--outputs-out-dir": {
+          "about": "A path to directory where amplify_outputs is written",
+          "args": [
+            {}
+          ]
+        },
+        "--outputs-version": {
+          "about": "Version of the configuration"
+        },
+        "--outputs-format": {
+          "about": "Amplify_outputs file format",
+          "args": [
+            {
+              "choices": [
+                "mjs",
+                "json",
+                "json-mobile",
+                "ts",
+                "dart"
+              ]
+            }
+          ]
+        },
+        "--profile": {
+          "about": "An AWS profile name",
+          "args": [
+            {}
+          ]
+        },
+        "--backend": {
+          "about": "Deploy only backend resources (auth, data, storage)"
+        },
+        "--frontend": {
+          "about": "Deploy only hosting resources"
+        },
+        "--pipeline": {
+          "about": "Deploy only the pipeline stack (amplify/pipeline.ts)"
+        },
+        "--yes, -y": {
+          "about": "Skip the preview confirmation prompt (useful for CI/tes ting)"
         }
-      ]
+      }
+    },
+    "configure": {
+      "about": "Configure AWS Amplify",
+      "commands": {
+        "profile": {
+          "about": "Configure an AWS Amplify profile",
+          "options": {
+            "--name": {
+              "about": "An AWS profile name [default: \"default\"]",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "telemetry": {
+          "about": "Configure anonymous usage data collection",
+          "commands": {
+            "enable": {
+              "about": "Enable anonymous data collection"
+            },
+            "disable": {
+              "about": "Disable anonymous data collection"
+            }
+          }
+        }
+      }
+    },
+    "info": {
+      "about": "Generates information for Amplify troubleshooting"
+    },
+    "notices": {
+      "about": "Manage and interact with Amplify backend tooling not ices",
+      "commands": {
+        "list": {
+          "about": "Displays active notices relevant to your Amplify backend environment",
+          "options": {
+            "--all": {
+              "about": "Includes already acknowledged notices"
+            }
+          }
+        },
+        "acknowledge": {
+          "about": "Mark a specific notice as acknowledged"
+        }
+      }
+    },
+    "secret": {
+      "about": "Manage self-managed hosting secrets",
+      "options": {
+        "--version, -v": {
+          "about": "Show version number",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "set": {
+          "about": "Set a hosting secret (AWS Secrets Manager)",
+          "commands": {
+            "key": {
+              "about": "Value key"
+            },
+            "value": {
+              "about": "Ignored for secrets — the value is read from a hidden prompt or stdin"
+            }
+          }
+        },
+        "get": {
+          "about": "Get a hosting secret value"
+        },
+        "list": {
+          "about": "List hosting secret keys"
+        },
+        "remove": {
+          "about": "Remove a hosting secret value",
+          "options": {
+            "--force": {
+              "about": "Skip the confirmation prompt (for non-interactive use) [default: false]"
+            }
+          }
+        }
+      }
+    },
+    "config": {
+      "about": "Manage self-managed hosting config values",
+      "options": {
+        "--version, -v": {
+          "about": "Show version number",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "set": {
+          "about": "Set a hosting config value (SSM Parameter Store )",
+          "commands": {
+            "key": {
+              "about": "Value key"
+            },
+            "value": {
+              "about": "Value (omit to be prompted)"
+            }
+          }
+        },
+        "get": {
+          "about": "Get a hosting config value"
+        },
+        "list": {
+          "about": "List hosting config keys"
+        },
+        "remove": {
+          "about": "Remove a hosting config value",
+          "options": {
+            "--force": {
+              "about": "Skip the confirmation prompt (for non-interactive use) [default: false]"
+            }
+          }
+        }
+      }
     }
   }
 }

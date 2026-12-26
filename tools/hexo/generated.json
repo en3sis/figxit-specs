@@ -1,23 +1,90 @@
 {
   "name": "hexo",
-  "about": "Command line interface for Hexo, a static site generator",
+  "checked": "8.1.2",
+  "about": "INFO Validating config",
+  "options": {
+    "--config": {
+      "about": "Specify config file instead of using _config.yml",
+      "args": [
+        {
+          "name": "config file"
+        }
+      ]
+    },
+    "--cwd": {
+      "about": "Specify the CWD",
+      "args": [
+        {
+          "name": "directory"
+        }
+      ]
+    },
+    "--debug": {
+      "about": "Display all verbose messages in the terminal"
+    },
+    "--draft": {
+      "about": "Display draft posts"
+    },
+    "--safe": {
+      "about": "Disable all plugins and scripts"
+    },
+    "--silent": {
+      "about": "Hide output on console"
+    }
+  },
   "commands": {
+    "clean": {
+      "about": "Remove generated files and cache"
+    },
     "config": {
       "about": "Get or set configurations",
       "args": [
         {
-          "name": "name",
-          "about": "Setting name. Leave it blank if you want to show all configurations",
-          "optional": true,
-          "values": []
-        },
-        {
           "name": "value",
-          "about": "New value of a setting. Leave it blank if you just want to show a single configuration",
           "optional": true,
+          "about": "Setting name. Leave it blank if you want to show all configurations",
           "values": []
         }
       ]
+    },
+    "deploy": {
+      "about": "Deploy your website",
+      "options": {
+        "--setup": {
+          "about": "Setup without deployment"
+        },
+        "--generate, -g": {
+          "about": "Generate before deployment"
+        }
+      }
+    },
+    "generate": {
+      "about": "Generate static files",
+      "options": {
+        "--bail, -b": {
+          "about": "Raise an error if any unhandled exception is thrown during generation"
+        },
+        "--concurrency, -c": {
+          "about": "Maximum number of files to be generated in parallel",
+          "args": [
+            {
+              "name": "concurrency",
+              "about": "The number of files to generate in parallel",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "--deploy, -d": {
+          "about": "Deploy after generated"
+        },
+        "--force, -f": {
+          "about": "Force regenerate"
+        },
+        "--watch, -w": {
+          "about": "Watch file changes"
+        }
+      }
     },
     "help": {
       "about": "Displays a help for each command",
@@ -32,13 +99,6 @@
     },
     "init": {
       "about": "Create a new Hexo folder",
-      "args": [
-        {
-          "name": "destination",
-          "about": "Folder path. Initialize in current folder if not specified",
-          "optional": true
-        }
-      ],
       "options": {
         "--no-clone": {
           "about": "Copy files instead of cloning from GitHub"
@@ -46,31 +106,59 @@
         "--no-install": {
           "about": "Skip npm install"
         }
-      }
-    },
-    "new": {
-      "about": "Create a new article",
+      },
       "args": [
         {
-          "name": "layout",
+          "name": "destination",
+          "about": "Folder path. Initialize in current folder if not specified",
+          "optional": true
+        }
+      ]
+    },
+    "list": {
+      "about": "List the information of the site",
+      "args": [
+        {
+          "name": "type",
+          "about": "The type of routes to list",
+          "values": [],
+          "choices": [
+            "post",
+            "route",
+            "page",
+            "tag",
+            "category"
+          ]
+        }
+      ]
+    },
+    "migrate": {
+      "about": "Migrate your site from other system to Hexo",
+      "args": [
+        {
+          "name": "type",
+          "about": "The type of migration. check https://hexo.io/docs/migration for more details",
+          "values": []
+        }
+      ]
+    },
+    "new": {
+      "about": "Create a new post",
+      "args": [
+        {
+          "name": "title",
           "about": "The layout to use",
-          "optional": true,
+          "values": [],
           "choices": [
             "post",
             "page",
             "draft"
-          ],
-          "values": []
-        },
-        {
-          "name": "title",
-          "about": "The title of the post",
-          "values": []
+          ]
         }
       ],
       "options": {
-        "-p, --path": {
-          "about": "Post path. Customize the path of the post",
+        "--path, -p": {
+          "about": "Post path",
           "args": [
             {
               "name": "path",
@@ -78,11 +166,11 @@
             }
           ]
         },
-        "-r, --replace": {
-          "about": "Replace the current post if it existed"
+        "--replace, -r": {
+          "about": "Replace the current post if existed"
         },
-        "-s, --slug": {
-          "about": "Post slug. Customize the URL of the post",
+        "--slug, -s": {
+          "about": "Post slug",
           "args": [
             {
               "name": "slug",
@@ -93,120 +181,32 @@
         }
       }
     },
-    "generate": {
-      "about": "Generate static files",
-      "options": {
-        "-d, --deploy": {
-          "about": "Deploy after generation finishes"
-        },
-        "-f, --force": {
-          "about": "Force regenerate"
-        },
-        "-w, --watch": {
-          "about": "Watch file changes"
-        },
-        "-b, --bail": {
-          "about": "Raise an error if any unhandled exception is thrown during generation"
-        },
-        "-c, --concurrency": {
-          "about": "Maximum number of files to be generated in parallel. Default is infinity",
-          "args": [
-            {
-              "name": "concurrency",
-              "about": "The number of files to generate in parallel",
-              "optional": true,
-              "values": []
-            }
-          ]
-        }
-      }
-    },
     "publish": {
-      "about": "Publish a draft",
+      "about": "Moves a draft post from _drafts to _posts folder",
       "args": [
         {
-          "name": "layout",
+          "name": "filename",
           "about": "The layout to use",
-          "optional": true,
+          "values": [],
           "choices": [
             "post",
             "page",
             "draft"
-          ],
-          "values": []
-        },
-        {
-          "name": "filename",
-          "about": "The name of the post"
+          ]
         }
       ]
     },
-    "server": {
-      "about": "Start a local server. By default, this is at http://localhost:4000/",
-      "options": {
-        "-i, --ip": {
-          "about": "Override the default server IP. Bind to all IP address by default",
-          "args": [
-            {
-              "name": "ip",
-              "about": "The IP address to bind to",
-              "values": []
-            }
-          ]
-        },
-        "-p, --port": {
-          "about": "Override default port",
-          "args": [
-            {
-              "name": "port",
-              "about": "Only serve static files",
-              "values": []
-            }
-          ]
-        },
-        "-s, --static": {
-          "about": "Serve static files from the given directory"
-        },
-        "-l, --log": {
-          "about": "Enable logger. Override logger format",
-          "args": [
-            {
-              "name": "format",
-              "about": "The morgan logger format. Can be predefined or customized",
-              "optional": true,
-              "choices": [
-                "combined",
-                "common",
-                "tiny",
-                "dev",
-                "short"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "-o, --open": {
-          "about": "Immediately open the server url in your default web browser"
-        }
-      }
-    },
-    "deploy": {
-      "about": "Deploy your website",
-      "options": {
-        "--setup": {
-          "about": "Setup without deployment"
-        },
-        "-g, --generate": {
-          "about": "Generate static files before deploying"
-        }
-      }
-    },
     "render": {
-      "about": "Render files with renderer plugins (e.g. Markdown) and save them at the specified path",
+      "about": "Render files with renderer plugins",
       "args": [
         {
-          "name": "file",
-          "about": "The file to render",
+          "name": "file1",
+          "many": true,
+          "about": "The file to render"
+        },
+        {
+          "name": "file2",
+          "optional": true,
           "many": true
         }
       ],
@@ -214,8 +214,8 @@
         "--engine": {
           "about": "Specify render engine"
         },
-        "-o, --output": {
-          "about": "Output destination. Result will be printed in the terminal if the output destination is not set",
+        "--output": {
+          "about": "Output destination",
           "args": [
             {
               "name": "output directory",
@@ -228,74 +228,56 @@
         }
       }
     },
-    "migrate": {
-      "about": "Migrate content from other blog systems",
-      "args": [
-        {
-          "name": "type",
-          "about": "The type of migration. check https://hexo.io/docs/migration for more details",
-          "values": []
+    "server": {
+      "about": "Start the server",
+      "options": {
+        "--ip, -i": {
+          "about": "Override the default server IP",
+          "args": [
+            {
+              "name": "ip",
+              "about": "The IP address to bind to",
+              "values": []
+            }
+          ]
+        },
+        "--log, -l": {
+          "about": "Enable logger",
+          "args": [
+            {
+              "name": "format",
+              "about": "The morgan logger format. Can be predefined or customized",
+              "values": [],
+              "choices": [
+                "combined",
+                "common",
+                "tiny",
+                "dev",
+                "short"
+              ]
+            }
+          ]
+        },
+        "--open, -o": {
+          "about": "Immediately open the server url in your default web browser"
+        },
+        "--port, -p": {
+          "about": "Override the default port",
+          "args": [
+            {
+              "name": "port",
+              "about": "Only serve static files",
+              "values": []
+            }
+          ]
+        },
+        "--static, -s": {
+          "about": "Only serve static files"
         }
-      ]
-    },
-    "clean": {
-      "about": "Clean the cache file (`db.json`) and generated files (`public`)"
-    },
-    "list": {
-      "about": "List all routes",
-      "args": [
-        {
-          "name": "type",
-          "about": "The type of routes to list",
-          "choices": [
-            "post",
-            "route",
-            "page",
-            "tag",
-            "category"
-          ],
-          "values": []
-        }
-      ]
+      }
     },
     "version": {
       "about": "Display version information"
-    }
-  },
-  "options": {
-    "--config": {
-      "about": "Uses a custom config file (instead of `_config.yml`). Also accepts a comma-separated list (no spaces) of JSON or YAML config files that will combine the files into a single `_multiconfig.yml`",
-      "args": [
-        {
-          "name": "config file"
-        }
-      ],
-      "inherited": true
-    },
-    "--safe": {
-      "about": "Disable loading plugins and scripts",
-      "inherited": true
-    },
-    "--debug": {
-      "about": "Log verbose messages to the terminal and to `debug.log`",
-      "inherited": true
-    },
-    "--silent": {
-      "about": "Silence output to the terminal",
-      "inherited": true
-    },
-    "--draft": {
-      "about": "Display draft posts (stored in the `source/_drafts` folder)",
-      "inherited": true
-    },
-    "--cwd": {
-      "about": "Customize the path of current working directory",
-      "args": [
-        {
-          "name": "directory"
-        }
-      ],
-      "inherited": true
     }
   }
 }

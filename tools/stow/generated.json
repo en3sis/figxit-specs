@@ -1,57 +1,32 @@
 {
-  "about": "Manage farms of symbolic links",
   "name": "stow",
+  "checked": "2.4.1",
+  "about": "Manage farms of symbolic links",
   "options": {
-    "-n, --no": {
-      "about": "Do not perform any operations that modify the filesystem; merely show what would happen"
-    },
-    "-d, --dir": {
-      "about": "Set the stow directory to 'DIR' instead of the current directory. This also has the effect of making the default target directory be the parent of 'DIR'",
+    "--dir, -d": {
+      "about": "Set stow dir to DIR (default is current dir)",
       "args": [
         {
           "name": "DIR"
         }
       ]
     },
-    "-t, --target": {
-      "about": "Set the target directory to 'DIR' instead of the parent of the stow directory",
+    "--target, -t": {
+      "about": "Set target to DIR (default is parent of stow dir)",
       "args": [
         {
           "name": "DIR"
         }
       ]
     },
-    "-v, --verbose": {
-      "about": "Send verbose output to standard error describing what Stow is doing. Verbosity levels are from 0 to 5; 0 is the default. Using '-v' or '--verbose' increases the verbosity by one; using `--verbose=N' sets it to N",
-      "args": [
-        {
-          "name": "level",
-          "values": [],
-          "choices": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        }
-      ]
+    "--stow, -S": {
+      "about": "Stow the package names that follow this option"
     },
-    "-S, --stow": {
-      "about": "Stow the packages that follow this option into the target directory. This is the default action and so can be omitted if you are only stowing packages rather than performing a mixture of stow/delete/restow actions"
+    "--delete, -D": {
+      "about": "Unstow the package names that follow this option"
     },
-    "-D, --delete": {
-      "about": "Unstow the packages that follow this option from the target directory rather than installing them"
-    },
-    "-R, --restow": {
-      "about": "Restow packages (first unstow, then stow again). This is useful for pruning obsolete symlinks from the target tree after updating the software in a package"
-    },
-    "--adopt": {
-      "about": "This behaviour is specifically intended to alter the contents of your stow directory. If you do not want that, this option is not for you"
-    },
-    "--no-folding": {
-      "about": "Disable folding of newly stowed directories when stowing, and refolding of newly foldable directories when unstowing"
+    "--restow, -R": {
+      "about": "Restow (like stow -D followed by stow -S)"
     },
     "--ignore": {
       "about": "Ignore files ending in this Perl regex",
@@ -80,14 +55,42 @@
         }
       ]
     },
+    "--adopt": {
+      "about": "(Use with care!) Import existing files into stow package from target"
+    },
     "--dotfiles": {
-      "about": "Enable special handling for 'dotfiles' (files or folders whose name begins with a period) in the package directory. If this option is enabled, Stow will add a preprocessing step for each file or folder whose name begins with 'dot - ', and replace the 'dot- ' prefix in the name by a period (.). This is useful when Stow is used to manage collections of dotfiles, to avoid having a package directory full of hidden files"
+      "about": "Enables special handling for dotfiles that are Stow packages that start with \"dot-\" and not \".\""
     },
-    "-V, --version": {
-      "about": "Show Stow version, and exit"
+    "--compat, -p": {
+      "about": "Use legacy algorithm for unstowing"
     },
-    "-h, --help": {
-      "about": "Show Stow command syntax, and exit"
+    "--no, --simulate, -n": {
+      "about": "Do not actually make any filesystem changes"
+    },
+    "--verbose, -v": {
+      "about": "Increase verbosity (levels are from 0 to 5; -v or --verbose adds 1; --verbose=N sets level)",
+      "equals": true,
+      "args": [
+        {
+          "name": "N",
+          "optional": true,
+          "values": [],
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ]
+    },
+    "--version, -V": {
+      "about": "Show stow version number"
+    },
+    "--help, -h": {
+      "about": "Show this help"
     }
   }
 }

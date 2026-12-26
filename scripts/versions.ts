@@ -18,6 +18,11 @@ const LOOKUPS: Record<keyof Source["version"], Lookup> = {
   npm: async (name) => (await get(`https://registry.npmjs.org/${name}/latest`)).version,
   pypi: async (name) => (await get(`https://pypi.org/pypi/${name}/json`)).info.version,
   crate: async (name) => (await get(`https://crates.io/api/v1/crates/${name}`)).crate.max_stable_version,
+  gem: async (name) => (await get(`https://rubygems.org/api/v1/gems/${name}.json`)).version,
+  apt: async (name) => {
+    const { entries } = await get(`https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedBinaries&binary_name=${name}&exact_match=true&status=Published&distro_arch_series=https://api.launchpad.net/1.0/ubuntu/resolute/amd64`);
+    return /^(?:\d+:)?(\d+(?:\.\d+)*)/.exec(entries[0]?.binary_package_version ?? "")?.[1];
+  },
   github: async (name) => (await get(`https://api.github.com/repos/${name}/releases/latest`)).tag_name.replace(/^\D+/, ""),
 };
 

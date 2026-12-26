@@ -1,4 +1,13 @@
 {
+  "values": {
+    "tools": {
+      "run": [
+        "go",
+        "tool"
+      ],
+      "about": "Tool"
+    }
+  },
   "edit": {
     "build": {
       "args": [
@@ -36,25 +45,6 @@
         }
       }
     },
-    "clean": {
-      "options": {
-        "-toolexec": {
-          "insert": "-toolexec ''"
-        },
-        "-asmflags": {
-          "insert": "-asmflags=''"
-        },
-        "-gccgoflags": {
-          "insert": "--gccgoflags=''"
-        },
-        "-gcflags": {
-          "insert": "-gcflags=''"
-        },
-        "-ldflags": {
-          "insert": "-ldflags=''"
-        }
-      }
-    },
     "fix": {
       "args": [
         {
@@ -75,42 +65,8 @@
     },
     "generate": {
       "options": {
-        "-toolexec": {
-          "insert": "-toolexec ''"
-        },
-        "-asmflags": {
-          "insert": "-asmflags=''"
-        },
-        "-gccgoflags": {
-          "insert": "--gccgoflags=''"
-        },
-        "-gcflags": {
-          "insert": "-gcflags=''"
-        },
-        "-ldflags": {
-          "insert": "-ldflags=''"
-        },
         "-run": {
           "insert": "-run \"\""
-        }
-      }
-    },
-    "get": {
-      "options": {
-        "-toolexec": {
-          "insert": "-toolexec ''"
-        },
-        "-asmflags": {
-          "insert": "-asmflags=''"
-        },
-        "-gccgoflags": {
-          "insert": "--gccgoflags=''"
-        },
-        "-gcflags": {
-          "insert": "-gcflags=''"
-        },
-        "-ldflags": {
-          "insert": "-ldflags=''"
         }
       }
     },
@@ -135,62 +91,13 @@
     },
     "list": {
       "options": {
-        "-toolexec": {
-          "insert": "-toolexec ''"
-        },
-        "-asmflags": {
-          "insert": "-asmflags=''"
-        },
-        "-gccgoflags": {
-          "insert": "--gccgoflags=''"
-        },
-        "-gcflags": {
-          "insert": "-gcflags=''"
-        },
-        "-ldflags": {
-          "insert": "-ldflags=''"
-        },
         "-f": {
           "insert": "-f ''"
         }
       }
     },
-    "run": {
-      "options": {
-        "-toolexec": {
-          "insert": "-toolexec ''"
-        },
-        "-asmflags": {
-          "insert": "-asmflags=''"
-        },
-        "-gccgoflags": {
-          "insert": "--gccgoflags=''"
-        },
-        "-gcflags": {
-          "insert": "-gcflags=''"
-        },
-        "-ldflags": {
-          "insert": "-ldflags=''"
-        }
-      }
-    },
     "test": {
       "options": {
-        "-toolexec": {
-          "insert": "-toolexec ''"
-        },
-        "-asmflags": {
-          "insert": "-asmflags=''"
-        },
-        "-gccgoflags": {
-          "insert": "--gccgoflags=''"
-        },
-        "-gcflags": {
-          "insert": "-gcflags=''"
-        },
-        "-ldflags": {
-          "insert": "-ldflags=''"
-        },
         "-o": {
           "args": [
             {
@@ -219,13 +126,1663 @@
       }
     }
   },
-  "values": {
-    "tools": {
-      "run": [
-        "go",
-        "tool"
-      ],
-      "about": "Tool"
+  "add": {
+    "clean": {
+      "options": {
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        }
+      }
+    },
+    "fmt": {
+      "options": {
+        "-mod": {
+          "about": "Which module download mode to use",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor"
+              ],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "get": {
+      "options": {
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        }
+      }
+    },
+    "install": {
+      "options": {
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        }
+      }
+    },
+    "list": {
+      "options": {
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-compiled": {
+          "about": "Set CompiledGoFiles to the Go source files"
+        },
+        "-deps": {
+          "about": "Terate over not just the named packages but also all their dependencies"
+        },
+        "-e": {
+          "about": "Processes the erroneous packages with the usual printing"
+        },
+        "-export": {
+          "about": "Set the Export field to the name of a file containing up-to-date export information for the given package"
+        },
+        "-find": {
+          "about": "Identify the named packages but not resolve their dependencies"
+        },
+        "-test": {
+          "about": "Report test binaries"
+        },
+        "-u": {
+          "about": "Add information about available upgrades"
+        },
+        "-versions": {
+          "about": "Set the Module's Versions field to a list of all known versions of that module"
+        },
+        "-retracted": {
+          "about": "Eport information about retracted module versions"
+        },
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        }
+      }
+    },
+    "mod edit": {
+      "options": {
+        "-module": {
+          "about": "Change the module's path"
+        },
+        "-go": {
+          "about": "Set the expected Go language version",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-require": {
+          "about": "Add a requirement on the given module",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-droprequire": {
+          "about": "Drop a requirement on the given module",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-exclude": {
+          "about": "Add an exclusion on the given module",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-dropexclude": {
+          "about": "Drop an exclusion on the given module",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-replace": {
+          "about": "Add a replacement of the given module path and version pair",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-dropreplace": {
+          "about": "Drops a replacement of the given module path and version pair",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-retract": {
+          "about": "Add a retraction for the given version",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-dropretract": {
+          "about": "Drop a retraction for the given version",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ],
+          "equals": true
+        }
+      }
+    },
+    "test": {
+      "options": {
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        },
+        "-i": {
+          "about": "Install packages that are dependencies of the test"
+        }
+      }
+    },
+    "vet": {
+      "options": {
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "work edit": {
+      "options": {
+        "-fmt": {
+          "about": "The -fmt flag reformats the go.work file without making other changes. This reformatting is also implied by any other modifications that use or rewrite the go.mod file. The only time this flag is needed is if no other flags are specified, as in 'go work edit -fmt'"
+        },
+        "-use": {
+          "about": "The -use=path and -dropuse=path flags add and drop a use directive from the go.work file's set of module directories",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-dropuse": {
+          "about": "The -use=path and -dropuse=path flags add and drop a use directive from the go.work file's set of module directories",
+          "args": [
+            {
+              "name": "path",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-replace": {
+          "about": "The -replace=old[@v]=new[@v] flag adds a replacement of the given module path and version pair. If the @v in old@v is omitted, a replacement without a version on the left side is added, which applies to all versions of the old module path. If the @v in new@v is omitted, the new path should be a local module root directory, not a module path. Note that -replace overrides any redundant replacements for old[@v], so omitting @v will drop existing replacements for specific versions",
+          "args": [
+            {
+              "name": "old[@v]=new[@v]",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-dropreplace": {
+          "about": "The -dropreplace=old[@v] flag drops a replacement of the given module path and version pair. If the @v is omitted, a replacement without a version on the left side is dropped",
+          "args": [
+            {
+              "name": "old[@v]",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-go": {
+          "about": "Set the expected Go language version",
+          "args": [
+            {
+              "name": "version",
+              "values": []
+            }
+          ],
+          "equals": true
+        },
+        "-print": {
+          "about": "The -print flag prints the final go.work in its text format instead of writing it back to go.mod"
+        },
+        "-json": {
+          "about": "The -json flag prints the final go.work file in JSON format instead of writing it back to go.mod"
+        }
+      }
+    },
+    "build": {
+      "options": {
+        "-i": {
+          "about": "Install the packages that are dependencies of the target"
+        }
+      }
+    },
+    "generate": {
+      "options": {
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        }
+      }
+    },
+    "run": {
+      "options": {
+        "-n": {
+          "about": "Print the commands but do not run them"
+        },
+        "-v": {
+          "about": "Print the names of packages as they are compiled"
+        },
+        "-x": {
+          "about": "Print the commands"
+        },
+        "-tags": {
+          "about": "A comma-separated list of build tags to consider satisfied during the build",
+          "args": [
+            {
+              "name": "tags",
+              "values": []
+            }
+          ]
+        },
+        "-toolexec": {
+          "about": "A program to use to invoke toolchain programs like vet and asm",
+          "args": [
+            {
+              "name": "cmd",
+              "values": []
+            }
+          ]
+        },
+        "-a": {
+          "about": "Force rebuilding of packages that are already up-to-date"
+        },
+        "-p": {
+          "about": "The number of programs, such as build commands or",
+          "args": [
+            {
+              "name": "programs",
+              "values": []
+            }
+          ]
+        },
+        "-race": {
+          "about": "Enable data race detection."
+        },
+        "-msan": {
+          "about": "Enable interoperation with memory sanitizer."
+        },
+        "-work": {
+          "about": "Print the name of the temporary work directory and"
+        },
+        "-asmflags": {
+          "about": "Arguments to pass on each go tool asm invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-buildmode": {
+          "about": "Build mode to use. See 'go help buildmode' for more",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                {
+                  "name": "archive",
+                  "about": "Build the listed non-main packages into .a files"
+                },
+                {
+                  "name": "c-archive",
+                  "about": "Build the listed main package, plus all packages it imports, into a C archive file"
+                },
+                {
+                  "name": "c-shared",
+                  "about": "Build the listed main package, plus all packages it imports, into a C shared library"
+                },
+                {
+                  "name": "default",
+                  "about": "Listed main packages are built into executables and listed non-main packages are built into .a files"
+                },
+                {
+                  "name": "shared",
+                  "about": "Combine all the listed non-main packages into a single shared library that will be used when building with the -linkshared option"
+                },
+                {
+                  "name": "exe",
+                  "about": "Build the listed main packages and everything they import into executables"
+                },
+                {
+                  "name": "pie",
+                  "about": "Build the listed main packages and everything they import into position independent executables (PIE)"
+                },
+                {
+                  "name": "plugin",
+                  "about": "Build the listed main packages, plus all packages that they import, into a Go plugin"
+                }
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-compiler": {
+          "about": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": [
+            {
+              "name": "name",
+              "values": []
+            }
+          ]
+        },
+        "-gccgoflags": {
+          "about": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-gcflags": {
+          "about": "Arguments to pass on each go tool compile invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-installsuffix": {
+          "about": "A suffix to use in the name of the package installation directory,",
+          "args": [
+            {
+              "name": "suffix",
+              "values": []
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Arguments to pass on each go tool link invocation",
+          "args": [
+            {
+              "name": "flag",
+              "many": true,
+              "values": []
+            }
+          ]
+        },
+        "-linkshared": {
+          "about": "Build code that will be linked against shared libraries previously"
+        },
+        "-mod": {
+          "about": "Module download mode to use: readonly, vendor, or mod",
+          "args": [
+            {
+              "name": "mode",
+              "choices": [
+                "readonly",
+                "vendor",
+                "mod"
+              ],
+              "values": []
+            }
+          ]
+        },
+        "-modcacherw": {
+          "about": "Leave newly-created directories in the module cache read-write"
+        },
+        "-modfile": {
+          "about": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-overlay": {
+          "about": "Read a JSON config file that provides an overlay for build operations",
+          "args": [
+            {
+              "name": "file",
+              "values": []
+            }
+          ]
+        },
+        "-pkgdir": {
+          "about": "Install and load all packages from dir instead of the usual locations",
+          "args": [
+            {
+              "name": "dir",
+              "values": []
+            }
+          ]
+        },
+        "-trimpath": {
+          "about": "Remove all file system paths from the resulting executable"
+        }
+      }
     }
   }
 }

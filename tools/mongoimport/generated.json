@@ -1,83 +1,68 @@
 {
   "name": "mongoimport",
-  "about": "Import data from a JSON, CSV, or TSV file into a MongoDB instance",
+  "checked": "100.20.1",
+  "about": "Import CSV, TSV or JSON data into MongoDB",
+  "args": [
+    {
+      "name": "connection-string"
+    },
+    {
+      "name": "file"
+    }
+  ],
   "options": {
     "--help": {
-      "about": "Returns information on the options and use of mongoimport"
-    },
-    "--verbose, -v": {
-      "about": "Increases the amount of internal reporting returned on standard output or in log files"
-    },
-    "--quiet": {
-      "about": "Runs mongoimport in a quiet mode that attempts to limit the amount of output"
+      "about": "Print usage"
     },
     "--version": {
-      "about": "Returns the mongoimport release number"
+      "about": "Print the tool version and exit"
     },
-    "--config": {
-      "about": "Specifies the full path to a YAML configuration file containing sensitive values for the following options to mongoimport",
+    "--verbose, -v": {
+      "about": "More detailed log output (include multiple times for more verbosity, e.g. -vvvvv, or specify a numeric value, e.g. --verbose=N)",
       "args": [
         {
-          "name": "filename"
+          "name": "level"
         }
       ]
     },
-    "--uri": {
-      "about": "Specifies the resolvable URI connection string of the MongoDB deployment",
-      "args": [
-        {
-          "name": "connectionString",
-          "about": "MongoDB connection string",
-          "choices": [
-            {
-              "name": "mongodb://localhost:27017",
-              "about": "Default Connection String"
-            },
-            {
-              "name": "mongodb+srv://username:password@cluster0.example.mongodb.net/database",
-              "about": "Atlas Connection String Example",
-              "priority": 35
-            }
-          ],
-          "values": []
-        }
-      ]
+    "--quiet": {
+      "about": "Hide all log output"
     },
     "--host, -h": {
-      "about": "Specifies the resolvable hostname of the MongoDB deployment",
+      "about": "Mongodb host to connect to (setname/host1,host2 for replica sets)",
       "args": [
         {
-          "name": "hostname:port",
+          "name": "hostname",
+          "values": [],
           "choices": [
             {
               "name": "localhost:27017",
               "about": "Default host"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--port": {
-      "about": "Specifies the TCP port on which the MongoDB instance listens for client connections",
+      "about": "Server port (can also use --host hostname:port)",
       "args": [
         {
           "name": "port",
+          "values": [],
           "choices": [
             {
               "name": "27017",
               "about": "Default port"
             }
-          ],
-          "values": []
+          ]
         }
       ]
     },
     "--ssl": {
-      "about": "Enables connection to a mongod or mongos that has TLS/SSL support enabled"
+      "about": "Connect to a mongod or mongos that has ssl enabled"
     },
     "--sslCAFile": {
-      "about": "Specifies the .pem file that contains the root certificate chain from the Certificate Authority",
+      "about": "The .pem file containing the root certificate chain from the certificate authority",
       "args": [
         {
           "name": "filename"
@@ -85,7 +70,7 @@
       ]
     },
     "--sslPEMKeyFile": {
-      "about": "Specifies the .pem file that contains both the TLS/SSL certificate and key",
+      "about": "The .pem file containing the certificate and key",
       "args": [
         {
           "name": "filename"
@@ -93,31 +78,31 @@
       ]
     },
     "--sslPEMKeyPassword": {
-      "about": "Specifies the password to de-crypt the certificate-key file (i.e. --sslPEMKeyFile)",
+      "about": "The password to decrypt the sslPEMKeyFile, if necessary",
       "args": [
         {
-          "name": "value",
+          "name": "password",
           "about": "Password",
           "values": []
         }
       ]
     },
     "--sslCRLFile": {
-      "about": "Specifies the .pem file that contains the Certificate Revocation List",
+      "about": "The .pem file containing the certificate revocation list",
       "args": [
         {
           "name": "filename"
         }
       ]
     },
-    "--sslAllowInvalidCertificates": {
-      "about": "Bypasses the validation checks for server certificates and allows the use of invalid certificates"
+    "--sslFIPSMode": {
+      "about": "Use FIPS mode of the installed openssl library"
     },
-    "--sslAllowInvalidHostnames": {
-      "about": "Disables the validation of the hostnames in TLS/SSL certificates"
+    "--tlsInsecure": {
+      "about": "Bypass the validation for server's certificate chain and host name"
     },
     "--username, -u": {
-      "about": "Specifies a username with which to authenticate to a MongoDB database that uses authentication",
+      "about": "Username for authentication",
       "args": [
         {
           "name": "username",
@@ -126,7 +111,7 @@
       ]
     },
     "--password, -p": {
-      "about": "Specifies a password with which to authenticate to a MongoDB database that uses authentication",
+      "about": "Password for authentication",
       "args": [
         {
           "name": "password",
@@ -134,30 +119,22 @@
         }
       ]
     },
-    "--awsSessionToken": {
-      "about": "Specifies the session token for MONGODB-AWS authentication mechanism",
-      "args": [
-        {
-          "name": "AWS Session Token",
-          "values": []
-        }
-      ]
-    },
     "--authenticationDatabase": {
-      "about": "Specifies the authentication database where the specified --username has been created",
+      "about": "Database that holds the user's credentials",
       "args": [
         {
-          "name": "dbname",
+          "name": "database-name",
           "about": "Database name",
           "values": []
         }
       ]
     },
     "--authenticationMechanism": {
-      "about": "Specifies the authentication mechanism the mongoimport instance uses to authenticate to the mongod or mongos",
+      "about": "Authentication mechanism to use",
       "args": [
         {
-          "name": "name",
+          "name": "mechanism",
+          "values": [],
           "choices": [
             {
               "name": "SCRAM-SHA-1",
@@ -168,156 +145,147 @@
             "MONGODB-AWS",
             "GSSAPI",
             "PLAIN"
-          ],
+          ]
+        }
+      ]
+    },
+    "--awsSessionToken": {
+      "about": "Session token to authenticate via AWS IAM",
+      "args": [
+        {
+          "name": "aws-session-token",
           "values": []
         }
       ]
     },
     "--gssapiServiceName": {
-      "about": "Specify the name of the service using GSSAPI/Kerberos. This option is available only in MongoDB Enterprise",
+      "about": "Service name to use when authenticating using GSSAPI/Kerberos (default: mongodb)",
       "args": [
         {
-          "name": "serviceName",
+          "name": "service-name",
           "values": []
         }
       ]
     },
     "--gssapiHostName": {
-      "about": "Specify the hostname of the service using GSSAPI/Kerberos. This option is available only in MongoDB Enterprise",
+      "about": "Hostname to use when authenticating using GSSAPI/Kerberos (default: <remote server's address>)",
       "args": [
         {
-          "name": "hostname",
+          "name": "host-name",
           "values": []
         }
       ]
     },
     "--db, -d": {
-      "about": "Specifies the name of the database on which to run the mongoimport",
+      "about": "Database to use",
       "args": [
         {
-          "name": "database",
+          "name": "database-name",
           "values": []
         }
       ]
     },
     "--collection, -c": {
-      "about": "Specifies the name of the collection to import",
+      "about": "Collection to use",
       "args": [
         {
-          "name": "collection",
+          "name": "collection-name",
           "values": []
         }
       ]
     },
-    "--fields, -f": {
-      "about": "Specify a comma separated list of field names when importing CSV or TSV files that do not have field names in the first (i.e. header) line of the file",
+    "--uri": {
+      "about": "Mongodb uri connection string",
       "args": [
         {
-          "name": "field1,field2,...",
-          "about": "Comma separated list of fields",
-          "values": []
+          "name": "mongodb-uri",
+          "about": "MongoDB connection string",
+          "values": [],
+          "choices": [
+            {
+              "name": "mongodb://localhost:27017",
+              "about": "Default Connection String"
+            },
+            {
+              "name": "mongodb+srv://username:password@cluster0.example.mongodb.net/database",
+              "about": "Atlas Connection String Example",
+              "priority": 35
+            }
+          ]
         }
       ]
     },
     "--fieldFile": {
-      "about": "Specify a file containing a comma separated list of field names when importing CSV or TSV files that do not have field names in the first (i.e. header) line of the file",
+      "about": "File with field names - 1 per line",
       "args": [
         {
           "name": "filename"
-        }
-      ]
-    },
-    "--ignoreBlanks": {
-      "about": "Ignores empty fields in CSV and TSV exports"
-    },
-    "--type": {
-      "about": "Specifies the file type to import",
-      "args": [
-        {
-          "name": "type",
-          "choices": [
-            {
-              "name": "json",
-              "about": "JSON"
-            },
-            {
-              "name": "csv",
-              "about": "Comma-separated values"
-            },
-            {
-              "name": "tsv",
-              "about": "Tab-separated values"
-            }
-          ],
-          "values": []
         }
       ]
     },
     "--file": {
-      "about": "Specifies the location and name of a file containing the data to import",
+      "about": "File to import from; if not specified, stdin is used",
       "args": [
         {
           "name": "filename"
         }
       ]
     },
-    "--drop": {
-      "about": "Modifies the import process so that the target instance drops the collection before importing the data from the input"
-    },
     "--headerline": {
-      "about": "Treats the first line of the input file as a header line"
+      "about": "Use first line in input source as the field list (CSV and TSV only)"
     },
-    "--useArrayIndexFields": {
-      "about": "Interpret natural numbers in fields as array indexes when importing CSV or TSV files"
+    "--jsonArray": {
+      "about": "Treat input source as a JSON array"
     },
-    "--mode": {
-      "about": "Specifies how the import process should handle existing documents in the database that match documents in the import file",
+    "--parseGrace": {
+      "about": "Controls behavior when type coercion fails - one of: autoCast, skipField, skipRow, stop (default: stop)",
       "args": [
         {
-          "name": "mode",
+          "name": "grace",
+          "values": [],
           "choices": [
-            {
-              "name": "insert",
-              "about": "Insert the documents in the import file"
-            },
-            {
-              "name": "upsert",
-              "about": "Replace existing documents in the database with matching documents from the import file"
-            },
-            {
-              "name": "merge",
-              "about": "Merge existing documents that match a document in the import file with the new document"
-            },
-            {
-              "name": "delete",
-              "about": "Delete existing documents in the database that match a document in the import file"
-            }
-          ],
-          "values": []
+            "autoCast",
+            "skipField",
+            "skipRow",
+            "stop"
+          ]
         }
       ]
     },
-    "--upsertFields": {
-      "about": "Specifies a list of fields for the query portion of the import process",
+    "--type": {
+      "about": "Input format to import: json, csv, or tsv",
       "args": [
         {
-          "name": "field1,field2,...",
-          "about": "Comma separated list of fields",
-          "values": []
+          "name": "type",
+          "values": [],
+          "choices": [
+            "json",
+            "csv",
+            "tsv"
+          ]
         }
       ]
     },
-    "--stopOnError": {
-      "about": "Forces mongoimport to halt the insert operation at the first error rather than continuing the operation despite errors"
+    "--columnsHaveTypes": {
+      "about": "Indicates that the field list (from --fields, --fieldsFile, or --headerline) specifies types; They must be in the form of…"
     },
     "--legacy": {
-      "about": "Indicates that the import data is in Extended JSON v1 format"
+      "about": "Use the legacy extended JSON format"
+    },
+    "--useArrayIndexFields": {
+      "about": "Indicates that field names may include array indexes that should be used to construct arrays during import (e.g. foo.0,foo.1)"
+    },
+    "--drop": {
+      "about": "Drop collection before inserting documents"
+    },
+    "--ignoreBlanks": {
+      "about": "Ignore fields with empty values in CSV and TSV"
     },
     "--maintainInsertionOrder": {
-      "about": "Maintains the order of documents in the import file when inserting documents into the database"
+      "about": "Insert the documents in the order of their appearance in the input source"
     },
-    "--numInsertionWorkers": {
-      "about": "Specifies the number of insertion workers to run concurrently",
+    "--numInsertionWorkers, -j": {
+      "about": "Number of insert operations to run concurrently",
       "args": [
         {
           "name": "number",
@@ -326,35 +294,35 @@
         }
       ]
     },
-    "--writeConcern": {
-      "about": "Specifies the write concern for each write operation that mongoimport performs",
+    "--stopOnError": {
+      "about": "Halt after encountering any error during importing"
+    },
+    "--mode": {
+      "about": "Insert: insert only, skips matching documents",
       "args": [
         {
-          "name": "document",
+          "name": "mode",
+          "values": [],
+          "choices": [
+            "insert",
+            "upsert",
+            "merge",
+            "delete"
+          ]
+        }
+      ]
+    },
+    "--writeConcern": {
+      "about": "Write concern options e.g. --writeConcern majority, --writeConcern '{w: 3, wtimeout: 500, fsync: true, j: true}'",
+      "args": [
+        {
+          "name": "write-concern-specifier",
           "values": []
         }
       ]
     },
     "--bypassDocumentValidation": {
-      "about": "Enables mongoimport to bypass document validation during the operation"
-    },
-    "--columnsHaveTypes": {
-      "about": "Instructs mongoimport that the field list specified in --fields, --fieldFile, or --headerline specifies the types of each field"
-    },
-    "--parseGrace": {
-      "about": "Specifies how mongoimport handles type coercion failures when importing CSV or TSV files with --columnsHaveTypes",
-      "args": [
-        {
-          "name": "grace",
-          "choices": [
-            "autoCast",
-            "skipField",
-            "skipRow",
-            "stop"
-          ],
-          "values": []
-        }
-      ]
+      "about": "Bypass document validation"
     }
   }
 }

@@ -1,18 +1,208 @@
 {
   "name": "hop",
-  "about": "Interact with Hop in your terminal",
+  "checked": "0.2.61",
+  "about": "🐇 Interact with Hop via command line",
+  "options": {
+    "--project, -p": {
+      "about": "Namespace or ID of the project to use",
+      "args": [
+        {
+          "name": "PROJECT"
+        }
+      ],
+      "inherited": true
+    },
+    "--debug, -D": {
+      "about": "Enable debug mode",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
   "commands": {
     "auth": {
       "about": "Authenticate with Hop",
       "commands": {
-        "help": {
-          "about": "Prints this message or the help of the given subcommand(s)"
+        "ls": {
+          "about": "List all authenticated users",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the authorized users"
+            }
+          }
         },
         "login": {
-          "about": "Login to Hop"
+          "about": "Login to Hop",
+          "options": {
+            "--token": {
+              "about": "Project Token or Personal Authorization Token, you can use `--token=` to take the token from stdin",
+              "args": [
+                {
+                  "name": "TOKEN"
+                }
+              ]
+            },
+            "--email": {
+              "about": "Email",
+              "args": [
+                {
+                  "name": "EMAIL"
+                }
+              ]
+            },
+            "--password": {
+              "about": "Password, you can use `--password=` to take the token from stdin",
+              "args": [
+                {
+                  "name": "PASSWORD"
+                }
+              ]
+            }
+          }
         },
         "logout": {
           "about": "Logout the current user"
+        },
+        "switch": {
+          "about": "Switch to a different user"
+        },
+        "docker": {
+          "about": "Authenticate the current user with Docker"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "projects": {
+      "about": "Interact with projects",
+      "commands": {
+        "new": {
+          "about": "Create a new project",
+          "args": [
+            {
+              "name": "NAMESPACE",
+              "optional": true
+            },
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--default, -d": {
+              "about": "Set as default project"
+            },
+            "--project, -p": {
+              "about": "Namespace or ID of the project to use",
+              "args": [
+                {
+                  "name": "PROJECT"
+                }
+              ]
+            }
+          }
+        },
+        "switch": {
+          "about": "Switch to a different project",
+          "args": [
+            {
+              "name": "PROJECT",
+              "optional": true
+            }
+          ]
+        },
+        "info": {
+          "about": "Get information about a project",
+          "options": {
+            "--project, -p": {
+              "about": "Namespace or ID of the project to use",
+              "args": [
+                {
+                  "name": "PROJECT"
+                }
+              ]
+            }
+          }
+        },
+        "ls": {
+          "about": "List all projects",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the projects"
+            },
+            "--project, -p": {
+              "about": "Namespace or ID of the project to use",
+              "args": [
+                {
+                  "name": "PROJECT"
+                }
+              ]
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete a project",
+          "args": [
+            {
+              "name": "PROJECT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "secrets": {
+      "about": "Interact with secrets",
+      "commands": {
+        "set": {
+          "about": "Set a secret",
+          "args": [
+            {
+              "name": "NAME"
+            },
+            {
+              "name": "VALUE"
+            }
+          ]
+        },
+        "ls": {
+          "about": "List all secrets",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the secrets"
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete a secret",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
@@ -21,92 +211,68 @@
       "args": [
         {
           "name": "dir",
-          "about": "Directory to deploy, defaults to current directory",
           "optional": true,
+          "about": "Directory to deploy, defaults to current directory",
           "values": []
         }
       ],
       "options": {
-        "--type, -t": {
-          "about": "Type of the container, defaults to `ephemeral`",
+        "--name, -n": {
+          "about": "Name of the deployment",
           "args": [
             {
-              "name": "container type",
-              "choices": [
-                "ephemeral",
-                "persistent"
-              ],
+              "name": "NAME",
               "values": []
             }
           ]
         },
-        "--containers, -i": {
-          "about": "Number of containers to use, defaults to 1 if `scaling` is manual",
+        "--strategy, -s": {
+          "about": "Scaling strategy, defaults to `autoscale`",
           "args": [
             {
-              "name": "container amount",
+              "name": "SCALING_STRATEGY",
+              "values": [],
               "choices": [
-                "1",
-                "2",
-                "4",
-                "8",
-                "10"
-              ],
-              "values": []
+                "manual",
+                "autoscale"
+              ]
+            }
+          ]
+        },
+        "--tier, -t": {
+          "about": "Tier of the deployment",
+          "args": [
+            {
+              "name": "TIER",
+              "values": [],
+              "choices": [
+                "ephemeral",
+                "persistent"
+              ]
             }
           ]
         },
         "--cpu, -c": {
-          "about": "The number of CPUs to use, defaults to 1",
+          "about": "The number of CPUs to use, overrides the tier",
           "args": [
             {
-              "name": "cpu amount",
+              "name": "CPU",
+              "values": [],
               "choices": [
                 "1",
                 "2",
                 "4",
                 "8"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--env, -e": {
-          "about": "Environment variables to set, in the form of KEY=VALUE",
-          "args": [
-            {
-              "name": "environment variable",
-              "choices": [
-                "port="
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--name, -n": {
-          "about": "Name of the deployment, defaults to the directory name",
-          "args": [
-            {
-              "name": "deployment name",
-              "values": []
-            }
-          ]
-        },
-        "--project, -p": {
-          "about": "Namespace or ID of the project to use",
-          "args": [
-            {
-              "name": "project",
-              "optional": true,
-              "values": []
+              ]
             }
           ]
         },
         "--ram, -m": {
-          "about": "Amount of RAM to use, defaults to 512MB",
+          "about": "Amount of RAM to use, overrides the tier",
           "args": [
             {
-              "name": "ram amount",
+              "name": "RAM",
+              "values": [],
               "choices": [
                 "128MB",
                 "256MB",
@@ -114,25 +280,1916 @@
                 "1G",
                 "2G",
                 "4G"
-              ],
-              "values": []
+              ]
             }
           ]
         },
-        "--scaling, -s": {
-          "about": "Scaling strategy, defaults to `manual`",
+        "--containers, -d": {
+          "about": "Amount of containers to deploy if `scaling` is manual, defaults to 1",
           "args": [
             {
-              "name": "scaling strategy",
+              "name": "CONTAINERS",
+              "values": [],
               "choices": [
-                "manual",
-                "autoscale"
-              ],
-              "values": []
+                "1",
+                "2",
+                "4",
+                "8",
+                "10"
+              ]
             }
           ]
+        },
+        "--env, -e": {
+          "about": "Environment variables to set, in the form of `key=value`",
+          "args": [
+            {
+              "name": "ENV",
+              "values": [],
+              "choices": [
+                "port="
+              ]
+            }
+          ]
+        },
+        "--restart-policy, -r": {
+          "about": "Restart policy, defaults to `on-failure`",
+          "args": [
+            {
+              "name": "RESTART_POLICY"
+            }
+          ]
+        },
+        "--volume-mount, -v": {
+          "about": "Volume mount to use",
+          "args": [
+            {
+              "name": "VOLUME_MOUNT"
+            }
+          ]
+        },
+        "--volume-size": {
+          "about": "Size of the volume to use, defaults to 3GB",
+          "args": [
+            {
+              "name": "VOLUME_SIZE"
+            }
+          ]
+        },
+        "--volume-fs": {
+          "about": "Type of the volume file system, defaults to `ext4`",
+          "args": [
+            {
+              "name": "VOLUME_FS"
+            }
+          ]
+        },
+        "--entrypoint": {
+          "about": "Entrypoint to use",
+          "args": [
+            {
+              "name": "ENTRYPOINT"
+            }
+          ]
+        },
+        "--command": {
+          "about": "Command to use",
+          "args": [
+            {
+              "name": "COMMAND"
+            }
+          ]
+        },
+        "--rm": {
+          "about": "Make containers delete on exit"
+        },
+        "--env-file, -E": {
+          "about": "Load environment variables from a .env file in the current directory, in the form of KEY=VALUE"
+        },
+        "--yes, -y": {
+          "about": "Use the default yes answer to all prompts"
+        },
+        "--local, -l": {
+          "about": "Build the container locally using nixpacks or docker instead of using the builder"
+        },
+        "--no-rollout": {
+          "about": "Do not roll out the changes, only build"
         }
       }
+    },
+    "whoami": {
+      "about": "Get information about the current user"
+    },
+    "ignite": {
+      "about": "Interact with Ignite deployments",
+      "commands": {
+        "new": {
+          "about": "Create a new deployment",
+          "options": {
+            "--name, -n": {
+              "about": "Name of the deployment",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--strategy, -s": {
+              "about": "Scaling strategy, defaults to `autoscale`",
+              "args": [
+                {
+                  "name": "SCALING_STRATEGY"
+                }
+              ]
+            },
+            "--tier, -t": {
+              "about": "Tier of the deployment",
+              "args": [
+                {
+                  "name": "TIER"
+                }
+              ]
+            },
+            "--cpu, -c": {
+              "about": "The number of CPUs to use, overrides the tier",
+              "args": [
+                {
+                  "name": "CPU"
+                }
+              ]
+            },
+            "--ram, -m": {
+              "about": "Amount of RAM to use, overrides the tier",
+              "args": [
+                {
+                  "name": "RAM"
+                }
+              ]
+            },
+            "--containers, -d": {
+              "about": "Amount of containers to deploy if `scaling` is manual, defaults to 1",
+              "args": [
+                {
+                  "name": "CONTAINERS"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Environment variables to set, in the form of `key=value`",
+              "args": [
+                {
+                  "name": "ENV"
+                }
+              ]
+            },
+            "--restart-policy, -r": {
+              "about": "Restart policy, defaults to `on-failure`",
+              "args": [
+                {
+                  "name": "RESTART_POLICY"
+                }
+              ]
+            },
+            "--volume-mount, -v": {
+              "about": "Volume mount to use",
+              "args": [
+                {
+                  "name": "VOLUME_MOUNT"
+                }
+              ]
+            },
+            "--volume-size": {
+              "about": "Size of the volume to use, defaults to 3GB",
+              "args": [
+                {
+                  "name": "VOLUME_SIZE"
+                }
+              ]
+            },
+            "--volume-fs": {
+              "about": "Type of the volume file system, defaults to `ext4`",
+              "args": [
+                {
+                  "name": "VOLUME_FS"
+                }
+              ]
+            },
+            "--entrypoint": {
+              "about": "Entrypoint to use",
+              "args": [
+                {
+                  "name": "ENTRYPOINT"
+                }
+              ]
+            },
+            "--command": {
+              "about": "Command to use",
+              "args": [
+                {
+                  "name": "COMMAND"
+                }
+              ]
+            },
+            "--rm": {
+              "about": "Make containers delete on exit"
+            },
+            "--image, -i": {
+              "about": "Image url",
+              "args": [
+                {
+                  "name": "IMAGE"
+                }
+              ]
+            }
+          }
+        },
+        "ls": {
+          "about": "List all deployments",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the deployments"
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete a deployment",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "update": {
+          "about": "Update a deployment",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--name, -n": {
+              "about": "Name of the deployment",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--strategy, -s": {
+              "about": "Scaling strategy, defaults to `autoscale`",
+              "args": [
+                {
+                  "name": "SCALING_STRATEGY"
+                }
+              ]
+            },
+            "--tier, -t": {
+              "about": "Tier of the deployment",
+              "args": [
+                {
+                  "name": "TIER"
+                }
+              ]
+            },
+            "--cpu, -c": {
+              "about": "The number of CPUs to use, overrides the tier",
+              "args": [
+                {
+                  "name": "CPU"
+                }
+              ]
+            },
+            "--ram, -m": {
+              "about": "Amount of RAM to use, overrides the tier",
+              "args": [
+                {
+                  "name": "RAM"
+                }
+              ]
+            },
+            "--containers, -d": {
+              "about": "Amount of containers to deploy if `scaling` is manual, defaults to 1",
+              "args": [
+                {
+                  "name": "CONTAINERS"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Environment variables to set, in the form of `key=value`",
+              "args": [
+                {
+                  "name": "ENV"
+                }
+              ]
+            },
+            "--restart-policy, -r": {
+              "about": "Restart policy, defaults to `on-failure`",
+              "args": [
+                {
+                  "name": "RESTART_POLICY"
+                }
+              ]
+            },
+            "--volume-mount, -v": {
+              "about": "Volume mount to use",
+              "args": [
+                {
+                  "name": "VOLUME_MOUNT"
+                }
+              ]
+            },
+            "--volume-size": {
+              "about": "Size of the volume to use, defaults to 3GB",
+              "args": [
+                {
+                  "name": "VOLUME_SIZE"
+                }
+              ]
+            },
+            "--volume-fs": {
+              "about": "Type of the volume file system, defaults to `ext4`",
+              "args": [
+                {
+                  "name": "VOLUME_FS"
+                }
+              ]
+            },
+            "--entrypoint": {
+              "about": "Entrypoint to use",
+              "args": [
+                {
+                  "name": "ENTRYPOINT"
+                }
+              ]
+            },
+            "--command": {
+              "about": "Command to use",
+              "args": [
+                {
+                  "name": "COMMAND"
+                }
+              ]
+            },
+            "--rm": {
+              "about": "Make containers delete on exit"
+            },
+            "--image, -i": {
+              "about": "Image url",
+              "args": [
+                {
+                  "name": "IMAGE"
+                }
+              ]
+            },
+            "--no-rollout": {
+              "about": "Do not roll out the changes, only build"
+            }
+          }
+        },
+        "inspect": {
+          "about": "Inspect a deployment",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ]
+        },
+        "rollout": {
+          "about": "Rollout new containers to a deployment",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ]
+        },
+        "scale": {
+          "about": "Scale a deployment",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            },
+            {
+              "name": "SCALE",
+              "optional": true
+            }
+          ]
+        },
+        "get-env": {
+          "about": "Get current deployments env values",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ]
+        },
+        "from-compose": {
+          "about": "Creates new Ignite deployments from a Docker compose file",
+          "args": [
+            {
+              "name": "FILE",
+              "optional": true
+            }
+          ]
+        },
+        "health": {
+          "about": "Interact with Ignite Health Checks",
+          "commands": {
+            "new": {
+              "about": "Create Health Checks for a deployment",
+              "args": [
+                {
+                  "name": "deployment",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--port": {
+                  "about": "Port to check",
+                  "args": [
+                    {
+                      "name": "PORT"
+                    }
+                  ]
+                },
+                "--path": {
+                  "about": "Path to check",
+                  "args": [
+                    {
+                      "name": "PATH"
+                    }
+                  ]
+                },
+                "--interval": {
+                  "about": "Interval to check",
+                  "args": [
+                    {
+                      "name": "INTERVAL"
+                    }
+                  ]
+                },
+                "--timeout": {
+                  "about": "Timeout to check",
+                  "args": [
+                    {
+                      "name": "TIMEOUT"
+                    }
+                  ]
+                },
+                "--max-retries": {
+                  "about": "Max retries of the check",
+                  "args": [
+                    {
+                      "name": "MAX_RETRIES"
+                    }
+                  ]
+                },
+                "--initial-delay": {
+                  "about": "Initial delay of the check",
+                  "args": [
+                    {
+                      "name": "INITIAL_DELAY"
+                    }
+                  ]
+                }
+              }
+            },
+            "state": {
+              "about": "Create Health Checks for a deployment",
+              "args": [
+                {
+                  "name": "DEPLOYMENT",
+                  "optional": true
+                }
+              ]
+            },
+            "rm": {
+              "about": "Delete a Health Check",
+              "args": [
+                {
+                  "name": "heath-checks",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Skip confirmation"
+                }
+              }
+            },
+            "ls": {
+              "about": "List Health Checks in a deployment",
+              "args": [
+                {
+                  "name": "DEPLOYMENT",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only print the IDs of the Health Checks"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "builds": {
+          "about": "Interact with Ignite Builds",
+          "commands": {
+            "ls": {
+              "about": "List all builds in a deployment",
+              "args": [
+                {
+                  "name": "DEPLOYMENT",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only print the IDs of the builds"
+                }
+              }
+            },
+            "cancel": {
+              "about": "Cancel a running build",
+              "args": [
+                {
+                  "name": "BUILD",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Skip confirmation"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "groups": {
+          "about": "Manage groups",
+          "commands": {
+            "new": {
+              "about": "Create a ne Ignite group",
+              "args": [
+                {
+                  "name": "NAME",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--deployments, -d": {
+                  "about": "The deployments to add to the group",
+                  "args": [
+                    {
+                      "name": "DEPLOYMENTS"
+                    }
+                  ]
+                }
+              }
+            },
+            "rm": {
+              "about": "Delete an Ignite group",
+              "args": [
+                {
+                  "name": "GROUP",
+                  "optional": true
+                }
+              ]
+            },
+            "move": {
+              "about": "Move a Deployment to a group",
+              "args": [
+                {
+                  "name": "GROUP",
+                  "optional": true
+                },
+                {
+                  "name": "DEPLOYMENT",
+                  "optional": true
+                }
+              ]
+            },
+            "list": {
+              "about": "List all Ignite groups",
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only print the IDs of the deployments"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "promote": {
+          "about": "Rollback containers in a deployment",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            },
+            {
+              "name": "BUILD",
+              "optional": true
+            }
+          ]
+        },
+        "templates": {
+          "about": "Create a new deployment",
+          "args": [
+            {
+              "name": "TEMPLATE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--name, -n": {
+              "about": "Name of the deployment",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--strategy, -s": {
+              "about": "Scaling strategy, defaults to `autoscale`",
+              "args": [
+                {
+                  "name": "SCALING_STRATEGY"
+                }
+              ]
+            },
+            "--tier, -t": {
+              "about": "Tier of the deployment",
+              "args": [
+                {
+                  "name": "TIER"
+                }
+              ]
+            },
+            "--cpu, -c": {
+              "about": "The number of CPUs to use, overrides the tier",
+              "args": [
+                {
+                  "name": "CPU"
+                }
+              ]
+            },
+            "--ram, -m": {
+              "about": "Amount of RAM to use, overrides the tier",
+              "args": [
+                {
+                  "name": "RAM"
+                }
+              ]
+            },
+            "--containers, -d": {
+              "about": "Amount of containers to deploy if `scaling` is manual, defaults to 1",
+              "args": [
+                {
+                  "name": "CONTAINERS"
+                }
+              ]
+            },
+            "--env, -e": {
+              "about": "Environment variables to set, in the form of `key=value`",
+              "args": [
+                {
+                  "name": "ENV"
+                }
+              ]
+            },
+            "--restart-policy, -r": {
+              "about": "Restart policy, defaults to `on-failure`",
+              "args": [
+                {
+                  "name": "RESTART_POLICY"
+                }
+              ]
+            },
+            "--volume-mount, -v": {
+              "about": "Volume mount to use",
+              "args": [
+                {
+                  "name": "VOLUME_MOUNT"
+                }
+              ]
+            },
+            "--volume-size": {
+              "about": "Size of the volume to use, defaults to 3GB",
+              "args": [
+                {
+                  "name": "VOLUME_SIZE"
+                }
+              ]
+            },
+            "--volume-fs": {
+              "about": "Type of the volume file system, defaults to `ext4`",
+              "args": [
+                {
+                  "name": "VOLUME_FS"
+                }
+              ]
+            },
+            "--entrypoint": {
+              "about": "Entrypoint to use",
+              "args": [
+                {
+                  "name": "ENTRYPOINT"
+                }
+              ]
+            },
+            "--command": {
+              "about": "Command to use",
+              "args": [
+                {
+                  "name": "COMMAND"
+                }
+              ]
+            },
+            "--rm": {
+              "about": "Make containers delete on exit"
+            }
+          }
+        },
+        "containers": {
+          "about": "Interact with Ignite containers",
+          "commands": {
+            "new": {
+              "about": "Create containers for a deployment",
+              "args": [
+                {
+                  "name": "COUNT",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--deployment, -d": {
+                  "about": "ID of the deployment",
+                  "args": [
+                    {
+                      "name": "DEPLOYMENT"
+                    }
+                  ]
+                }
+              }
+            },
+            "rm": {
+              "about": "Delete containers",
+              "args": [
+                {
+                  "name": "CONTAINERS",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Skip confirmation"
+                }
+              }
+            },
+            "recreate": {
+              "about": "Recreate containers",
+              "args": [
+                {
+                  "name": "CONTAINERS",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Skip confirmation"
+                }
+              }
+            },
+            "ls": {
+              "about": "List all containers",
+              "args": [
+                {
+                  "name": "DEPLOYMENT",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only print the IDs of the deployments"
+                }
+              }
+            },
+            "inspect": {
+              "about": "Inspect a container",
+              "args": [
+                {
+                  "name": "CONTAINER",
+                  "optional": true
+                }
+              ]
+            },
+            "metrics": {
+              "about": "Get metrics for a container",
+              "args": [
+                {
+                  "name": "CONTAINER",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--follow, -f": {
+                  "about": "Show metrics in real time"
+                }
+              }
+            },
+            "logs": {
+              "about": "Get logs of a container",
+              "args": [
+                {
+                  "name": "CONTAINER",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--follow, -f": {
+                  "about": "Follow the logs"
+                },
+                "--lines, -n": {
+                  "about": "Number of lines to show [default: 10]",
+                  "args": [
+                    {
+                      "name": "LINES"
+                    }
+                  ]
+                },
+                "--reverse, -r": {
+                  "about": "Show the newest entries first"
+                },
+                "--timestamps, -t": {
+                  "about": "Show timestamps"
+                },
+                "--details, -d": {
+                  "about": "Show details"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "gateways": {
+          "about": "Interact with Ignite Gateways",
+          "commands": {
+            "new": {
+              "about": "Create a Gateway",
+              "args": [
+                {
+                  "name": "deployment",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--name, -n": {
+                  "about": "Name of the Gateway",
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ]
+                },
+                "--type, -t": {
+                  "about": "Type of the Gateway",
+                  "args": [
+                    {
+                      "name": "TYPE"
+                    }
+                  ]
+                },
+                "--protocol": {
+                  "about": "Protocol of the Gateway",
+                  "args": [
+                    {
+                      "name": "PROTOCOL"
+                    }
+                  ]
+                },
+                "--target-port": {
+                  "about": "Port of the Gateway",
+                  "args": [
+                    {
+                      "name": "TARGET_PORT"
+                    }
+                  ]
+                },
+                "--internal-domain": {
+                  "about": "Internal domain of the Gateway",
+                  "args": [
+                    {
+                      "name": "INTERNAL_DOMAIN"
+                    }
+                  ]
+                }
+              }
+            },
+            "rm": {
+              "about": "Delete gateways",
+              "args": [
+                {
+                  "name": "gateways",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Skip confirmation"
+                }
+              }
+            },
+            "ls": {
+              "about": "List all Gateways",
+              "args": [
+                {
+                  "name": "deployment",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only print the IDs of the deployments"
+                }
+              }
+            },
+            "update": {
+              "about": "Update a Gateway",
+              "args": [
+                {
+                  "name": "gateway",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--name, -n": {
+                  "about": "Name of the Gateway",
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ]
+                },
+                "--type, -t": {
+                  "about": "Type of the Gateway",
+                  "args": [
+                    {
+                      "name": "TYPE"
+                    }
+                  ]
+                },
+                "--protocol": {
+                  "about": "Protocol of the Gateway",
+                  "args": [
+                    {
+                      "name": "PROTOCOL"
+                    }
+                  ]
+                },
+                "--target-port": {
+                  "about": "Port of the Gateway",
+                  "args": [
+                    {
+                      "name": "TARGET_PORT"
+                    }
+                  ]
+                },
+                "--internal-domain": {
+                  "about": "Internal domain of the Gateway",
+                  "args": [
+                    {
+                      "name": "INTERNAL_DOMAIN"
+                    }
+                  ]
+                }
+              }
+            },
+            "domains": {
+              "about": "Interact with domains",
+              "commands": {
+                "attach": {
+                  "about": "Attach a domain to a Gateway",
+                  "args": [
+                    {
+                      "name": "GATEWAY",
+                      "optional": true
+                    },
+                    {
+                      "name": "DOMAIN",
+                      "optional": true
+                    }
+                  ]
+                },
+                "ls": {
+                  "about": "List all domains attached to a Gateway",
+                  "args": [
+                    {
+                      "name": "GATEWAY",
+                      "optional": true
+                    }
+                  ],
+                  "options": {
+                    "--quiet, -q": {
+                      "about": "Only display domain IDs"
+                    }
+                  }
+                },
+                "rm": {
+                  "about": "Detach a domain from a Gateway",
+                  "args": [
+                    {
+                      "name": "DOMAIN",
+                      "optional": true
+                    }
+                  ]
+                },
+                "help": {
+                  "about": "Print this message or the help of the given subcommand(s)"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "tunnel": {
+          "about": "Access your application via a tunnel",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--publish": {
+              "about": "Publish a container's port(s) to the host",
+              "args": [
+                {
+                  "name": "PUBLISH"
+                }
+              ]
+            },
+            "--hosts": {
+              "about": "Add an entry to your hosts file with the tunnel domain"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "link": {
+      "about": "Link an existing deployment to a hopfile",
+      "args": [
+        {
+          "name": "dir",
+          "optional": true
+        },
+        {
+          "name": "DEPLOYMENT",
+          "optional": true
+        }
+      ]
+    },
+    "update": {
+      "about": "Update Hop to the latest version",
+      "options": {
+        "--force, -f": {
+          "about": "Force update"
+        },
+        "--beta, -b": {
+          "about": "Update to beta version (if available)"
+        }
+      }
+    },
+    "containers": {
+      "about": "Interact with Ignite containers",
+      "commands": {
+        "new": {
+          "about": "Create containers for a deployment",
+          "args": [
+            {
+              "name": "COUNT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--deployment, -d": {
+              "about": "ID of the deployment",
+              "args": [
+                {
+                  "name": "DEPLOYMENT"
+                }
+              ]
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete containers",
+          "args": [
+            {
+              "name": "CONTAINERS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "recreate": {
+          "about": "Recreate containers",
+          "args": [
+            {
+              "name": "CONTAINERS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "ls": {
+          "about": "List all containers",
+          "args": [
+            {
+              "name": "DEPLOYMENT",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the deployments"
+            }
+          }
+        },
+        "inspect": {
+          "about": "Inspect a container",
+          "args": [
+            {
+              "name": "CONTAINER",
+              "optional": true
+            }
+          ]
+        },
+        "metrics": {
+          "about": "Get metrics for a container",
+          "args": [
+            {
+              "name": "CONTAINER",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--follow, -f": {
+              "about": "Show metrics in real time"
+            }
+          }
+        },
+        "logs": {
+          "about": "Get logs of a container",
+          "args": [
+            {
+              "name": "CONTAINER",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--follow, -f": {
+              "about": "Follow the logs"
+            },
+            "--lines, -n": {
+              "about": "Number of lines to show [default: 10]",
+              "args": [
+                {
+                  "name": "LINES"
+                }
+              ]
+            },
+            "--reverse, -r": {
+              "about": "Show the newest entries first"
+            },
+            "--timestamps, -t": {
+              "about": "Show timestamps"
+            },
+            "--details, -d": {
+              "about": "Show details"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "gateways": {
+      "about": "Interact with Ignite Gateways",
+      "commands": {
+        "new": {
+          "about": "Create a Gateway",
+          "args": [
+            {
+              "name": "deployment",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--name, -n": {
+              "about": "Name of the Gateway",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "Type of the Gateway",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--protocol": {
+              "about": "Protocol of the Gateway",
+              "args": [
+                {
+                  "name": "PROTOCOL"
+                }
+              ]
+            },
+            "--target-port": {
+              "about": "Port of the Gateway",
+              "args": [
+                {
+                  "name": "TARGET_PORT"
+                }
+              ]
+            },
+            "--internal-domain": {
+              "about": "Internal domain of the Gateway",
+              "args": [
+                {
+                  "name": "INTERNAL_DOMAIN"
+                }
+              ]
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete gateways",
+          "args": [
+            {
+              "name": "gateways",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "ls": {
+          "about": "List all Gateways",
+          "args": [
+            {
+              "name": "deployment",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the deployments"
+            }
+          }
+        },
+        "update": {
+          "about": "Update a Gateway",
+          "args": [
+            {
+              "name": "gateway",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--name, -n": {
+              "about": "Name of the Gateway",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "Type of the Gateway",
+              "args": [
+                {
+                  "name": "TYPE"
+                }
+              ]
+            },
+            "--protocol": {
+              "about": "Protocol of the Gateway",
+              "args": [
+                {
+                  "name": "PROTOCOL"
+                }
+              ]
+            },
+            "--target-port": {
+              "about": "Port of the Gateway",
+              "args": [
+                {
+                  "name": "TARGET_PORT"
+                }
+              ]
+            },
+            "--internal-domain": {
+              "about": "Internal domain of the Gateway",
+              "args": [
+                {
+                  "name": "INTERNAL_DOMAIN"
+                }
+              ]
+            }
+          }
+        },
+        "domains": {
+          "about": "Interact with domains",
+          "commands": {
+            "attach": {
+              "about": "Attach a domain to a Gateway",
+              "args": [
+                {
+                  "name": "GATEWAY",
+                  "optional": true
+                },
+                {
+                  "name": "DOMAIN",
+                  "optional": true
+                }
+              ]
+            },
+            "ls": {
+              "about": "List all domains attached to a Gateway",
+              "args": [
+                {
+                  "name": "GATEWAY",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only display domain IDs"
+                }
+              }
+            },
+            "rm": {
+              "about": "Detach a domain from a Gateway",
+              "args": [
+                {
+                  "name": "DOMAIN",
+                  "optional": true
+                }
+              ]
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "domains": {
+      "about": "Interact with domains",
+      "commands": {
+        "attach": {
+          "about": "Attach a domain to a Gateway",
+          "args": [
+            {
+              "name": "GATEWAY",
+              "optional": true
+            },
+            {
+              "name": "DOMAIN",
+              "optional": true
+            }
+          ]
+        },
+        "ls": {
+          "about": "List all domains attached to a Gateway",
+          "args": [
+            {
+              "name": "GATEWAY",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--quiet, -q": {
+              "about": "Only display domain IDs"
+            }
+          }
+        },
+        "rm": {
+          "about": "Detach a domain from a Gateway",
+          "args": [
+            {
+              "name": "DOMAIN",
+              "optional": true
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "completions": {
+      "about": "Generate completion scripts for the specified shell",
+      "args": [
+        {
+          "name": "SHELL",
+          "choices": [
+            "bash",
+            "elvish",
+            "fish",
+            "powershell",
+            "zsh"
+          ]
+        }
+      ]
+    },
+    "channels": {
+      "about": "Interact with Channels",
+      "commands": {
+        "new": {
+          "about": "Create a new Channel",
+          "options": {
+            "--id, -i": {
+              "about": "Custom ID for the channel",
+              "args": [
+                {
+                  "name": "CUSTOM_ID"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "Type of the channel",
+              "args": [
+                {
+                  "name": "CHANNEL_TYPE"
+                }
+              ]
+            },
+            "--state, -s": {
+              "about": "Initial state of the channel",
+              "args": [
+                {
+                  "name": "STATE"
+                }
+              ]
+            }
+          }
+        },
+        "ls": {
+          "about": "List all Channel",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the Channels"
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete Channels",
+          "args": [
+            {
+              "name": "CHANNELS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--force, -f": {
+              "about": "Skip confirmation"
+            }
+          }
+        },
+        "tokens": {
+          "about": "Interact with Channel Tokens",
+          "commands": {
+            "new": {
+              "about": "Create a new Leap Token",
+              "options": {
+                "--expiration, -e": {
+                  "about": "Expiration date of the token, can be a date (DD/MM/YYYY, DD-MM-YYYY) or a duration (60s, 1d, 30d, 1y)",
+                  "args": [
+                    {
+                      "name": "EXPIRATION"
+                    }
+                  ]
+                },
+                "--state, -s": {
+                  "about": "Initial state of the token, can be any JSON value",
+                  "args": [
+                    {
+                      "name": "STATE"
+                    }
+                  ]
+                }
+              }
+            },
+            "ls": {
+              "about": "List all Leap Tokens",
+              "options": {
+                "--quiet, -q": {
+                  "about": "Only print the IDs of the Tokens"
+                }
+              }
+            },
+            "rm": {
+              "about": "Delete Leap Tokens",
+              "args": [
+                {
+                  "name": "TOKENS",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--force, -f": {
+                  "about": "Skip confirmation"
+                }
+              }
+            },
+            "messages": {
+              "about": "Send a message to a Leap Token",
+              "options": {
+                "--token, -t": {
+                  "about": "The ID of the Token to send the message to",
+                  "args": [
+                    {
+                      "name": "TOKEN"
+                    }
+                  ]
+                },
+                "--event, -e": {
+                  "about": "Event name to send",
+                  "args": [
+                    {
+                      "name": "NAME"
+                    }
+                  ]
+                },
+                "--data, -d": {
+                  "about": "Event data to send",
+                  "args": [
+                    {
+                      "name": "DATA"
+                    }
+                  ]
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "message": {
+          "about": "Send a message to a Channel",
+          "options": {
+            "--channel, -c": {
+              "about": "The ID of the Channel to send the message to",
+              "args": [
+                {
+                  "name": "CHANNEL"
+                }
+              ]
+            },
+            "--event, -e": {
+              "about": "Event name to send",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "--data, -d": {
+              "about": "Event data to send",
+              "args": [
+                {
+                  "name": "DATA"
+                }
+              ]
+            }
+          }
+        },
+        "subscribe": {
+          "about": "Subscribe a Leap Token to a Channel",
+          "options": {
+            "--channel, -c": {
+              "about": "The ID of the Channel to subscribe to",
+              "args": [
+                {
+                  "name": "CHANNEL"
+                }
+              ]
+            },
+            "--token, -t": {
+              "about": "The ID of the Leap Token to subscribe to the Channel",
+              "args": [
+                {
+                  "name": "TOKEN"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "oops": {
+      "about": "Instantly roll back your deployment to a previous build",
+      "args": [
+        {
+          "name": "DEPLOYMENT",
+          "optional": true
+        }
+      ]
+    },
+    "payment": {
+      "about": "Manage payments",
+      "commands": {
+        "ls": {
+          "about": "List all payment methods",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs of the payment methods"
+            }
+          }
+        },
+        "due": {
+          "about": "Check how much is due for a payment method(s)",
+          "args": [
+            {
+              "name": "PAYMENT_METHODS",
+              "optional": true,
+              "many": true
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "tunnel": {
+      "about": "Access your application via a tunnel",
+      "args": [
+        {
+          "name": "DEPLOYMENT",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--publish": {
+          "about": "Publish a container's port(s) to the host",
+          "args": [
+            {
+              "name": "PUBLISH"
+            }
+          ]
+        },
+        "--hosts": {
+          "about": "Add an entry to your hosts file with the tunnel domain"
+        }
+      }
+    },
+    "volumes": {
+      "about": "Interact with Volumes hop volumes ls <deployment name or id>:<path> hop volumes cp <path> <deployment name or id>:<path> hop volumes rm…",
+      "commands": {
+        "ls": {
+          "about": "List information about files",
+          "args": [
+            {
+              "name": "PATHS",
+              "many": true
+            }
+          ],
+          "options": {
+            "--long, -l": {
+              "about": "Use a long listing format"
+            },
+            "--all, -a": {
+              "about": "Do not ignore entries starting with"
+            }
+          }
+        },
+        "cp": {
+          "about": "Copy files between volumes and local machine",
+          "args": [
+            {
+              "name": "SOURCE"
+            },
+            {
+              "name": "TARGET"
+            }
+          ]
+        },
+        "rm": {
+          "about": "Delete files",
+          "args": [
+            {
+              "name": "PATHS",
+              "many": true
+            }
+          ]
+        },
+        "mv": {
+          "about": "List information about files",
+          "args": [
+            {
+              "name": "SOURCE"
+            },
+            {
+              "name": "TARGET"
+            }
+          ]
+        },
+        "mkdir": {
+          "about": "Delete files",
+          "args": [
+            {
+              "name": "PATHS",
+              "many": true
+            }
+          ],
+          "options": {
+            "--recursive, -r": {
+              "about": "Create recursive directories if they do not exist"
+            }
+          }
+        },
+        "backup": {
+          "about": "Backup files from a deployment to local machine",
+          "args": [
+            {
+              "name": "SOURCE"
+            }
+          ]
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "webhooks": {
+      "about": "Manage webhooks",
+      "commands": {
+        "ls": {
+          "about": "List webhooks",
+          "options": {
+            "--quiet, -q": {
+              "about": "Only print the IDs"
+            }
+          }
+        },
+        "new": {
+          "about": "Create a new webhook",
+          "args": [
+            {
+              "name": "URL",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--events, -e": {
+              "about": "The events to send the webhook on",
+              "args": [
+                {
+                  "name": "EVENTS"
+                }
+              ]
+            }
+          }
+        },
+        "update": {
+          "about": "Update a webhook",
+          "options": {
+            "--id, -i": {
+              "about": "The id of the webhook",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            "--url, -u": {
+              "about": "The url to send the webhook to",
+              "args": [
+                {
+                  "name": "URL"
+                }
+              ]
+            },
+            "--events, -e": {
+              "about": "The events to send the webhook on",
+              "args": [
+                {
+                  "name": "EVENTS"
+                }
+              ]
+            }
+          }
+        },
+        "rm": {
+          "about": "Delete a webhook",
+          "options": {
+            "--id, -i": {
+              "about": "The id of the webhook",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            }
+          }
+        },
+        "regenerate": {
+          "about": "Regenerate a webhook secret",
+          "options": {
+            "--id, -i": {
+              "about": "The id of the webhook",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "from-compose": {
+      "about": "Creates new Ignite deployments from a Docker compose file",
+      "args": [
+        {
+          "name": "FILE",
+          "optional": true
+        }
+      ]
+    },
+    "backup": {
+      "about": "Backup files from a deployment to local machine",
+      "args": [
+        {
+          "name": "SOURCE"
+        }
+      ]
     },
     "help": {
       "about": "Prints this message or the help of the given subcommand(s)",
@@ -142,64 +2199,6 @@
           "values": []
         }
       ]
-    },
-    "ignite": {
-      "about": "Interact with Ignite containers",
-      "commands": {
-        "ls": {
-          "about": "List all deployments",
-          "options": {
-            "--project, -p": {
-              "about": "Namespace or ID of the project to use"
-            }
-          }
-        },
-        "rm": {
-          "about": "Delete a deployment",
-          "options": {
-            "--project, -p": {
-              "about": "Namespace or ID of the project to use"
-            }
-          }
-        }
-      }
-    },
-    "link": {
-      "about": "Link an existing deployment to a hopfile"
-    },
-    "projects": {
-      "about": "Interact with projects",
-      "commands": {
-        "info": {
-          "about": "Get information about a project"
-        },
-        "ls": {
-          "about": "List all projects that you're authorized to"
-        },
-        "new": {
-          "about": "Create a new project"
-        },
-        "rm": {
-          "about": "Delete a project"
-        },
-        "switch": {
-          "about": "Switch to a different project"
-        }
-      }
-    },
-    "whoami": {
-      "about": "Get information about the current user"
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Prints help information"
-    },
-    "--version, -v": {
-      "about": "Prints version information"
-    },
-    "--project, -p": {
-      "about": "Namespace or ID of the project to use"
     }
   }
 }

@@ -1,96 +1,139 @@
 {
   "name": "bws",
-  "commands": {
-    "config": {
-      "about": "Specify server settings for the Secrets Manager CLI",
+  "checked": "2.1.0",
+  "about": "Bitwarden Secrets CLI",
+  "options": {
+    "--output, -o": {
+      "about": "Output format [default: json]",
       "args": [
         {
-          "name": "Setting",
-          "about": "Server setting to specify",
+          "name": "Format",
+          "about": "Select output format",
+          "values": [],
           "choices": [
-            {
-              "name": "server-base",
-              "about": "Base server URL"
-            },
-            {
-              "name": "server-api",
-              "about": "Server API endpoint URL"
-            },
-            {
-              "name": "server-identity",
-              "about": "Server Identity endpoint URL"
-            },
-            {
-              "name": "state-file-dir",
-              "about": "Server file storage location"
-            }
-          ],
+            "json",
+            "yaml",
+            "env",
+            "table",
+            "tsv",
+            "none"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--color, -c": {
+      "about": "Use colors in the output [default: auto]",
+      "args": [
+        {
+          "name": "Color",
+          "about": "Select output coloration scheme",
+          "values": [],
+          "choices": [
+            "no",
+            "yes",
+            "auto"
+          ]
+        }
+      ],
+      "inherited": true
+    },
+    "--access-token, -t": {
+      "about": "Specify access token for the service account [env: BWS_ACCESS_TOKEN]",
+      "args": [
+        {
+          "name": "ACCESS_TOKEN",
+          "about": "Bitwarden Secrets Manager Access Token",
           "values": []
         }
       ],
-      "options": {
-        "--profile": {
-          "about": "Save specified value(s) to an alternate profile",
-          "args": [
-            {
-              "name": "profile",
-              "about": "Profile name to save to",
-              "values": []
-            }
-          ]
-        },
-        "--config-file": {
-          "about": "Save specified value(s) to an alternative config file",
-          "args": [
-            {
-              "name": "Config file path"
-            }
-          ]
-        },
-        "-h, --help": {
-          "about": "Display help for login command"
+      "inherited": true
+    },
+    "--config-file, -f": {
+      "about": "[default: ~/.config/bws/config] Config file to use [env: BWS_CONFIG_FILE=]",
+      "args": [
+        {
+          "name": "CONFIG_FILE"
         }
+      ],
+      "inherited": true
+    },
+    "--profile, -p": {
+      "about": "Profile to use from the config file [env: BWS_PROFILE=]",
+      "args": [
+        {
+          "name": "PROFILE",
+          "about": "User Profile to enable",
+          "values": []
+        }
+      ],
+      "inherited": true
+    },
+    "--server-url, -u": {
+      "about": "Override the server URL from the config file [env: BWS_SERVER_URL=]",
+      "args": [
+        {
+          "name": "SERVER_URL",
+          "about": "URL of Bitwarden Secrets Manager server",
+          "values": []
+        }
+      ],
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Print help (see more with '--help')",
+      "inherited": true
+    },
+    "--version, -V": {
+      "about": "Print version"
+    }
+  },
+  "commands": {
+    "config": {
+      "about": "Configure the CLI",
+      "args": [
+        {
+          "name": "NAME",
+          "optional": true,
+          "about": "Server setting to specify",
+          "values": [],
+          "choices": [
+            "server-base",
+            "server-api",
+            "server-identity",
+            "state-dir",
+            "state-opt-out"
+          ]
+        },
+        {
+          "name": "VALUE",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--delete, -d": {}
       }
     },
     "completions": {
-      "about": "Generate shell completions",
+      "about": "Generate shell completion files",
       "args": [
         {
           "name": "SHELL",
+          "optional": true,
           "about": "Shell to generate completions for",
+          "values": [],
           "choices": [
-            {
-              "name": "bash",
-              "about": "Generate shell completions for bash"
-            },
-            {
-              "name": "elvish",
-              "about": "Generate shell completions for elvish"
-            },
-            {
-              "name": "fish",
-              "about": "Generate shell completions for fish"
-            },
-            {
-              "name": "powershell",
-              "about": "Generate shell completions for powershell"
-            },
-            {
-              "name": "zsh",
-              "about": "Generate shell completions for zsh"
-            }
-          ],
-          "values": []
+            "bash",
+            "elvish",
+            "fish",
+            "powershell",
+            "zsh"
+          ]
         }
-      ],
-      "options": {
-        "-h, --help": {
-          "about": "Display help for logout command"
-        }
-      }
+      ]
     },
     "project": {
-      "about": "Access, manipulate and create projects",
+      "about": "Commands available on Projects",
       "commands": {
         "create": {
           "about": "Create a new project",
@@ -106,7 +149,9 @@
           "about": "Delete one or more existing projects",
           "args": [
             {
-              "name": "PROJECT_ID(s)",
+              "name": "PROJECT_IDS",
+              "optional": true,
+              "many": true,
               "about": "ID(s) of project(s) to delete",
               "values": []
             }
@@ -116,16 +161,20 @@
           "about": "Change the name of an existing project",
           "args": [
             {
-              "name": "--name",
+              "name": "PROJECT_ID",
               "about": "New project name",
               "values": []
-            },
-            {
-              "name": "PROJECT_ID",
-              "about": "ID of project to edit",
-              "values": []
             }
-          ]
+          ],
+          "options": {
+            "--name": {
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            }
+          }
         },
         "get": {
           "about": "Retrieve a specific project accessible to this service account",
@@ -139,16 +188,14 @@
         },
         "list": {
           "about": "List projects accessible to this service account"
-        }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "Access, manipulate and create projects"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
     "secret": {
-      "about": "Access, manipulate and create secrets",
+      "about": "Commands available on Secrets",
       "commands": {
         "create": {
           "about": "Create a new secret",
@@ -171,7 +218,12 @@
           ],
           "options": {
             "--note": {
-              "about": "Optional notes about this secret"
+              "about": "An optional note to add to the secret",
+              "args": [
+                {
+                  "name": "NOTE"
+                }
+              ]
             }
           }
         },
@@ -180,6 +232,8 @@
           "args": [
             {
               "name": "SECRET_IDS",
+              "optional": true,
+              "many": true,
               "about": "Delete one or more secrets designated by SECRET_IDS",
               "values": []
             }
@@ -193,7 +247,37 @@
               "about": "ID of secret to be edited",
               "values": []
             }
-          ]
+          ],
+          "options": {
+            "--key": {
+              "args": [
+                {
+                  "name": "KEY"
+                }
+              ]
+            },
+            "--value": {
+              "args": [
+                {
+                  "name": "VALUE"
+                }
+              ]
+            },
+            "--note": {
+              "args": [
+                {
+                  "name": "NOTE"
+                }
+              ]
+            },
+            "--project-id": {
+              "args": [
+                {
+                  "name": "PROJECT_ID"
+                }
+              ]
+            }
+          }
         },
         "get": {
           "about": "Retrieve an existing secret",
@@ -209,136 +293,47 @@
           "about": "List the secrets this service account can access",
           "args": [
             {
-              "name": "Project",
-              "about": "Project Identifier",
+              "name": "PROJECT_ID",
               "optional": true,
+              "about": "Project Identifier",
               "values": []
             }
           ]
-        }
-      },
-      "options": {
-        "-h, --help": {
-          "about": "Display help for unlock command"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
-    "--help, -h": {
-      "about": "Get help about using the Bitwarden Secrets Manager CLI tool"
-    }
-  },
-  "options": {
-    "-o, --output": {
-      "about": "Output format [default: json]",
-      "args": [
-        {
-          "name": "Format",
-          "about": "Select output format",
-          "choices": [
+    "run": {
+      "about": "Run a command with secrets injected",
+      "options": {
+        "--shell": {
+          "about": "The shell to use",
+          "args": [
             {
-              "name": "json",
-              "about": "Produce json output"
-            },
-            {
-              "name": "yaml",
-              "about": "Produce yaml output"
-            },
-            {
-              "name": "env",
-              "about": "Produce env output"
-            },
-            {
-              "name": "table",
-              "about": "Produce table output"
-            },
-            {
-              "name": "tsv",
-              "about": "Produce tsv output"
-            },
-            {
-              "name": "none",
-              "about": "Produce no output"
+              "name": "SHELL"
             }
-          ],
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-c, --color": {
-      "about": "Use colors in the output [default: auto]",
-      "args": [
-        {
-          "name": "Color",
-          "about": "Select output coloration scheme",
-          "choices": [
+          ]
+        },
+        "--no-inherit-env": {
+          "about": "Don't inherit environment variables from the current shell"
+        },
+        "--project-id": {
+          "about": "The ID of the project to use",
+          "args": [
             {
-              "name": "no",
-              "about": "Do not color output"
-            },
-            {
-              "name": "yes",
-              "about": "Colorize output"
-            },
-            {
-              "name": "auto",
-              "about": "Use default terminal colors"
+              "name": "PROJECT_ID"
             }
-          ],
-          "values": []
+          ]
+        },
+        "--uuids-as-keynames": {
+          "about": "Use the secret UUID (in its POSIX form) instead of the key name for the environment variable [env: BWS_UUIDS_AS_KEYNAMES=]"
         }
-      ],
-      "inherited": true
+      }
     },
-    "-t, --access-token": {
-      "about": "Specify access token for the service account [env: BWS_ACCESS_TOKEN]",
-      "args": [
-        {
-          "name": "Access Token",
-          "about": "Bitwarden Secrets Manager Access Token",
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-f, --config-file": {
-      "about": "Config file to use [default: ~/.bws.config]",
-      "args": [
-        {
-          "name": "Config File"
-        }
-      ],
-      "inherited": true
-    },
-    "-p, --profile": {
-      "about": "Profile to use from the config file [env: BWS_PROFILE=]",
-      "args": [
-        {
-          "name": "Profile",
-          "about": "User Profile to enable",
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-u, --server-url": {
-      "about": "Override the server URL from the config file [env: BWS_SERVER_URL=]",
-      "args": [
-        {
-          "name": "Server URL",
-          "about": "URL of Bitwarden Secrets Manager server",
-          "values": []
-        }
-      ],
-      "inherited": true
-    },
-    "-h, --help": {
-      "about": "Print help",
-      "inherited": true
-    },
-    "-V, --version": {
-      "about": "Print version",
-      "inherited": true
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
     }
   }
 }

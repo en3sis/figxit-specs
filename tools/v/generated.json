@@ -1,57 +1,311 @@
 {
   "name": "v",
-  "about": "The V Programming Language",
-  "wholeFlags": true,
+  "checked": "0.5.3",
+  "about": "V is a tool for managing V source code",
   "args": [
     {
-      "name": "file",
+      "name": "arguments",
+      "optional": true,
       "about": "The file to compile"
     }
   ],
   "commands": {
-    "run": {
-      "about": "Compile and run the program",
-      "args": [
-        {
-          "name": "file",
-          "about": "The input file"
-        }
-      ]
-    },
-    "crun": {
-      "about": "Compile if executable inexistent or not updated and run the program",
-      "args": [
-        {
-          "name": "file",
-          "about": "The input file"
-        }
-      ]
-    },
-    "watch": {
-      "about": "Watch the file for changes and recompile",
-      "args": [
-        {
-          "name": "file",
-          "about": "The input file"
-        }
-      ],
-      "commands": {
-        "run": {
-          "about": "Run the program after recompiling",
-          "args": [
-            {
-              "name": "file",
-              "about": "The input file"
-            }
-          ]
-        }
-      }
-    },
     "new": {
       "about": "Setup the file structure for a V project (in a sub folder)"
     },
     "init": {
       "about": "Setup the file structure for an already existing V project"
+    },
+    "run": {
+      "about": "Compile and run a V program",
+      "options": {
+        "-o": {
+          "about": "Output binary or C file",
+          "args": [
+            {
+              "name": "output"
+            }
+          ]
+        },
+        "-native": {
+          "about": "Native backend for the target architecture"
+        },
+        "-os": {
+          "about": "-arch <name> target platform",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "-cc": {
+          "about": "C compiler executable",
+          "args": [
+            {
+              "name": "compiler"
+            }
+          ]
+        },
+        "-cflags": {
+          "about": "Extra C compiler options",
+          "args": [
+            {
+              "name": "flags"
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Extra options appended to the link command",
+          "args": [
+            {
+              "name": "flags"
+            }
+          ]
+        },
+        "-syscalls": {
+          "about": "Libc-linked build with os on raw syscalls (C backend)"
+        },
+        "-thread-stack-size": {
+          "about": "Spawned-thread stack size",
+          "args": [
+            {}
+          ]
+        },
+        "-use-coroutines": {
+          "about": "Use the native coroutine scheduler"
+        },
+        "-hot-fn": {
+          "about": "Extract raw machine code for one function (hot reload, arm64)",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "-prod": {
+          "about": "-c99 -shared -strict C build modes"
+        },
+        "-v": {
+          "about": "Verbose stage profiling"
+        },
+        "-show-timings": {
+          "about": "Compiler stage timings without verbose traces"
+        },
+        "-show-instructions": {
+          "about": "-show-timings plus retired CPU instructions per stage (macOS)"
+        },
+        "-silent": {
+          "about": "Suppress benchmark output"
+        },
+        "-showcc": {
+          "about": "Print C compiler commands"
+        },
+        "-trace-calls": {
+          "about": "Trace function entries to stderr"
+        },
+        "-trace-fns": {
+          "about": "Restrict tracing to functions or modules",
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ]
+        },
+        "-race": {
+          "about": "Detect data races at runtime (ThreadSanitizer)"
+        },
+        "-profile": {
+          "about": "Write V1-compatible function profile data",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "-profile-fns": {
+          "about": "Profile only named functions and their callees",
+          "args": [
+            {
+              "name": "names"
+            }
+          ]
+        },
+        "-profile-no-inline": {
+          "about": "Omit @[inline] functions from the profile"
+        },
+        "-no-memory-limit": {
+          "about": "Disable the 10176 MiB user-build memory safety limit"
+        },
+        "-memory-limit": {
+          "about": "Set a custom user-build memory safety limit to specify unit append K|M|G (or k|m|g) (default: M)",
+          "args": [
+            {
+              "name": "size"
+            }
+          ]
+        },
+        "-d": {
+          "about": "Compile-time define",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "file",
+          "about": "The input file"
+        }
+      ]
+    },
+    "wasm": {
+      "about": "Run a WebAssembly binary, or call an export with `v wasm --invoke NAME file.wasm [ARGS...]`"
+    },
+    "crun": {
+      "about": "Compile and run a V program, keeping the executable for reuse",
+      "options": {
+        "-o": {
+          "about": "Output binary or C file",
+          "args": [
+            {
+              "name": "output"
+            }
+          ]
+        },
+        "-native": {
+          "about": "Native backend for the target architecture"
+        },
+        "-os": {
+          "about": "-arch <name> target platform",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "-cc": {
+          "about": "C compiler executable",
+          "args": [
+            {
+              "name": "compiler"
+            }
+          ]
+        },
+        "-cflags": {
+          "about": "Extra C compiler options",
+          "args": [
+            {
+              "name": "flags"
+            }
+          ]
+        },
+        "-ldflags": {
+          "about": "Extra options appended to the link command",
+          "args": [
+            {
+              "name": "flags"
+            }
+          ]
+        },
+        "-syscalls": {
+          "about": "Libc-linked build with os on raw syscalls (C backend)"
+        },
+        "-thread-stack-size": {
+          "about": "Spawned-thread stack size",
+          "args": [
+            {}
+          ]
+        },
+        "-use-coroutines": {
+          "about": "Use the native coroutine scheduler"
+        },
+        "-hot-fn": {
+          "about": "Extract raw machine code for one function (hot reload, arm64)",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        },
+        "-prod": {
+          "about": "-c99 -shared -strict C build modes"
+        },
+        "-v": {
+          "about": "Verbose stage profiling"
+        },
+        "-show-timings": {
+          "about": "Compiler stage timings without verbose traces"
+        },
+        "-show-instructions": {
+          "about": "-show-timings plus retired CPU instructions per stage (macOS)"
+        },
+        "-silent": {
+          "about": "Suppress benchmark output"
+        },
+        "-showcc": {
+          "about": "Print C compiler commands"
+        },
+        "-trace-calls": {
+          "about": "Trace function entries to stderr"
+        },
+        "-trace-fns": {
+          "about": "Restrict tracing to functions or modules",
+          "args": [
+            {
+              "name": "patterns"
+            }
+          ]
+        },
+        "-race": {
+          "about": "Detect data races at runtime (ThreadSanitizer)"
+        },
+        "-profile": {
+          "about": "Write V1-compatible function profile data",
+          "args": [
+            {
+              "name": "file"
+            }
+          ]
+        },
+        "-profile-fns": {
+          "about": "Profile only named functions and their callees",
+          "args": [
+            {
+              "name": "names"
+            }
+          ]
+        },
+        "-profile-no-inline": {
+          "about": "Omit @[inline] functions from the profile"
+        },
+        "-no-memory-limit": {
+          "about": "Disable the 10176 MiB user-build memory safety limit"
+        },
+        "-memory-limit": {
+          "about": "Set a custom user-build memory safety limit to specify unit append K|M|G (or k|m|g) (default: M)",
+          "args": [
+            {
+              "name": "size"
+            }
+          ]
+        },
+        "-d": {
+          "about": "Compile-time define",
+          "args": [
+            {
+              "name": "name"
+            }
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "file",
+          "about": "The input file"
+        }
+      ]
     },
     "test": {
       "about": "Run all test files in the provided directory"
@@ -69,16 +323,28 @@
       "about": "Report suspicious code constructs"
     },
     "doc": {
-      "about": "Generate documentation for a V module"
+      "about": "Generate the documentation for a V module"
     },
     "vlib-docs": {
       "about": "Generate and open the documentation of all the vlib modules"
     },
     "repl": {
-      "about": "Run the REPL"
+      "about": "Run the REPL (Read-eval-print loop)"
+    },
+    "watch": {
+      "about": "Re-compile/re-run a source file, each time it is changed",
+      "args": [
+        {
+          "name": "file",
+          "about": "The input file"
+        }
+      ]
     },
     "where": {
       "about": "Find and print the location of current project declarations"
+    },
+    "quest": {
+      "about": "Help us make V better, by doing a small randomly selected task, like triaging an issue, improving the documentation, testing, etc"
     },
     "symlink": {
       "about": "Create a symbolic link for V"
@@ -87,34 +353,43 @@
       "about": "Run the V self-updater"
     },
     "self": {
-      "about": "Run the V self-compiler",
-      "options": {
-        "-prod": {
-          "about": "Compile V for production (optimize compilation)"
-        }
-      }
+      "about": "Run the V self-compiler"
     },
-    "help": {
-      "about": "Display help for V",
-      "args": [
-        {}
-      ],
-      "commands": {
-        "other": {
-          "about": "Display help for less frequently used commands"
-        },
-        "topics": {
-          "about": "Display a list of all known help topics"
-        }
-      }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for V"
+    "version": {
+      "about": "Print the version text and exits"
     },
-    "--version, -v": {
-      "about": "Show V installed version"
+    "install": {
+      "about": "Install a module from VPM"
+    },
+    "link": {
+      "about": "Symlink the current project into VMODULES"
+    },
+    "remove": {
+      "about": "Remove a module that was installed from VPM"
+    },
+    "search": {
+      "about": "Search for a module from VPM"
+    },
+    "unlink": {
+      "about": "Remove the symlink for the current project from VMODULES"
+    },
+    "update": {
+      "about": "Update an installed module from VPM"
+    },
+    "upgrade": {
+      "about": "Upgrade all the outdated modules"
+    },
+    "list": {
+      "about": "List all installed modules"
+    },
+    "outdated": {
+      "about": "List installed modules that need updates"
+    },
+    "show": {
+      "about": "Display information about a module on vpm"
+    },
+    "why": {
+      "about": "Explain why a module is in a project's dependency graph"
     }
   }
 }

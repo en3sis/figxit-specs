@@ -1,4 +1,50 @@
 {
+  "values": {
+    "environments": {
+      "run": [
+        "conda",
+        "env",
+        "list"
+      ],
+      "line": [
+        "* {name}",
+        "{name} * {about}",
+        "{name} {about}",
+        "{name}"
+      ],
+      "about": "Environment",
+      "cache": "10s",
+      "omit": [
+        "#"
+      ]
+    },
+    "packages": {
+      "run": [
+        "conda",
+        "list",
+        "--json",
+        "{given:-n=,--name=,-p=,--prefix=}"
+      ],
+      "each": {
+        "name": "name",
+        "about": "{version}, {channel}"
+      },
+      "cache": "10s"
+    },
+    "settings": {
+      "run": [
+        "conda",
+        "config",
+        "--describe",
+        "--json"
+      ],
+      "each": {
+        "name": "name",
+        "about": "description"
+      },
+      "cache": "10m"
+    }
+  },
   "edit": {
     "activate": {
       "args": [
@@ -70,6 +116,9 @@
               ]
             }
           ]
+        },
+        "--system": {
+          "about": "Write to the .condarc file of the conda installation"
         }
       }
     },
@@ -283,50 +332,402 @@
       ]
     }
   },
-  "values": {
-    "environments": {
-      "run": [
-        "conda",
-        "env",
-        "list"
-      ],
-      "line": [
-        "* {name}",
-        "{name} * {about}",
-        "{name} {about}",
-        "{name}"
-      ],
-      "about": "Environment",
-      "cache": "10s",
-      "omit": [
-        "#"
-      ]
+  "add": {
+    "activate": {
+      "options": {
+        "--stack": {
+          "about": "Stack the environment being activated on top of the previous active environment"
+        },
+        "--no-stack": {
+          "about": "Do not stack the environment. Overrides 'auto_stack' setting"
+        }
+      }
     },
-    "packages": {
-      "run": [
-        "conda",
-        "list",
-        "--json",
-        "{given:-n=,--name=,-p=,--prefix=}"
-      ],
-      "each": {
-        "name": "name",
-        "about": "{version}, {channel}"
-      },
-      "cache": "10s"
+    "compare": {
+      "options": {
+        "-h, --help": {
+          "about": "Show this help message and exit"
+        }
+      }
     },
-    "settings": {
-      "run": [
-        "conda",
-        "config",
-        "--describe",
-        "--json"
-      ],
-      "each": {
-        "name": "name",
-        "about": "description"
-      },
-      "cache": "10m"
+    "install": {
+      "options": {
+        "-m, --mkdir": {
+          "about": "Create the environment directory if necessary"
+        }
+      }
+    },
+    "run": {
+      "options": {
+        "--live-stream": {
+          "about": "Display the output for the subprocess stdout and stderr on real time"
+        }
+      }
+    },
+    ".": {
+      "commands": {
+        "help": {
+          "about": "Displays a list of available conda commands and their help strings"
+        },
+        "uninstall": {
+          "about": "Alias for conda remove",
+          "args": [
+            {
+              "name": "package name",
+              "many": true
+            }
+          ],
+          "options": {
+            "--dev": {
+              "about": "Use sys.executable -m conda in wrapper scripts instead of CONDA_EXE. This is mainly for use during tests where we test new conda source against old Python versions"
+            },
+            "-n, --name": {
+              "about": "Name of environment",
+              "args": [
+                {
+                  "name": "Environment",
+                  "values": []
+                }
+              ]
+            },
+            "-p, --prefix": {
+              "about": "Full path to environment location (i.e. prefix)",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "-c, --channel": {
+              "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--use-local": {
+              "about": "Use locally built packages. Identical to '-c local'"
+            },
+            "--override-channels": {
+              "about": "Do not search default or .condarc channels. Requires --channel"
+            },
+            "--repodata-fn": {
+              "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--all": {
+              "about": "Remove all packages, i.e., the entire environment"
+            },
+            "--features": {
+              "about": "Remove features (instead of packages)"
+            },
+            "--force-remove, --force": {
+              "about": "Forces removal of a package without removing packages that depend on it. Using this option will usually leave your environment in a broken and inconsistent state"
+            },
+            "--no-pin": {
+              "about": "Ignore pinned file"
+            },
+            "-C, --use-index-cache": {
+              "about": "Use cache of channel index files, even if it has expired"
+            },
+            "-k, --insecure": {
+              "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+            },
+            "--offline": {
+              "about": "Offline mode. Don't connect to the Internet"
+            },
+            "-d, --dry-run": {
+              "about": "Only display what would have been done"
+            },
+            "--json": {
+              "about": "Report all output as json. Suitable for using conda programmatically"
+            },
+            "-q, --quiet": {
+              "about": "Do not display progress bar"
+            },
+            "-v, --verbose": {
+              "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+              "repeat": true
+            },
+            "-y, --yes": {
+              "about": "Do not ask for confirmation"
+            }
+          }
+        },
+        "upgrade": {
+          "about": "Alias for conda update",
+          "args": [
+            {
+              "name": "package",
+              "many": true,
+              "choices": [
+                {
+                  "name": "conda",
+                  "about": "Update conda"
+                }
+              ]
+            }
+          ],
+          "options": {
+            "--file": {
+              "about": "Read package versions from the given file. Repeated file specifications can be passed (e.g. --file=file1 --file=file2)",
+              "args": [
+                {}
+              ]
+            },
+            "-n, --name": {
+              "about": "Name of environment",
+              "args": [
+                {
+                  "name": "Environment",
+                  "values": []
+                }
+              ]
+            },
+            "-p, --prefix": {
+              "about": "Full path to environment location (i.e. prefix)",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "-c, --channel": {
+              "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--use-local": {
+              "about": "Use locally built packages. Identical to '-c local'"
+            },
+            "--override-channels": {
+              "about": "Do not search default or .condarc channels. Requires --channel"
+            },
+            "--repodata-fn": {
+              "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+              "args": [
+                {
+                  "values": []
+                }
+              ]
+            },
+            "--strict-channel-priority": {
+              "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+            },
+            "--no-channel-priority": {
+              "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+            },
+            "--no-deps": {
+              "about": "Do not install, update, remove, or change dependencies. This WILL lead to broken environments and inconsistent behavior. Use at your own risk"
+            },
+            "--only-deps": {
+              "about": "Only install dependencies"
+            },
+            "--no-pin": {
+              "about": "Ignore pinned file"
+            },
+            "--force-reinstall": {
+              "about": "Ensure that any user-requested package for the current operation is uninstalled and reinstalled, even if that package already exists in the environment"
+            },
+            "--freeze-installed, --no-update-deps": {
+              "about": "Do not update or change already-installed dependencies"
+            },
+            "--update-deps": {
+              "about": "Update dependencies"
+            },
+            "-S, --satisfied-skip-solve": {
+              "about": "Exit early and do not run the solver if the requested specs are satisfied. Also skips aggressive updates as configured by 'aggressive_update_packages'. Similar to the default behavior of 'pip install'"
+            },
+            "--update-all, --all": {
+              "about": "Update all installed packages in the environment"
+            },
+            "--update-specs": {
+              "about": "Update based on provided specifications"
+            },
+            "--copy": {
+              "about": "Install all packages using copies instead of hard- or soft-linking"
+            },
+            "--clobber": {
+              "about": "Allow clobbering of overlapping file paths within packages, and suppress related warnings"
+            },
+            "-C, --use-index-cache": {
+              "about": "Use cache of channel index files, even if it has expired"
+            },
+            "-k, --insecure": {
+              "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+            },
+            "--offline": {
+              "about": "Offline mode. Don't connect to the Internet"
+            },
+            "-d, --dry-run": {
+              "about": "Only display what would have been done"
+            },
+            "--json": {
+              "about": "Report all output as json. Suitable for using conda programmatically"
+            },
+            "-q, --quiet": {
+              "about": "Do not display progress bar"
+            },
+            "-v, --verbose": {
+              "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+              "repeat": true
+            },
+            "-y, --yes": {
+              "about": "Do not ask for confirmation"
+            },
+            "--download-only": {
+              "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+            },
+            "--show-channel-urls": {
+              "about": "Show channel urls. Overrides the value given by conda config --show show_channel_urls"
+            }
+          }
+        },
+        "build": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "convert": {
+          "about": "Various tools to convert conda packages. Takes a pure Python package build for one platform and converts it to work on one or more other platforms, or all",
+          "args": [
+            {
+              "name": "files",
+              "about": "Package files to convert",
+              "many": true
+            }
+          ],
+          "options": {
+            "-h, --help": {
+              "about": "Show this help message and exit"
+            },
+            "-p, --platform": {
+              "about": "Platform to convert the packages to",
+              "args": [
+                {
+                  "choices": [
+                    "osx-64",
+                    "osx-arm64",
+                    "linux-32",
+                    "linux-64",
+                    "linux-ppc64",
+                    "linux-ppc64le",
+                    "linux-s390x",
+                    "linux-armv6l",
+                    "linux-armv7l",
+                    "linux-aarch64",
+                    "win-32",
+                    "win-64",
+                    "all"
+                  ],
+                  "values": []
+                }
+              ]
+            },
+            "--dependencies, -d": {
+              "about": "Additional (besides python) dependencies of the converted package",
+              "args": [
+                {
+                  "name": "Dependencies",
+                  "optional": true,
+                  "many": true,
+                  "values": []
+                }
+              ]
+            },
+            "--show-imports": {
+              "about": "Show Python imports for compiled parts of the package"
+            },
+            "-f, --force": {
+              "about": "Force convert, even when a package has compiled C extensions"
+            },
+            "-o, --output-dir": {
+              "about": "Directory to write the output files. The packages will be organized in platform/ subdirectories, e.g., win-32/package-1.0-py27_0.tar.bz2",
+              "args": [
+                {
+                  "name": "Output Directory",
+                  "values": []
+                }
+              ]
+            },
+            "-v, --verbose": {
+              "about": "Print verbose output"
+            },
+            "--dry-run": {
+              "about": "Only display what would have been done"
+            },
+            "-q, --quiet": {
+              "about": "Don't print as much output"
+            }
+          }
+        },
+        "debug": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "develop": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "inspect": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "metapackage": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "render": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "server": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "skeleton": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        },
+        "verify": {
+          "args": [
+            {
+              "values": []
+            }
+          ]
+        }
+      }
     }
   }
 }

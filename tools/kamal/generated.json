@@ -1,4 +1,1590 @@
 {
   "name": "kamal",
-  "about": "Deploy web apps anywhere"
+  "checked": "2.13.0",
+  "about": "Deploy web apps anywhere",
+  "options": {
+    "--verbose, --no-verbose, -v": {
+      "about": "Detailed logging"
+    },
+    "--quiet, --no-quiet, -q": {
+      "about": "Minimal logging"
+    },
+    "--version": {
+      "about": "Run commands against a specific app version",
+      "args": [
+        {
+          "name": "VERSION"
+        }
+      ]
+    },
+    "--primary, --no-primary, -p": {
+      "about": "Run commands only on primary host instead of all"
+    },
+    "--hosts, -h": {
+      "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+      "args": [
+        {
+          "name": "HOSTS"
+        }
+      ]
+    },
+    "--roles, -r": {
+      "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+      "args": [
+        {
+          "name": "ROLES"
+        }
+      ]
+    },
+    "--config-file, -c": {
+      "about": "Path to config file Default: config/deploy.yml",
+      "args": [
+        {
+          "name": "CONFIG_FILE"
+        }
+      ]
+    },
+    "--destination, -d": {
+      "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+      "args": [
+        {
+          "name": "DESTINATION"
+        }
+      ]
+    },
+    "--skip-hooks, -H": {
+      "about": "Don't run hooks Default: false"
+    },
+    "--lock-wait, --no-lock-wait": {
+      "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false"
+    },
+    "--lock-wait-timeout": {
+      "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+      "args": [
+        {
+          "name": "N"
+        }
+      ]
+    },
+    "--lock-wait-interval": {
+      "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+      "args": [
+        {
+          "name": "N"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "accessory": {
+      "about": "Manage accessories (db/redis/search)",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "boot": {
+          "about": "Boot new accessory service on host (use NAME=all to boot all accessories)",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ]
+        },
+        "details": {
+          "about": "Show details about accessory on host (use NAME=all to show all accessories)",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ]
+        },
+        "exec": {
+          "about": "Execute a custom command on servers within the accessory container (use --help to show options)",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            },
+            {
+              "name": "CMD",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--interactive, --no-interactive, -i": {
+              "about": "Execute command over ssh for an interactive shell (use for console/bash) Default: false"
+            },
+            "--reuse, --no-reuse": {
+              "about": "Reuse currently running container instead of starting a new one Default: false"
+            },
+            "--raw, --no-raw": {
+              "about": "Output raw, unmodified stdout Default: false"
+            }
+          }
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "logs": {
+          "about": "Show log lines from accessory on host (use --help to show options)",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--since, -s": {
+              "about": "Show logs since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+              "args": [
+                {
+                  "name": "SINCE"
+                }
+              ]
+            },
+            "--lines, -n": {
+              "about": "Number of log lines to pull from each server",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--grep, -g": {
+              "about": "Show lines with grep match only (use this to fetch specific requests by id)",
+              "args": [
+                {
+                  "name": "GREP"
+                }
+              ]
+            },
+            "--grep-options": {
+              "about": "Additional options supplied to grep",
+              "args": [
+                {
+                  "name": "GREP_OPTIONS"
+                }
+              ]
+            },
+            "--follow, -f": {
+              "about": "Follow logs on primary server (or specific host set by --hosts)",
+              "args": [
+                {
+                  "name": "FOLLOW"
+                }
+              ]
+            },
+            "--skip-timestamps, -T": {
+              "about": "Skip appending timestamps to logging output"
+            }
+          }
+        },
+        "reboot": {
+          "about": "Reboot existing accessory on host (stop container, remove container, start new container; use NAME=all to boot all accessories)",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ]
+        },
+        "remove": {
+          "about": "Remove accessory container, image and data directory from host (use NAME=all to remove all accessories)",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--confirmed, --no-confirmed, -y": {
+              "about": "Proceed without confirmation question Default: false"
+            }
+          }
+        },
+        "restart": {
+          "about": "Restart existing accessory container on host",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ]
+        },
+        "start": {
+          "about": "Start existing accessory container on host",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ]
+        },
+        "stop": {
+          "about": "Stop existing accessory container on host",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ]
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        },
+        "upgrade": {
+          "about": "Upgrade accessories from Kamal 1.x to 2.0 (restart them in 'kamal' network)",
+          "options": {
+            "--rolling, --no-rolling": {
+              "about": "Upgrade one host at a time Default: false"
+            },
+            "--confirmed, --no-confirmed, -y": {
+              "about": "Proceed without confirmation question Default: false"
+            }
+          }
+        }
+      }
+    },
+    "app": {
+      "about": "Manage application",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "boot": {
+          "about": "Boot app on servers (or reboot app if already running)"
+        },
+        "containers": {
+          "about": "Show app containers on servers"
+        },
+        "details": {
+          "about": "Show details about app containers"
+        },
+        "exec": {
+          "about": "Execute a custom command on servers within the app container (use --help to show options)",
+          "args": [
+            {
+              "name": "CMD",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--interactive, --no-interactive, -i": {
+              "about": "Execute command over ssh for an interactive shell (use for console/bash) Default: false"
+            },
+            "--reuse, --no-reuse": {
+              "about": "Reuse currently running container instead of starting a new one Default: false"
+            },
+            "--env, -e": {
+              "about": "Set environment variables for the command",
+              "args": [
+                {
+                  "name": "key:value"
+                }
+              ]
+            },
+            "--detach, --no-detach": {
+              "about": "Execute command in a detached container Default: false"
+            },
+            "--raw, --no-raw": {
+              "about": "Output raw, unmodified stdout Default: false"
+            }
+          }
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "images": {
+          "about": "Show app images on servers"
+        },
+        "live": {
+          "about": "Set the app to live mode"
+        },
+        "logs": {
+          "about": "Show log lines from app on servers (use --help to show options)",
+          "options": {
+            "--since, -s": {
+              "about": "Show lines since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+              "args": [
+                {
+                  "name": "SINCE"
+                }
+              ]
+            },
+            "--lines, -n": {
+              "about": "Number of lines to show from each server",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--grep, -g": {
+              "about": "Show lines with grep match only (use this to fetch specific requests by id)",
+              "args": [
+                {
+                  "name": "GREP"
+                }
+              ]
+            },
+            "--grep-options": {
+              "about": "Additional options supplied to grep",
+              "args": [
+                {
+                  "name": "GREP_OPTIONS"
+                }
+              ]
+            },
+            "--follow, -f": {
+              "about": "Follow log on primary server (or specific host set by --hosts)",
+              "args": [
+                {
+                  "name": "FOLLOW"
+                }
+              ]
+            },
+            "--skip-timestamps, -T": {
+              "about": "Skip appending timestamps to logging output"
+            },
+            "--container-id": {
+              "about": "Docker container ID to fetch logs",
+              "args": [
+                {
+                  "name": "CONTAINER_ID"
+                }
+              ]
+            }
+          }
+        },
+        "maintenance": {
+          "about": "Set the app to maintenance mode",
+          "options": {
+            "--drain-timeout": {
+              "about": "How long to allow in-flight requests to complete (defaults to drain_timeout from config)",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--message": {
+              "about": "Message to display to clients while stopped",
+              "args": [
+                {
+                  "name": "MESSAGE"
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove app containers and images from servers"
+        },
+        "stale_containers": {
+          "about": "Detect app stale containers",
+          "options": {
+            "--stop, --no-stop, -s": {
+              "about": "Stop the stale containers found Default: false"
+            }
+          }
+        },
+        "start": {
+          "about": "Start existing app container on servers"
+        },
+        "stop": {
+          "about": "Stop app container on servers"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        },
+        "version": {
+          "about": "Show app version currently running on servers"
+        }
+      }
+    },
+    "audit": {
+      "about": "Show audit log from servers"
+    },
+    "build": {
+      "about": "Build application image",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "create": {
+          "about": "Create a build setup"
+        },
+        "deliver": {
+          "about": "Build app and push app image to registry then pull image on servers"
+        },
+        "details": {
+          "about": "Show build setup"
+        },
+        "dev": {
+          "about": "Build using the working directory, tag it as dirty, and push to local image store",
+          "options": {
+            "--output": {
+              "about": "Exported type for the build result, and may be any exported type supported by 'buildx --output'",
+              "args": [
+                {
+                  "name": "export_type"
+                }
+              ]
+            },
+            "--no-cache": {
+              "about": "Build without using Docker's build cache Default: false"
+            }
+          }
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "pull": {
+          "about": "Pull app image from registry onto servers"
+        },
+        "push": {
+          "about": "Build and push app image to registry",
+          "options": {
+            "--output": {
+              "about": "Exported type for the build result, and may be any exported type supported by 'buildx --output'",
+              "args": [
+                {
+                  "name": "export_type"
+                }
+              ]
+            },
+            "--no-cache": {
+              "about": "Build without using Docker's build cache Default: false"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove build setup"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "config": {
+      "about": "Show combined config (including secrets!)"
+    },
+    "deploy": {
+      "about": "Deploy app to servers"
+    },
+    "details": {
+      "about": "Show details about all containers"
+    },
+    "docs": {
+      "about": "Show Kamal configuration documentation"
+    },
+    "help": {
+      "about": "Describe available commands or one specific command"
+    },
+    "init": {
+      "about": "Create config stub in config/deploy.yml and secrets stub in .kamal"
+    },
+    "lock": {
+      "about": "Manage the deploy lock",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "release": {
+          "about": "Release the deploy lock"
+        },
+        "status": {
+          "about": "Report lock status"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "proxy": {
+      "about": "Manage kamal-proxy",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "boot": {
+          "about": "Boot proxy on servers"
+        },
+        "boot_config": {
+          "about": "Manage kamal-proxy boot configuration",
+          "args": [
+            {
+              "choices": [
+                "set",
+                "get",
+                "reset"
+              ]
+            }
+          ],
+          "options": {
+            "--publish, --no-publish": {
+              "about": "Publish the proxy ports on the host Default: true"
+            },
+            "--publish-host-ip": {
+              "about": "Host IP address to bind HTTP/HTTPS traffic to",
+              "args": [
+                {
+                  "name": "PUBLISH_HOST_IP"
+                }
+              ]
+            },
+            "--http-port": {
+              "about": "HTTP port to publish on the host Default: 80",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--https-port": {
+              "about": "HTTPS port to publish on the host Default: 443",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--log-max-size": {
+              "about": "Max size of proxy logs Default: 10m",
+              "args": [
+                {
+                  "name": "LOG_MAX_SIZE"
+                }
+              ]
+            },
+            "--registry": {
+              "about": "Registry to use for the proxy image",
+              "args": [
+                {
+                  "name": "REGISTRY"
+                }
+              ]
+            },
+            "--repository": {
+              "about": "Repository for the proxy image",
+              "args": [
+                {
+                  "name": "REPOSITORY"
+                }
+              ]
+            },
+            "--image-version": {
+              "about": "Version of the proxy to run",
+              "args": [
+                {
+                  "name": "IMAGE_VERSION"
+                }
+              ]
+            },
+            "--metrics-port": {
+              "about": "Port to report prometheus metrics on",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--debug, --no-debug": {
+              "about": "Whether to run the proxy in debug mode Default: false"
+            },
+            "--docker-options": {
+              "about": "Option2=value2 Docker options to pass to the proxy container",
+              "args": [
+                {
+                  "name": "option=value"
+                }
+              ]
+            }
+          }
+        },
+        "details": {
+          "about": "Show details about proxy container from servers"
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "logs": {
+          "about": "Show log lines from proxy on servers",
+          "options": {
+            "--since, -s": {
+              "about": "Show logs since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)",
+              "args": [
+                {
+                  "name": "SINCE"
+                }
+              ]
+            },
+            "--lines, -n": {
+              "about": "Number of log lines to pull from each server",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            },
+            "--grep, -g": {
+              "about": "Show lines with grep match only (use this to fetch specific requests by id)",
+              "args": [
+                {
+                  "name": "GREP"
+                }
+              ]
+            },
+            "--follow, -f": {
+              "about": "Follow logs on primary server (or specific host set by --hosts)",
+              "args": [
+                {
+                  "name": "FOLLOW"
+                }
+              ]
+            },
+            "--skip-timestamps, -T": {
+              "about": "Skip appending timestamps to logging output"
+            }
+          }
+        },
+        "reboot": {
+          "about": "Reboot proxy on servers (stop container, remove container, start new container)",
+          "options": {
+            "--rolling, --no-rolling": {
+              "about": "Reboot proxy on hosts in sequence, rather than in parallel Default: false"
+            },
+            "--confirmed, --no-confirmed, -y": {
+              "about": "Proceed without confirmation question Default: false"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove proxy container and image from servers",
+          "options": {
+            "--force": {
+              "about": "Force removing proxy when apps are still installed Default: false"
+            }
+          }
+        },
+        "restart": {
+          "about": "Restart existing proxy container on servers"
+        },
+        "start": {
+          "about": "Start existing proxy container on servers"
+        },
+        "stop": {
+          "about": "Stop existing proxy container on servers"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "prune": {
+      "about": "Prune old application images and containers",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "all": {
+          "about": "Prune unused images and stopped containers"
+        },
+        "containers": {
+          "about": "Prune all stopped containers, except the last n (default 5)",
+          "options": {
+            "--retain": {
+              "about": "Number of containers to retain",
+              "args": [
+                {
+                  "name": "N"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "images": {
+          "about": "Prune unused images"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "redeploy": {
+      "about": "Deploy app to servers without bootstrapping servers, starting kamal-proxy and pruning"
+    },
+    "registry": {
+      "about": "Login and -out of the image registry",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "login": {
+          "about": "Log in to remote registry locally and remotely",
+          "options": {
+            "--skip-local, -L": {
+              "about": "Skip local login Default: false"
+            },
+            "--skip-remote, -R": {
+              "about": "Skip remote login Default: false"
+            }
+          }
+        },
+        "logout": {
+          "about": "Log out of remote registry locally and remotely",
+          "options": {
+            "--skip-local, -L": {
+              "about": "Skip local login Default: false"
+            },
+            "--skip-remote, -R": {
+              "about": "Skip remote login Default: false"
+            }
+          }
+        },
+        "remove": {
+          "about": "Remove local registry or log out of remote registry locally and remotely",
+          "options": {
+            "--skip-local, -L": {
+              "about": "Skip local login Default: false"
+            },
+            "--skip-remote, -R": {
+              "about": "Skip remote login Default: false"
+            }
+          }
+        },
+        "setup": {
+          "about": "Setup local registry or log in to remote registry locally and remotely",
+          "options": {
+            "--skip-local, -L": {
+              "about": "Skip local login Default: false"
+            },
+            "--skip-remote, -R": {
+              "about": "Skip remote login Default: false"
+            }
+          }
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "remove": {
+      "about": "Remove kamal-proxy, app, accessories, and registry session from servers"
+    },
+    "rollback": {
+      "about": "Rollback app to VERSION"
+    },
+    "secrets": {
+      "about": "Helpers for extracting secrets",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "extract": {
+          "about": "Extract a single secret from the results of a fetch call"
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "print": {
+          "about": "Print the secrets (for debugging)"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "server": {
+      "about": "Bootstrap servers with curl and Docker",
+      "options": {
+        "--verbose, --no-verbose, -v": {
+          "about": "Detailed logging",
+          "inherited": true
+        },
+        "--quiet, --no-quiet, -q": {
+          "about": "Minimal logging",
+          "inherited": true
+        },
+        "--version": {
+          "about": "Run commands against a specific app version",
+          "args": [
+            {
+              "name": "VERSION"
+            }
+          ],
+          "inherited": true
+        },
+        "--primary, --no-primary, -p": {
+          "about": "Run commands only on primary host instead of all",
+          "inherited": true
+        },
+        "--hosts, -h": {
+          "about": "Run commands on these hosts instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "HOSTS"
+            }
+          ],
+          "inherited": true
+        },
+        "--roles, -r": {
+          "about": "Run commands on these roles instead of all (separate by comma, supports wildcards with *)",
+          "args": [
+            {
+              "name": "ROLES"
+            }
+          ],
+          "inherited": true
+        },
+        "--config-file, -c": {
+          "about": "Path to config file Default: config/deploy.yml",
+          "args": [
+            {
+              "name": "CONFIG_FILE"
+            }
+          ],
+          "inherited": true
+        },
+        "--destination, -d": {
+          "about": "Specify destination to be used for config file (staging -> deploy.staging.yml)",
+          "args": [
+            {
+              "name": "DESTINATION"
+            }
+          ],
+          "inherited": true
+        },
+        "--skip-hooks, -H": {
+          "about": "Don't run hooks Default: false",
+          "inherited": true
+        },
+        "--lock-wait, --no-lock-wait": {
+          "about": "Wait for the deploy lock if it's already held instead of failing immediately Default: false",
+          "inherited": true
+        },
+        "--lock-wait-timeout": {
+          "about": "Maximum seconds to wait for the deploy lock when --lock-wait is set Default: 900",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        },
+        "--lock-wait-interval": {
+          "about": "Seconds between deploy lock polls when --lock-wait is set Default: 15",
+          "args": [
+            {
+              "name": "N"
+            }
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "bootstrap": {
+          "about": "Set up Docker to run Kamal apps"
+        },
+        "exec": {
+          "about": "Run a custom command on the server (use --help to show options)",
+          "options": {
+            "--interactive, --no-interactive, -i": {
+              "about": "Run the command interactively (use for console/bash) Default: false"
+            },
+            "--raw, --no-raw": {
+              "about": "Output raw, unmodified stdout Default: false"
+            }
+          }
+        },
+        "help": {
+          "about": "Describe subcommands or one specific subcommand"
+        },
+        "tree": {
+          "about": "Print a tree of all available commands"
+        }
+      }
+    },
+    "setup": {
+      "about": "Setup all accessories, push the env, and deploy app to servers"
+    },
+    "tree": {
+      "about": "Print a tree of all available commands"
+    },
+    "upgrade": {
+      "about": "Upgrade from Kamal 1.x to 2.0"
+    },
+    "version": {
+      "about": "Show Kamal version"
+    }
+  }
 }

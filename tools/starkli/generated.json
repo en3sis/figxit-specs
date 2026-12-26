@@ -1,333 +1,92 @@
 {
   "name": "starkli",
-  "about": "Starkli, a ⚡ blazing ⚡ fast ⚡ CLI tool for Starknet powered by 🦀 starknet-rs 🦀",
+  "checked": "0.4.2",
+  "about": "Starkli (/ˈstɑːrklaɪ/), a blazing fast CLI tool for Starknet powered by starknet-rs",
+  "options": {
+    "--version, -V": {
+      "about": "Print version info and exit"
+    },
+    "--verbose, -v": {
+      "about": "Use verbose output (currently only applied to version)"
+    },
+    "--help, -h": {
+      "about": "Print help",
+      "inherited": true
+    }
+  },
   "commands": {
-    "account": {
-      "about": "Account management commands",
-      "commands": {
-        "fetch": {
-          "about": "Fetch account config from an already deployed account contract",
-          "args": [
-            {
-              "name": "ADDRESS",
-              "about": "Contract address",
-              "values": []
-            }
-          ],
-          "options": {
-            "--rpc": {
-              "about": "Starknet JSON-RPC endpoint",
-              "args": [
-                {
-                  "name": "RPC",
-                  "values": []
-                }
-              ]
-            },
-            "--network": {
-              "about": "Starknet network",
-              "args": [
-                {
-                  "name": "NETWORK",
-                  "choices": [
-                    "mainnet",
-                    "goerli-1",
-                    "goerli-2",
-                    "integration"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--force": {
-              "about": "Overwrite the file if it already exists"
-            },
-            "--output": {
-              "about": "Path to save the account config file",
-              "args": [
-                {
-                  "name": "OUTPUT"
-                }
-              ]
-            },
-            "--log-traffic": {
-              "about": "Log raw request/response traffic of providers"
-            },
-            "-h, --help": {
-              "about": "Print help"
-            }
-          }
-        },
-        "deploy": {
-          "about": "Deploy account contract with a DeployAccount transaction",
-          "args": [
-            {
-              "name": "FILE",
-              "about": "Path to the account config file"
-            }
-          ],
-          "options": {
-            "--rpc": {
-              "about": "Starknet JSON-RPC endpoint",
-              "args": [
-                {
-                  "name": "RPC",
-                  "values": []
-                }
-              ]
-            },
-            "--network": {
-              "about": "Starknet network",
-              "args": [
-                {
-                  "name": "NETWORK",
-                  "choices": [
-                    "mainnet",
-                    "goerli-1",
-                    "goerli-2",
-                    "integration"
-                  ],
-                  "values": []
-                }
-              ]
-            },
-            "--keystore": {
-              "about": "Path to keystore JSON file",
-              "args": [
-                {
-                  "name": "KEYSTORE"
-                }
-              ]
-            },
-            "--keystore-password": {
-              "about": "Supply keystore password from command line option instead of prompt",
-              "args": [
-                {
-                  "name": "keystore password",
-                  "values": []
-                }
-              ]
-            },
-            "--private-key": {
-              "about": "Private key in hex in plain text",
-              "args": [
-                {
-                  "name": "PRIVATE_KEY",
-                  "values": []
-                }
-              ]
-            },
-            "--max-fee": {
-              "about": "Maximum transaction fee in Ether (18 decimals)",
-              "args": [
-                {
-                  "name": "MAX_FEE",
-                  "values": []
-                }
-              ]
-            },
-            "--max-fee-raw": {
-              "about": "Maximum transaction fee in Wei",
-              "args": [
-                {
-                  "name": "MAX_FEE_RAW",
-                  "values": []
-                }
-              ]
-            },
-            "--estimate-only": {
-              "about": "Only estimate transaction fee without sending transaction"
-            },
-            "--log-traffic": {
-              "about": "Log raw request/response traffic of providers"
-            },
-            "-h, --help": {
-              "about": "Print help"
-            }
-          }
-        },
-        "oz": {
-          "about": "Create and manage OpenZeppelin account contracts",
-          "commands": {
-            "init": {
-              "about": "Create a new account configuration without actually deploying"
-            }
-          },
-          "options": {
-            "-h, --help": {
-              "about": "Print help"
-            }
-          }
+    "selector": {
+      "about": "Calculate selector from name",
+      "args": [
+        {
+          "name": "NAME",
+          "about": "Selector name",
+          "values": []
         }
-      },
+      ]
+    },
+    "class-hash": {
+      "about": "Calculate class hash from any contract artifacts (Sierra, casm, legacy)",
+      "args": [
+        {
+          "name": "FILE",
+          "about": "Path to contract artifact file"
+        }
+      ]
+    },
+    "abi": {
+      "about": "Extract contract ABI from a class artifact (Sierra or legacy)",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
       "options": {
-        "-h, --help": {
-          "about": "Print help"
+        "--flatten": {
+          "about": "Present the ABI as a flattened string in a Pythoic style"
+        },
+        "--pythonic": {
+          "about": "When --flatten is used, serialize the ABI in the Pythoic style instead of compact"
         }
       }
     },
-    "block": {
-      "about": "Get Starknet block",
+    "to-cairo-string": {
+      "about": "Encode string into felt with the Cairo short string representation",
       "args": [
         {
-          "name": "BLOCK_ID",
-          "about": "Block number, hash, or tag (latest/pending)",
-          "optional": true,
+          "name": "TEXT",
+          "about": "Text to be encoded in felt",
           "values": []
         }
       ],
       "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--full": {
-          "about": "Fetch full transactions instead of hashes only"
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
+        "--dec": {
+          "about": "Display the encoded value in decimal representation"
         }
       }
     },
-    "block-hash": {
-      "about": "Get latest block hash",
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "block-number": {
-      "about": "Get latest block number",
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "block-time": {
-      "about": "Get Starknet block timestamp only",
+    "parse-cairo-string": {
+      "about": "Decode string from felt with the Cairo short string representation",
       "args": [
         {
-          "name": "BLOCK_ID",
-          "about": "Block number, hash, or tag (latest/pending)",
-          "optional": true,
+          "name": "FELT",
+          "about": "Encoded string value in felt, in decimal or hexadecimal representation",
+          "values": []
+        }
+      ]
+    },
+    "mont": {
+      "about": "Print the montgomery representation of a field element",
+      "args": [
+        {
+          "name": "FELT",
+          "about": "Encoded string value in felt, in decimal or hexadecimal representation",
           "values": []
         }
       ],
       "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--unix": {
-          "about": "Show block time in Unix timestamp format"
-        },
-        "--rfc2822": {
-          "about": "Show block time in RFC 2822 format"
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
+        "--hex": {
+          "about": "Emit array elements in hexadecimal format"
         }
       }
     },
@@ -346,13 +105,15 @@
         },
         {
           "name": "CALLDATA",
+          "optional": true,
+          "many": true,
           "about": "Raw function call arguments",
           "values": []
         }
       ],
       "options": {
         "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
           "args": [
             {
               "name": "RPC",
@@ -361,25 +122,382 @@
           ]
         },
         "--network": {
-          "about": "Starknet network",
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
           "args": [
             {
               "name": "NETWORK",
+              "values": [],
               "choices": [
                 "mainnet",
                 "goerli-1",
                 "goerli-2",
                 "integration"
-              ],
-              "values": []
+              ]
+            }
+          ]
+        },
+        "--block": {
+          "about": "Block number, hash, or tag (latest/pending) [default: pending]",
+          "args": [
+            {
+              "name": "BLOCK"
             }
           ]
         },
         "--log-traffic": {
           "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "transaction": {
+      "about": "Get Starknet transaction by hash",
+      "args": [
+        {
+          "name": "HASH",
+          "about": "Transaction hash",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
         },
-        "-h, --help": {
-          "about": "Print help"
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "block-number": {
+      "about": "Get latest block number",
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "block-hash": {
+      "about": "Get latest block hash",
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "block": {
+      "about": "Get Starknet block",
+      "args": [
+        {
+          "name": "BLOCK_ID",
+          "optional": true,
+          "about": "Block number, hash, or tag (latest/pending)",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--full": {
+          "about": "Fetch full transactions instead of hashes only"
+        },
+        "--receipts": {
+          "about": "Fetch receipts alongside transactions"
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "block-time": {
+      "about": "Get Starknet block timestamp only",
+      "args": [
+        {
+          "name": "BLOCK_ID",
+          "optional": true,
+          "about": "Block number, hash, or tag (latest/pending)",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--unix": {
+          "about": "Show block time in Unix timestamp format"
+        },
+        "--rfc2822": {
+          "about": "Show block time in RFC 2822 format"
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "state-update": {
+      "about": "Get state update from a certain block",
+      "args": [
+        {
+          "name": "BLOCK_ID",
+          "optional": true,
+          "about": "Block number, hash, or tag (latest/pending)",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "block-traces": {
+      "about": "Get all traces from a certain block",
+      "args": [
+        {
+          "name": "BLOCK_ID",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC"
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "status": {
+      "about": "Get transaction status by hash",
+      "args": [
+        {
+          "name": "HASH"
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC"
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "receipt": {
+      "about": "Get transaction receipt by hash",
+      "args": [
+        {
+          "name": "HASH"
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC"
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "trace": {
+      "about": "Get transaction trace by hash",
+      "args": [
+        {
+          "name": "HASH"
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC"
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
         }
       }
     },
@@ -388,14 +506,14 @@
       "args": [
         {
           "name": "BLOCK_ID",
-          "about": "Block number, hash, or tag (latest/pending)",
           "optional": true,
+          "about": "Block number, hash, or tag (latest/pending)",
           "values": []
         }
       ],
       "options": {
         "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
           "args": [
             {
               "name": "RPC",
@@ -404,17 +522,17 @@
           ]
         },
         "--network": {
-          "about": "Starknet network",
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
           "args": [
             {
               "name": "NETWORK",
+              "values": [],
               "choices": [
                 "mainnet",
                 "goerli-1",
                 "goerli-2",
                 "integration"
-              ],
-              "values": []
+              ]
             }
           ]
         },
@@ -426,507 +544,41 @@
         },
         "--log-traffic": {
           "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
         }
       }
     },
-    "class-at": {
-      "about": "Get contract class deployed at a certain address",
+    "balance": {
+      "about": "Get native gas token (currently ETH) balance",
       "args": [
         {
-          "name": "ADDRESS",
-          "about": "Contract address",
-          "values": []
+          "name": "ACCOUNT_ADDRESS"
         }
       ],
       "options": {
         "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
           "args": [
             {
-              "name": "RPC",
-              "values": []
+              "name": "RPC"
             }
           ]
         },
         "--network": {
-          "about": "Starknet network",
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
           "args": [
             {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
+              "name": "NETWORK"
             }
           ]
         },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
+        "--raw": {
+          "about": "Display raw balance amount in integer"
         },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "class-by-hash": {
-      "about": "Get contract class by hash",
-      "args": [
-        {
-          "name": "HASH",
-          "about": "Class hash",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "class-hash": {
-      "about": "Calculate class hash from any contract artifacts (Sierra, casm, legacy)",
-      "args": [
-        {
-          "name": "FILE",
-          "about": "Path to contract artifact file"
-        }
-      ],
-      "options": {
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "class-hash-at": {
-      "about": "Get contract class hash deployed at a certain address",
-      "args": [
-        {
-          "name": "ADDRESS",
-          "about": "Contract address",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "completions": {
-      "about": "Generate shell completions script"
-    },
-    "declare": {
-      "about": "Declare a contract class",
-      "args": [
-        {
-          "name": "FILE",
-          "about": "Path to contract artifact file"
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--keystore": {
-          "about": "Path to keystore JSON file",
-          "args": [
-            {
-              "name": "KEYSTORE"
-            }
-          ]
-        },
-        "--keystore-password": {
-          "about": "Supply keystore password from command line option instead of prompt",
-          "args": [
-            {
-              "name": "KEYSTORE_PASSWORD",
-              "values": []
-            }
-          ]
-        },
-        "--private-key": {
-          "about": "Private key in hex in plain text",
-          "args": [
-            {
-              "name": "PRIVATE_KEY",
-              "values": []
-            }
-          ]
-        },
-        "--compiler-version": {
-          "about": "Statically-linked Sierra compiler version",
-          "args": [
-            {
-              "name": "COMPILER_VERSION",
-              "choices": [
-                "2.0.1"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--casm-hash": {
-          "about": "Override Sierra compilation and use CASM hash directly",
-          "args": [
-            {
-              "name": "CASM_HASH",
-              "values": []
-            }
-          ]
-        },
-        "--account": {
-          "about": "Path to account config JSON file",
-          "args": [
-            {
-              "name": "ACCOUNT"
-            }
-          ]
-        },
-        "--max-fee": {
-          "about": "Maximum transaction fee in Ether (18 decimals)",
-          "args": [
-            {
-              "name": "MAX_FEE",
-              "values": []
-            }
-          ]
-        },
-        "--max-fee-raw": {
-          "about": "Maximum transaction fee in Wei",
-          "args": [
-            {
-              "name": "MAX_FEE_RAW",
-              "values": []
-            }
-          ]
-        },
-        "--estimate-only": {
-          "about": "Only estimate transaction fee without sending transaction"
-        },
-        "--watch": {
-          "about": "Wait for the transaction to confirm"
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "deploy": {
-      "about": "Deploy contract via the Universal Deployer Contract",
-      "args": [
-        {
-          "name": "CLASS_HASH",
-          "about": "Class hash",
-          "values": []
-        },
-        {
-          "name": "CTOR_ARGS",
-          "about": "Raw constructor arguments",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--keystore": {
-          "about": "Path to keystore JSON file",
-          "args": [
-            {
-              "name": "KEYSTORE"
-            }
-          ]
-        },
-        "--keystore-password": {
-          "about": "Supply keystore password from command line option instead of prompt",
-          "args": [
-            {
-              "name": "KEYSTORE_PASSWORD",
-              "values": []
-            }
-          ]
-        },
-        "--private-key": {
-          "about": "Private key in hex in plain text",
-          "args": [
-            {
-              "name": "PRIVATE_KEY",
-              "values": []
-            }
-          ]
-        },
-        "--not-unique": {
-          "about": "Do not derive contract address from deployer address"
-        },
-        "--account": {
-          "about": "Path to account config JSON file",
-          "args": [
-            {
-              "name": "ACCOUNT"
-            }
-          ]
-        },
-        "--max-fee": {
-          "about": "Maximum transaction fee in Ether (18 decimals)",
-          "args": [
-            {
-              "name": "MAX_FEE",
-              "values": []
-            }
-          ]
-        },
-        "--max-fee-raw": {
-          "about": "Maximum transaction fee in Wei",
-          "args": [
-            {
-              "name": "MAX_FEE_RAW",
-              "values": []
-            }
-          ]
-        },
-        "--estimate-only": {
-          "about": "Only estimate transaction fee without sending transaction"
-        },
-        "--salt": {
-          "about": "Use the given salt to compute contract deploy address",
-          "args": [
-            {
-              "name": "SALT",
-              "values": []
-            }
-          ]
-        },
-        "--watch": {
-          "about": "Wait for the transaction to confirm"
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "invoke": {
-      "about": "Send an invoke transaction from an account contract",
-      "args": [
-        {
-          "name": "CALLS",
-          "about": "One or more contract calls. See documentation for more details",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--keystore": {
-          "about": "Path to keystore JSON file",
-          "args": [
-            {
-              "name": "KEYSTORE"
-            }
-          ]
-        },
-        "--keystore-password": {
-          "about": "Supply keystore password from command line option instead of prompt",
-          "args": [
-            {
-              "name": "KEYSTORE_PASSWORD",
-              "values": []
-            }
-          ]
-        },
-        "--private-key": {
-          "about": "Private key in hex in plain text",
-          "args": [
-            {
-              "name": "PRIVATE_KEY",
-              "values": []
-            }
-          ]
-        },
-        "--account": {
-          "about": "Path to account config JSON file",
-          "args": [
-            {
-              "name": "ACCOUNT"
-            }
-          ]
-        },
-        "--max-fee": {
-          "about": "Maximum transaction fee in Ether (18 decimals)",
-          "args": [
-            {
-              "name": "MAX_FEE",
-              "values": []
-            }
-          ]
-        },
-        "--max-fee-raw": {
-          "about": "Maximum transaction fee in Wei",
-          "args": [
-            {
-              "name": "MAX_FEE_RAW",
-              "values": []
-            }
-          ]
-        },
-        "--estimate-only": {
-          "about": "Only estimate transaction fee without sending transaction"
-        },
-        "--watch": {
-          "about": "Wait for the transaction to confirm"
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "mont": {
-      "about": "Print the montgomery representation of a field element",
-      "args": [
-        {
-          "name": "FELT",
-          "about": "Encoded string value in felt, in decimal or hexadecimal representation",
-          "values": []
-        }
-      ],
-      "options": {
         "--hex": {
-          "about": "Emit array elements in hexadecimal format"
+          "about": "Display balance amount in hexadecimal representation"
         },
-        "-h, --help": {
-          "about": "Print help"
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
         }
       }
     },
@@ -941,7 +593,7 @@
       ],
       "options": {
         "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
           "args": [
             {
               "name": "RPC",
@@ -950,55 +602,253 @@
           ]
         },
         "--network": {
-          "about": "Starknet network",
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
           "args": [
             {
               "name": "NETWORK",
+              "values": [],
               "choices": [
                 "mainnet",
                 "goerli-1",
                 "goerli-2",
                 "integration"
-              ],
-              "values": []
+              ]
             }
           ]
         },
         "--log-traffic": {
           "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "storage": {
+      "about": "Get storage value for a slot at a contract",
+      "args": [
+        {
+          "name": "ADDRESS",
+          "about": "Contract address",
+          "values": []
         },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "parse-cairo-string": {
-      "about": "Decode string from felt with the Cairo short string representation",
-      "args": [
         {
-          "name": "FELT",
-          "about": "Encoded string value in felt, in decimal or hexadecimal representation",
+          "name": "KEY",
+          "about": "Storage key",
           "values": []
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print help"
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--block": {
+          "about": "Block number, hash, or tag (latest/pending) [default: pending]",
+          "args": [
+            {
+              "name": "BLOCK"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
         }
       }
     },
-    "selector": {
-      "about": "Calculate selector from name",
+    "class-hash-at": {
+      "about": "Get contract class hash deployed at a certain address",
       "args": [
         {
-          "name": "NAME",
-          "about": "Selector name",
+          "name": "ADDRESS",
+          "about": "Contract address",
           "values": []
         }
       ],
       "options": {
-        "-h, --help": {
-          "about": "Print help"
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "class-by-hash": {
+      "about": "Get contract class by hash",
+      "args": [
+        {
+          "name": "HASH",
+          "about": "Class hash",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--parse": {
+          "about": "Attempt to recover a flattened Sierra class or a compressed legacy class"
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "class-at": {
+      "about": "Get contract class deployed at a certain address",
+      "args": [
+        {
+          "name": "ADDRESS",
+          "about": "Contract address",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--parse": {
+          "about": "Attempt to recover a flattened Sierra class or a compressed legacy class"
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "syncing": {
+      "about": "Get node syncing status",
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "spec-version": {
+      "about": "Get node spec version",
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC"
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
         }
       }
     },
@@ -1028,9 +878,6 @@
                 },
                 "--force": {
                   "about": "Overwrite the file if it already exists"
-                },
-                "-h, --help": {
-                  "about": "Print help"
                 }
               }
             },
@@ -1057,9 +904,6 @@
                       "values": []
                     }
                   ]
-                },
-                "-h, --help": {
-                  "about": "Print help"
                 }
               }
             },
@@ -1083,9 +927,6 @@
                 },
                 "--raw": {
                   "about": "Print the public key only"
-                },
-                "-h, --help": {
-                  "about": "Print help"
                 }
               }
             },
@@ -1109,255 +950,1204 @@
                 },
                 "--raw": {
                   "about": "Print the private key only"
-                },
-                "-h, --help": {
-                  "about": "Print help"
                 }
               }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
             }
-          },
-          "options": {
-            "-h, --help": {
-              "about": "Print help"
+          }
+        },
+        "ledger": {
+          "about": "Ledger hardware wallet management commands",
+          "commands": {
+            "get-public-key": {
+              "about": "Retrieve public key from a Ledger device",
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ],
+              "options": {
+                "--no-display": {
+                  "about": "Do not display the public key on Ledger's screen for confirmation"
+                }
+              }
+            },
+            "sign-hash": {
+              "about": "Blind sign a raw hash with a Ledger device",
+              "args": [
+                {
+                  "name": "HASH"
+                }
+              ],
+              "options": {
+                "--path": {
+                  "about": "An HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\"",
+                  "args": [
+                    {
+                      "name": "PATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "app-version": {
+              "about": "Retrieve the Starknet app version on a Ledger device"
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
             }
           }
         },
         "gen-keypair": {
           "about": "Randomly generate a new key pair"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "ledger": {
+      "about": "Shortcut for `starkli signer ledger`",
+      "commands": {
+        "get-public-key": {
+          "about": "Retrieve public key from a Ledger device",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "options": {
+            "--no-display": {
+              "about": "Do not display the public key on Ledger's screen for confirmation"
+            }
+          }
+        },
+        "sign-hash": {
+          "about": "Blind sign a raw hash with a Ledger device",
+          "args": [
+            {
+              "name": "HASH"
+            }
+          ],
+          "options": {
+            "--path": {
+              "about": "An HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\"",
+              "args": [
+                {
+                  "name": "PATH"
+                }
+              ]
+            }
+          }
+        },
+        "app-version": {
+          "about": "Retrieve the Starknet app version on a Ledger device"
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "eip2645": {
+      "about": "EIP-2645 helper commands",
+      "commands": {
+        "echo": {
+          "about": "Print an EIP-2645 path in the universally accepted standard format",
+          "args": [
+            {
+              "name": "PATH"
+            }
+          ],
+          "options": {
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "account": {
+      "about": "Account management commands",
+      "commands": {
+        "fetch": {
+          "about": "Fetch account config from an already deployed account contract",
+          "args": [
+            {
+              "name": "ADDRESS",
+              "about": "Contract address",
+              "values": []
+            }
+          ],
+          "options": {
+            "--rpc": {
+              "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+              "args": [
+                {
+                  "name": "RPC",
+                  "values": []
+                }
+              ]
+            },
+            "--network": {
+              "about": "Starknet network [env: STARKNET_NETWORK=]",
+              "args": [
+                {
+                  "name": "NETWORK",
+                  "values": [],
+                  "choices": [
+                    "mainnet",
+                    "goerli-1",
+                    "goerli-2",
+                    "integration"
+                  ]
+                }
+              ]
+            },
+            "--force": {
+              "about": "Overwrite the file if it already exists"
+            },
+            "--output": {
+              "about": "Path to save the account config file",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ]
+            },
+            "--log-traffic": {
+              "about": "Log raw request/response traffic of providers"
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploy account contract with a DeployAccount transaction",
+          "args": [
+            {
+              "name": "FILE",
+              "about": "Path to the account config file"
+            }
+          ],
+          "options": {
+            "--rpc": {
+              "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+              "args": [
+                {
+                  "name": "RPC",
+                  "values": []
+                }
+              ]
+            },
+            "--network": {
+              "about": "Starknet network [env: STARKNET_NETWORK=]",
+              "args": [
+                {
+                  "name": "NETWORK",
+                  "values": [],
+                  "choices": [
+                    "mainnet",
+                    "goerli-1",
+                    "goerli-2",
+                    "integration"
+                  ]
+                }
+              ]
+            },
+            "--keystore": {
+              "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+              "args": [
+                {
+                  "name": "KEYSTORE"
+                }
+              ]
+            },
+            "--keystore-password": {
+              "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+              "args": [
+                {
+                  "name": "KEYSTORE_PASSWORD",
+                  "values": []
+                }
+              ]
+            },
+            "--private-key": {
+              "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+              "args": [
+                {
+                  "name": "PRIVATE_KEY",
+                  "values": []
+                }
+              ]
+            },
+            "--ledger-path": {
+              "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+              "args": [
+                {
+                  "name": "LEDGER_PATH"
+                }
+              ]
+            },
+            "--l1-gas": {
+              "about": "Maximum L1 gas amount",
+              "args": [
+                {
+                  "name": "L1_GAS"
+                }
+              ]
+            },
+            "--l1-gas-price": {
+              "about": "Maximum L1 gas price in STRK (18 decimals)",
+              "args": [
+                {
+                  "name": "L1_GAS_PRICE"
+                }
+              ]
+            },
+            "--l1-gas-price-raw": {
+              "about": "Maximum L1 gas price in Fri",
+              "args": [
+                {
+                  "name": "L1_GAS_PRICE_RAW"
+                }
+              ]
+            },
+            "--l2-gas": {
+              "about": "Maximum L2 gas amount",
+              "args": [
+                {
+                  "name": "L2_GAS"
+                }
+              ]
+            },
+            "--l2-gas-price": {
+              "about": "Maximum L2 gas price in STRK (18 decimals)",
+              "args": [
+                {
+                  "name": "L2_GAS_PRICE"
+                }
+              ]
+            },
+            "--l2-gas-price-raw": {
+              "about": "Maximum L2 gas price in Fri",
+              "args": [
+                {
+                  "name": "L2_GAS_PRICE_RAW"
+                }
+              ]
+            },
+            "--l1-data-gas": {
+              "about": "Maximum L1 data gas amount",
+              "args": [
+                {
+                  "name": "L1_DATA_GAS"
+                }
+              ]
+            },
+            "--l1-data-gas-price": {
+              "about": "Maximum L1 data gas price in STRK (18 decimals)",
+              "args": [
+                {
+                  "name": "L1_DATA_GAS_PRICE"
+                }
+              ]
+            },
+            "--l1-data-gas-price-raw": {
+              "about": "Maximum L1 data gas price in Fri",
+              "args": [
+                {
+                  "name": "L1_DATA_GAS_PRICE_RAW"
+                }
+              ]
+            },
+            "--estimate-only": {
+              "about": "Only estimate transaction fee without sending transaction"
+            },
+            "--simulate": {
+              "about": "Simulate the transaction only"
+            },
+            "--nonce": {
+              "about": "Provide transaction nonce manually",
+              "args": [
+                {
+                  "name": "NONCE"
+                }
+              ]
+            },
+            "--poll-interval": {
+              "about": "Transaction result poll interval in milliseconds [env: STARKNET_POLL_INTERVAL=] [default: 5000]",
+              "args": [
+                {
+                  "name": "POLL_INTERVAL"
+                }
+              ]
+            },
+            "--log-traffic": {
+              "about": "Log raw request/response traffic of providers"
+            }
+          }
+        },
+        "oz": {
+          "about": "Create and manage OpenZeppelin account contracts",
+          "commands": {
+            "init": {
+              "about": "Create a new account configuration without actually deploying",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ],
+              "options": {
+                "--keystore": {
+                  "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+                  "args": [
+                    {
+                      "name": "KEYSTORE"
+                    }
+                  ]
+                },
+                "--keystore-password": {
+                  "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+                  "args": [
+                    {
+                      "name": "KEYSTORE_PASSWORD"
+                    }
+                  ]
+                },
+                "--private-key": {
+                  "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+                  "args": [
+                    {
+                      "name": "PRIVATE_KEY"
+                    }
+                  ]
+                },
+                "--ledger-path": {
+                  "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+                  "args": [
+                    {
+                      "name": "LEDGER_PATH"
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Overwrite the account config file if it already exists"
+                },
+                "--class-hash, -c": {
+                  "about": "Custom account class hash",
+                  "args": [
+                    {
+                      "name": "CLASS_HASH"
+                    }
+                  ]
+                },
+                "--help, -h": {
+                  "about": "Print help"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "argent": {
+          "about": "Create and manage Argent X account contracts",
+          "commands": {
+            "init": {
+              "about": "Create a new account configuration without actually deploying",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ],
+              "options": {
+                "--keystore": {
+                  "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+                  "args": [
+                    {
+                      "name": "KEYSTORE"
+                    }
+                  ]
+                },
+                "--keystore-password": {
+                  "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+                  "args": [
+                    {
+                      "name": "KEYSTORE_PASSWORD"
+                    }
+                  ]
+                },
+                "--private-key": {
+                  "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+                  "args": [
+                    {
+                      "name": "PRIVATE_KEY"
+                    }
+                  ]
+                },
+                "--ledger-path": {
+                  "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+                  "args": [
+                    {
+                      "name": "LEDGER_PATH"
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Overwrite the account config file if it already exists"
+                },
+                "--help, -h": {
+                  "about": "Print help"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "braavos": {
+          "about": "Create and manage Braavos account contracts",
+          "commands": {
+            "init": {
+              "about": "Create a new account configuration without actually deploying",
+              "args": [
+                {
+                  "name": "OUTPUT"
+                }
+              ],
+              "options": {
+                "--keystore": {
+                  "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+                  "args": [
+                    {
+                      "name": "KEYSTORE"
+                    }
+                  ]
+                },
+                "--keystore-password": {
+                  "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+                  "args": [
+                    {
+                      "name": "KEYSTORE_PASSWORD"
+                    }
+                  ]
+                },
+                "--private-key": {
+                  "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+                  "args": [
+                    {
+                      "name": "PRIVATE_KEY"
+                    }
+                  ]
+                },
+                "--ledger-path": {
+                  "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+                  "args": [
+                    {
+                      "name": "LEDGER_PATH"
+                    }
+                  ]
+                },
+                "--force, -f": {
+                  "about": "Overwrite the account config file if it already exists"
+                },
+                "--help, -h": {
+                  "about": "Print help"
+                }
+              }
+            },
+            "help": {
+              "about": "Print this message or the help of the given subcommand(s)"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
+        }
+      }
+    },
+    "invoke": {
+      "about": "Send an invoke transaction from an account contract",
+      "args": [
+        {
+          "name": "CALLS",
+          "optional": true,
+          "many": true,
+          "about": "One or more contract calls. See documentation for more details",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--account": {
+          "about": "Path to account config JSON file [env: STARKNET_ACCOUNT=]",
+          "args": [
+            {
+              "name": "ACCOUNT"
+            }
+          ]
+        },
+        "--keystore": {
+          "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+          "args": [
+            {
+              "name": "KEYSTORE"
+            }
+          ]
+        },
+        "--keystore-password": {
+          "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+          "args": [
+            {
+              "name": "KEYSTORE_PASSWORD",
+              "values": []
+            }
+          ]
+        },
+        "--private-key": {
+          "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+          "args": [
+            {
+              "name": "PRIVATE_KEY",
+              "values": []
+            }
+          ]
+        },
+        "--ledger-path": {
+          "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+          "args": [
+            {
+              "name": "LEDGER_PATH"
+            }
+          ]
+        },
+        "--l1-gas": {
+          "about": "Maximum L1 gas amount",
+          "args": [
+            {
+              "name": "L1_GAS"
+            }
+          ]
+        },
+        "--l1-gas-price": {
+          "about": "Maximum L1 gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L1_GAS_PRICE"
+            }
+          ]
+        },
+        "--l1-gas-price-raw": {
+          "about": "Maximum L1 gas price in Fri",
+          "args": [
+            {
+              "name": "L1_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--l2-gas": {
+          "about": "Maximum L2 gas amount",
+          "args": [
+            {
+              "name": "L2_GAS"
+            }
+          ]
+        },
+        "--l2-gas-price": {
+          "about": "Maximum L2 gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L2_GAS_PRICE"
+            }
+          ]
+        },
+        "--l2-gas-price-raw": {
+          "about": "Maximum L2 gas price in Fri",
+          "args": [
+            {
+              "name": "L2_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--l1-data-gas": {
+          "about": "Maximum L1 data gas amount",
+          "args": [
+            {
+              "name": "L1_DATA_GAS"
+            }
+          ]
+        },
+        "--l1-data-gas-price": {
+          "about": "Maximum L1 data gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L1_DATA_GAS_PRICE"
+            }
+          ]
+        },
+        "--l1-data-gas-price-raw": {
+          "about": "Maximum L1 data gas price in Fri",
+          "args": [
+            {
+              "name": "L1_DATA_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--estimate-only": {
+          "about": "Only estimate transaction fee without sending transaction"
+        },
+        "--simulate": {
+          "about": "Simulate the transaction only"
+        },
+        "--nonce": {
+          "about": "Provide transaction nonce manually",
+          "args": [
+            {
+              "name": "NONCE"
+            }
+          ]
+        },
+        "--watch, -w": {
+          "about": "Wait for the transaction to confirm"
+        },
+        "--poll-interval": {
+          "about": "Transaction result poll interval in milliseconds [env: STARKNET_POLL_INTERVAL=] [default: 5000]",
+          "args": [
+            {
+              "name": "POLL_INTERVAL"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "declare": {
+      "about": "Declare a contract class",
+      "args": [
+        {
+          "name": "FILE",
+          "about": "Path to contract artifact file"
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--account": {
+          "about": "Path to account config JSON file [env: STARKNET_ACCOUNT=]",
+          "args": [
+            {
+              "name": "ACCOUNT"
+            }
+          ]
+        },
+        "--keystore": {
+          "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+          "args": [
+            {
+              "name": "KEYSTORE"
+            }
+          ]
+        },
+        "--keystore-password": {
+          "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+          "args": [
+            {
+              "name": "KEYSTORE_PASSWORD",
+              "values": []
+            }
+          ]
+        },
+        "--private-key": {
+          "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+          "args": [
+            {
+              "name": "PRIVATE_KEY",
+              "values": []
+            }
+          ]
+        },
+        "--ledger-path": {
+          "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+          "args": [
+            {
+              "name": "LEDGER_PATH"
+            }
+          ]
+        },
+        "--compiler-version": {
+          "about": "Statically-linked Sierra compiler version",
+          "args": [
+            {
+              "name": "COMPILER_VERSION",
+              "values": [],
+              "choices": [
+                "2.0.1"
+              ]
+            }
+          ]
+        },
+        "--compiler-path": {
+          "about": "Path to the starknet-sierra-compile binary",
+          "args": [
+            {
+              "name": "COMPILER_PATH"
+            }
+          ]
+        },
+        "--casm-file": {
+          "about": "Path to already-compiled CASM file",
+          "args": [
+            {
+              "name": "CASM_FILE"
+            }
+          ]
+        },
+        "--casm-hash": {
+          "about": "Override Sierra compilation and use CASM hash directly",
+          "args": [
+            {
+              "name": "CASM_HASH",
+              "values": []
+            }
+          ]
+        },
+        "--l1-gas": {
+          "about": "Maximum L1 gas amount",
+          "args": [
+            {
+              "name": "L1_GAS"
+            }
+          ]
+        },
+        "--l1-gas-price": {
+          "about": "Maximum L1 gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L1_GAS_PRICE"
+            }
+          ]
+        },
+        "--l1-gas-price-raw": {
+          "about": "Maximum L1 gas price in Fri",
+          "args": [
+            {
+              "name": "L1_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--l2-gas": {
+          "about": "Maximum L2 gas amount",
+          "args": [
+            {
+              "name": "L2_GAS"
+            }
+          ]
+        },
+        "--l2-gas-price": {
+          "about": "Maximum L2 gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L2_GAS_PRICE"
+            }
+          ]
+        },
+        "--l2-gas-price-raw": {
+          "about": "Maximum L2 gas price in Fri",
+          "args": [
+            {
+              "name": "L2_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--l1-data-gas": {
+          "about": "Maximum L1 data gas amount",
+          "args": [
+            {
+              "name": "L1_DATA_GAS"
+            }
+          ]
+        },
+        "--l1-data-gas-price": {
+          "about": "Maximum L1 data gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L1_DATA_GAS_PRICE"
+            }
+          ]
+        },
+        "--l1-data-gas-price-raw": {
+          "about": "Maximum L1 data gas price in Fri",
+          "args": [
+            {
+              "name": "L1_DATA_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--estimate-only": {
+          "about": "Only estimate transaction fee without sending transaction"
+        },
+        "--no-abi": {
+          "about": "Do not publish the ABI of the class"
+        },
+        "--simulate": {
+          "about": "Simulate the transaction only"
+        },
+        "--nonce": {
+          "about": "Provide transaction nonce manually",
+          "args": [
+            {
+              "name": "NONCE"
+            }
+          ]
+        },
+        "--watch, -w": {
+          "about": "Wait for the transaction to confirm"
+        },
+        "--poll-interval": {
+          "about": "Transaction result poll interval in milliseconds [env: STARKNET_POLL_INTERVAL=] [default: 5000]",
+          "args": [
+            {
+              "name": "POLL_INTERVAL"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "deploy": {
+      "about": "Deploy contract via the Universal Deployer Contract",
+      "args": [
+        {
+          "name": "CLASS_HASH",
+          "about": "Class hash",
+          "values": []
+        },
+        {
+          "name": "CTOR_ARGS",
+          "optional": true,
+          "many": true,
+          "about": "Raw constructor arguments",
+          "values": []
+        }
+      ],
+      "options": {
+        "--rpc": {
+          "about": "Starknet JSON-RPC endpoint [env: STARKNET_RPC=]",
+          "args": [
+            {
+              "name": "RPC",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "Starknet network [env: STARKNET_NETWORK=]",
+          "args": [
+            {
+              "name": "NETWORK",
+              "values": [],
+              "choices": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            }
+          ]
+        },
+        "--account": {
+          "about": "Path to account config JSON file [env: STARKNET_ACCOUNT=]",
+          "args": [
+            {
+              "name": "ACCOUNT"
+            }
+          ]
+        },
+        "--keystore": {
+          "about": "Path to keystore JSON file [env: STARKNET_KEYSTORE=]",
+          "args": [
+            {
+              "name": "KEYSTORE"
+            }
+          ]
+        },
+        "--keystore-password": {
+          "about": "Supply keystore password from command line option instead of prompt [env: STARKNET_KEYSTORE_PASSWORD=]",
+          "args": [
+            {
+              "name": "KEYSTORE_PASSWORD",
+              "values": []
+            }
+          ]
+        },
+        "--private-key": {
+          "about": "Private key in hex in plain text [env: STARKNET_PRIVATE_KEY=]",
+          "args": [
+            {
+              "name": "PRIVATE_KEY",
+              "values": []
+            }
+          ]
+        },
+        "--ledger-path": {
+          "about": "For using Ledger hardware wallets, an HD wallet derivation path with EIP-2645 standard, such as \"m/2645'/starknet'/starkli'/0'/0'/0\" [env:…",
+          "args": [
+            {
+              "name": "LEDGER_PATH"
+            }
+          ]
+        },
+        "--not-unique": {
+          "about": "Do not derive contract address from deployer address"
+        },
+        "--l1-gas": {
+          "about": "Maximum L1 gas amount",
+          "args": [
+            {
+              "name": "L1_GAS"
+            }
+          ]
+        },
+        "--l1-gas-price": {
+          "about": "Maximum L1 gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L1_GAS_PRICE"
+            }
+          ]
+        },
+        "--l1-gas-price-raw": {
+          "about": "Maximum L1 gas price in Fri",
+          "args": [
+            {
+              "name": "L1_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--l2-gas": {
+          "about": "Maximum L2 gas amount",
+          "args": [
+            {
+              "name": "L2_GAS"
+            }
+          ]
+        },
+        "--l2-gas-price": {
+          "about": "Maximum L2 gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L2_GAS_PRICE"
+            }
+          ]
+        },
+        "--l2-gas-price-raw": {
+          "about": "Maximum L2 gas price in Fri",
+          "args": [
+            {
+              "name": "L2_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--l1-data-gas": {
+          "about": "Maximum L1 data gas amount",
+          "args": [
+            {
+              "name": "L1_DATA_GAS"
+            }
+          ]
+        },
+        "--l1-data-gas-price": {
+          "about": "Maximum L1 data gas price in STRK (18 decimals)",
+          "args": [
+            {
+              "name": "L1_DATA_GAS_PRICE"
+            }
+          ]
+        },
+        "--l1-data-gas-price-raw": {
+          "about": "Maximum L1 data gas price in Fri",
+          "args": [
+            {
+              "name": "L1_DATA_GAS_PRICE_RAW"
+            }
+          ]
+        },
+        "--estimate-only": {
+          "about": "Only estimate transaction fee without sending transaction"
+        },
+        "--simulate": {
+          "about": "Simulate the transaction only"
+        },
+        "--salt": {
+          "about": "Use the given salt to compute contract deploy address",
+          "args": [
+            {
+              "name": "SALT",
+              "values": []
+            }
+          ]
+        },
+        "--nonce": {
+          "about": "Provide transaction nonce manually",
+          "args": [
+            {
+              "name": "NONCE"
+            }
+          ]
+        },
+        "--watch, -w": {
+          "about": "Wait for the transaction to confirm"
+        },
+        "--poll-interval": {
+          "about": "Transaction result poll interval in milliseconds [env: STARKNET_POLL_INTERVAL=] [default: 5000]",
+          "args": [
+            {
+              "name": "POLL_INTERVAL"
+            }
+          ]
+        },
+        "--log-traffic": {
+          "about": "Log raw request/response traffic of providers"
+        }
+      }
+    },
+    "completions": {
+      "about": "Generate shell completions script",
+      "args": [
+        {
+          "name": "SHELL",
+          "choices": [
+            "bash",
+            "elvish",
+            "fish",
+            "powershell",
+            "zsh"
+          ]
+        }
+      ]
+    },
+    "lab": {
+      "about": "Experimental commands for fun and profit",
+      "options": {
+        "--help, -h": {
+          "about": "Print help (see more with '--help')"
         }
       },
-      "options": {
-        "-h, --help": {
-          "about": "Print help"
+      "commands": {
+        "mine-udc-salt": {
+          "about": "Mine UDC contract deployment salt for specific address prefix and/or suffix",
+          "args": [
+            {
+              "name": "CLASS_HASH"
+            },
+            {
+              "name": "CTOR_ARGS",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--prefix": {
+              "about": "Prefix bits in BINARY representation, ASSUMING 252-BIT ADDRESSES",
+              "args": [
+                {
+                  "name": "PREFIX"
+                }
+              ]
+            },
+            "--suffix": {
+              "about": "Suffix bits in BINARY representation",
+              "args": [
+                {
+                  "name": "SUFFIX"
+                }
+              ]
+            },
+            "--not-unique": {
+              "about": "Do not derive contract address from deployer address"
+            },
+            "--deployer-address": {
+              "about": "Deployer address",
+              "args": [
+                {
+                  "name": "DEPLOYER_ADDRESS"
+                }
+              ]
+            },
+            "--jobs": {
+              "about": "The number of parallel jobs to run [default: 1]",
+              "args": [
+                {
+                  "name": "JOBS"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Print help"
+            }
+          }
+        },
+        "help": {
+          "about": "Print this message or the help of the given subcommand(s)"
         }
       }
     },
-    "state-update": {
-      "about": "Get state update from a certain block",
-      "args": [
-        {
-          "name": "BLOCK_ID",
-          "about": "Block number, hash, or tag (latest/pending)",
-          "optional": true,
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "storage": {
-      "about": "Get storage value for a slot at a contract",
-      "args": [
-        {
-          "name": "ADDRESS",
-          "about": "Contract address",
-          "values": []
-        },
-        {
-          "name": "KEY",
-          "about": "Storage key",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "syncing": {
-      "about": "Get node syncing status",
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "to-cairo-string": {
-      "about": "Encode string into felt with the Cairo short string representation",
-      "args": [
-        {
-          "name": "TEXT",
-          "about": "Text to be encoded in felt",
-          "values": []
-        }
-      ],
-      "options": {
-        "--dec": {
-          "about": "Display the encoded value in decimal representation"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "transaction": {
-      "about": "Get Starknet transaction by hash",
-      "args": [
-        {
-          "name": "HASH",
-          "about": "Transaction hash",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
-    },
-    "transaction-receipt": {
-      "about": "Get transaction receipt by hash",
-      "args": [
-        {
-          "name": "HASH",
-          "about": "Transaction hash",
-          "values": []
-        }
-      ],
-      "options": {
-        "--rpc": {
-          "about": "Starknet JSON-RPC endpoint",
-          "args": [
-            {
-              "name": "RPC",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "Starknet network",
-          "args": [
-            {
-              "name": "NETWORK",
-              "choices": [
-                "mainnet",
-                "goerli-1",
-                "goerli-2",
-                "integration"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--log-traffic": {
-          "about": "Log raw request/response traffic of providers"
-        },
-        "-h, --help": {
-          "about": "Print help"
-        }
-      }
+    "help": {
+      "about": "Print this message or the help of the given subcommand(s)"
     }
   }
 }

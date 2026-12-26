@@ -1,18 +1,94 @@
 {
   "name": "steadybit",
+  "checked": "5.0.0",
   "about": "Command-line interface to interact with the Steadybit API",
+  "options": {
+    "--version, -V": {
+      "about": "Output the version number"
+    },
+    "--verbose, -v": {
+      "about": "Enable verbose logging"
+    },
+    "--help, -h": {
+      "about": "Display help for command",
+      "inherited": true
+    }
+  },
   "commands": {
+    "advice": {
+      "about": "Show/verify advice status",
+      "commands": {
+        "validate-status": {
+          "about": "Validates the status of one or multiple advice for a given environment and an optional query",
+          "options": {
+            "--environment, -e": {
+              "about": "The environment name",
+              "args": [
+                {
+                  "name": "environment"
+                }
+              ]
+            },
+            "--status, -s": {
+              "about": "The expected status of the advice",
+              "args": [
+                {
+                  "name": "expected-status"
+                }
+              ]
+            },
+            "--query, -q": {
+              "about": "(optional) A target query to filter advice by targets",
+              "args": [
+                {
+                  "name": "query"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Display help for command"
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command"
+        }
+      }
+    },
     "config": {
       "about": "Show/modify the CLI configuration and authentication profiles",
       "commands": {
-        "show": {
-          "about": "Show the active CLI configuration. Warning: Prints secrets!"
-        },
         "profile": {
           "about": "Configure authentication profiles",
           "commands": {
             "add": {
-              "about": "Interactively configure a new profile"
+              "about": "Configure a new profile (interactively or via options)",
+              "options": {
+                "--name, -n": {
+                  "about": "Name of the profile",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--baseUrl, -b": {
+                  "about": "Base URL to be used (default: \"https://platform.steadybit.com\")",
+                  "args": [
+                    {
+                      "name": "url"
+                    }
+                  ]
+                },
+                "--token, -t": {
+                  "about": "Team API token",
+                  "args": [
+                    {
+                      "name": "token"
+                    }
+                  ]
+                }
+              }
             },
             "list, ls": {
               "about": "List all configured profiles"
@@ -22,89 +98,787 @@
             },
             "select": {
               "about": "Interactively change the currently active profile"
+            },
+            "help": {
+              "about": "Display help for command"
             }
           }
+        },
+        "show": {
+          "about": "Show the active CLI configuration"
+        },
+        "help": {
+          "about": "Display help for command"
         }
       }
     },
-    "def-repo": {
-      "about": "Change versions and verify a task/policy definition repository state",
+    "execution": {
+      "about": "Inspect, cancel and annotate experiment runs, and download their artifacts",
       "commands": {
-        "set-version": {
-          "about": "Set the versions in policies and task references",
+        "get": {
+          "about": "Get an experiment run, including its steps and target executions",
           "options": {
-            "-v, --version": {
-              "about": "Version to set",
+            "--id, -i": {
+              "about": "The experiment run id",
               "args": [
                 {
-                  "name": "version",
-                  "values": []
+                  "name": "id"
                 }
               ]
             },
-            "-d, --directory": {
-              "about": "The directory to search for task and policy files",
+            "--file, -f": {
+              "about": "The path to write the experiment run to",
               "args": [
                 {
-                  "name": "directory"
+                  "name": "file"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "The output format (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
                 }
               ]
             }
           }
         },
-        "check": {
-          "about": "Checks that the tasks and policies are valid",
+        "cancel": {
+          "about": "Cancel a running experiment run",
           "options": {
-            "-v, --version": {
-              "about": "The version to check",
+            "--id, -i": {
+              "about": "The experiment run id",
               "args": [
                 {
-                  "name": "version",
-                  "values": []
-                }
-              ]
-            },
-            "-d, --directory": {
-              "about": "The directory to search for task and policy files",
-              "args": [
-                {
-                  "name": "directory"
+                  "name": "id"
                 }
               ]
             }
           }
+        },
+        "property": {
+          "about": "Change the properties of an experiment run",
+          "commands": {
+            "set": {
+              "about": "Set the value of a property of an experiment run",
+              "options": {
+                "--id, -i": {
+                  "about": "The experiment run id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--key, -k": {
+                  "about": "The property key",
+                  "args": [
+                    {
+                      "name": "key"
+                    }
+                  ]
+                },
+                "--value": {
+                  "about": "The value to set",
+                  "args": [
+                    {
+                      "name": "values..."
+                    }
+                  ]
+                },
+                "--json": {
+                  "about": "Parse each value as JSON, to send a number or an object"
+                }
+              }
+            },
+            "add": {
+              "about": "Add a value to a list property of an experiment run",
+              "options": {
+                "--id, -i": {
+                  "about": "The experiment run id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--key, -k": {
+                  "about": "The property key",
+                  "args": [
+                    {
+                      "name": "key"
+                    }
+                  ]
+                },
+                "--value": {
+                  "about": "The value to add",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--json": {
+                  "about": "Parse the value as JSON, to send a number or an object"
+                }
+              }
+            },
+            "help": {
+              "about": "Display help for command"
+            }
+          }
+        },
+        "artifact": {
+          "about": "List and download the artifacts of an experiment run",
+          "commands": {
+            "list": {
+              "about": "List the artifacts that the actions of an experiment run attached",
+              "options": {
+                "--id, -i": {
+                  "about": "The experiment run id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "download": {
+              "about": "Download the artifacts of an experiment run into <directory>/<target execution>/<artifact>",
+              "options": {
+                "--id, -i": {
+                  "about": "The experiment run id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--artifact, -a": {
+                  "about": "Only download artifacts with this id, usually the file name",
+                  "args": [
+                    {
+                      "name": "artifact"
+                    }
+                  ]
+                },
+                "--target-execution": {
+                  "about": "Only download artifacts of this target execution",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--directory, -d": {
+                  "about": "The directory to download into",
+                  "args": [
+                    {
+                      "name": "dir"
+                    }
+                  ]
+                },
+                "--output, -o": {
+                  "about": "Write the artifact to this file instead",
+                  "args": [
+                    {
+                      "name": "file"
+                    }
+                  ]
+                }
+              }
+            },
+            "help": {
+              "about": "Display help for command"
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command"
         }
       }
     },
-    "service-definition, service": {
-      "about": "Configure or verify service definitions",
+    "experiment": {
+      "about": "Check and run experiments",
       "commands": {
-        "apply": {
-          "about": "Upload a service definition",
+        "run, exec": {
+          "about": "Executes an experiment run",
           "options": {
-            "-f, --file": {
-              "about": "Path to the service definition file",
+            "--key, -k": {
+              "about": "The experiment key",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to the experiment file or a directory containing multiple files",
+              "args": [
+                {
+                  "name": "files..."
+                }
+              ]
+            },
+            "--recursive, -R": {
+              "about": "Process the directory used in -f, --file recursively"
+            },
+            "--no-wait": {
+              "about": "Do not wait for experiment run to finish"
+            },
+            "--yes": {
+              "about": "Skip the prompt asking for experiment run confirmation"
+            },
+            "--allowParallel": {
+              "about": "Skip the prompt warning about another experiment running and allow always parallel execution"
+            },
+            "--retries": {
+              "about": "Number of retries when the experiment fails validation (e.g., missing targets)",
+              "args": [
+                {
+                  "name": "number"
+                }
+              ]
+            },
+            "--retryInterval": {
+              "about": "Interval in seconds between retries",
+              "args": [
+                {
+                  "name": "seconds"
+                }
+              ]
+            },
+            "--execution-variable": {
+              "about": "With --template: a variable for this run only, overriding experiment and environment variables",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            },
+            "--template": {
+              "about": "Create the experiment from the experiment template with this id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--team": {
+              "about": "With --template: the key of the team owning the experiment",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            "--environment": {
+              "about": "With --template: the environment the experiment runs in",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--external-id": {
+              "about": "With --template: an identifier of your own",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--placeholder, -p": {
+              "about": "With --template: a placeholder value",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            },
+            "--placeholders": {
+              "about": "With --template: a YAML/JSON file mapping placeholder keys to values",
               "args": [
                 {
                   "name": "file"
+                }
+              ]
+            },
+            "--variable": {
+              "about": "With --template: an experiment variable to add to the experiment",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            },
+            "--no-reset-properties": {
+              "about": "With --template: keep the properties of an existing experiment instead of resetting them to the template"
+            }
+          }
+        },
+        "get": {
+          "about": "Get an experiment from Steadybit",
+          "options": {
+            "--key, -k": {
+              "about": "The experiment key",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to the experiment file",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "The output format of the experiment (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            }
+          }
+        },
+        "apply": {
+          "about": "Upload an experiment to Steadybit",
+          "options": {
+            "--key, -k": {
+              "about": "The experiment key",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to the experiment file or a directory containing multiple files",
+              "args": [
+                {
+                  "name": "files..."
+                }
+              ]
+            },
+            "--recursive, -R": {
+              "about": "Process the directory used in -f, --file recursively"
+            },
+            "--template": {
+              "about": "Create the experiment from the experiment template with this id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--team": {
+              "about": "With --template: the key of the team owning the experiment",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            "--environment": {
+              "about": "With --template: the environment the experiment runs in",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--external-id": {
+              "about": "With --template: an identifier of your own",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--placeholder, -p": {
+              "about": "With --template: a placeholder value",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            },
+            "--placeholders": {
+              "about": "With --template: a YAML/JSON file mapping placeholder keys to values",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--variable": {
+              "about": "With --template: an experiment variable to add to the experiment",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            },
+            "--no-reset-properties": {
+              "about": "With --template: keep the properties of an existing experiment instead of resetting them to the template"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete an experiment from Steadybit",
+          "options": {
+            "--key, -k": {
+              "about": "The experiment key",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            }
+          }
+        },
+        "dump": {
+          "about": "Dump all experiments and executions from all teams in Steadybit",
+          "options": {
+            "--directory, -d": {
+              "about": "The path to dump all the experiments to (default: \".\")",
+              "args": [
+                {
+                  "name": "dir"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "The output format of the experiment (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            },
+            "--team": {
+              "about": "Only dump the given teams, by team key",
+              "args": [
+                {
+                  "name": "keys..."
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command"
+        }
+      }
+    },
+    "schedule": {
+      "about": "Schedule experiments",
+      "commands": {
+        "list": {
+          "about": "List experiment schedules",
+          "options": {
+            "--team": {
+              "about": "Only list schedules of these teams, by team key",
+              "args": [
+                {
+                  "name": "keys..."
+                }
+              ]
+            },
+            "--experiment": {
+              "about": "Only list schedules of these experiments, by experiment key",
+              "args": [
+                {
+                  "name": "keys..."
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get an experiment schedule",
+          "options": {
+            "--id, -i": {
+              "about": "The experiment schedule id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to write the schedule to",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "The output format (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            }
+          }
+        },
+        "apply": {
+          "about": "Create or update experiment schedules from files",
+          "options": {
+            "--file, -f": {
+              "about": "The path to the schedule file or a directory containing multiple files",
+              "args": [
+                {
+                  "name": "files..."
+                }
+              ]
+            },
+            "--recursive, -R": {
+              "about": "Process the directory used in -f, --file recursively"
+            }
+          }
+        },
+        "create": {
+          "about": "Schedule an experiment, either repeatedly with --cron or once with --start-at",
+          "options": {
+            "--experiment, -k": {
+              "about": "The key of the experiment to schedule",
+              "args": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            "--disabled": {
+              "about": "Create the schedule disabled"
+            },
+            "--cron": {
+              "about": "Run repeatedly on this Quartz cron expression (seconds first), e.g. \"0 0 9 ? * MON-FRI\"",
+              "args": [
+                {
+                  "name": "expression"
+                }
+              ]
+            },
+            "--start-at": {
+              "about": "Run once at this ISO 8601 time, e.g. 2026-10-01T09:00:00Z",
+              "args": [
+                {
+                  "name": "timestamp"
+                }
+              ]
+            },
+            "--timezone": {
+              "about": "The timezone of the cron expression, e.g. Europe/Berlin",
+              "args": [
+                {
+                  "name": "zone"
+                }
+              ]
+            },
+            "--allow-parallel": {
+              "about": "Run even when another experiment is running"
+            },
+            "--no-allow-parallel": {
+              "about": "Skip the run when another experiment is running"
+            },
+            "--variable": {
+              "about": "A variable for the scheduled runs, overriding experiment and environment variables",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            }
+          }
+        },
+        "update": {
+          "about": "Change an experiment schedule",
+          "options": {
+            "--id, -i": {
+              "about": "The experiment schedule id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--cron": {
+              "about": "Run repeatedly on this Quartz cron expression (seconds first), e.g. \"0 0 9 ? * MON-FRI\"",
+              "args": [
+                {
+                  "name": "expression"
+                }
+              ]
+            },
+            "--start-at": {
+              "about": "Run once at this ISO 8601 time, e.g. 2026-10-01T09:00:00Z",
+              "args": [
+                {
+                  "name": "timestamp"
+                }
+              ]
+            },
+            "--timezone": {
+              "about": "The timezone of the cron expression, e.g. Europe/Berlin",
+              "args": [
+                {
+                  "name": "zone"
+                }
+              ]
+            },
+            "--allow-parallel": {
+              "about": "Run even when another experiment is running"
+            },
+            "--no-allow-parallel": {
+              "about": "Skip the run when another experiment is running"
+            },
+            "--variable": {
+              "about": "A variable for the scheduled runs, overriding experiment and environment variables",
+              "args": [
+                {
+                  "name": "KEY=VALUE"
+                }
+              ]
+            }
+          }
+        },
+        "enable": {
+          "about": "Enable an experiment schedule",
+          "options": {
+            "--id, -i": {
+              "about": "The experiment schedule id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "disable": {
+          "about": "Disable an experiment schedule without deleting it",
+          "options": {
+            "--id, -i": {
+              "about": "The experiment schedule id",
+              "args": [
+                {
+                  "name": "id"
                 }
               ]
             }
           }
         },
         "delete": {
-          "about": "Delete a service definition",
+          "about": "Delete an experiment schedule",
           "options": {
-            "-f, --file": {
-              "about": "Path to the service definition file",
+            "--id, -i": {
+              "about": "The experiment schedule id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command"
+        }
+      }
+    },
+    "service, service-definition": {
+      "about": "Manage services, their experiments, variables and risk",
+      "commands": {
+        "list": {
+          "about": "List services",
+          "options": {
+            "--team": {
+              "about": "Only list services of these teams, by team key",
+              "args": [
+                {
+                  "name": "keys..."
+                }
+              ]
+            },
+            "--environment": {
+              "about": "Only list services in these environments",
+              "args": [
+                {
+                  "name": "names..."
+                }
+              ]
+            },
+            "--experiment": {
+              "about": "Only list services these experiments are linked to",
+              "args": [
+                {
+                  "name": "keys..."
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get a service",
+          "options": {
+            "--id, -i": {
+              "about": "The service id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to write the service to",
               "args": [
                 {
                   "name": "file"
                 }
               ]
             },
-            "-i, --id": {
-              "about": "ID of the service definition to delete",
+            "--type, -t": {
+              "about": "The output format (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            }
+          }
+        },
+        "apply": {
+          "about": "Create or update services from files",
+          "options": {
+            "--file, -f": {
+              "about": "The path to the service file or a directory containing multiple files",
+              "args": [
+                {
+                  "name": "files..."
+                }
+              ]
+            },
+            "--recursive, -R": {
+              "about": "Process the directory used in -f, --file recursively"
+            },
+            "--delete-experiments": {
+              "about": "When the service profile changes, delete provided experiments whose templates the new profile does not contain"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a service",
+          "options": {
+            "--id, -i": {
+              "about": "The service id",
               "args": [
                 {
                   "name": "id",
@@ -114,78 +888,400 @@
             }
           }
         },
-        "init": {
-          "about": "Initialize a service definition file"
-        },
-        "open": {
-          "about": "Open the service in the Steadybit UI",
+        "risk": {
+          "about": "Show the risk score of a service, overall, per category and per experiment",
           "options": {
-            "-f, --file": {
-              "about": "Path to the service definition file",
+            "--id, -i": {
+              "about": "The service id",
               "args": [
                 {
-                  "name": "file"
+                  "name": "id"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "Print the raw risk as \"json\" or \"yaml\" instead of tables",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            },
+            "--fail-above": {
+              "about": "Exit with a non-zero status when the overall risk is above this score",
+              "args": [
+                {
+                  "name": "score"
                 }
               ]
             }
           }
         },
-        "verify": {
-          "about": "Read the current service definition and state",
-          "options": {
-            "-f, --file": {
-              "about": "Path to the service definition file",
-              "args": [
-                {
-                  "name": "file"
+        "experiment": {
+          "about": "Manage the experiments of a service",
+          "commands": {
+            "list": {
+              "about": "List the experiments of a service: those provided by its service profile, created or not, and custom ones linked to it",
+              "options": {
+                "--id, -i": {
+                  "about": "The service id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--category": {
+                  "about": "Only list experiments in these categories",
+                  "args": [
+                    {
+                      "name": "categories..."
+                    }
+                  ]
+                },
+                "--type": {
+                  "about": "Only list \"provided\" or \"custom\" experiments",
+                  "args": [
+                    {
+                      "name": "types..."
+                    }
+                  ]
                 }
-              ]
+              }
             },
-            "-pp, --print-parameters": {
-              "about": "Print task parameters when listing tasks"
+            "provide": {
+              "about": "Create or update a provided experiment of a service from one of its service profile's templates",
+              "options": {
+                "--id, -i": {
+                  "about": "The service id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--template": {
+                  "about": "The template, which must be part of the service profile",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--experiment, -k": {
+                  "about": "Update this existing provided experiment instead of creating one",
+                  "args": [
+                    {
+                      "name": "key"
+                    }
+                  ]
+                },
+                "--placeholder, -p": {
+                  "about": "A placeholder value",
+                  "args": [
+                    {
+                      "name": "KEY=VALUE"
+                    }
+                  ]
+                },
+                "--placeholders": {
+                  "about": "A YAML/JSON file mapping placeholder keys to values",
+                  "args": [
+                    {
+                      "name": "file"
+                    }
+                  ]
+                },
+                "--no-reset-properties": {
+                  "about": "Keep the properties of an existing experiment instead of resetting them to the template"
+                }
+              }
             },
-            "-pm, --print-matrix-context": {
-              "about": "Print the matrix execution context information when listing tasks"
+            "link": {
+              "about": "Link an existing experiment to a service as a custom experiment",
+              "options": {
+                "--id, -i": {
+                  "about": "The service id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--experiment, -k": {
+                  "about": "The experiment to link",
+                  "args": [
+                    {
+                      "name": "key"
+                    }
+                  ]
+                },
+                "--category": {
+                  "about": "The category to link it in",
+                  "args": [
+                    {
+                      "name": "category"
+                    }
+                  ]
+                }
+              }
+            },
+            "unlink": {
+              "about": "Remove a custom experiment from a service",
+              "options": {
+                "--id, -i": {
+                  "about": "The service id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--experiment, -k": {
+                  "about": "The experiment to unlink",
+                  "args": [
+                    {
+                      "name": "key"
+                    }
+                  ]
+                }
+              }
+            },
+            "help": {
+              "about": "Display help for command"
             }
           }
         },
-        "show": {
-          "about": "Show a list of tasks and policies referenced by this service",
-          "options": {
-            "-f, --file": {
-              "about": "Path to the service definition file",
-              "args": [
-                {
-                  "name": "file"
+        "variable": {
+          "about": "Manage the variables of a service",
+          "commands": {
+            "get": {
+              "about": "Print the variables of a service",
+              "options": {
+                "--id, -i": {
+                  "about": "The service id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--type, -t": {
+                  "about": "The output format (\"json\" or \"yaml\")",
+                  "args": [
+                    {
+                      "name": "type"
+                    }
+                  ]
                 }
-              ]
+              }
             },
-            "-n, --name": {
-              "about": "Optional task name to filter the result list",
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
+            "set": {
+              "about": "Set variables of a service, keeping the others",
+              "options": {
+                "--id, -i": {
+                  "about": "The service id",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--file, -f": {
+                  "about": "A YAML/JSON file mapping variable names to values, which may be lists or select expressions",
+                  "args": [
+                    {
+                      "name": "file"
+                    }
+                  ]
+                },
+                "--replace": {
+                  "about": "Remove every variable not given"
                 }
-              ]
+              }
             },
-            "-v, --version": {
-              "about": "Optional task version to filter the result list",
-              "args": [
-                {
-                  "name": "version",
-                  "values": []
-                }
-              ]
+            "help": {
+              "about": "Display help for command"
             }
           }
+        },
+        "help": {
+          "about": "Display help for command"
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Display usage information"
+    },
+    "service-profile": {
+      "about": "Manage the service profiles that provide experiments to services",
+      "commands": {
+        "list": {
+          "about": "List service profiles",
+          "options": {
+            "--name": {
+              "about": "Only list profiles whose name contains this",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--origin": {
+              "about": "Only list \"provided\" or \"custom\" profiles",
+              "args": [
+                {
+                  "name": "origins..."
+                }
+              ]
+            },
+            "--default": {
+              "about": "Only list the default profile"
+            }
+          }
+        },
+        "get": {
+          "about": "Get a service profile",
+          "options": {
+            "--id, -i": {
+              "about": "The service profile id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to write the service profile to",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "The output format (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            }
+          }
+        },
+        "apply": {
+          "about": "Create or update service profiles from files",
+          "options": {
+            "--file, -f": {
+              "about": "The path to the service profile file or a directory containing multiple files",
+              "args": [
+                {
+                  "name": "files..."
+                }
+              ]
+            },
+            "--recursive, -R": {
+              "about": "Process the directory used in -f, --file recursively"
+            },
+            "--delete-experiments": {
+              "about": "Delete the provided experiments of services that use templates removed from the profile"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a custom service profile",
+          "options": {
+            "--id, -i": {
+              "about": "The service profile id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command"
+        }
+      }
+    },
+    "template": {
+      "about": "Find experiment templates to create experiments from",
+      "commands": {
+        "list": {
+          "about": "List experiment templates",
+          "options": {
+            "--tag": {
+              "about": "Only list templates with one of these tags",
+              "args": [
+                {
+                  "name": "tags..."
+                }
+              ]
+            },
+            "--target-type": {
+              "about": "Only list templates targeting one of these target types",
+              "args": [
+                {
+                  "name": "types..."
+                }
+              ]
+            },
+            "--action": {
+              "about": "Only list templates using one of these actions",
+              "args": [
+                {
+                  "name": "actions..."
+                }
+              ]
+            },
+            "--search": {
+              "about": "Only list templates whose title or description match",
+              "args": [
+                {
+                  "name": "phrases..."
+                }
+              ]
+            }
+          }
+        },
+        "get": {
+          "about": "Get an experiment template",
+          "options": {
+            "--id, -i": {
+              "about": "The experiment template id",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "The path to write the template to",
+              "args": [
+                {
+                  "name": "file"
+                }
+              ]
+            },
+            "--type, -t": {
+              "about": "The output format (\"json\" or \"yaml\")",
+              "args": [
+                {
+                  "name": "type"
+                }
+              ]
+            },
+            "--placeholders": {
+              "about": "Only output the template placeholders, as a file to fill in and pass to --placeholders"
+            }
+          }
+        },
+        "help": {
+          "about": "Display help for command"
+        }
+      }
+    },
+    "help": {
+      "about": "Display help for command"
     }
   }
 }

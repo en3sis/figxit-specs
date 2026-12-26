@@ -1,6 +1,17 @@
 {
   "name": "sake",
-  "about": "🍶 Swift-based utility for managing project commands, inspired by Make",
+  "checked": "1.0.3",
+  "about": "OVERVIEW: Swift-based utility for managing command execution with dependencies",
+  "options": {
+    "--version": {
+      "about": "Show the version",
+      "inherited": true
+    },
+    "--help, -h": {
+      "about": "Show help information",
+      "inherited": true
+    }
+  },
   "commands": {
     "init": {
       "about": "Initialize a new SakeApp project template for defining commands",
@@ -9,19 +20,17 @@
           "about": "Specify the path to the configuration file",
           "args": [
             {
-              "name": "path"
+              "name": "config-path"
             }
-          ],
-          "inherited": true
+          ]
         },
         "--sake-app-path, -s": {
           "about": "Specify the path for the SakeApp package",
           "args": [
             {
-              "name": "path"
+              "name": "sake-app-path"
             }
-          ],
-          "inherited": true
+          ]
         }
       }
     },
@@ -32,90 +41,17 @@
           "about": "Specify the path to the configuration file",
           "args": [
             {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        },
-        "--sake-app-path, -s": {
-          "about": "Specify the path for the SakeApp package",
-          "args": [
-            {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        }
-      }
-    },
-    "edit": {
-      "about": "Open the SakeApp in Xcode (macOS only)",
-      "options": {
-        "--config-path, -c": {
-          "about": "Specify the path to the configuration file",
-          "args": [
-            {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        },
-        "--sake-app-path, -s": {
-          "about": "Specify the path for the SakeApp package",
-          "args": [
-            {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        }
-      }
-    },
-    "list": {
-      "about": "List all available commands defined in the SakeApp",
-      "options": {
-        "--config-path, -c": {
-          "about": "Specify the path to the configuration file",
-          "args": [
-            {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        },
-        "--sake-app-path, -s": {
-          "about": "Specify the path for the SakeApp package",
-          "args": [
-            {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        },
-        "--case-converting-strategy": {
-          "about": "Specify the strategy for converting command names' case",
-          "args": [
-            {
-              "name": "strategy",
-              "choices": [
-                "keepOriginal",
-                "toSnakeCase",
-                "toKebabCase"
-              ],
-              "values": []
+              "name": "config-path"
             }
           ]
         },
-        "--sake-app-prebuilt-binary-path, -b": {
-          "about": "Specify the path to the prebuilt SakeApp binary",
+        "--sake-app-path, -s": {
+          "about": "Specify the path for the SakeApp package",
           "args": [
             {
-              "name": "path"
+              "name": "sake-app-path"
             }
           ]
-        },
-        "--json, -j": {
-          "about": "Output the list of commands in JSON format"
         }
       }
     },
@@ -126,19 +62,17 @@
           "about": "Specify the path to the configuration file",
           "args": [
             {
-              "name": "path"
+              "name": "config-path"
             }
-          ],
-          "inherited": true
+          ]
         },
         "--sake-app-path, -s": {
           "about": "Specify the path for the SakeApp package",
           "args": [
             {
-              "name": "path"
+              "name": "sake-app-path"
             }
-          ],
-          "inherited": true
+          ]
         },
         "--show-bin-path": {
           "about": "Print the path to the built SakeApp executable"
@@ -149,7 +83,7 @@
       "about": "Run the specified command from the SakeApp",
       "args": [
         {
-          "name": "command",
+          "name": "args",
           "about": "The command to run"
         }
       ],
@@ -158,31 +92,15 @@
           "about": "Specify the path to the configuration file",
           "args": [
             {
-              "name": "path"
+              "name": "config-path"
             }
-          ],
-          "inherited": true
+          ]
         },
         "--sake-app-path, -s": {
           "about": "Specify the path for the SakeApp package",
           "args": [
             {
-              "name": "path"
-            }
-          ],
-          "inherited": true
-        },
-        "--case-converting-strategy": {
-          "about": "Specify the strategy for converting command names' case",
-          "args": [
-            {
-              "name": "strategy",
-              "choices": [
-                "keepOriginal",
-                "toSnakeCase",
-                "toKebabCase"
-              ],
-              "values": []
+              "name": "sake-app-path"
             }
           ]
         },
@@ -190,20 +108,71 @@
           "about": "Specify the path to the prebuilt SakeApp binary",
           "args": [
             {
-              "name": "path"
+              "name": "sake-app-prebuilt-binary-path"
+            }
+          ]
+        },
+        "--case-converting-strategy": {
+          "about": "Specify the strategy for converting command names' case",
+          "args": [
+            {
+              "name": "case-converting-strategy",
+              "values": [],
+              "choices": [
+                "keepOriginal",
+                "toSnakeCase",
+                "toKebabCase"
+              ]
             }
           ]
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help information",
-      "inherited": true
     },
-    "--version": {
-      "about": "Show the version"
+    "list, ls": {
+      "about": "List all available commands defined in the SakeApp",
+      "options": {
+        "--config-path, -c": {
+          "about": "Specify the path to the configuration file",
+          "args": [
+            {
+              "name": "config-path"
+            }
+          ]
+        },
+        "--sake-app-path, -s": {
+          "about": "Specify the path for the SakeApp package",
+          "args": [
+            {
+              "name": "sake-app-path"
+            }
+          ]
+        },
+        "--sake-app-prebuilt-binary-path, -b": {
+          "about": "Specify the path to the prebuilt SakeApp binary",
+          "args": [
+            {
+              "name": "sake-app-prebuilt-binary-path"
+            }
+          ]
+        },
+        "--case-converting-strategy": {
+          "about": "Specify the strategy for converting command names' case",
+          "args": [
+            {
+              "name": "case-converting-strategy",
+              "values": [],
+              "choices": [
+                "keepOriginal",
+                "toSnakeCase",
+                "toKebabCase"
+              ]
+            }
+          ]
+        },
+        "--json, -j": {
+          "about": "Output the result in JSON format"
+        }
+      }
     }
   }
 }

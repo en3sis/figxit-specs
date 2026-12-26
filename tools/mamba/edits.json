@@ -1,4 +1,37 @@
 {
+  "values": {
+    "environments": {
+      "run": [
+        "conda",
+        "env",
+        "list"
+      ],
+      "line": [
+        "* {name}",
+        "{name} * {about}",
+        "{name} {about}",
+        "{name}"
+      ],
+      "about": "Environment",
+      "cache": "10s",
+      "omit": [
+        "#"
+      ]
+    },
+    "packages": {
+      "run": [
+        "conda",
+        "list",
+        "--json",
+        "{given:-n=,--name=,-p=,--prefix=}"
+      ],
+      "each": {
+        "name": "name",
+        "about": "{version}, {channel}"
+      },
+      "cache": "10s"
+    }
+  },
   "edit": {
     "activate": {
       "args": [
@@ -12,29 +45,6 @@
     "clean": {
       "options": {
         "-c": {
-          "args": [
-            {
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    "compare": {
-      "args": [
-        {
-          "values": [
-            "files"
-          ]
-        }
-      ],
-      "options": {
-        "-n": {
-          "insert": "-n ''"
-        },
-        "-p": {
           "args": [
             {
               "values": [
@@ -249,38 +259,6 @@
         }
       }
     },
-    "upgrade": {
-      "args": [
-        {
-          "values": [
-            "packages"
-          ]
-        }
-      ],
-      "options": {
-        "--file": {
-          "args": [
-            {
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        },
-        "-n": {
-          "insert": "-n ''"
-        },
-        "-p": {
-          "args": [
-            {
-              "values": [
-                "files"
-              ]
-            }
-          ]
-        }
-      }
-    },
     "repoquery search": {
       "args": [
         {
@@ -307,37 +285,484 @@
       ]
     }
   },
-  "values": {
-    "environments": {
-      "run": [
-        "conda",
-        "env",
-        "list"
-      ],
-      "line": [
-        "* {name}",
-        "{name} * {about}",
-        "{name} {about}",
-        "{name}"
-      ],
-      "about": "Environment",
-      "cache": "10s",
-      "omit": [
-        "#"
-      ]
+  "add": {
+    "create": {
+      "options": {
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        }
+      }
     },
-    "packages": {
-      "run": [
-        "conda",
-        "list",
-        "--json",
-        "{given:-n=,--name=,-p=,--prefix=}"
-      ],
-      "each": {
-        "name": "name",
-        "about": "{version}, {channel}"
+    "install": {
+      "options": {
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--update-all, --all": {
+          "about": "Update all installed packages in the environment"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        }
+      }
+    },
+    "update": {
+      "options": {
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--strict-channel-priority": {
+          "about": "Packages in lower priority channels are not considered if a package with the same name appears in a higher priority channel"
+        },
+        "--no-channel-priority": {
+          "about": "Package version takes precedence over channel priority. Overrides the value given by conda config --show channel_priority"
+        },
+        "--no-pin": {
+          "about": "Ignore pinned file"
+        },
+        "--force-reinstall": {
+          "about": "Ensure that any user-requested package for the current operation is uninstalled and reinstalled, even if that package already exists in the environment"
+        },
+        "--freeze-installed, --no-update-deps": {
+          "about": "Do not update or change already-installed dependencies"
+        },
+        "--copy": {
+          "about": "Install all packages using copies instead of hard- or soft-linking"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        },
+        "--download-only": {
+          "about": "Solve an environment and ensure package caches are populated, but exit prior to unlinking and linking packages into the prefix"
+        }
+      }
+    },
+    "repoquery search": {
+      "options": {
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "repoquery whoneeds": {
+      "options": {
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "repoquery depends": {
+      "options": {
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "remove": {
+      "options": {
+        "-c, --channel": {
+          "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+          "args": [
+            {
+              "name": "channel",
+              "values": []
+            }
+          ]
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        }
+      }
+    },
+    "list": {
+      "options": {
+        "--explicit": {
+          "about": "List explicitly all installed conda packaged with URL (output may be used by conda create --file)"
+        },
+        "--md5": {
+          "about": "Add MD5 hashsum when using --explicit"
+        },
+        "--no-pip": {
+          "about": "Do not include pip-only installed packages"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "package": {
+      "options": {
+        "-r, --reset": {
+          "about": "Remove all untracked files and exit"
+        },
+        "-n, --name": {
+          "about": "Name of environment",
+          "args": [
+            {
+              "name": "environment",
+              "values": []
+            }
+          ]
+        },
+        "-p, --prefix": {
+          "about": "Full path to environment location (i.e. prefix)",
+          "args": [
+            {
+              "name": "path"
+            }
+          ]
+        }
+      }
+    },
+    "clean": {
+      "options": {
+        "--locks": {
+          "about": "Remove lock files"
+        },
+        "-c, --tempfiles": {
+          "about": "Remove temporary files that could not be deleted earlier due to being in-use. Argument is path(s) to prefix(es) where files should be found and removed",
+          "args": [
+            {
+              "name": "file",
+              "many": true
+            }
+          ]
+        },
+        "--dry-run": {
+          "about": "Only display what would have been done"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        },
+        "-v, --verbose": {
+          "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+          "repeat": true
+        },
+        "-y, --yes": {
+          "about": "Do not ask for confirmation"
+        }
+      }
+    },
+    "info": {
+      "options": {
+        "-a, --all": {
+          "about": "Show all information"
+        },
+        "--base": {
+          "about": "Display base environment path"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    "activate": {
+      "options": {
+        "--stack": {
+          "about": "Stack the environment being activated on top of the previous active environment"
+        }
+      }
+    },
+    "run": {
+      "options": {
+        "--cwd": {
+          "about": "Current working directory for command to run in. Defaults to cwd",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        }
+      }
+    },
+    "search": {
+      "options": {
+        "--envs": {
+          "about": "Search all of the current user's environments. If run as Administrator (on Windows) or UID 0 (on unix), search all known environments on the system"
+        },
+        "-i, --info": {
+          "about": "Provide detailed information about each package"
+        },
+        "--platform": {
+          "about": "Search the given subdir. Should be formatted like 'osx-64', 'linux-32', 'win-64', and so on. The default is to search the current platform",
+          "args": [
+            {
+              "name": "platform",
+              "values": []
+            }
+          ]
+        },
+        "--override-channels": {
+          "about": "Do not search default or .condarc channels. Requires --channel"
+        },
+        "--offline": {
+          "about": "Offline mode. Don't connect to the Internet"
+        },
+        "--json": {
+          "about": "Report all output as json. Suitable for using conda programmatically"
+        },
+        "-v, --verbose": {
+          "about": "Use once for info, twice for debug, three times for trace"
+        },
+        "-q, --quiet": {
+          "about": "Do not display progress bar"
+        }
+      }
+    },
+    ".": {
+      "options": {
+        "--version": {
+          "about": "Show the conda version number and exit"
+        }
       },
-      "cache": "10s"
+      "commands": {
+        "init": {
+          "about": "Initialize conda for shell interaction. [Experimental]"
+        },
+        "uninstall": {
+          "about": "Alias for remove",
+          "args": [
+            {
+              "name": "package",
+              "many": true
+            }
+          ],
+          "options": {
+            "--dev": {
+              "about": "Use sys.executable -m conda in wrapper scripts instead of CONDA_EXE. This is mainly for use during tests where we test new conda source against old Python versions"
+            },
+            "-n, --name": {
+              "about": "Name of environment",
+              "args": [
+                {
+                  "name": "environment",
+                  "values": []
+                }
+              ]
+            },
+            "-p, --prefix": {
+              "about": "Full path to environment location (i.e. prefix)",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "-c, --channel": {
+              "about": "They are given (including local directories using the 'file://' syntax or simply a path like '/home/conda/mychan' or '../mychan'). Then, the defaults or channels from .condarc are searched (unless --override-channels is given). You can use 'defaults' to get the default packages for conda. You can also use any name and the .condarc channel_alias value will be prepended. The default channel_alias is http://conda.anaconda.org/",
+              "args": [
+                {
+                  "name": "channel",
+                  "values": []
+                }
+              ]
+            },
+            "--use-local": {
+              "about": "Use locally built packages. Identical to '-c local'"
+            },
+            "--override-channels": {
+              "about": "Do not search default or .condarc channels. Requires --channel"
+            },
+            "--repodata-fn": {
+              "about": "Specify name of repodata on remote server. Conda will try whatever you specify, but will ultimately fall back to repodata.json if your specs are not satisfiable with what you specify here. This is used to employ repodata that is reduced in time scope. You may pass this flag more than once. Leftmost entries are tried first, and the fallback to repodata.json is added for you automatically",
+              "args": [
+                {
+                  "name": "repodata",
+                  "values": []
+                }
+              ]
+            },
+            "--all": {
+              "about": "Remove all packages, i.e., the entire environment"
+            },
+            "--features": {
+              "about": "Remove features (instead of packages)"
+            },
+            "--force-remove, --force": {
+              "about": "Forces removal of a package without removing packages that depend on it. Using this option will usually leave your environment in a broken and inconsistent state"
+            },
+            "--no-pin": {
+              "about": "Ignore pinned file"
+            },
+            "-C, --use-index-cache": {
+              "about": "Use cache of channel index files, even if it has expired"
+            },
+            "-k, --insecure": {
+              "about": "Allow conda to perform insecure SSL connections and transfers. Equivalent to setting 'ssl_verify' to 'false'"
+            },
+            "--offline": {
+              "about": "Offline mode. Don't connect to the Internet"
+            },
+            "-d, --dry-run": {
+              "about": "Only display what would have been done"
+            },
+            "--json": {
+              "about": "Report all output as json. Suitable for using conda programmatically"
+            },
+            "-q, --quiet": {
+              "about": "Do not display progress bar"
+            },
+            "-v, --verbose": {
+              "about": "Can be used multiple times. Once for INFO, twice for DEBUG, three times for TRACE",
+              "repeat": true
+            },
+            "-y, --yes": {
+              "about": "Do not ask for confirmation"
+            }
+          }
+        }
+      }
     }
   }
 }

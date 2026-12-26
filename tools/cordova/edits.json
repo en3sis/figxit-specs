@@ -1,4 +1,22 @@
 {
+  "values": {
+    "platforms": {
+      "read": "package.json",
+      "from": "cordova.platforms",
+      "each": {
+        "name": "value"
+      },
+      "about": "Platform"
+    },
+    "plugins": {
+      "run": [
+        "cordova",
+        "plugin",
+        "list"
+      ],
+      "line": "{name} {version} \"{about}\""
+    }
+  },
   "edit": {
     "create": {
       "args": [
@@ -95,19 +113,7 @@
             "platforms"
           ]
         }
-      ],
-      "options": {
-        "--buildConfig": {
-          "args": [
-            {
-              "values": [
-                "files",
-                "folders"
-              ]
-            }
-          ]
-        }
-      }
+      ]
     },
     "build": {
       "args": [
@@ -160,22 +166,246 @@
       }
     }
   },
-  "values": {
-    "platforms": {
-      "read": "package.json",
-      "from": "cordova.platforms",
-      "each": {
-        "name": "value"
-      },
-      "about": "Platform"
+  "add": {
+    "create": {
+      "options": {
+        "-d, --verbose": {
+          "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
+        },
+        "-v, --version": {
+          "about": "Print out the version of your cordova-cli install"
+        },
+        "--nohooks": {
+          "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
+        }
+      }
     },
-    "plugins": {
-      "run": [
-        "cordova",
-        "plugin",
-        "list"
-      ],
-      "line": "{name} {version} \"{about}\""
+    "config": {
+      "commands": {
+        "ls": {
+          "about": "Lists contents of config file"
+        },
+        "edit": {
+          "about": "Opens the config file in an editor"
+        },
+        "set": {
+          "about": "Sets the config key to the value. If value is omitted, then it sets it to \"true\"",
+          "args": [
+            {
+              "name": "key",
+              "values": []
+            },
+            {
+              "name": "value",
+              "values": []
+            }
+          ]
+        },
+        "get": {
+          "about": "Echo the config value to stdout",
+          "args": [
+            {
+              "name": "key",
+              "values": []
+            }
+          ]
+        },
+        "delete": {
+          "about": "Deletes the key from all configuration files",
+          "args": [
+            {
+              "name": "key",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "platform remove": {
+      "options": {
+        "--nosave": {
+          "about": "Do not delete specified platforms from"
+        }
+      }
+    },
+    "platform": {
+      "commands": {
+        "add": {
+          "about": "Add specified platforms",
+          "args": [
+            {
+              "name": "platform",
+              "many": true,
+              "choices": [
+                "android",
+                "ios",
+                "windows",
+                "browser",
+                "electron"
+              ]
+            }
+          ],
+          "options": {
+            "--nosave": {
+              "about": "Do not save"
+            },
+            "--link": {
+              "about": "When platform-spec is a local path, link the platform library directly instead of making a copy of it",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "plugin add": {
+      "options": {
+        "--searchpath": {
+          "about": "When looking up plugins by ID, look in this directory and each of its subdirectories before hitting the registry. Multiple search paths can be specified. Use ':' as a separator in *nix based systems and ';' for Windows",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--noregistry": {
+          "about": "Don't search the registry for plugins"
+        },
+        "--link": {
+          "about": "When installing from a local path, creates a symbolic link instead of copying files. The extent to which files are linked varies by platform. Useful for plugin development"
+        },
+        "--nosave": {
+          "about": "Do NOT save the <plugin-spec> as part of the plugin element into config.xml or package.json"
+        },
+        "--force": {
+          "about": "Forces copying source files from the plugin even if the same file already exists in the target directory"
+        }
+      }
+    },
+    "plugin remove": {
+      "options": {
+        "--nosave": {
+          "about": "Do NOT remove the specified plugin from config.xml or package.json"
+        }
+      }
+    },
+    "compile": {
+      "options": {
+        "-d, --verbose": {
+          "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
+        },
+        "-v, --version": {
+          "about": "Print out the version of your cordova-cli install"
+        },
+        "--nohooks": {
+          "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
+        }
+      }
+    },
+    "run": {
+      "options": {
+        "--buildConfig": {
+          "about": "Use the specified build configuration file. build.json file is used to specify parameters to customize the app build process especially related to signing the package",
+          "args": [
+            {
+              "name": "configFile"
+            }
+          ]
+        }
+      }
+    },
+    "build": {
+      "options": {
+        "-d, --verbose": {
+          "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
+        },
+        "-v, --version": {
+          "about": "Print out the version of your cordova-cli install"
+        },
+        "--nohooks": {
+          "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
+        },
+        "--buildConfig": {
+          "about": "Use the specified build configuration file. build.json file is used to specify parameters to customize the app build process especially related to signing the package",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    ".": {
+      "commands": {
+        "telemetry": {
+          "about": "Turn telemetry collection on or off",
+          "args": [
+            {
+              "name": "on",
+              "about": "Turn telemetry collection on",
+              "values": []
+            },
+            {
+              "name": "off",
+              "about": "Turn telemetry collection off",
+              "values": []
+            }
+          ]
+        },
+        "compile": {
+          "about": "Compile project for platform(s)",
+          "args": [
+            {
+              "name": "platform",
+              "about": "Platform name(s) to build. If not specified, all platforms are built"
+            }
+          ],
+          "options": {
+            "-d, --verbose": {
+              "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
+            },
+            "-v, --version": {
+              "about": "Print out the version of your cordova-cli install"
+            },
+            "--no-update-notifier": {
+              "about": "Will disable updates check"
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
+            },
+            "--no-telemetry": {
+              "about": "Disable telemetry collection for the current command"
+            },
+            "--debug": {
+              "about": "Perform a debug build. This typically translates to debug mode for the underlying platform being built"
+            },
+            "--release": {
+              "about": "Perform a release build. This typically translates to release mode for the underlying platform being built"
+            },
+            "--device": {
+              "about": "Build it for a device"
+            },
+            "--emulator": {
+              "about": "Build it for an emulator. In particular, the platform architecture might be different for a device vs. emulator"
+            },
+            "--buildConfig": {
+              "about": "Use the specified build configuration file. build.json file is used to specify parameters to customize the app build process especially related to signing the package",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      },
+      "options": {
+        "--no-update-notifier": {
+          "about": "Will disable updates check"
+        },
+        "--no-telemetry": {
+          "about": "Disable telemetry collection for the current command"
+        }
+      }
     }
   }
 }

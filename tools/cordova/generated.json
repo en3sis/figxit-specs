@@ -1,9 +1,34 @@
 {
   "name": "cordova",
-  "about": "Manage your Cordova application",
+  "checked": "13.0.0",
+  "about": "Synopsis",
+  "options": {
+    "--version, -v": {
+      "about": "Prints out this utility's version"
+    },
+    "--verbose, -d": {
+      "about": "Debug mode produces verbose log output for all activity"
+    },
+    "--nohooks": {
+      "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
+    }
+  },
   "commands": {
     "create": {
       "about": "Create a project",
+      "options": {
+        "--template": {
+          "about": "... use a custom template located locally, in NPM, or GitHub",
+          "args": [
+            {
+              "choices": [
+                "PATH",
+                "NPM"
+              ]
+            }
+          ]
+        }
+      },
       "args": [
         {
           "name": "path",
@@ -21,27 +46,7 @@
           "optional": true,
           "values": []
         }
-      ],
-      "options": {
-        "-d, --verbose": {
-          "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
-        },
-        "-v, --version": {
-          "about": "Print out the version of your cordova-cli install"
-        },
-        "--no-update-notifier": {
-          "about": "Will disable updates check"
-        },
-        "--nohooks": {
-          "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
-        },
-        "--no-telemetry": {
-          "about": "Disable telemetry collection for the current command"
-        },
-        "--template": {
-          "about": "Use a custom template located locally, in NPM, or GitHub"
-        }
-      }
+      ]
     },
     "help": {
       "about": "Get help for a command",
@@ -49,6 +54,7 @@
         {
           "name": "command",
           "optional": true,
+          "values": [],
           "choices": [
             "create",
             "help",
@@ -64,65 +70,34 @@
             "clean",
             "run",
             "serve"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "telemetry": {
-      "about": "Turn telemetry collection on or off",
-      "args": [
-        {
-          "name": "on",
-          "about": "Turn telemetry collection on",
-          "values": []
-        },
-        {
-          "name": "off",
-          "about": "Turn telemetry collection off",
-          "values": []
+          ]
         }
       ]
     },
     "config": {
       "about": "Set, get, delete, edit, and list global cordova options",
-      "commands": {
-        "ls": {
-          "about": "Lists contents of config file"
-        },
-        "edit": {
-          "about": "Opens the config file in an editor"
-        },
-        "set": {
-          "about": "Sets the config key to the value. If value is omitted, then it sets it to \"true\"",
-          "args": [
-            {
-              "name": "key",
-              "values": []
-            },
-            {
-              "name": "value",
-              "values": []
-            }
-          ]
-        },
-        "get": {
+      "options": {
+        "--get": {
           "about": "Echo the config value to stdout",
           "args": [
             {
-              "name": "key",
-              "values": []
+              "name": "key"
             }
           ]
         },
-        "delete": {
+        "--delete": {
           "about": "Deletes the key from all configuration files",
           "args": [
             {
-              "name": "key",
-              "values": []
+              "name": "key"
             }
           ]
+        },
+        "--edit": {
+          "about": "Opens the config file in an editor"
+        },
+        "--ls": {
+          "about": "Lists contents of config file"
         }
       }
     },
@@ -130,7 +105,7 @@
       "about": "Generate project information"
     },
     "requirements": {
-      "about": "Checks and print out all the installation requirements for platforms specified",
+      "about": "Checks and print out all the requirements for platforms specified",
       "args": [
         {
           "name": "platform",
@@ -138,115 +113,449 @@
         }
       ]
     },
-    "platforms, platform": {
+    "platform, platforms": {
       "about": "Manage project platforms",
-      "commands": {
-        "add": {
-          "about": "Add specified platforms",
-          "args": [
-            {
-              "name": "platform",
-              "many": true,
-              "choices": [
-                "android",
-                "ios",
-                "windows",
-                "browser",
-                "electron"
-              ]
-            }
-          ],
-          "options": {
-            "--nosave": {
-              "about": "Do not save"
-            },
-            "--link": {
-              "about": "When platform-spec is a local path, link the platform library directly instead of making a copy of it",
-              "args": [
-                {
-                  "name": "path"
-                }
-              ]
-            }
-          }
+      "options": {
+        "--nosave": {
+          "about": "Prevent saving platforms into config.xml & package.json after installing them"
         },
+        "--link": {
+          "about": "When <plat-spec> is a local path, links the platform library directly instead of making a copy of it (support varies by platform; useful for…"
+        }
+      },
+      "commands": {
         "remove, rm": {
           "about": "Remove specified platforms",
+          "options": {
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
+            }
+          },
           "args": [
             {
               "name": "platform",
               "many": true
             }
-          ],
-          "options": {
-            "--nosave": {
-              "about": "Do not delete specified platforms from"
-            }
-          }
+          ]
         },
         "update": {
-          "about": "Update specified platforms",
+          "about": "Update the version of Cordova used for a specific platform; update to the latest <version> if no <plat-spec> is specified",
           "options": {
-            "--save": {
-              "about": "Updates the version specified in **config.xml**"
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
             }
           }
         },
         "list, ls": {
-          "about": "List all installed and available platforms"
+          "about": "List all installed and available platforms",
+          "options": {
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
+            }
+          }
+        },
+        "nosave": {
+          "about": "Prevents saving version of all platforms added to config.xml & package.json",
+          "options": {
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
+            }
+          }
         }
       }
     },
-    "plugins, plugin": {
+    "plugin, plugins": {
       "about": "Manage project plugins",
+      "options": {
+        "--searchpath": {
+          "about": "When looking up plugins by ID, look in this directory and each of its subdirectories before hitting the registry",
+          "args": [
+            {
+              "name": "directory"
+            }
+          ]
+        },
+        "--noregistry": {
+          "about": "Don't search the registry for plugins"
+        },
+        "--link": {
+          "about": "When installing from a local path, creates a symbolic link instead of copying files"
+        },
+        "--nosave": {
+          "about": "Prevent saving the information for specified plugin into config.xml & package.json"
+        },
+        "--shrinkwrap": {
+          "about": "Used together with --save, saves the installed version numbers to config.xml"
+        },
+        "--force": {
+          "about": "Forces copying source files from the plugin even if the same file already exists in the target directory"
+        }
+      },
       "commands": {
         "add": {
-          "about": "Add specified plugins",
+          "about": "Add specified plugins and save them to config.xml & package.json",
+          "options": {
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
+            }
+          },
           "args": [
             {
               "name": "plugin",
               "many": true
             }
-          ],
-          "options": {
-            "--searchpath": {
-              "about": "When looking up plugins by ID, look in this directory and each of its subdirectories before hitting the registry. Multiple search paths can be specified. Use ':' as a separator in *nix based systems and ';' for Windows",
-              "args": [
-                {
-                  "name": "directory"
-                }
-              ]
-            },
-            "--noregistry": {
-              "about": "Don't search the registry for plugins"
-            },
-            "--link": {
-              "about": "When installing from a local path, creates a symbolic link instead of copying files. The extent to which files are linked varies by platform. Useful for plugin development"
-            },
-            "--nosave": {
-              "about": "Do NOT save the <plugin-spec> as part of the plugin element into config.xml or package.json"
-            },
-            "--force": {
-              "about": "Forces copying source files from the plugin even if the same file already exists in the target directory"
-            }
-          }
+          ]
         },
         "remove": {
-          "about": "Remove plugins with the given IDs/name",
+          "about": "Remove plugins with the given IDs/name and removes the information for specified plugin from config.xml & package.json",
+          "options": {
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
+            }
+          },
           "args": [
             {
               "name": "plugin",
               "many": true
             }
-          ],
-          "options": {
-            "--nosave": {
-              "about": "Do NOT remove the specified plugin from config.xml or package.json"
-            }
-          }
+          ]
         },
         "list": {
-          "about": "List currently installed plugins"
+          "about": "List currently installed plugins",
+          "options": {
+            "--version, -v": {
+              "about": "Prints out this utility's version",
+              "inherited": true
+            },
+            "--verbose, -d": {
+              "about": "Debug mode produces verbose log output for all activity",
+              "inherited": true
+            },
+            "--nohooks": {
+              "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "create": {
+              "about": "Create a project"
+            },
+            "help": {
+              "about": "Get help for a command"
+            },
+            "config": {
+              "about": "Set, get, delete, edit, and list global cordova options"
+            },
+            "info": {
+              "about": "Generate project information"
+            },
+            "requirements": {
+              "about": "Checks and print out all the requirements for platforms specified"
+            },
+            "platform": {
+              "about": "Manage project platforms"
+            },
+            "plugin": {
+              "about": "Manage project plugins"
+            },
+            "prepare": {
+              "about": "Copy files into platform(s) for building"
+            },
+            "compile": {
+              "about": "Build platform(s)"
+            },
+            "clean": {
+              "about": "Cleanup project from build artifacts"
+            },
+            "run": {
+              "about": "Run project (including prepare && compile)"
+            },
+            "serve": {
+              "about": "Run project with a local webserver (including prepare)"
+            }
+          }
         }
       }
     },
@@ -259,92 +568,30 @@
       ]
     },
     "compile": {
-      "about": "Compile project for platform(s)",
+      "about": "Build platform(s)",
+      "options": {
+        "--debug": {
+          "about": "Deploy a debug build"
+        },
+        "--release": {
+          "about": "Deploy a release build"
+        },
+        "--device": {
+          "about": "Deploy to a device"
+        },
+        "--emulator": {
+          "about": "Deploy to an emulator"
+        },
+        "--target": {
+          "about": "Deploy to a specific target"
+        }
+      },
       "args": [
         {
           "name": "platform",
           "about": "Platform name(s) to build. If not specified, all platforms are built"
         }
-      ],
-      "options": {
-        "-d, --verbose": {
-          "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
-        },
-        "-v, --version": {
-          "about": "Print out the version of your cordova-cli install"
-        },
-        "--no-update-notifier": {
-          "about": "Will disable updates check"
-        },
-        "--nohooks": {
-          "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
-        },
-        "--no-telemetry": {
-          "about": "Disable telemetry collection for the current command"
-        },
-        "--debug": {
-          "about": "Perform a debug build. This typically translates to debug mode for the underlying platform being built"
-        },
-        "--release": {
-          "about": "Perform a release build. This typically translates to release mode for the underlying platform being built"
-        },
-        "--device": {
-          "about": "Build it for a device"
-        },
-        "--emulator": {
-          "about": "Build it for an emulator. In particular, the platform architecture might be different for a device vs. emulator"
-        },
-        "--buildConfig": {
-          "about": "Use the specified build configuration file. build.json file is used to specify parameters to customize the app build process especially related to signing the package",
-          "args": [
-            {}
-          ]
-        }
-      }
-    },
-    "build": {
-      "about": "Build project for platform(s) (prepare + compile)",
-      "args": [
-        {
-          "name": "platform",
-          "about": "Platform name(s) to build. If not specified, all platforms are built"
-        }
-      ],
-      "options": {
-        "-d, --verbose": {
-          "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
-        },
-        "-v, --version": {
-          "about": "Print out the version of your cordova-cli install"
-        },
-        "--no-update-notifier": {
-          "about": "Will disable updates check"
-        },
-        "--nohooks": {
-          "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
-        },
-        "--no-telemetry": {
-          "about": "Disable telemetry collection for the current command"
-        },
-        "--debug": {
-          "about": "Perform a debug build. This typically translates to debug mode for the underlying platform being built"
-        },
-        "--release": {
-          "about": "Perform a release build. This typically translates to release mode for the underlying platform being built"
-        },
-        "--device": {
-          "about": "Build it for a device"
-        },
-        "--emulator": {
-          "about": "Build it for an emulator. In particular, the platform architecture might be different for a device vs. emulator"
-        },
-        "--buildConfig": {
-          "about": "Use the specified build configuration file. build.json file is used to specify parameters to customize the app build process especially related to signing the package",
-          "args": [
-            {}
-          ]
-        }
-      }
+      ]
     },
     "clean": {
       "about": "Cleanup project from build artifacts",
@@ -357,27 +604,21 @@
     },
     "run": {
       "about": "Run project (including prepare && compile)",
-      "args": [
-        {
-          "name": "platform",
-          "about": "Platform name(s) to run. If not specified, all platforms are run"
-        }
-      ],
       "options": {
         "--list": {
-          "about": "Lists available targets. Displays both device and emulator deployment targets unless specified"
+          "about": "Lists available targets Will display both device and emulator unless DEVICECLASS option is provided"
         },
         "--debug": {
-          "about": "Deploy a debug build. This is the default behavior unless --release is specified"
+          "about": "Deploy a debug build"
         },
         "--release": {
           "about": "Deploy a release build"
         },
         "--noprepare": {
-          "about": "Skip preparing (available in Cordova v6.2 or later)"
+          "about": "Don't prepare"
         },
         "--nobuild": {
-          "about": "Skip building"
+          "about": "Don't build"
         },
         "--device": {
           "about": "Deploy to a device"
@@ -386,23 +627,21 @@
           "about": "Deploy to an emulator"
         },
         "--target": {
-          "about": "Deploy to a specific target emulator/device. Use --list to display target options",
+          "about": "Deploy to a specific target",
           "args": [
             {
               "name": "target",
               "values": []
             }
           ]
-        },
-        "--buildConfig": {
-          "about": "Use the specified build configuration file. build.json file is used to specify parameters to customize the app build process especially related to signing the package",
-          "args": [
-            {
-              "name": "configFile"
-            }
-          ]
         }
-      }
+      },
+      "args": [
+        {
+          "name": "platform",
+          "about": "Platform name(s) to run. If not specified, all platforms are run"
+        }
+      ]
     },
     "serve": {
       "about": "Run project with a local webserver (including prepare)",
@@ -413,23 +652,29 @@
           "values": []
         }
       ]
-    }
-  },
-  "options": {
-    "-d, --verbose": {
-      "about": "Pipe out more verbose output to your shell. You can also subscribe to log and warn events if you are consuming cordova-cli as a node module by calling cordova.on('log', function() {}) or cordova.on('warn', function() {})"
     },
-    "-v, --version": {
-      "about": "Print out the version of your cordova-cli install"
-    },
-    "--no-update-notifier": {
-      "about": "Will disable updates check"
-    },
-    "--nohooks": {
-      "about": "Suppress executing hooks (taking RegExp hook patterns as parameters)"
-    },
-    "--no-telemetry": {
-      "about": "Disable telemetry collection for the current command"
+    "build": {
+      "about": "Build project for platform(s) (prepare + compile)",
+      "options": {
+        "--debug": {
+          "about": "Debug build"
+        },
+        "--release": {
+          "about": "Release build"
+        },
+        "--device": {
+          "about": "Build it for a device"
+        },
+        "--emulator": {
+          "about": "Build it for an emulator"
+        }
+      },
+      "args": [
+        {
+          "name": "platform",
+          "about": "Platform name(s) to build. If not specified, all platforms are built"
+        }
+      ]
     }
   }
 }

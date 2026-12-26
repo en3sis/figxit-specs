@@ -1,6 +1,15 @@
 {
-  "about": "👩‍✈️ Launch and manage containerized applications on AWS",
   "name": "copilot",
+  "checked": "1.34.1",
+  "about": "👩‍✈️ Launch and manage containerized applications on AWS",
+  "options": {
+    "--help, -h": {
+      "about": "Help for copilot"
+    },
+    "--version, -v": {
+      "about": "Version for copilot"
+    }
+  },
   "commands": {
     "init": {
       "about": "Create a new ECS or App Runner application",
@@ -15,7 +24,7 @@
           ]
         },
         "--deploy": {
-          "about": "Deploy your service or job to a \"test\" environment"
+          "about": "Deploy your service or job to a new or existing environment"
         },
         "--dockerfile, -d": {
           "about": "Path to the Dockerfile",
@@ -25,6 +34,15 @@
               "values": []
             }
           ]
+        },
+        "--env, -e": {
+          "about": "Name of the environment",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for init"
         },
         "--image, -i": {
           "about": "The location of an existing Docker image",
@@ -54,7 +72,7 @@
           ]
         },
         "--retries": {
-          "about": "Optional. The number of times to try restarting the job on a failure",
+          "about": "The number of times to try restarting the job on a failure",
           "args": [
             {
               "name": "retries",
@@ -63,7 +81,7 @@
           ]
         },
         "--schedule": {
-          "about": "The schedule on which to run this job. Accepts cron expressions of the format (M H DoM M DoW) and schedule definition strings. For example: \"0 * * * *\", \"@daily\", \"@weekly\", \"@every 1h30m\". AWS Schedule Expressions of the form \"rate(10 minutes)\" or \"cron(0 12 L * ? 2021)\" are also accepted",
+          "about": "The schedule on which to run this job",
           "args": [
             {
               "name": "schedule",
@@ -72,7 +90,7 @@
           ]
         },
         "--tag": {
-          "about": "Optional. The container image tag",
+          "about": "The tag for the container images Copilot builds from Dockerfiles",
           "args": [
             {
               "name": "tag",
@@ -81,7 +99,7 @@
           ]
         },
         "--timeout": {
-          "about": "Optional. The total execution time for the task, including retries. Accepts valid Go duration strings. For example: \"2h\", \"1h30m\", \"900s\"",
+          "about": "The total execution time for the task, including retries",
           "args": [
             {
               "name": "timeout",
@@ -104,9 +122,6 @@
               ]
             }
           ]
-        },
-        "--help, -h": {
-          "about": "Help for command"
         }
       }
     },
@@ -114,18 +129,23 @@
       "about": "Open the copilot docs",
       "options": {
         "--help, -h": {
-          "about": "Help for command"
+          "about": "Help for docs"
         }
       }
     },
     "app": {
-      "about": "Commands for applications. Applications are a collection of services and environments",
+      "about": "Commands for applications",
+      "options": {
+        "--help, -h": {
+          "about": "Help for app"
+        }
+      },
       "commands": {
         "init": {
           "about": "Creates a new empty application",
           "options": {
             "--domain": {
-              "about": "Optional. Your existing custom domain name",
+              "about": "Your existing custom domain name",
               "args": [
                 {
                   "name": "domain",
@@ -133,17 +153,24 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for init"
+            },
+            "--permissions-boundary": {
+              "about": "The name or ARN of an existing IAM policy with which to set a permissions boundary for all roles generated within the application",
+              "args": [
+                {}
+              ]
+            },
             "--resource-tags": {
-              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "about": "Labels with a key and value separated by commas",
               "args": [
                 {
                   "name": "resource-tags",
                   "values": []
                 }
-              ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              ],
+              "repeat": true
             }
           }
         },
@@ -151,15 +178,18 @@
           "about": "Lists all the applications in your account",
           "options": {
             "--help, -h": {
-              "about": "Help for command"
+              "about": "Help for ls"
             }
           }
         },
         "show": {
           "about": "Shows info about an application",
           "options": {
+            "--help, -h": {
+              "about": "Help for show"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
             },
             "--name, -n": {
               "about": "Name of the application",
@@ -169,15 +199,15 @@
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
         "delete": {
           "about": "Delete all resources associated with the application",
           "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            },
             "--name, -n": {
               "about": "Name of the application",
               "args": [
@@ -189,15 +219,15 @@
             },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
         "upgrade": {
           "about": "Upgrades the template of an application to the latest version",
           "options": {
+            "--help, -h": {
+              "about": "Help for upgrade"
+            },
             "--name, -n": {
               "about": "Name of the application",
               "args": [
@@ -206,25 +236,25 @@
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
         }
       }
     },
     "env": {
-      "about": "Commands for environments. Environments are deployment stages shared between services",
+      "about": "Commands for environments",
+      "options": {
+        "--help, -h": {
+          "about": "Help for env"
+        }
+      },
       "commands": {
         "init": {
           "about": "Creates a new environment in your application",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -234,7 +264,7 @@
               ]
             },
             "--aws-access-key-id": {
-              "about": "Optional. An AWS access key",
+              "about": "An AWS access key for the environment account",
               "args": [
                 {
                   "name": "aws-access-key-id",
@@ -243,7 +273,7 @@
               ]
             },
             "--aws-secret-access-key": {
-              "about": "Optional. An AWS secret access key",
+              "about": "An AWS secret access key for the environment account",
               "args": [
                 {
                   "name": "aws-secret-access-key",
@@ -252,7 +282,7 @@
               ]
             },
             "--aws-session-token": {
-              "about": "Optional. An AWS session token for temporary credentials",
+              "about": "An AWS session token for temporary credentials",
               "args": [
                 {
                   "name": "aws-session-token",
@@ -261,34 +291,7 @@
               ]
             },
             "--default-config": {
-              "about": "Optional. Skip prompting and use default environment configuration"
-            },
-            "--import-private-subnets": {
-              "about": "Optional. Use existing private subnet IDs",
-              "args": [
-                {
-                  "name": "import-private-subnets",
-                  "values": []
-                }
-              ]
-            },
-            "--import-public-subnets": {
-              "about": "Optional. Use existing public subnet IDs",
-              "args": [
-                {
-                  "name": "import-public-subnets",
-                  "values": []
-                }
-              ]
-            },
-            "--import-vpc-id": {
-              "about": "Optional. Use an existing VPC ID",
-              "args": [
-                {
-                  "name": "import-vpc-id",
-                  "values": []
-                }
-              ]
+              "about": "Skip prompting and use default environment configuration"
             },
             "--name, -n": {
               "about": "Name of the environment",
@@ -299,47 +302,8 @@
                 }
               ]
             },
-            "--override-az-names": {
-              "about": "Optional. Availability Zone names. (default 2 random AZs)",
-              "args": [
-                {
-                  "name": "override-az-names",
-                  "values": []
-                }
-              ]
-            },
-            "--override-private-cidrs": {
-              "about": "Optional. CIDR to use for private subnets. (default 10.0.2.0/24,10.0.3.0/24)",
-              "args": [
-                {
-                  "name": "override-private-cidrs",
-                  "values": []
-                }
-              ]
-            },
-            "--override-public-cidrs": {
-              "about": "Optional. CIDR to use for public subnets. (default 10.0.0.0/24,10.0.1.0/24)",
-              "args": [
-                {
-                  "name": "override-public-cidrs",
-                  "values": []
-                }
-              ]
-            },
-            "--override-vpc-cidr": {
-              "about": "Optional. Global CIDR to use for VPC. (default 10.0.0.0/16)",
-              "args": [
-                {
-                  "name": "override-vpc-cidr",
-                  "values": []
-                }
-              ]
-            },
-            "--prod": {
-              "about": "If the environment contains production services"
-            },
             "--profile": {
-              "about": "Name of the profile",
+              "about": "Name of the profile for the environment account",
               "args": [
                 {
                   "name": "profile",
@@ -348,7 +312,7 @@
               ]
             },
             "--region": {
-              "about": "Optional. An AWS region where the environment will be created",
+              "about": "An AWS region where the environment will be created",
               "args": [
                 {
                   "name": "region",
@@ -356,8 +320,93 @@
                 }
               ]
             },
-            "--help, -h": {
-              "about": "Help for command"
+            "--import-cert-arns": {
+              "about": "Apply existing ACM certificates to the internet-facing load balancer",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            },
+            "--import-private-subnets": {
+              "about": "Use existing private subnet IDs",
+              "args": [
+                {
+                  "name": "import-private-subnets",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--import-public-subnets": {
+              "about": "Use existing public subnet IDs",
+              "args": [
+                {
+                  "name": "import-public-subnets",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--import-vpc-id": {
+              "about": "Use an existing VPC ID",
+              "args": [
+                {
+                  "name": "import-vpc-id",
+                  "values": []
+                }
+              ]
+            },
+            "--internal-alb-allow-vpc-ingress": {
+              "about": "Allow internal ALB ingress from port 80 and/or port 443"
+            },
+            "--internal-alb-subnets": {
+              "about": "Specify subnet IDs for an internal load balancer",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            },
+            "--override-az-names": {
+              "about": "Availability Zone names",
+              "args": [
+                {
+                  "name": "override-az-names",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--override-private-cidrs": {
+              "about": "CIDR to use for private subnets",
+              "args": [
+                {
+                  "name": "override-private-cidrs",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--override-public-cidrs": {
+              "about": "CIDR to use for public subnets",
+              "args": [
+                {
+                  "name": "override-public-cidrs",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--override-vpc-cidr": {
+              "about": "Global CIDR to use for VPC",
+              "args": [
+                {
+                  "name": "ipNet",
+                  "values": []
+                }
+              ]
+            },
+            "--container-insights": {
+              "about": "Enable CloudWatch Container Insights"
             }
           }
         },
@@ -372,39 +421,11 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for ls"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
-            },
-            "--help, -h": {
-              "about": "Help for command"
-            }
-          }
-        },
-        "delete": {
-          "about": "Deletes an environment from your application",
-          "options": {
-            "--app, -a": {
-              "about": "Name of the application",
-              "args": [
-                {
-                  "name": "name"
-                }
-              ]
-            },
-            "--name, -n": {
-              "about": "Name of the environment",
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
-              ]
-            },
-            "--yes": {
-              "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              "about": "Output in JSON format"
             }
           }
         },
@@ -419,8 +440,14 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for show"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
+            },
+            "--manifest": {
+              "about": "Output the manifest file used for the deployment"
             },
             "--name, -n": {
               "about": "Name of the environment",
@@ -432,26 +459,165 @@
               ]
             },
             "--resources": {
-              "about": "Optional. Show the resources in your environment"
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              "about": "Show the resources in your environment"
             }
           }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
+        },
+        "package": {
+          "about": "Print the AWS CloudFormation template of an environment",
+          "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--force": {
+              "about": "Force update the environment stack template"
+            },
+            "--help, -h": {
+              "about": "Help for package"
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--output-dir": {
+              "about": "Writes the stack template and template configuration to a directory",
+              "args": [
+                {}
+              ]
+            },
+            "--upload-assets": {
+              "about": "Whether to upload assets (container images, Lambda functions, etc.). Uploaded asset locations are filled in the template configuration"
+            }
+          }
+        },
+        "override": {
+          "about": "Override the AWS CloudFormation template of environments",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--cdk-language": {
+              "about": "The Cloud Development Kit language",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for override"
+            },
+            "--name, -n": {
+              "about": "Name of the environment to use when retrieving resources in a template",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-resources": {
+              "about": "Skip asking for which resources to override and generate empty IaC extension files"
+            },
+            "--tool": {
+              "about": "Infrastructure as Code tool to override a template",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploys an environment to an application",
+          "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--detach": {
+              "about": "Skip displaying CloudFormation deployment progress"
+            },
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--diff-yes": {
+              "about": "Skip interactive approval of diff before deploying"
+            },
+            "--force": {
+              "about": "Force update the environment stack template"
+            },
+            "--help, -h": {
+              "about": "Help for deploy"
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--no-rollback": {
+              "about": "Disable automatic stack rollback in case of deployment failure"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes an environment from your application",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--name, -n": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--yes": {
+              "about": "Skips confirmation prompt"
+            }
+          }
         }
       }
     },
     "svc": {
-      "about": "Commands for services. Services are long-running ECS or App Runner services",
+      "about": "Commands for services",
+      "options": {
+        "--help, -h": {
+          "about": "Help for svc"
+        }
+      },
       "commands": {
         "init": {
           "about": "Creates a new service in an application",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -469,6 +635,9 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for init"
+            },
             "--image, -i": {
               "about": "The location of an existing Docker image",
               "args": [
@@ -476,6 +645,12 @@
                   "name": "image",
                   "values": []
                 }
+              ]
+            },
+            "--ingress-type": {
+              "about": "Required for a Request-Driven Web Service",
+              "args": [
+                {}
               ]
             },
             "--name, -n": {
@@ -488,7 +663,7 @@
               ]
             },
             "--no-subscribe": {
-              "about": "Optional. Turn off selection for adding subscriptions for worker services"
+              "about": "Turn off selection for adding subscriptions for worker services"
             },
             "--port": {
               "about": "The port on which your service listens",
@@ -499,8 +674,15 @@
                 }
               ]
             },
+            "--sources": {
+              "about": "List of relative paths to source directories or files",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            },
             "--subscribe-topics": {
-              "about": "Optional. SNS Topics to subscribe to from other services in your application. Must be of format '<svcName>:<topicName>'",
+              "about": "SNS topics to subscribe to from other services in your application",
               "args": [
                 {
                   "name": "subscribe-topics",
@@ -523,9 +705,6 @@
                   ]
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -540,20 +719,23 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for ls"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
             },
             "--local": {
               "about": "Only show services in the workspace"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
         "package": {
-          "about": "Prints the AWS CloudFormation template of a service",
+          "about": "Print the AWS CloudFormation template of a service",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -562,8 +744,20 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for package"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
@@ -572,7 +766,7 @@
               ]
             },
             "--output-dir": {
-              "about": "Optional. Writes the stack template and template configuration to a directory",
+              "about": "Writes the stack template and template configuration to a directory",
               "args": [
                 {
                   "name": "output-dir",
@@ -581,7 +775,7 @@
               ]
             },
             "--tag": {
-              "about": "Optional. The container image tag",
+              "about": "The tag for the container images Copilot builds from Dockerfiles",
               "args": [
                 {
                   "name": "tag",
@@ -589,14 +783,58 @@
                 }
               ]
             },
+            "--upload-assets": {
+              "about": "Whether to upload assets (container images, Lambda functions, etc.). Uploaded asset locations are filled in the template configuration"
+            }
+          }
+        },
+        "override": {
+          "about": "Override the AWS CloudFormation template of a service",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--cdk-language": {
+              "about": "The Cloud Development Kit language",
+              "args": [
+                {}
+              ]
+            },
+            "--env, -e": {
+              "about": "Name of the environment to use when retrieving resources in a template",
+              "args": [
+                {}
+              ]
+            },
             "--help, -h": {
-              "about": "Help for command"
+              "about": "Help for override"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-resources": {
+              "about": "Skip asking for which resources to override and generate empty IaC extension files"
+            },
+            "--tool": {
+              "about": "Infrastructure as Code tool to override a template",
+              "args": [
+                {}
+              ]
             }
           }
         },
         "deploy": {
           "about": "Deploys a service to an environment",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -605,8 +843,29 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--detach": {
+              "about": "Skip displaying CloudFormation deployment progress"
+            },
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--diff-yes": {
+              "about": "Skip interactive approval of diff before deploying"
+            },
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--force": {
+              "about": "Force a new service deployment using the existing image"
+            },
+            "--help, -h": {
+              "about": "Help for deploy"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
@@ -614,29 +873,27 @@
                 }
               ]
             },
-            "--force": {
-              "about": "Optional. Force a new service deployment using the existing image"
+            "--no-rollback": {
+              "about": "Disable automatic stack rollback in case of deployment failure"
             },
             "--resource-tags": {
-              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "about": "Labels with a key and value separated by commas",
               "args": [
                 {
                   "name": "resource-tags",
                   "values": []
                 }
-              ]
+              ],
+              "repeat": true
             },
             "--tag": {
-              "about": "Optional. The container image tag",
+              "about": "The tag for the container images Copilot builds from Dockerfiles",
               "args": [
                 {
                   "name": "tag",
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -651,8 +908,17 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
@@ -662,9 +928,6 @@
             },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -679,8 +942,17 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for show"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
+            },
+            "--manifest": {
+              "about": "Name of the environment in which the service was deployed; output the manifest file used for that deployment",
+              "args": [
+                {}
+              ]
             },
             "--name, -n": {
               "about": "Name of the service",
@@ -692,10 +964,7 @@
               ]
             },
             "--resources": {
-              "about": "Optional. Show the resources in your service"
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              "about": "Show the resources in your service"
             }
           }
         },
@@ -710,20 +979,26 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for status"
+            },
+            "--json": {
+              "about": "Output in JSON format"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
                   "values": []
                 }
               ]
-            },
-            "--json": {
-              "about": "Outputs in JSON format"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -738,8 +1013,14 @@
                 }
               ]
             },
+            "--container": {
+              "about": "Return only logs from a specific container",
+              "args": [
+                {}
+              ]
+            },
             "--end-time": {
-              "about": "Optional. Only return logs before a specific date (RFC3339). Defaults to all logs",
+              "about": "Only return logs before a specific date (RFC3339)",
               "args": [
                 {
                   "name": "end-time",
@@ -747,23 +1028,23 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
               "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
+                {}
               ]
             },
             "--follow": {
-              "about": "Optional. Specifies if the logs should be streamed"
+              "about": "Specifies if the logs should be streamed"
+            },
+            "--help, -h": {
+              "about": "Help for logs"
             },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
             },
             "--limit": {
-              "about": "Optional. The maximum number of log events returned. Default is 10 unless any time filtering flags are set",
+              "about": "The maximum number of log events returned",
               "args": [
                 {
                   "name": "limit",
@@ -772,7 +1053,7 @@
               ]
             },
             "--log-group": {
-              "about": "Optional. Only return logs from specific log group",
+              "about": "Only return logs from specific log group",
               "args": [
                 {
                   "name": "log-group",
@@ -780,17 +1061,29 @@
                 }
               ]
             },
-            "--since": {
-              "about": "Optional. Only return logs newer than a relative duration like 5s, 2m, or 3h. Defaults to all logs",
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
-                  "name": "since",
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--previous, -p": {
+              "about": "Print logs for the last stopped task if exists"
+            },
+            "--since": {
+              "about": "Only return logs newer than a relative duration like 5s, 2m, or 3h",
+              "args": [
+                {
+                  "name": "duration",
                   "values": []
                 }
               ]
             },
             "--start-time": {
-              "about": "Optional. Only return logs after a specific date (RFC3339). Defaults to all logs",
+              "about": "Only return logs after a specific date (RFC3339)",
               "args": [
                 {
                   "name": "start-time",
@@ -799,16 +1092,14 @@
               ]
             },
             "--tasks": {
-              "about": "Optional. Only return logs from specific task IDs",
+              "about": "Only return logs from specific task IDs",
               "args": [
                 {
                   "name": "tasks",
                   "values": []
                 }
-              ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              ],
+              "repeat": true
             }
           }
         },
@@ -824,7 +1115,7 @@
               ]
             },
             "--command, -c": {
-              "about": "Optional. The command that is passed to a running container",
+              "about": "The command that is passed to a running container",
               "args": [
                 {
                   "name": "command",
@@ -833,7 +1124,7 @@
               ]
             },
             "--container": {
-              "about": "Optional. The specific container you want to exec in. By default the first essential container will be used",
+              "about": "The specific container you want to exec in",
               "args": [
                 {
                   "name": "container",
@@ -841,8 +1132,17 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for exec"
+            },
+            "--name, -n": {
+              "about": "Name of the service, job, or task group",
               "args": [
                 {
                   "name": "name",
@@ -851,7 +1151,7 @@
               ]
             },
             "--task-id": {
-              "about": "Optional. ID of the task you want to exec in",
+              "about": "ID of the task you want to exec in",
               "args": [
                 {
                   "name": "task-id",
@@ -860,10 +1160,7 @@
               ]
             },
             "--yes": {
-              "about": "Optional. Whether to update the Session Manager Plugin"
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              "about": "Whether to update the Session Manager Plugin"
             }
           }
         },
@@ -878,8 +1175,17 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for pause"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
@@ -889,9 +1195,6 @@
             },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -906,33 +1209,42 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for resume"
+            },
+            "--name, -n": {
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
         }
       }
     },
     "job": {
-      "about": "Commands for jobs. Jobs are tasks that are triggered by events",
+      "about": "Commands for jobs",
+      "options": {
+        "--help, -h": {
+          "about": "Help for job"
+        }
+      },
       "commands": {
         "init": {
           "about": "Creates a new scheduled job in an application",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -949,6 +1261,9 @@
                   "values": []
                 }
               ]
+            },
+            "--help, -h": {
+              "about": "Help for init"
             },
             "--image, -i": {
               "about": "The location of an existing Docker image",
@@ -981,7 +1296,7 @@
               ]
             },
             "--retries": {
-              "about": "Optional. The number of times to try restarting the job on a failure",
+              "about": "The number of times to try restarting the job on a failure",
               "args": [
                 {
                   "name": "retries",
@@ -990,7 +1305,7 @@
               ]
             },
             "--schedule, -s": {
-              "about": "The schedule on which to run this job. Accepts cron expressions of the format (M H DoM M DoW) and schedule definition strings. For example: \"0 * * * *\", \"@daily\", \"@weekly\", \"@every 1h30m\". AWS Schedule Expressions of the form \"rate(10 minutes)\" or \"cron(0 12 L * ? 2021)\" are also accepted",
+              "about": "The schedule on which to run this job",
               "args": [
                 {
                   "name": "schedule",
@@ -999,16 +1314,13 @@
               ]
             },
             "--timeout": {
-              "about": "Optional. The total execution time for the task, including retries. Accepts valid Go duration strings. For example: \"2h\", \"1h30m\", \"900s\"",
+              "about": "The total execution time for the task, including retries",
               "args": [
                 {
                   "name": "timeout",
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -1023,20 +1335,23 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for ls"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
             },
             "--local": {
               "about": "Only show jobs in the workspace"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
         "package": {
-          "about": "Prints the AWS CloudFormation template of a job",
+          "about": "Print the AWS CloudFormation template of a job",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -1045,8 +1360,20 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for package"
+            },
+            "--name, -n": {
+              "about": "Name of the job",
               "args": [
                 {
                   "name": "name",
@@ -1055,7 +1382,7 @@
               ]
             },
             "--output-dir": {
-              "about": "Optional. Writes the stack template and template configuration to a directory",
+              "about": "Writes the stack template and template configuration to a directory",
               "args": [
                 {
                   "name": "output-dir",
@@ -1064,7 +1391,7 @@
               ]
             },
             "--tag": {
-              "about": "Optional. The container image tag",
+              "about": "The tag for the container images Copilot builds from Dockerfiles",
               "args": [
                 {
                   "name": "tag",
@@ -1072,14 +1399,58 @@
                 }
               ]
             },
+            "--upload-assets": {
+              "about": "Whether to upload assets (container images, Lambda functions, etc.). Uploaded asset locations are filled in the template configuration"
+            }
+          }
+        },
+        "override": {
+          "about": "Override the AWS CloudFormation template of a job",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--cdk-language": {
+              "about": "The Cloud Development Kit language",
+              "args": [
+                {}
+              ]
+            },
+            "--env, -e": {
+              "about": "Name of the environment to use when retrieving resources in a template",
+              "args": [
+                {}
+              ]
+            },
             "--help, -h": {
-              "about": "Help for command"
+              "about": "Help for override"
+            },
+            "--name, -n": {
+              "about": "Name of the job",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-resources": {
+              "about": "Skip asking for which resources to override and generate empty IaC extension files"
+            },
+            "--tool": {
+              "about": "Infrastructure as Code tool to override a template",
+              "args": [
+                {}
+              ]
             }
           }
         },
         "deploy": {
           "about": "Deploys a job to an environment",
           "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
             "--app, -a": {
               "about": "Name of the application",
               "args": [
@@ -1088,8 +1459,23 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--detach": {
+              "about": "Skip displaying CloudFormation deployment progress"
+            },
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for deploy"
+            },
+            "--name, -n": {
+              "about": "Name of the job",
               "args": [
                 {
                   "name": "name",
@@ -1097,26 +1483,27 @@
                 }
               ]
             },
+            "--no-rollback": {
+              "about": "Disable automatic stack rollback in case of deployment failure"
+            },
             "--resource-tags": {
-              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "about": "Labels with a key and value separated by commas",
               "args": [
                 {
                   "name": "resource-tags",
                   "values": []
                 }
-              ]
+              ],
+              "repeat": true
             },
             "--tag": {
-              "about": "Optional. The container image tag",
+              "about": "The tag for the container images Copilot builds from Dockerfiles",
               "args": [
                 {
                   "name": "tag",
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -1131,8 +1518,17 @@
                 }
               ]
             },
-            "--name, -n": {
+            "--env, -e": {
               "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--name, -n": {
+              "about": "Name of the job",
               "args": [
                 {
                   "name": "name",
@@ -1142,32 +1538,137 @@
             },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
+        },
+        "logs": {
+          "about": "Displays logs of a deployed job",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--end-time": {
+              "about": "Only return logs before a specific date (RFC3339)",
+              "args": [
+                {}
+              ]
+            },
+            "--env, -e": {
+              "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--follow": {
+              "about": "Specifies if the logs should be streamed"
+            },
+            "--help, -h": {
+              "about": "Help for logs"
+            },
+            "--include-state-machine": {
+              "about": "Include logs from the state machine executions"
+            },
+            "--json": {
+              "about": "Output in JSON format"
+            },
+            "--last": {
+              "about": "The number of executions of the scheduled job for which logs should be shown",
+              "args": [
+                {}
+              ]
+            },
+            "--limit": {
+              "about": "The maximum number of log events returned",
+              "args": [
+                {}
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the service",
+              "args": [
+                {}
+              ]
+            },
+            "--since": {
+              "about": "Only return logs newer than a relative duration like 5s, 2m, or 3h",
+              "args": [
+                {
+                  "name": "duration"
+                }
+              ]
+            },
+            "--start-time": {
+              "about": "Only return logs after a specific date (RFC3339)",
+              "args": [
+                {}
+              ]
+            },
+            "--tasks": {
+              "about": "Only return logs from specific task IDs",
+              "args": [
+                {}
+              ],
+              "repeat": true
+            }
+          }
+        },
+        "run": {
+          "about": "Invoke a job in an environment",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--env, -e": {
+              "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for run"
+            },
+            "--name, -n": {
+              "about": "Name of the job",
+              "args": [
+                {}
+              ]
+            }
+          }
         }
       }
     },
     "task": {
-      "about": "Commands for tasks. One-off Amazon ECS tasks that terminate once their work is done",
+      "about": "Commands for tasks",
+      "options": {
+        "--help, -h": {
+          "about": "Help for task"
+        }
+      },
       "commands": {
         "run": {
           "about": "Run a one-off task on Amazon ECS",
           "options": {
-            "--app": {
-              "about": "Optional. Name of the application",
+            "--task-group-name, -n": {
+              "about": "The group name of the task",
               "args": [
                 {
-                  "name": "app"
+                  "name": "task-group-name",
+                  "values": []
                 }
               ]
+            },
+            "--build-args": {
+              "about": "Key-value pairs converted to --build-args",
+              "args": [
+                {}
+              ],
+              "repeat": true
             },
             "--build-context": {
               "about": "Path to the Docker build context",
@@ -1178,98 +1679,11 @@
                 }
               ]
             },
-            "--cluster": {
-              "about": "Optional. The short name or full ARN of the cluster to run the task in",
-              "args": [
-                {
-                  "name": "cluster",
-                  "values": []
-                }
-              ]
-            },
-            "--command": {
-              "about": "Optional. The command that is passed to \"docker run\" to override the default command",
-              "args": [
-                {
-                  "name": "command",
-                  "values": []
-                }
-              ]
-            },
-            "--count": {
-              "about": "Optional. The number of tasks to set up",
-              "args": [
-                {
-                  "name": "count",
-                  "values": []
-                }
-              ]
-            },
-            "--cpu": {
-              "about": "Optional. The number of CPU units to reserve for each task",
-              "args": [
-                {
-                  "name": "cpu",
-                  "values": []
-                }
-              ]
-            },
-            "--default": {
-              "about": "Optional. Run tasks in default cluster and default subnets"
-            },
             "--dockerfile": {
               "about": "Path to the Dockerfile",
               "args": [
                 {
                   "name": "dockerfile",
-                  "values": []
-                }
-              ]
-            },
-            "--entrypoint": {
-              "about": "Optional. The entrypoint that is passed to \"docker run\" to override the default entrypoint",
-              "args": [
-                {
-                  "name": "entrypoint",
-                  "values": []
-                }
-              ]
-            },
-            "--env": {
-              "about": "Optional. Name of the environment",
-              "args": [
-                {
-                  "name": "env",
-                  "values": []
-                }
-              ]
-            },
-            "--env-vars": {
-              "about": "Optional. Environment variables specified by key=value separated by commas",
-              "args": [
-                {
-                  "name": "env-vars",
-                  "values": []
-                }
-              ]
-            },
-            "--execution-role": {
-              "about": "Optional. The ARN of the role that grants the container agent permission to make AWS API calls",
-              "args": [
-                {
-                  "name": "execution-role",
-                  "values": []
-                }
-              ]
-            },
-            "--follow": {
-              "about": "Optional. Specifies if the logs should be streamed"
-            },
-            "--generate-cmd": {
-              "about": "Optional. Generate a command with a pre-filled value for each flag. To use it for an ECS service, specify --generate-cmd <cluster name>/<service name>. Alternatively, if the service or job is created with Copilot, specify --generate-cmd <application>/<environment>/<service or job name>. Cannot be specified with any other flags",
-              "args": [
-                {
-                  "name": "generate-cmd",
                   "values": []
                 }
               ]
@@ -1283,8 +1697,127 @@
                 }
               ]
             },
+            "--tag": {
+              "about": "The container image tag in addition to \"latest\"",
+              "args": [
+                {
+                  "name": "tag",
+                  "values": []
+                }
+              ]
+            },
+            "--app": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "app"
+                }
+              ]
+            },
+            "--cluster": {
+              "about": "The short name or full ARN of the cluster to run the task in",
+              "args": [
+                {
+                  "name": "cluster",
+                  "values": []
+                }
+              ]
+            },
+            "--default": {
+              "about": "Run tasks in default cluster and default subnets"
+            },
+            "--env": {
+              "about": "Name of the environment",
+              "args": [
+                {
+                  "name": "env",
+                  "values": []
+                }
+              ]
+            },
+            "--security-groups": {
+              "about": "Additional security group IDs for the task to use",
+              "args": [
+                {
+                  "name": "security-groups",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--subnets": {
+              "about": "The subnet IDs for the task to use",
+              "args": [
+                {
+                  "name": "subnets",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--command": {
+              "about": "The command that is passed to \"docker run\" to override the default command",
+              "args": [
+                {
+                  "name": "command",
+                  "values": []
+                }
+              ]
+            },
+            "--count": {
+              "about": "The number of tasks to set up",
+              "args": [
+                {
+                  "name": "count",
+                  "values": []
+                }
+              ]
+            },
+            "--cpu": {
+              "about": "The number of CPU units to reserve for each task",
+              "args": [
+                {
+                  "name": "cpu",
+                  "values": []
+                }
+              ]
+            },
+            "--entrypoint": {
+              "about": "The entrypoint that is passed to \"docker run\" to override the default entrypoint",
+              "args": [
+                {
+                  "name": "entrypoint",
+                  "values": []
+                }
+              ]
+            },
+            "--env-file": {
+              "about": "A path to an environment variable (.env) file",
+              "args": [
+                {}
+              ]
+            },
+            "--env-vars": {
+              "about": "Environment variables specified by key=value separated by commas",
+              "args": [
+                {
+                  "name": "env-vars",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--execution-role": {
+              "about": "The ARN of the role that grants the container agent permission to make AWS API calls",
+              "args": [
+                {
+                  "name": "execution-role",
+                  "values": []
+                }
+              ]
+            },
             "--memory": {
-              "about": "Optional. The amount of memory to reserve in MiB for each task",
+              "about": "The amount of memory to reserve in MiB for each task",
               "args": [
                 {
                   "name": "memory",
@@ -1293,7 +1826,7 @@
               ]
             },
             "--platform-arch": {
-              "about": "Optional. Architecture of the task. Must be specified along with 'platform-os'",
+              "about": "Architecture of the task",
               "args": [
                 {
                   "name": "platform-arch",
@@ -1302,7 +1835,7 @@
               ]
             },
             "--platform-os": {
-              "about": "Optional. Operating system of the task. Must be specified along with 'platform-arch'",
+              "about": "Operating system of the task",
               "args": [
                 {
                   "name": "platform-os",
@@ -1311,61 +1844,27 @@
               ]
             },
             "--resource-tags": {
-              "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+              "about": "Labels with a key and value separated by commas",
               "args": [
                 {
                   "name": "resource-tags",
                   "values": []
                 }
-              ]
+              ],
+              "repeat": true
             },
             "--secrets": {
-              "about": "Optional. Secrets to inject into the container. Specified by key=value separated by commas",
+              "about": "Secrets to inject into the container",
               "args": [
                 {
                   "name": "secrets",
                   "values": []
                 }
-              ]
-            },
-            "--security-groups": {
-              "about": "Optional. The security group IDs for the task to use. Can be specified multiple times",
-              "args": [
-                {
-                  "name": "security-groups",
-                  "values": []
-                }
-              ]
-            },
-            "--subnets": {
-              "about": "Optional. The subnet IDs for the task to use. Can be specified multiple times",
-              "args": [
-                {
-                  "name": "subnets",
-                  "values": []
-                }
-              ]
-            },
-            "--tag": {
-              "about": "Optional. The container image tag in addition to \"latest\"",
-              "args": [
-                {
-                  "name": "tag",
-                  "values": []
-                }
-              ]
-            },
-            "--task-group-name, -n": {
-              "about": "Optional. The group name of the task. Tasks with the same group name share the same set of resources. (default directory name)",
-              "args": [
-                {
-                  "name": "task-group-name",
-                  "values": []
-                }
-              ]
+              ],
+              "repeat": true
             },
             "--task-role": {
-              "about": "Optional. The ARN of the role for the task to use",
+              "about": "The ARN of the role for the task to use",
               "args": [
                 {
                   "name": "task-role",
@@ -1373,8 +1872,20 @@
                 }
               ]
             },
-            "--help, -h": {
-              "about": "Help for command"
+            "--acknowledge-secrets-access": {
+              "about": "Skip the confirmation question and grant access to the secrets specified by --secrets flag"
+            },
+            "--follow": {
+              "about": "Specifies if the logs should be streamed"
+            },
+            "--generate-cmd": {
+              "about": "Generate a command with a pre-filled value for each flag",
+              "args": [
+                {
+                  "name": "generate-cmd",
+                  "values": []
+                }
+              ]
             }
           }
         },
@@ -1390,7 +1901,7 @@
               ]
             },
             "--command, -c": {
-              "about": "Optional. The command that is passed to a running container",
+              "about": "The command that is passed to a running container",
               "args": [
                 {
                   "name": "command",
@@ -1399,10 +1910,19 @@
               ]
             },
             "--default": {
-              "about": "Optional. Execute commands in running tasks in default cluster and default subnets"
+              "about": "Execute commands in running tasks in default cluster and default subnets"
+            },
+            "--env, -e": {
+              "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for exec"
             },
             "--name, -n": {
-              "about": "Name of the environment",
+              "about": "Name of the service, job, or task group",
               "args": [
                 {
                   "name": "name",
@@ -1411,7 +1931,7 @@
               ]
             },
             "--task-id": {
-              "about": "Optional. ID of the task you want to exec in",
+              "about": "ID of the task you want to exec in",
               "args": [
                 {
                   "name": "task-id",
@@ -1420,10 +1940,7 @@
               ]
             },
             "--yes": {
-              "about": "Optional. Whether to update the Session Manager Plugin"
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              "about": "Whether to update the Session Manager Plugin"
             }
           }
         },
@@ -1439,10 +1956,19 @@
               ]
             },
             "--default": {
-              "about": "Optional. Delete a task which was launched in the default cluster and subnets"
+              "about": "Delete a task which was launched in the default cluster and subnets"
+            },
+            "--env, -e": {
+              "about": "Name of the environment",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for delete"
             },
             "--name, -n": {
-              "about": "Name of the environment",
+              "about": "Name of the service",
               "args": [
                 {
                   "name": "name",
@@ -1452,199 +1978,75 @@
             },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
-        }
       }
     },
-    "storage": {
-      "about": "Commands for working with storage and databases",
-      "commands": {
-        "init": {
-          "about": "Creates a new AWS CloudFormation template for a storage resource",
-          "options": {
-            "--engine": {
-              "about": "The database engine used in the cluster. Must be either \"MySQL\" or \"PostgreSQL\"",
-              "args": [
-                {
-                  "name": "engine",
-                  "values": []
-                }
-              ]
-            },
-            "--initial-db": {
-              "about": "The initial database to create in the cluster",
-              "args": [
-                {
-                  "name": "initial-db",
-                  "values": []
-                }
-              ]
-            },
-            "--lsi": {
-              "about": "Optional. Attribute to use as an alternate sort key. May be specified up to 5 times. Must be of the format '<keyName>:<dataType>'",
-              "args": [
-                {
-                  "name": "lsi",
-                  "values": []
-                }
-              ],
-              "repeat": true
-            },
-            "--name, -n": {
-              "about": "Name of the storage resource to create",
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
-              ]
-            },
-            "--no-lsi": {
-              "about": "Optional. Don't ask about configuring alternate sort keys"
-            },
-            "--no-sort": {
-              "about": "Optional. Skip configuring sort keys"
-            },
-            "--parameter-group": {
-              "about": "Optional. The name of the parameter group to associate with the cluster",
-              "args": [
-                {
-                  "name": "parameter-group",
-                  "values": []
-                }
-              ]
-            },
-            "--partition-key": {
-              "about": "Partition key for the DDB table. Must be of the format '<keyName>:<dataType>'",
-              "args": [
-                {
-                  "name": "partition-key",
-                  "values": []
-                }
-              ]
-            },
-            "--sort-key": {
-              "about": "Optional. Sort key for the DDB table. Must be of the format '<keyName>:<dataType>'",
-              "args": [
-                {
-                  "name": "sort-key",
-                  "values": []
-                }
-              ]
-            },
-            "--storage-type, -t": {
-              "about": "Type of storage to add. Must be one of: \"DynamoDB\", \"S3\", \"Aurora\"",
-              "args": [
-                {
-                  "name": "storage-type",
-                  "values": []
-                }
-              ]
-            },
-            "--workload, -w": {
-              "about": "Name of the service or job to associate with storage",
-              "args": [
-                {
-                  "name": "workload",
-                  "values": []
-                }
-              ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
+    "run": {
+      "about": "Run the workload locally",
+      "options": {
+        "--app, -a": {
+          "about": "Name of the application",
+          "args": [
+            {}
+          ]
+        },
+        "--env, -e": {
+          "about": "Name of the environment",
+          "args": [
+            {}
+          ]
+        },
+        "--env-var-override": {
+          "about": "Override environment variables passed to containers",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--help, -h": {
+          "about": "Help for run"
+        },
+        "--name, -n": {
+          "about": "Name of the service or job",
+          "args": [
+            {}
+          ]
+        },
+        "--port-override": {
+          "about": "Override ports exposed by service",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--proxy": {
+          "about": "Proxy outbound requests to your environment's VPC"
+        },
+        "--proxy-network": {
+          "about": "Proxy-network (default 172.20.0.0/16)",
+          "args": [
+            {
+              "name": "ipNet"
             }
-          }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
-        }
-      }
-    },
-    "secret": {
-      "about": "Commands for secrets. Secrets are sensitive information that you need in your application",
-      "commands": {
-        "init": {
-          "about": "Create or update secrets in SSM Parameter Store",
-          "options": {
-            "--app, -a": {
-              "about": "Name of the application",
-              "args": [
-                {
-                  "name": "name"
-                }
-              ]
-            },
-            "--cli-input-yaml": {
-              "about": "Optional. A YAML file in which the secret values are specified",
-              "args": [
-                {
-                  "name": "cli-input-yaml",
-                  "values": []
-                }
-              ]
-            },
-            "--name, -n": {
-              "about": "The name of the secret",
-              "args": [
-                {
-                  "name": "name",
-                  "values": []
-                }
-              ]
-            },
-            "--overwrite": {
-              "about": "Optional. Whether to overwrite an existing secret"
-            },
-            "--values": {
-              "about": "Values of the secret in each environment. Specified as <environment>=<value> separated by commas",
-              "args": [
-                {
-                  "name": "values",
-                  "values": []
-                }
-              ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
-            }
-          }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
-        }
-      }
-    },
-    "version": {
-      "about": "Print the version number",
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
-        }
-      }
-    },
-    "completion": {
-      "about": "Output shell completion code",
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
+          ]
+        },
+        "--use-task-role": {
+          "about": "Run containers with TaskRole credentials instead of session credentials"
+        },
+        "--watch": {
+          "about": "Watch changes to local files and restart containers when updated"
         }
       }
     },
     "pipeline": {
-      "about": "Commands for pipelines. Continuous delivery pipelines to release services",
+      "about": "Commands for pipelines",
+      "options": {
+        "--help, -h": {
+          "about": "Help for pipeline"
+        }
+      },
       "commands": {
         "init": {
           "about": "Creates a pipeline for the services in your workspace",
@@ -1664,7 +2066,8 @@
                   "name": "environments",
                   "values": []
                 }
-              ]
+              ],
+              "repeat": true
             },
             "--git-branch, -b": {
               "about": "Branch used to trigger your pipeline",
@@ -1675,54 +2078,93 @@
                 }
               ]
             },
-            "--github-access-token, -t": {
-              "about": "GitHub personal access token for your repository",
+            "--help, -h": {
+              "about": "Help for init"
+            },
+            "--name, -n": {
+              "about": "Name of the pipeline",
               "args": [
-                {
-                  "name": "github-access-token",
-                  "values": []
-                }
+                {}
               ]
             },
-            "--github-url": {
-              "about": "(Deprecated.) Use --url instead. Repository URL to trigger your pipeline",
+            "--pipeline-type, -p": {
+              "about": "The type of pipeline",
               "args": [
-                {
-                  "name": "github-url",
-                  "values": []
-                }
+                {}
               ]
             },
             "--url, -u": {
-              "about": "The repository URL to trigger your pipeline. Supported providers are: GitHub, CodeCommit, Bitbucket",
+              "about": "The repository URL to trigger your pipeline",
               "args": [
                 {
                   "name": "url",
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
-        "update": {
-          "about": "Deploys a pipeline for the services in your workspace",
+        "override": {
+          "about": "Override the AWS CloudFormation template of a Pipeline",
           "options": {
             "--app, -a": {
               "about": "Name of the application",
               "args": [
-                {
-                  "name": "name"
-                }
+                {}
+              ]
+            },
+            "--cdk-language": {
+              "about": "The Cloud Development Kit language",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for override"
+            },
+            "--name, -n": {
+              "about": "Name of the pipeline",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-resources": {
+              "about": "Skip asking for which resources to override and generate empty IaC extension files"
+            },
+            "--tool": {
+              "about": "Infrastructure as Code tool to override a template",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "deploy": {
+          "about": "Deploys a pipeline for the services in your workspace",
+          "options": {
+            "--allow-downgrade": {
+              "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+            },
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {}
+              ]
+            },
+            "--diff": {
+              "about": "Compares the generated CloudFormation template to the deployed stack"
+            },
+            "--help, -h": {
+              "about": "Help for deploy"
+            },
+            "--name, -n": {
+              "about": "Name of the pipeline",
+              "args": [
+                {}
               ]
             },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -1740,11 +2182,17 @@
             "--delete-secret": {
               "about": "Deletes AWS Secrets Manager secret associated with a pipeline source repository"
             },
+            "--help, -h": {
+              "about": "Help for delete"
+            },
+            "--name, -n": {
+              "about": "Name of the pipeline",
+              "args": [
+                {}
+              ]
+            },
             "--yes": {
               "about": "Skips confirmation prompt"
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -1759,8 +2207,11 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for show"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
             },
             "--name, -n": {
               "about": "Name of the pipeline",
@@ -1772,10 +2223,7 @@
               ]
             },
             "--resources": {
-              "about": "Optional. Show the resources in your pipeline"
-            },
-            "--help, -h": {
-              "about": "Help for command"
+              "about": "Show the resources in your pipeline"
             }
           }
         },
@@ -1790,8 +2238,11 @@
                 }
               ]
             },
+            "--help, -h": {
+              "about": "Help for status"
+            },
             "--json": {
-              "about": "Outputs in JSON format"
+              "about": "Output in JSON format"
             },
             "--name, -n": {
               "about": "Name of the pipeline",
@@ -1801,9 +2252,6 @@
                   "values": []
                 }
               ]
-            },
-            "--help, -h": {
-              "about": "Help for command"
             }
           }
         },
@@ -1818,24 +2266,28 @@
                 }
               ]
             },
-            "--json": {
-              "about": "Outputs in JSON format"
-            },
             "--help, -h": {
-              "about": "Help for command"
+              "about": "Help for ls"
+            },
+            "--json": {
+              "about": "Output in JSON format"
+            },
+            "--local": {
+              "about": "Only show pipelines in the workspace"
             }
           }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Help for command"
         }
       }
     },
     "deploy": {
-      "about": "Deploy a Copilot job or service",
+      "about": "Deploy one or more Copilot jobs or services",
       "options": {
+        "--all": {
+          "about": "Deploy all workloads with manifests in the current Copilot workspace"
+        },
+        "--allow-downgrade": {
+          "about": "Allow using an older version of Copilot to update Copilot components updated by a newer version of Copilot"
+        },
         "--app, -a": {
           "about": "Name of the application",
           "args": [
@@ -1844,38 +2296,285 @@
             }
           ]
         },
-        "--name, -n": {
+        "--aws-access-key-id": {
+          "about": "An AWS access key for the environment account",
+          "args": [
+            {}
+          ]
+        },
+        "--aws-secret-access-key": {
+          "about": "An AWS secret access key for the environment account",
+          "args": [
+            {}
+          ]
+        },
+        "--aws-session-token": {
+          "about": "An AWS session token for temporary credentials",
+          "args": [
+            {}
+          ]
+        },
+        "--deploy-env": {
+          "about": "Deploy the target environment before deploying the workload"
+        },
+        "--detach": {
+          "about": "Skip displaying CloudFormation deployment progress"
+        },
+        "--env, -e": {
           "about": "Name of the environment",
+          "args": [
+            {}
+          ]
+        },
+        "--force": {
+          "about": "Force a new service deployment using the existing image"
+        },
+        "--help, -h": {
+          "about": "Help for deploy"
+        },
+        "--init-env": {
+          "about": "Confirm initializing the target environment if it does not exist"
+        },
+        "--init-wkld": {
+          "about": "When specified with --all, initialize all local workloads before deployment"
+        },
+        "--name, -n": {
+          "about": "Names of the service or jobs to deploy, with an optional priority tag (e.g. fe/1, be/2, my-job/1)",
           "args": [
             {
               "name": "name",
               "values": []
             }
+          ],
+          "repeat": true
+        },
+        "--no-rollback": {
+          "about": "Disable automatic stack rollback in case of deployment failure"
+        },
+        "--profile": {
+          "about": "Name of the profile for the environment account",
+          "args": [
+            {}
           ]
         },
-        "--force": {
-          "about": "Optional. Force a new service deployment using the existing image"
+        "--region": {
+          "about": "An AWS region where the environment will be created",
+          "args": [
+            {}
+          ]
         },
         "--resource-tags": {
-          "about": "Optional. Labels with a key and value separated by commas. Allows you to categorize resources",
+          "about": "Labels with a key and value separated by commas",
           "args": [
             {
               "name": "resource-tags",
               "values": []
             }
-          ]
+          ],
+          "repeat": true
         },
         "--tag": {
-          "about": "Optional. The container image tag",
+          "about": "The tag for the container images Copilot builds from Dockerfiles",
           "args": [
             {
               "name": "tag",
               "values": []
             }
           ]
-        },
+        }
+      }
+    },
+    "storage": {
+      "about": "Commands for working with storage and databases",
+      "options": {
         "--help, -h": {
-          "about": "Help for command"
+          "about": "Help for storage"
+        }
+      },
+      "commands": {
+        "init": {
+          "about": "Creates a new AWS CloudFormation template for a storage resource",
+          "options": {
+            "--lifecycle, -l": {
+              "about": "Whether the storage should be created and deleted at the same time as a workload or an environment",
+              "args": [
+                {}
+              ]
+            },
+            "--name, -n": {
+              "about": "Name of the storage resource to create",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--storage-type, -t": {
+              "about": "Type of storage to add",
+              "args": [
+                {
+                  "name": "storage-type",
+                  "values": []
+                }
+              ]
+            },
+            "--workload, -w": {
+              "about": "Name of the service/job that accesses the storage",
+              "args": [
+                {
+                  "name": "workload",
+                  "values": []
+                }
+              ]
+            },
+            "--lsi": {
+              "about": "Attribute to use as an alternate sort key",
+              "args": [
+                {
+                  "name": "lsi",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            },
+            "--no-lsi": {
+              "about": "Don't ask about configuring alternate sort keys"
+            },
+            "--no-sort": {
+              "about": "Skip configuring sort keys"
+            },
+            "--partition-key": {
+              "about": "Partition key for the DDB table",
+              "args": [
+                {
+                  "name": "partition-key",
+                  "values": []
+                }
+              ]
+            },
+            "--sort-key": {
+              "about": "Sort key for the DDB table",
+              "args": [
+                {
+                  "name": "sort-key",
+                  "values": []
+                }
+              ]
+            },
+            "--engine": {
+              "about": "The database engine used in the cluster",
+              "args": [
+                {
+                  "name": "engine",
+                  "values": []
+                }
+              ]
+            },
+            "--initial-db": {
+              "about": "The initial database to create in the cluster",
+              "args": [
+                {
+                  "name": "initial-db",
+                  "values": []
+                }
+              ]
+            },
+            "--parameter-group": {
+              "about": "The name of the parameter group to associate with the cluster",
+              "args": [
+                {
+                  "name": "parameter-group",
+                  "values": []
+                }
+              ]
+            },
+            "--serverless-version": {
+              "about": "Aurora Serverless version",
+              "args": [
+                {}
+              ]
+            },
+            "--add-ingress-from": {
+              "about": "The workload that needs access to an environment storage resource",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "secret": {
+      "about": "Commands for secrets",
+      "options": {
+        "--help, -h": {
+          "about": "Help for secret"
+        }
+      },
+      "commands": {
+        "init": {
+          "about": "Create or update secrets in SSM Parameter Store",
+          "options": {
+            "--app, -a": {
+              "about": "Name of the application",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--cli-input-yaml": {
+              "about": "A YAML file in which the secret values are specified",
+              "args": [
+                {
+                  "name": "cli-input-yaml",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for init"
+            },
+            "--name, -n": {
+              "about": "The name of the secret",
+              "args": [
+                {
+                  "name": "name",
+                  "values": []
+                }
+              ]
+            },
+            "--overwrite": {
+              "about": "Whether to overwrite an existing secret"
+            },
+            "--values": {
+              "about": "Values of the secret in each environment",
+              "args": [
+                {
+                  "name": "values",
+                  "values": []
+                }
+              ],
+              "repeat": true
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "about": "Print the version number",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
+        }
+      }
+    },
+    "completion": {
+      "about": "Output shell completion code",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
         }
       }
     },
@@ -3627,11 +4326,6 @@
           "about": "Help for command"
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Help for command"
     }
   }
 }

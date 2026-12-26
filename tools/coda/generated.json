@@ -1,12 +1,53 @@
 {
   "name": "coda",
+  "checked": "1.18.4",
   "about": "Coda Local development CLI tool. It comes bundled with the Pack SDK and makes it easy to build and manage Packs from the CLI",
-  "commands": {
-    "init": {
-      "about": "Initialize an empty project with the recommended settings and dependencies"
+  "options": {
+    "--version": {
+      "about": "Show version number",
+      "inherited": true
     },
+    "--help": {
+      "about": "Show help",
+      "inherited": true
+    }
+  },
+  "commands": {
     "execute": {
-      "about": "Execute the formula and print the output to the terminal",
+      "about": "Execute a formula",
+      "options": {
+        "--fetch": {
+          "about": "Actually fetch http requests instead of using mocks"
+        },
+        "--vm": {
+          "about": "Execute the requested command in a virtual machine that mimics the environment the platform uses to execute Packs.This defaults to true if…"
+        },
+        "--dynamicUrl": {
+          "about": "For a dynamic sync table with a variable source location, specify the URL to test here",
+          "args": [
+            {
+              "name": "url",
+              "about": "The URL to sync from",
+              "values": []
+            }
+          ]
+        },
+        "--timerStrategy": {
+          "about": "Options: none, error, fake (default: none)",
+          "args": [
+            {}
+          ]
+        },
+        "--maxRows": {
+          "about": "For a sync table, the maximum number of rows to sync",
+          "args": [
+            {}
+          ]
+        },
+        "--allowMultipleNetworkDomains": {
+          "about": "Allow executing Packs that use multiple network domains"
+        }
+      },
       "args": [
         {
           "name": "path/to/pack.ts",
@@ -23,22 +64,24 @@
           "many": true,
           "values": []
         }
-      ],
-      "options": {
-        "--dynamicUrl": {
-          "about": "To run a sync for a dynamic sync table, use this parameter to specify which URL to sync from",
-          "args": [
-            {
-              "name": "url",
-              "about": "The URL to sync from",
-              "values": []
-            }
-          ]
-        }
-      }
+      ]
     },
     "auth": {
-      "about": "Set up authentication in your development environment so that you can execute Pack formulas with authentication applied to them",
+      "about": "Set up authentication for a Pack",
+      "options": {
+        "--oauthServerPort, --oauth_server_port": {
+          "about": "Port to use for the local server that handles OAuth setup",
+          "args": [
+            {}
+          ]
+        },
+        "--extraOAuthScopes, --extra_oauth_scopes": {
+          "about": "Scopes to request beyond those listed in the manifest, for specific formulas that need extra permissions",
+          "args": [
+            {}
+          ]
+        }
+      },
       "args": [
         {
           "name": "path/to/pack.ts",
@@ -46,8 +89,69 @@
         }
       ]
     },
-    "register": {
-      "about": "Create a new API token or register an existing one to be used with future commands",
+    "init": {
+      "about": "Scaffold a Pack in the current directory",
+      "options": {
+        "--yes, -y": {
+          "about": "Skip confirmation prompts"
+        },
+        "--agent": {
+          "about": "Scaffold an agent pack (sdk.newAgent()) instead of a formula pack"
+        },
+        "--name": {
+          "about": "Agent name used in the scaffolded pack.ts (with --agent)",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "about": "Installs developer extensions for working with Packs"
+    },
+    "clone": {
+      "about": "Clone an existing Pack that was created using Pack Studio",
+      "options": {
+        "--apiToken, -t": {
+          "about": "API token to use for the operation",
+          "args": [
+            {}
+          ]
+        },
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Skip confirmation prompts"
+        }
+      },
+      "args": [
+        {
+          "name": "urlOrPackId",
+          "about": "The URL or ID of the Pack. E.g. https://coda.io/p/123456 or 123456",
+          "values": []
+        }
+      ]
+    },
+    "register, login": {
+      "about": "Register API token to publish a Pack",
+      "options": {
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        },
+        "--open": {
+          "about": "Open the API token creation page in a browser"
+        },
+        "--yes, -y": {
+          "about": "Skip confirmation prompts"
+        }
+      },
       "args": [
         {
           "name": "apiToken",
@@ -57,17 +161,232 @@
         }
       ]
     },
-    "create": {
-      "about": "Create a new Pack on Coda’s servers and get assigned a Pack ID. Run this command just once for each Pack you create",
+    "whoami": {
+      "about": "Looks up information about the API token that is registered in this environment",
+      "options": {
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        }
+      },
+      "args": [
+        {
+          "name": "apiToken",
+          "about": "The API token to look up",
+          "optional": true,
+          "values": []
+        }
+      ]
+    },
+    "agent": {
+      "about": "Build and run agents",
+      "commands": {
+        "chat": {
+          "about": "Run your installed agent from the terminal and print its reply",
+          "options": {
+            "--version": {
+              "about": "Show version number"
+            },
+            "--agentInstanceId": {
+              "about": "Installed agent instance to run",
+              "args": [
+                {}
+              ]
+            },
+            "--tenantId": {
+              "about": "Brain tenant id for the agent install",
+              "args": [
+                {}
+              ]
+            },
+            "--chatId": {
+              "about": "Continue this chat instead of the last one",
+              "args": [
+                {}
+              ]
+            },
+            "--new": {
+              "about": "Start a new chat instead of continuing the last one"
+            },
+            "--timeout": {
+              "about": "Seconds to wait for a reply before giving up",
+              "args": [
+                {}
+              ]
+            },
+            "--apiToken, -t": {
+              "about": "API token to use for the operation",
+              "args": [
+                {}
+              ]
+            },
+            "--apiEndpoint, --codaApiEndpoint": {
+              "about": "API endpoint to use for the operation (default: https://coda.io)",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "install": {
+          "about": "Install an uploaded agent version to your account",
+          "options": {
+            "--version": {
+              "about": "Agent version to install",
+              "args": [
+                {}
+              ]
+            },
+            "--reinstall": {
+              "about": "Rebind even if already installed"
+            },
+            "--yes, -y": {
+              "about": "Skip confirmation prompts"
+            },
+            "--apiToken, -t": {
+              "about": "API token to use for the operation",
+              "args": [
+                {}
+              ]
+            },
+            "--apiEndpoint, --codaApiEndpoint": {
+              "about": "API endpoint to use for the operation (default: https://coda.io)",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "logs": {
+          "about": "Show recent logs for an installed agent instance",
+          "options": {
+            "--version": {
+              "about": "Show version number"
+            },
+            "--tenant": {
+              "about": "Tenant id owning the agent instance",
+              "args": [
+                {}
+              ]
+            },
+            "--instance": {
+              "about": "Agent instance id",
+              "args": [
+                {}
+              ]
+            },
+            "--session": {
+              "about": "Show only this agent session",
+              "args": [
+                {}
+              ]
+            },
+            "--limit": {
+              "about": "Maximum log records per fetch",
+              "args": [
+                {}
+              ]
+            },
+            "--tail": {
+              "about": "Keep polling for new logs for up to 5 minutes, then stop (re-run to continue, Ctrl-C exits)"
+            },
+            "--apiToken, -t": {
+              "about": "API token to use for the operation",
+              "args": [
+                {}
+              ]
+            },
+            "--apiEndpoint, --codaApiEndpoint": {
+              "about": "API endpoint to use for the operation (default: https://coda.io)",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "build": {
+      "about": "Build your Pack locally (not required; for debugging purposes only)",
+      "options": {
+        "--outputDir, -o": {
+          "args": [
+            {}
+          ]
+        },
+        "--minify": {
+          "about": "[default: true]"
+        },
+        "--timerStrategy": {
+          "about": "Options: none, error, fake (default: none)",
+          "args": [
+            {}
+          ]
+        },
+        "--intermediateOutputDirectory": {
+          "args": [
+            {}
+          ]
+        }
+      },
       "args": [
         {
           "name": "path/to/pack.ts",
           "about": "The path to the pack.ts file. E.g. src/pack.ts"
         }
-      ],
+      ]
+    },
+    "upload": {
+      "about": "Build and upload your Pack version to the server",
       "options": {
-        "--name": {
-          "about": "Specify a name for the Pack. You can always set or update the name in the Pack management UI later",
+        "--notes, -n": {
+          "about": "Notes about the contents of this Pack version",
+          "args": [
+            {}
+          ]
+        },
+        "--intermediateOutputDirectory, -o": {
+          "about": "[default: \"./_upload_build\"]",
+          "args": [
+            {}
+          ]
+        },
+        "--timerStrategy": {
+          "about": "Options: none, error, fake (default: none)",
+          "args": [
+            {}
+          ]
+        },
+        "--apiToken, -t": {
+          "about": "API token to use for the operation",
+          "args": [
+            {}
+          ]
+        },
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        },
+        "--allowOlderSdkVersion": {
+          "about": "Not recommended"
+        }
+      },
+      "args": [
+        {
+          "name": "path/to/pack.ts",
+          "about": "The path to the pack.ts file. E.g. src/pack.ts"
+        }
+      ]
+    },
+    "create": {
+      "about": "Register a new Pack with the server",
+      "options": {
+        "--name, -n": {
+          "about": "The name of the Pack",
           "args": [
             {
               "name": "name",
@@ -76,8 +395,8 @@
             }
           ]
         },
-        "--description": {
-          "about": "Specify a description for the Pack. You can always set or update the description in the Pack management UI later",
+        "--description, -d": {
+          "about": "A description of the Pack",
           "args": [
             {
               "name": "description",
@@ -85,11 +404,86 @@
               "values": []
             }
           ]
+        },
+        "--workspace, -w": {
+          "about": "The workspace ID, or workspace URL that you want your Pack to be created under",
+          "args": [
+            {}
+          ]
+        },
+        "--apiToken, -t": {
+          "about": "API token to use for the operation",
+          "args": [
+            {}
+          ]
+        },
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
         }
-      }
+      },
+      "args": [
+        {
+          "name": "path/to/pack.ts",
+          "about": "The path to the pack.ts file. E.g. src/pack.ts"
+        }
+      ]
     },
-    "upload": {
-      "about": "Use this command to upload a new version of your Pack based on your latest code",
+    "link": {
+      "about": "Link to a pre-existing Pack ID on the server",
+      "options": {
+        "--apiToken, -t": {
+          "about": "API token to use for the operation",
+          "args": [
+            {}
+          ]
+        },
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Skip confirmation prompts"
+        }
+      },
+      "args": [
+        {
+          "name": "path/to/pack.ts",
+          "about": "The path to the pack.ts file. E.g. src/pack.ts"
+        },
+        {
+          "name": "urlOrPackId",
+          "about": "The URL or ID of the Pack. E.g. https://coda.io/p/123456 or 123456",
+          "values": []
+        }
+      ]
+    },
+    "validate": {
+      "about": "Validate your Pack definition",
+      "options": {
+        "--checkDeprecationWarnings": {
+          "about": "Also check for warnings about deprecated properties and features that will become errors in a future SDK version"
+        },
+        "--checkConnectors": {
+          "about": "For agent packs, check granted connector pack IDs against the server (needs a token)"
+        },
+        "--apiToken, -t": {
+          "about": "API token to use for the operation",
+          "args": [
+            {}
+          ]
+        },
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        }
+      },
       "args": [
         {
           "name": "path/to/pack.ts",
@@ -98,7 +492,36 @@
       ]
     },
     "release": {
-      "about": "Release a Pack version and make it live for your users",
+      "about": "Set the Pack version that is specify a specific version, or omit a version to use the version currently in the manifest file",
+      "options": {
+        "--notes, -n": {
+          "about": "Notes about the contents of this Pack release",
+          "args": [
+            {}
+          ]
+        },
+        "--gitTag, -g": {
+          "about": "Create a git tag for this release"
+        },
+        "--apiToken, -t": {
+          "about": "API token to use for the operation",
+          "args": [
+            {}
+          ]
+        },
+        "--apiEndpoint, --codaApiEndpoint": {
+          "about": "API endpoint to use for the operation (default: https://coda.io)",
+          "args": [
+            {}
+          ]
+        },
+        "--yes, -y": {
+          "about": "Skip confirmation prompts"
+        },
+        "--useLatest": {
+          "about": "Release the latest uploaded version when the manifest has no version"
+        }
+      },
       "args": [
         {
           "name": "path/to/pack.ts",
@@ -112,61 +535,8 @@
         }
       ]
     },
-    "clone": {
-      "about": "Migrate the development of a Pack from the Pack Studio to a new local CLI Pack development",
-      "args": [
-        {
-          "name": "urlOrPackId",
-          "about": "The URL or ID of the Pack. E.g. https://coda.io/p/123456 or 123456",
-          "values": []
-        }
-      ]
-    },
-    "link": {
-      "about": "Link the development of a Pack from the Pack studio to an existing local CLI Pack development",
-      "args": [
-        {
-          "name": "path/to/pack.ts",
-          "about": "The path to the pack.ts file. E.g. src/pack.ts"
-        },
-        {
-          "name": "urlOrPackId",
-          "about": "The URL or ID of the Pack. E.g. https://coda.io/p/123456 or 123456",
-          "values": []
-        }
-      ]
-    },
-    "whoami": {
-      "about": "Looks up information about the API token that is registered in this environment",
-      "args": [
-        {
-          "name": "apiToken",
-          "about": "The API token to look up",
-          "optional": true,
-          "values": []
-        }
-      ]
-    },
-    "build": {
-      "about": "Generate a bundle for your Pack",
-      "args": [
-        {
-          "name": "path/to/pack.ts",
-          "about": "The path to the pack.ts file. E.g. src/pack.ts"
-        }
-      ]
-    },
-    "validate": {
-      "about": "Validate your Pack definition",
-      "args": [
-        {
-          "name": "path/to/pack.ts",
-          "about": "The path to the pack.ts file. E.g. src/pack.ts"
-        }
-      ]
-    },
     "setOption": {
-      "about": "Set a persistent build option for the Pack. This will be used for all builds of the Pack",
+      "about": "Set a persistent build option for",
       "args": [
         {
           "name": "path/to/pack.ts",
@@ -175,32 +545,22 @@
         {
           "name": "option",
           "about": "Currently the only supported option is 'timerStrategy'",
+          "values": [],
           "choices": [
             "timerStrategy"
-          ],
-          "values": []
+          ]
         },
         {
           "name": "value",
           "about": "Value to set for the option",
+          "values": [],
           "choices": [
             "none",
             "error",
             "fake"
-          ],
-          "values": []
+          ]
         }
       ]
-    }
-  },
-  "options": {
-    "--version": {
-      "about": "Show version number",
-      "inherited": true
-    },
-    "--help": {
-      "about": "Show help",
-      "inherited": true
     }
   }
 }

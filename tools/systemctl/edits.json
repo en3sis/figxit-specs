@@ -1,4 +1,36 @@
 {
+  "values": {
+    "units": {
+      "run": [
+        "systemctl",
+        "list-units",
+        "-o",
+        "json",
+        "--all",
+        "--full",
+        "{given:--user}"
+      ],
+      "each": {
+        "name": "unit",
+        "about": "{active}, {description}"
+      }
+    },
+    "unit-files": {
+      "run": [
+        "systemctl",
+        "list-unit-files",
+        "-o",
+        "json",
+        "--all",
+        "--full",
+        "{given:--user}"
+      ],
+      "each": {
+        "name": "unit_file",
+        "about": "{state}"
+      }
+    }
+  },
   "edit": {
     "list-units": {
       "args": [
@@ -341,35 +373,75 @@
       "danger": true
     }
   },
-  "values": {
-    "units": {
-      "run": [
-        "systemctl",
-        "list-units",
-        "-o",
-        "json",
-        "--all",
-        "--full",
-        "{given:--user}"
-      ],
-      "each": {
-        "name": "unit",
-        "about": "{active}, {description}"
-      }
-    },
-    "unit-files": {
-      "run": [
-        "systemctl",
-        "list-unit-files",
-        "-o",
-        "json",
-        "--all",
-        "--full",
-        "{given:--user}"
-      ],
-      "each": {
-        "name": "unit_file",
-        "about": "{state}"
+  "add": {
+    ".": {
+      "options": {
+        "--kill-who": {
+          "about": "Whom to send signal to",
+          "args": [
+            {
+              "name": "WHO",
+              "values": []
+            }
+          ]
+        },
+        "--preset-mode": {
+          "about": "Apply only enable, only disable, or all presets",
+          "args": [
+            {
+              "name": "MODE",
+              "values": []
+            }
+          ]
+        }
+      },
+      "commands": {
+        "set-property": {
+          "about": "Sets one or more properties of a unit",
+          "args": [
+            {
+              "name": "UNIT"
+            },
+            {
+              "name": "PROPERTY=VALUE",
+              "values": []
+            }
+          ]
+        },
+        "mount-image": {
+          "about": "Mount an image from the host into a unit's namespace",
+          "args": [
+            {
+              "name": "UNIT"
+            },
+            {
+              "name": "PATH"
+            },
+            {
+              "name": "PATH",
+              "optional": true
+            },
+            {
+              "name": "OPTS",
+              "optional": true,
+              "values": []
+            }
+          ]
+        },
+        "service-log-target": {
+          "about": "Get/set logging target for service",
+          "args": [
+            {
+              "name": "SERVICE",
+              "values": []
+            },
+            {
+              "name": "TARGET",
+              "optional": true,
+              "values": []
+            }
+          ]
+        }
       }
     }
   }

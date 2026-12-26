@@ -1,63 +1,78 @@
 {
   "name": "bwdc",
+  "checked": "2026.11.0",
   "about": "Bitwarden Directory Connector",
+  "options": {
+    "--pretty": {
+      "about": "Format output"
+    },
+    "--raw": {
+      "about": "Return raw output instead of a descriptive message"
+    },
+    "--response": {
+      "about": "Return a JSON formatted version of response output"
+    },
+    "--cleanexit": {
+      "about": "Exit with a success exit code (0) unless an error is thrown"
+    },
+    "--quiet": {
+      "about": "Don't return anything to stdout"
+    },
+    "--nointeraction": {
+      "about": "Do not prompt for interactive user input"
+    },
+    "--version, -v": {
+      "about": "Output the version number"
+    },
+    "--help, -h": {
+      "about": "Display help for command",
+      "inherited": true
+    }
+  },
   "commands": {
     "login": {
-      "about": "Log in to Directory Connector",
+      "about": "Log into an organization account",
       "args": [
         {
-          "name": "client_id",
-          "about": "Organisation API client_id",
+          "name": "clientId",
           "optional": true,
+          "about": "Organisation API client_id",
           "values": []
         },
         {
-          "name": "client_secret",
-          "about": "Organisation API client_secret",
+          "name": "clientSecret",
           "optional": true,
+          "about": "Organisation API client_secret",
           "values": []
         }
-      ],
-      "options": {
-        "--help": {}
-      }
+      ]
     },
     "logout": {
-      "about": "Log out of Directory Connector",
-      "options": {
-        "--help": {}
-      }
+      "about": "Log out of the current user account"
     },
     "test": {
-      "about": "Prints a JSON formatted array of groups and users that would be synced to your Bitwarden organization",
+      "about": "Test a simulated sync",
       "options": {
-        "--last": {
-          "about": "Test only the changes since the last successful sync"
-        },
-        "--help": {}
+        "--last, -l": {
+          "about": "Since the last successful sync"
+        }
       }
     },
     "sync": {
-      "about": "Run a live sync operation and push data to your Bitwarden organization",
-      "options": {
-        "--help": {}
-      }
+      "about": "Sync the directory"
     },
     "last-sync": {
-      "about": "The last-sync command returns an ISO 8601 timestamp for the last sync operation that was performed for users or groups. You must specify either users or groups as an <object> to run the command against- Returns an empty response if no sync has been performed for the given object",
+      "about": "Get the last successful sync date",
       "args": [
         {
-          "name": "Object",
+          "name": "object",
           "about": "You must specify either users or groups as an <object> to run the command against",
           "values": []
         }
-      ],
-      "options": {
-        "--help": {}
-      }
+      ]
     },
     "config": {
-      "about": "The config command allows you to specify your directory settings",
+      "about": "Configure settings",
       "args": [
         {
           "name": "setting",
@@ -66,127 +81,41 @@
         },
         {
           "name": "value",
+          "optional": true,
           "about": "Specify the value assigned to the setting",
           "values": []
         }
       ],
-      "commands": {
-        "server": {
-          "about": "URL of your self-hosted installation (e.g. https://my.url.com) or https://vault.bitwarden.eu",
+      "options": {
+        "--secretenv": {
+          "about": "Read secret from the named environment variable",
           "args": [
             {
-              "name": "server-url",
-              "about": "Specify the server URL",
-              "values": []
+              "name": "variable-name"
             }
           ]
         },
-        "directory": {
-          "about": "Type of directory to use",
+        "--secretfile": {
+          "about": "Read secret from first line of the named file",
           "args": [
             {
-              "name": "directory-type",
-              "about": "Active Directory/LDAP : 0",
-              "choices": [
-                {
-                  "name": "0",
-                  "about": "Active Directory/LDAP"
-                },
-                {
-                  "name": "1",
-                  "about": "Azure Active Directory"
-                },
-                {
-                  "name": "2",
-                  "about": "Google Workspace/GSuite"
-                },
-                {
-                  "name": "3",
-                  "about": "Okta"
-                },
-                {
-                  "name": "4",
-                  "about": "OneLogin"
-                }
-              ],
-              "values": []
-            }
-          ]
-        },
-        "ldap.password": {
-          "about": "Password for connection to the LDAP server",
-          "args": [
-            {
-              "name": "password",
-              "about": "Specify the password",
-              "values": []
-            }
-          ]
-        },
-        "azure.key": {
-          "about": "Azure AD secret key",
-          "args": [
-            {
-              "name": "key",
-              "about": "Specify the AD secret key",
-              "values": []
-            }
-          ]
-        },
-        "gsuite.key": {
-          "about": "Google Workspace/GSuite private key",
-          "args": [
-            {
-              "name": "key",
-              "about": "Specify the Google Workspace/GSuite private key",
-              "values": []
-            }
-          ]
-        },
-        "okta.token": {
-          "about": "Okta token",
-          "args": [
-            {
-              "name": "token",
-              "about": "Specify the Okta token",
-              "values": []
-            }
-          ]
-        },
-        "onelogin.secret": {
-          "about": "OneLogin client secret",
-          "args": [
-            {
-              "name": "secret",
-              "about": "Specify the OneLogin client secret",
-              "values": []
+              "name": "filename"
             }
           ]
         }
-      },
-      "options": {
-        "--help": {}
       }
     },
     "data-file": {
-      "about": "Path to data.json database file",
-      "options": {
-        "--help": {}
-      }
+      "about": "Path to data.json database file"
     },
     "clear-cache": {
-      "about": "The clear-cache command allows you to clear cached data that the application stores while performing sync operations",
-      "options": {
-        "--help": {}
-      }
+      "about": "Clear the sync cache"
     },
     "update": {
-      "about": "The update command allows you to check if your Directory Connector CLI is up-to-date"
-    }
-  },
-  "options": {
-    "--help": {
-      "about": "Show help for bwdc"
+      "about": "Check for updates"
+    },
+    "help": {
+      "about": "Display help for command"
     }
   }
 }
