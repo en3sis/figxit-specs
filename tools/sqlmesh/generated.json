@@ -1,136 +1,313 @@
 {
   "name": "sqlmesh",
+  "checked": "0.237.0",
   "about": "SQLMesh command line tool",
-  "commands": {
-    "init": {
-      "about": "Create a new SQLMesh repository",
+  "args": [
+    {
+      "name": "ARGS",
+      "optional": true,
+      "many": true
+    }
+  ],
+  "options": {
+    "--version": {
+      "about": "Show the version and exit"
+    },
+    "--paths, -p": {
+      "about": "Path(s) to the SQLMesh config/project",
       "args": [
         {
-          "name": "sql_dialect",
-          "optional": true,
+          "name": "TEXT"
+        }
+      ]
+    },
+    "--config": {
+      "about": "Name of the config object",
+      "args": [
+        {
+          "name": "TEXT"
+        }
+      ]
+    },
+    "--gateway": {
+      "about": "The name of the gateway",
+      "args": [
+        {
+          "name": "TEXT",
           "values": []
         }
-      ],
+      ]
+    },
+    "--ignore-warnings": {
+      "about": "Ignore warnings"
+    },
+    "--debug": {
+      "about": "Enable debug mode"
+    },
+    "--log-to-stdout": {
+      "about": "Display logs in stdout"
+    },
+    "--log-file-dir": {
+      "about": "The directory to write log files to",
+      "args": [
+        {
+          "name": "TEXT"
+        }
+      ]
+    },
+    "--dotenv": {
+      "about": "Path to a custom .env file to load environment variables",
+      "args": [
+        {
+          "name": "PATH"
+        }
+      ]
+    },
+    "--help": {
+      "about": "Show this message and exit",
+      "inherited": true
+    }
+  },
+  "commands": {
+    "audit": {
+      "about": "Run audits for the target model(s)",
       "options": {
-        "-t, --template": {
-          "about": "Project template. Supported values: airflow, dbt, dlt, default, empty",
+        "--model": {
+          "about": "A model to audit",
           "args": [
             {
-              "name": "template",
-              "choices": [
-                "airflow",
-                "dbt",
-                "dlt",
-                "default",
-                "empty"
-              ],
+              "name": "TEXT",
               "values": []
             }
           ]
         },
-        "--dlt-pipeline": {
-          "about": "DLT pipeline for which to generate a SQLMesh project. Use alongside template: dlt",
+        "--start, -s": {
+          "about": "The start datetime of the interval for which this command will be applied",
           "args": [
             {
-              "name": "pipeline",
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--end, -e": {
+          "about": "The end datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--execution-time": {
+          "about": "The execution time (defaults to now)",
+          "args": [
+            {
+              "name": "TEXT",
               "values": []
             }
           ]
         }
       }
     },
-    "render": {
-      "about": "Render a model's query, optionally expanding referenced models",
+    "check_intervals": {
+      "about": "Show missing intervals in an environment",
       "args": [
         {
-          "name": "model",
+          "name": "ENVIRONMENT",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--no-signals": {
+          "about": "Disable signal checks and only show missing intervals"
+        },
+        "--select-model": {
+          "about": "Select specific models to show missing intervals for",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--start, -s": {
+          "about": "The start datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--end, -e": {
+          "about": "The end datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "clean": {
+      "about": "Clears the SQLMesh cache and any build artifacts"
+    },
+    "create_external_models": {
+      "about": "Create a schema file containing external model",
+      "options": {
+        "--strict": {
+          "about": "Raise an error if the external model is missing in the database"
+        }
+      }
+    },
+    "create_test": {
+      "about": "Generate a unit test fixture for a given model",
+      "args": [
+        {
+          "name": "MODEL",
           "values": []
         }
       ],
       "options": {
-        "--dialect": {
-          "about": "The SQL dialect to render the query as",
+        "--query, -q": {
+          "about": "Queries that will be used to generate data for the model's dependencies",
           "args": [
             {
-              "name": "dialect",
+              "name": "TEXT TEXT",
               "values": []
             }
           ]
         },
-        "--no-format": {
-          "about": "Disable fancy formatting of the query"
+        "--overwrite, -o": {
+          "about": "When true, the fixture file will be overwritten in case it already exists"
         },
-        "--start": {
-          "about": "Start time for the render",
+        "--var, -v": {
+          "about": "Key-value pairs that will define variables needed by the model",
           "args": [
             {
-              "name": "start",
+              "name": "TEXT TEXT",
               "values": []
             }
           ]
         },
-        "--end": {
-          "about": "End time for the render",
+        "--path, -p": {
+          "about": "The file path corresponding to the fixture, relative to the test directory",
           "args": [
             {
-              "name": "end",
+              "name": "TEXT",
               "values": []
             }
           ]
         },
-        "--execution-time": {
-          "about": "Execution time for the render",
+        "--name, -n": {
+          "about": "The name of the test that will be created",
           "args": [
             {
-              "name": "time",
+              "name": "TEXT",
               "values": []
             }
           ]
         },
-        "--expand": {
-          "about": "Expand referenced models",
+        "--include-ctes": {
+          "about": "When true, CTE fixtures will also be generated"
+        }
+      }
+    },
+    "dag": {
+      "about": "Render the DAG as an html file",
+      "args": [
+        {
+          "name": "FILE",
+          "values": []
+        }
+      ],
+      "options": {
+        "--select-model": {
+          "about": "Select specific models to include in the dag",
           "args": [
             {
-              "name": "models",
-              "many": true,
+              "name": "TEXT",
               "values": []
             }
           ]
         }
       }
+    },
+    "destroy": {
+      "about": "The destroy command removes all project resources"
+    },
+    "diff": {
+      "about": "Show the diff between the local state and the",
+      "args": [
+        {
+          "name": "ENVIRONMENT",
+          "values": []
+        }
+      ]
+    },
+    "dlt_refresh": {
+      "about": "Attaches to a DLT pipeline with the option to",
+      "args": [
+        {
+          "name": "PIPELINE"
+        }
+      ],
+      "options": {
+        "--table, -t": {
+          "about": "The specific dlt tables to refresh in the SQLMesh models",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--force, -f": {
+          "about": "If set, existing models are overwritten with the new DLT tables"
+        },
+        "--dlt-path": {
+          "about": "The DLT pipelines working directory, where DLT stores pipeline state (by default ~/.dlt/pipelines)",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "environments": {
+      "about": "Prints the list of SQLMesh environments with"
     },
     "evaluate": {
-      "about": "Evaluate a model and return a dataframe with a default limit of 1000",
+      "about": "Evaluate a model and return a dataframe with a",
       "args": [
         {
-          "name": "model",
+          "name": "MODEL",
           "values": []
         }
       ],
       "options": {
-        "--start": {
-          "about": "Start time for evaluation",
+        "--start, -s": {
+          "about": "The start datetime of the interval for which this command will be applied",
           "args": [
             {
-              "name": "start",
+              "name": "TEXT",
               "values": []
             }
           ]
         },
-        "--end": {
-          "about": "End time for evaluation",
+        "--end, -e": {
+          "about": "The end datetime of the interval for which this command will be applied",
           "args": [
             {
-              "name": "end",
+              "name": "TEXT",
               "values": []
             }
           ]
         },
         "--execution-time": {
-          "about": "Execution time for evaluation",
+          "about": "The execution time (defaults to now)",
           "args": [
             {
-              "name": "time",
+              "name": "TEXT",
               "values": []
             }
           ]
@@ -139,68 +316,54 @@
           "about": "The number of rows which the query should be limited to",
           "args": [
             {
-              "name": "limit",
+              "name": "INTEGER",
               "values": []
             }
           ]
         }
       }
     },
+    "fetchdf": {
+      "about": "Run a SQL query and display the results",
+      "args": [
+        {
+          "name": "SQL"
+        }
+      ]
+    },
     "format": {
       "about": "Format all SQL models and audits",
       "args": [
         {
-          "name": "paths",
+          "name": "PATHS",
           "optional": true,
           "many": true
         }
       ],
       "options": {
-        "-t, --transpile": {
+        "--transpile, -t": {
           "about": "Transpile project models to the specified dialect",
           "args": [
             {
-              "name": "dialect",
+              "name": "TEXT",
               "values": []
             }
           ]
+        },
+        "--check": {
+          "about": "Whether or not to check formatting (but not actually format anything)"
+        },
+        "--rewrite-casts, --no-rewrite-casts": {
+          "about": "Rewrite casts to use the :: syntax"
         },
         "--append-newline": {
           "about": "Include a newline at the end of each file"
         },
-        "--no-rewrite-casts": {
-          "about": "Preserve the existing casts, without rewriting them to use the :: syntax"
-        },
-        "--normalize": {
-          "about": "Whether or not to normalize identifiers to lowercase"
-        },
-        "--pad": {
-          "about": "Determines the pad size in a formatted string",
+        "--max-text-width": {
+          "about": "The max number of characters in a segment before creating new lines in pretty mode",
           "args": [
             {
-              "name": "size",
-              "values": []
-            }
-          ]
-        },
-        "--indent": {
-          "about": "Determines the indentation size in a formatted string",
-          "args": [
-            {
-              "name": "size",
-              "values": []
-            }
-          ]
-        },
-        "--normalize-functions": {
-          "about": "Whether or not to normalize all function names",
-          "args": [
-            {
-              "name": "mode",
-              "choices": [
-                "upper",
-                "lower"
-              ],
+              "name": "INTEGER",
               "values": []
             }
           ]
@@ -208,44 +371,198 @@
         "--leading-comma": {
           "about": "Determines whether or not the comma is leading or trailing in select expressions"
         },
-        "--max-text-width": {
-          "about": "The max number of characters in a segment before creating new lines in pretty mode",
+        "--normalize-functions": {
+          "about": "Whether or not to normalize all function names",
           "args": [
             {
-              "name": "width",
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "upper",
+                "lower"
+              ]
+            }
+          ]
+        },
+        "--indent": {
+          "about": "Determines the indentation size in a formatted string",
+          "args": [
+            {
+              "name": "INTEGER",
               "values": []
             }
           ]
         },
-        "--check": {
-          "about": "Whether or not to check formatting (but not actually format anything)"
+        "--pad": {
+          "about": "Determines the pad size in a formatted string",
+          "args": [
+            {
+              "name": "INTEGER",
+              "values": []
+            }
+          ]
+        },
+        "--normalize": {
+          "about": "Whether or not to normalize identifiers to lowercase"
         }
       }
     },
-    "diff": {
-      "about": "Show the diff between the local state and the target environment",
-      "args": [
-        {
-          "name": "environment",
-          "values": []
+    "info": {
+      "about": "Print information about a SQLMesh project",
+      "options": {
+        "--skip-connection": {
+          "about": "Skip the connection test"
+        },
+        "--verbose, -v": {
+          "about": "Verbose output"
         }
-      ]
+      }
     },
-    "plan": {
-      "about": "Apply local changes to the target environment",
+    "init": {
+      "about": "Create a new SQLMesh repository",
       "args": [
         {
-          "name": "environment",
+          "name": "ENGINE",
           "optional": true,
           "values": []
         }
       ],
       "options": {
-        "--create-from": {
-          "about": "The environment to create the target environment from if it doesn't exist. Default: prod",
+        "--template, -t": {
+          "about": "Project template",
           "args": [
             {
-              "name": "environment",
+              "name": "TEXT",
+              "values": [],
+              "choices": [
+                "dbt",
+                "dlt",
+                "default",
+                "empty"
+              ]
+            }
+          ]
+        },
+        "--dlt-pipeline": {
+          "about": "DLT pipeline for which to generate a SQLMesh project",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--dlt-path": {
+          "about": "The DLT pipelines working directory, where DLT stores pipeline state (by default ~/.dlt/pipelines)",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "invalidate": {
+      "about": "Invalidate the target environment, forcing its",
+      "args": [
+        {
+          "name": "ENVIRONMENT",
+          "values": []
+        }
+      ],
+      "options": {
+        "--sync, -s": {
+          "about": "Wait for the environment to be deleted before returning"
+        }
+      }
+    },
+    "janitor": {
+      "about": "Run the janitor process on-demand",
+      "options": {
+        "--ignore-ttl": {
+          "about": "Cleanup snapshots that are not referenced in any environment, regardless of when they're set to expire"
+        },
+        "--force-delete": {
+          "about": "Delete expired environment and snapshot state records even when the physical table or view drops fail"
+        },
+        "--environment, -e": {
+          "about": "Scope cleanup to a single expired environment",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "lint": {
+      "about": "Run the linter for the target model(s)",
+      "args": [
+        {
+          "name": "PATHS",
+          "optional": true,
+          "many": true
+        }
+      ],
+      "options": {
+        "--models, --model": {
+          "about": "A model to lint",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--use-project-index": {
+          "about": "Use the persistent project index"
+        },
+        "--local": {
+          "about": "Lint using only locally loaded project files without loading state"
+        }
+      }
+    },
+    "migrate": {
+      "about": "Migrate SQLMesh to the current running version"
+    },
+    "plan": {
+      "about": "Apply local changes to the target environment",
+      "args": [
+        {
+          "name": "ENVIRONMENT",
+          "optional": true,
+          "values": []
+        }
+      ],
+      "options": {
+        "--start, -s": {
+          "about": "The start datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--end, -e": {
+          "about": "The end datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--execution-time": {
+          "about": "The execution time (defaults to now)",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--create-from": {
+          "about": "The environment to create the target environment from if it doesn't exist",
+          "args": [
+            {
+              "name": "TEXT",
               "values": []
             }
           ]
@@ -253,20 +570,25 @@
         "--skip-tests": {
           "about": "Skip tests prior to generating the plan if they are defined"
         },
-        "--restate-model": {
+        "--test-changed-only": {
+          "about": "Run unit tests only for models included in the plan instead of all tests"
+        },
+        "--skip-linter": {
+          "about": "Skip linting prior to generating the plan if the linter is enabled"
+        },
+        "--restate-model, -r": {
           "about": "Restate data for specified models and models downstream from the one specified",
           "args": [
             {
-              "name": "model",
+              "name": "TEXT",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
         },
         "--no-gaps": {
-          "about": "Ensure that new snapshots have no data gaps when comparing to existing snapshots"
+          "about": "Ensure that new snapshots have no data gaps when comparing to existing snapshots for matching models in the target environment"
         },
-        "--skip-backfill": {
+        "--skip-backfill, --dry-run": {
           "about": "Skip the backfill step and only create a virtual update for the plan"
         },
         "--empty-backfill": {
@@ -279,17 +601,24 @@
           "about": "Allow destructive forward-only changes to models whose names match the expression",
           "args": [
             {
-              "name": "model",
+              "name": "TEXT",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
+        },
+        "--allow-additive-model": {
+          "about": "Allow additive forward-only changes to models whose names match the expression",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
         },
         "--effective-from": {
           "about": "The effective date from which to apply forward-only changes on production",
           "args": [
             {
-              "name": "date",
+              "name": "TEXT",
               "values": []
             }
           ]
@@ -310,21 +639,19 @@
           "about": "Select specific model changes that should be included in the plan",
           "args": [
             {
-              "name": "model",
+              "name": "TEXT",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
         },
         "--backfill-model": {
           "about": "Backfill only the models whose names match the expression",
           "args": [
             {
-              "name": "model",
+              "name": "TEXT",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
         },
         "--no-diff": {
           "about": "Hide text differences for changed models"
@@ -335,35 +662,181 @@
         "--enable-preview": {
           "about": "Enable preview for forward-only models when targeting a development environment"
         },
-        "--verbose": {
-          "about": "Enable verbose output"
+        "--diff-rendered": {
+          "about": "Output text differences for the rendered versions of the models and standalone audits"
+        },
+        "--explain": {
+          "about": "Explain the plan instead of applying it"
+        },
+        "--ignore-cron": {
+          "about": "Run all missing intervals, ignoring individual cron schedules"
+        },
+        "--min-intervals": {
+          "about": "For every model, ensure at least this many intervals are covered by a missing intervals check regardless of the plan start date",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--verbose, -v": {
+          "about": "Verbose output"
         }
       }
     },
-    "run": {
-      "about": "Evaluate missing intervals for the target environment",
+    "render": {
+      "about": "Render a model's query, optionally expanding",
       "args": [
         {
-          "name": "environment",
+          "name": "MODEL",
+          "values": []
+        }
+      ],
+      "options": {
+        "--start, -s": {
+          "about": "The start datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--end, -e": {
+          "about": "The end datetime of the interval for which this command will be applied",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--execution-time": {
+          "about": "The execution time (defaults to now)",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--expand": {
+          "about": "Whether or not to expand materialized models (defaults to False)",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--dialect": {
+          "about": "The SQL dialect to render the query as",
+          "args": [
+            {
+              "name": "TEXT",
+              "values": []
+            }
+          ]
+        },
+        "--no-format": {
+          "about": "Disable fancy formatting of the query"
+        },
+        "--use-project-index": {
+          "about": "Use the persistent project index to load and render only the target model and its upstream dependencies"
+        },
+        "--max-text-width": {
+          "about": "The max number of characters in a segment before creating new lines in pretty mode",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--leading-comma": {
+          "about": "Determines whether or not the comma is leading or trailing in select expressions"
+        },
+        "--normalize-functions": {
+          "about": "Whether or not to normalize all function names",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--indent": {
+          "about": "Determines the indentation size in a formatted string",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--pad": {
+          "about": "Determines the pad size in a formatted string",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--normalize": {
+          "about": "Whether or not to normalize identifiers to lowercase"
+        }
+      }
+    },
+    "rewrite": {
+      "about": "Rewrite a SQL expression with semantic",
+      "args": [
+        {
+          "name": "SQL"
+        }
+      ],
+      "options": {
+        "--read": {
+          "about": "The input dialect of the sql string",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--write": {
+          "about": "The output dialect of the sql string",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    "rollback": {
+      "about": "Rollback SQLMesh to the previous migration"
+    },
+    "run": {
+      "about": "Evaluate missing intervals for the target",
+      "args": [
+        {
+          "name": "ENVIRONMENT",
           "optional": true,
           "values": []
         }
       ],
       "options": {
-        "--start": {
-          "about": "Start time for the run",
+        "--start, -s": {
+          "about": "The start datetime of the interval for which this command will be applied",
           "args": [
             {
-              "name": "start",
+              "name": "TEXT",
               "values": []
             }
           ]
         },
-        "--end": {
-          "about": "End time for the run",
+        "--end, -e": {
+          "about": "The end datetime of the interval for which this command will be applied",
           "args": [
             {
-              "name": "end",
+              "name": "TEXT",
               "values": []
             }
           ]
@@ -375,132 +848,186 @@
           "about": "Run for all missing intervals, ignoring individual cron schedules"
         },
         "--select-model": {
-          "about": "Select specific models to run. Note: this always includes upstream dependencies",
+          "about": "Select specific models to run",
           "args": [
             {
-              "name": "model",
+              "name": "TEXT",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
         },
         "--exit-on-env-update": {
-          "about": "Exit with specified code if the run is interrupted by an update to the target environment",
+          "about": "If set, the command will exit with the specified code if the run is interrupted by an update to the target environment",
           "args": [
             {
-              "name": "code",
+              "name": "INTEGER",
               "values": []
             }
           ]
         },
         "--no-auto-upstream": {
-          "about": "Do not automatically include upstream models. Only applicable when --select-model is used"
+          "about": "Do not automatically include upstream models"
         }
       }
     },
-    "invalidate": {
-      "about": "Invalidate the target environment, forcing its removal during the next run of the janitor process",
+    "state": {
+      "about": "Commands for interacting with state",
       "args": [
         {
-          "name": "environment",
-          "values": []
+          "name": "ARGS",
+          "optional": true,
+          "many": true
         }
       ],
-      "options": {
-        "-s, --sync": {
-          "about": "Wait for the environment to be deleted before returning"
-        }
-      }
-    },
-    "janitor": {
-      "about": "Run the janitor process on-demand",
-      "options": {
-        "--ignore-ttl": {
-          "about": "Cleanup snapshots that are not referenced in any environment, regardless of when they're set to expire"
-        }
-      }
-    },
-    "dag": {
-      "about": "Render the DAG as an html file",
-      "args": [
-        {
-          "name": "file",
-          "values": []
-        }
-      ],
-      "options": {
-        "--select-model": {
-          "about": "Select specific models to include in the dag",
-          "args": [
-            {
-              "name": "model",
-              "values": []
-            }
-          ],
-          "repeat": true
-        }
-      }
-    },
-    "create_test": {
-      "about": "Generate a unit test fixture for a given model",
-      "args": [
-        {
-          "name": "model",
-          "values": []
-        }
-      ],
-      "options": {
-        "-q, --query": {
-          "about": "Queries that will be used to generate data for the model's dependencies",
-          "args": [
-            {
-              "name": "name",
-              "values": []
+      "commands": {
+        "export": {
+          "about": "Export the state database to a file",
+          "options": {
+            "--output-file, -o": {
+              "about": "Path to write the state export to",
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
             },
-            {
-              "name": "query",
-              "values": []
-            }
-          ],
-          "repeat": true
-        },
-        "-o, --overwrite": {
-          "about": "When true, the fixture file will be overwritten in case it already exists"
-        },
-        "-v, --var": {
-          "about": "Key-value pairs that will define variables needed by the model",
-          "args": [
-            {
-              "name": "key",
-              "values": []
+            "--environment": {
+              "about": "Name of environment to export",
+              "args": [
+                {
+                  "name": "TEXT"
+                }
+              ]
             },
-            {
-              "name": "value",
-              "values": []
+            "--local": {
+              "about": "Export local state only"
+            },
+            "--no-confirm": {
+              "about": "Do not prompt for confirmation before exporting existing state"
             }
-          ],
-          "repeat": true
+          }
         },
-        "-p, --path": {
-          "about": "The file path corresponding to the fixture, relative to the test directory",
+        "import": {
+          "about": "Import a state export file back into the state database",
+          "options": {
+            "--input-file, -i": {
+              "about": "Path to the state file",
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            },
+            "--replace": {
+              "about": "Clear the remote state before loading the file"
+            },
+            "--no-confirm": {
+              "about": "Do not prompt for confirmation before updating existing state"
+            }
+          }
+        }
+      }
+    },
+    "table_diff": {
+      "about": "Show the diff between two tables or a selection",
+      "args": [
+        {
+          "name": "SOURCE:TARGET"
+        },
+        {
+          "name": "MODEL",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--on, -o": {
+          "about": "The column to join on",
           "args": [
             {
-              "name": "path",
-              "values": []
+              "name": "TEXT"
             }
           ]
         },
-        "-n, --name": {
-          "about": "The name of the test that will be created",
+        "--skip-columns, -s": {
+          "about": "The column(s) to skip when comparing the source and target table",
           "args": [
             {
-              "name": "name",
-              "values": []
+              "name": "TEXT"
             }
           ]
         },
-        "--include-ctes": {
-          "about": "When true, CTE fixtures will also be generated"
+        "--where": {
+          "about": "An optional where statement to filter results",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--limit": {
+          "about": "The limit of the sample dataframe",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--show-sample": {
+          "about": "Show a sample of the rows that differ"
+        },
+        "--decimals, -d": {
+          "about": "The number of decimal places to keep when comparing floating point columns",
+          "args": [
+            {
+              "name": "INTEGER"
+            }
+          ]
+        },
+        "--skip-grain-check": {
+          "about": "Disable the check for a primary key (grain) that is missing or is not unique"
+        },
+        "--warn-grain-check": {
+          "about": "Warn if any selected model is missing a grain, and compute diffs for the remaining models"
+        },
+        "--temp-schema": {
+          "about": "Schema used for temporary tables",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--select-model, -m": {
+          "about": "Specify one or more models to data diff",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--schema-diff-ignore-case": {
+          "about": "If set, when performing a schema diff the case of column names is ignored when matching between the two schemas"
+        }
+      }
+    },
+    "table_name": {
+      "about": "Prints the name of the physical table for the",
+      "args": [
+        {
+          "name": "MODEL_NAME"
+        }
+      ],
+      "options": {
+        "--environment, --env": {
+          "about": "The environment to source the model version from",
+          "args": [
+            {
+              "name": "TEXT"
+            }
+          ]
+        },
+        "--prod": {
+          "about": "If set, return the name of the physical table that will be used in production for the model version promoted in the target environment"
         }
       }
     },
@@ -508,69 +1035,38 @@
       "about": "Run model unit tests",
       "args": [
         {
-          "name": "tests",
+          "name": "TESTS",
+          "optional": true,
           "many": true,
           "values": []
         }
       ],
       "options": {
-        "-k, --match-pattern": {
-          "about": "Only run tests matching pattern",
+        "-k": {
+          "about": "Only run tests that match the pattern of substring",
           "args": [
             {
-              "name": "pattern",
+              "name": "TEXT",
               "values": []
             }
-          ],
-          "repeat": true
+          ]
         },
-        "--verbose": {
-          "about": "Enable verbose output"
+        "--verbose, -v": {
+          "about": "Verbose output"
         },
         "--preserve-fixtures": {
           "about": "Preserve the fixture tables in the testing database, useful for debugging"
-        }
-      }
-    },
-    "audit": {
-      "about": "Run audits for the target model(s)",
-      "options": {
-        "--model": {
-          "about": "A model to audit",
-          "args": [
-            {
-              "name": "model",
-              "values": []
-            }
-          ],
-          "repeat": true
         },
-        "--start": {
-          "about": "Start time for the audit",
+        "--select-model": {
+          "about": "Select specific models to run unit tests for",
           "args": [
             {
-              "name": "start",
-              "values": []
+              "name": "TEXT"
             }
           ]
         },
-        "--end": {
-          "about": "End time for the audit",
-          "args": [
-            {
-              "name": "end",
-              "values": []
-            }
-          ]
-        },
-        "--execution-time": {
-          "about": "Execution time for the audit",
-          "args": [
-            {
-              "name": "time",
-              "values": []
-            }
-          ]
+        "--local": {
+          "about": "Run tests using only locally loaded project files without loading state"
         }
       }
     },
@@ -581,7 +1077,7 @@
           "about": "Bind socket to this host",
           "args": [
             {
-              "name": "host",
+              "name": "TEXT",
               "values": []
             }
           ]
@@ -590,7 +1086,7 @@
           "about": "Bind socket to this port",
           "args": [
             {
-              "name": "port",
+              "name": "INTEGER",
               "values": []
             }
           ]
@@ -600,76 +1096,17 @@
           "args": [
             {
               "name": "mode",
+              "values": [],
               "choices": [
                 "ide",
                 "catalog",
                 "docs",
                 "plan"
-              ],
-              "values": []
+              ]
             }
           ]
         }
       }
-    },
-    "migrate": {
-      "about": "Migrate SQLMesh to the current running version"
-    },
-    "rollback": {
-      "about": "Rollback SQLMesh to the previous migration"
-    },
-    "create_external_models": {
-      "about": "Create a schema file containing external model schemas",
-      "options": {
-        "--strict": {
-          "about": "Raise an error if the external model is missing in the database"
-        }
-      }
-    }
-  },
-  "options": {
-    "--paths": {
-      "about": "Paths to SQLMesh project files",
-      "args": [
-        {
-          "name": "paths",
-          "many": true
-        }
-      ]
-    },
-    "--config": {
-      "about": "Path to config file",
-      "args": [
-        {
-          "name": "config"
-        }
-      ]
-    },
-    "--gateway": {
-      "about": "The name of the gateway",
-      "args": [
-        {
-          "name": "gateway",
-          "values": []
-        }
-      ]
-    },
-    "--ignore-warnings": {
-      "about": "Ignore warnings"
-    },
-    "--debug": {
-      "about": "Enable debug mode"
-    },
-    "--log-to-stdout": {
-      "about": "Display logs in stdout"
-    },
-    "--log-file-dir": {
-      "about": "The directory to write log files to",
-      "args": [
-        {
-          "name": "directory"
-        }
-      ]
     }
   }
 }

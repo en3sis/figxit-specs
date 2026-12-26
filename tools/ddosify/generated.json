@@ -1,152 +1,419 @@
 {
   "name": "ddosify",
-  "about": "High-performance load testing tool, written in Golang",
+  "checked": "2.4.0",
+  "about": "Ddosify sends a scenario of HTTP requests at a planned arrival rate and reports latency",
   "options": {
-    "-t": {
-      "about": "Target website URL. Example: https://ddosify.com",
-      "args": [
-        {
-          "name": "URL",
-          "values": []
-        }
-      ]
-    },
-    "-n": {
-      "about": "Total request count. Default: 100",
-      "args": [
-        {
-          "name": "RequestCount",
-          "values": []
-        }
-      ]
-    },
-    "-d": {
-      "about": "Test duration in seconds. Default: 10",
-      "args": [
-        {
-          "name": "Duration",
-          "values": []
-        }
-      ]
-    },
-    "-l": {
-      "about": "Type of the request. Default: linear",
-      "args": [
-        {
-          "name": "RequestType",
-          "choices": [
-            "linear",
-            "incremental",
-            "waved"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-m": {
-      "about": "HTTP Methods. Default: GET",
-      "args": [
-        {
-          "name": "HTTPMethod",
-          "choices": [
-            "GET",
-            "POST",
-            "PUT",
-            "DELETE",
-            "HEAD",
-            "PATCH",
-            "OPTIONS"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-b": {
-      "about": "Body for the request",
-      "args": [
-        {
-          "name": "Body",
-          "values": []
-        }
-      ]
-    },
-    "-a": {
-      "about": "Basic authentication",
-      "args": [
-        {
-          "name": "BasicAuth",
-          "choices": [
-            "username:password"
-          ],
-          "values": []
-        }
-      ]
-    },
-    "-h": {
-      "about": "Headers of the request. You can provide multiple headers",
+    "--help, -h": {
+      "about": "Help for ddosify",
       "args": [
         {
           "name": "header",
+          "values": [],
           "choices": [
             "Content-Type: application/json",
             "User-Agent: DdosifyLoadGenerator/0.8.1"
-          ],
-          "values": []
+          ]
+        }
+      ]
+    },
+    "--version, -v": {
+      "about": "Version for ddosify"
+    }
+  },
+  "commands": {
+    "completion": {
+      "about": "Generate the autocompletion script for the specified shell",
+      "options": {
+        "--help, -h": {
+          "about": "Help for completion"
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generate the autocompletion script for bash",
+          "options": {
+            "--help, -h": {
+              "about": "Help for bash"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "fish": {
+          "about": "Generate the autocompletion script for fish",
+          "options": {
+            "--help, -h": {
+              "about": "Help for fish"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "powershell": {
+          "about": "Generate the autocompletion script for powershell",
+          "options": {
+            "--help, -h": {
+              "about": "Help for powershell"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        },
+        "zsh": {
+          "about": "Generate the autocompletion script for zsh",
+          "options": {
+            "--help, -h": {
+              "about": "Help for zsh"
+            },
+            "--no-descriptions": {
+              "about": "Disable completion descriptions"
+            }
+          }
+        }
+      }
+    },
+    "docs": {
+      "about": "Generate the man pages or the Markdown reference of every command",
+      "options": {
+        "--help, -h": {
+          "about": "Help for docs"
+        }
+      },
+      "commands": {
+        "man": {
+          "about": "Write man pages to --dir",
+          "options": {
+            "--dir": {
+              "about": "Directory to write to; it must exist (default \".\")",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for man"
+            }
+          }
+        },
+        "markdown": {
+          "about": "Write the Markdown reference to --dir",
+          "options": {
+            "--dir": {
+              "about": "Directory to write to; it must exist (default \".\")",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for markdown"
+            }
+          }
+        }
+      }
+    },
+    "help": {
+      "about": "Help about any command"
+    },
+    "report": {
+      "about": "Write the HTML report of a finished run, or compare runs, from their --json output",
+      "args": [
+        {
+          "name": "LOG",
+          "optional": true,
+          "many": true
         }
       ],
-      "repeat": true
-    },
-    "-T": {
-      "about": "Timeout in seconds. Default: 5",
-      "args": [
-        {
-          "name": "Timeout",
-          "values": []
-        }
-      ]
-    },
-    "-P": {
-      "about": "Proxy address",
-      "args": [
-        {
-          "name": "Proxy",
-          "choices": [
-            "http://user:pass@proxy_host.com:port"
+      "options": {
+        "--gpus": {
+          "about": "GPUs that served each run, for throughput per GPU; over the runs' capacity.gpus",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for report"
+        },
+        "--label": {
+          "about": "A run's name in a comparison, one for each log, in their order",
+          "args": [
+            {}
           ],
-          "values": []
-        }
-      ]
-    },
-    "-o": {
-      "about": "Test result output format. Default: stdout",
-      "args": [
-        {
-          "name": "OutputFormat",
-          "choices": [
-            "stdout",
-            "stdout-json"
+          "repeat": true
+        },
+        "--output, -o": {
+          "about": "The HTML file to write, or - for stdout (default \"report.html\")",
+          "args": [
+            {}
+          ]
+        },
+        "--tier": {
+          "about": "An SLO tier, NAME:TTFT_MS:TPOT_MS (a limit of 0 is not checked); repeat it, and the tiers replace the defaults (MLPerf's conversational and…",
+          "args": [
+            {}
           ],
-          "values": []
+          "repeat": true
+        },
+        "--title": {
+          "about": "The report's title",
+          "args": [
+            {}
+          ]
         }
-      ]
+      }
     },
-    "--config": {
-      "about": "Config file of the load test i.e example_ddosify_config.json",
+    "run": {
+      "about": "Run a load test from a config file or from flags",
       "args": [
         {
-          "name": "ConfigFile",
-          "values": []
+          "name": "TARGET_URL",
+          "optional": true
         }
-      ]
+      ],
+      "options": {
+        "--config, -f": {
+          "about": "JSON config file; flags and DDOSIFY_* variables override it",
+          "args": [
+            {}
+          ]
+        },
+        "--target, -t": {
+          "about": "Target URL, when there is no config file",
+          "args": [
+            {}
+          ]
+        },
+        "--iterations, -n": {
+          "about": "Total iterations (default 100)",
+          "args": [
+            {}
+          ]
+        },
+        "--duration, -d": {
+          "about": "Test duration in seconds (default 10)",
+          "args": [
+            {}
+          ]
+        },
+        "--stage": {
+          "about": "A manual_load stage, DURATION:COUNT[:NAME[:warmup]], or c=CONCURRENCY:COUNT[:NAME[:warmup]] for a closed-loop stage; repeat it, and the…",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--concurrency": {
+          "about": "Closed-loop stages, one per level, such as 1,2,4,8: at most that many iterations in flight; they replace the config's manual_load",
+          "args": [
+            {
+              "name": "ints"
+            }
+          ]
+        },
+        "--per-level": {
+          "about": "With --concurrency: iterations of each level; 0 is max(10 x level, 20)",
+          "args": [
+            {}
+          ]
+        },
+        "--warmup-iterations": {
+          "about": "With --concurrency: a warm-up stage of this many iterations at the first level, left out of the results",
+          "args": [
+            {}
+          ]
+        },
+        "--load-type, -l": {
+          "about": "Linear, incremental or waved (default \"linear\")",
+          "args": [
+            {}
+          ]
+        },
+        "--load-spread": {
+          "about": "Front, even or poisson: where in a second or stage iterations start",
+          "args": [
+            {}
+          ]
+        },
+        "--seed": {
+          "about": "Seeds the poisson arrivals and the random data rows; the same seed repeats a run (default 1)",
+          "args": [
+            {}
+          ]
+        },
+        "--engine-mode": {
+          "about": "Ddosify, distinct-user or repeated-user (default \"ddosify\")",
+          "args": [
+            {}
+          ]
+        },
+        "--method, -m": {
+          "about": "Request method (default \"GET\")",
+          "args": [
+            {}
+          ]
+        },
+        "--body, -b": {
+          "about": "Request body",
+          "args": [
+            {}
+          ]
+        },
+        "--auth, -a": {
+          "about": "Basic authentication, username:password",
+          "args": [
+            {}
+          ]
+        },
+        "--header, -H": {
+          "about": "Request header, \"Name: value\"; repeat it, and with a config it is added to every step",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--timeout, -T": {
+          "about": "Request timeout in seconds; for a stream it covers the whole stream (default 5)",
+          "args": [
+            {}
+          ]
+        },
+        "--proxy, -P": {
+          "about": "Proxy, protocol://username:password@host:port",
+          "args": [
+            {}
+          ]
+        },
+        "--output, -o": {
+          "about": "Report format: stdout or stdout-json (default \"stdout\")",
+          "args": [
+            {}
+          ]
+        },
+        "--json": {
+          "about": "Print the report as JSON on stdout, the same as -o stdout-json"
+        },
+        "--debug": {
+          "about": "Run one iteration and print every request and response"
+        },
+        "--cert-path": {
+          "about": "Client certificate file (cert.pem)",
+          "args": [
+            {}
+          ]
+        },
+        "--cert-key-path": {
+          "about": "Client certificate key file (key.pem)",
+          "args": [
+            {}
+          ]
+        },
+        "--insecure": {
+          "about": "Do not verify the target's TLS certificate, for a self-signed one"
+        },
+        "--preset": {
+          "about": "Apply a config preset; repeat it (available: openai)",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--html": {
+          "about": "Also write an HTML report to this file",
+          "args": [
+            {}
+          ]
+        },
+        "--observer": {
+          "about": "Add a live observer, name or name=arg",
+          "args": [
+            {}
+          ],
+          "repeat": true
+        },
+        "--ui": {
+          "about": "Auto (the TUI on a terminal, ndjson snapshots in a pipe or with --json, when built in), tui, ndjson or plain (default \"auto\")",
+          "args": [
+            {}
+          ]
+        },
+        "--no-color": {
+          "about": "No colors; NO_COLOR and TERM=dumb do the same"
+        },
+        "--drain": {
+          "about": "After an interrupt, how long iterations in flight may finish; a second interrupt cuts them (default 30s)",
+          "args": [
+            {
+              "name": "duration"
+            }
+          ]
+        },
+        "--tokenizer": {
+          "about": "Hugging Face tokenizer.json to count the streamed answers' tokens",
+          "args": [
+            {}
+          ]
+        },
+        "--url": {
+          "about": "With --preset openai: the chat completions URL",
+          "args": [
+            {}
+          ]
+        },
+        "--model": {
+          "about": "With --preset openai: the model",
+          "args": [
+            {}
+          ]
+        },
+        "--dataset": {
+          "about": "With --preset openai: prompts, a .jsonl, .csv or .txt file",
+          "args": [
+            {}
+          ]
+        },
+        "--api-key": {
+          "about": "With --preset openai: sent as Authorization: Bearer; DDOSIFY_API_KEY keeps it off the command line",
+          "args": [
+            {}
+          ]
+        },
+        "--max-tokens": {
+          "about": "With --preset openai: max_tokens of every request",
+          "args": [
+            {}
+          ]
+        },
+        "--input-tokens": {
+          "about": "With --preset openai: every prompt is exactly this many tokens of the dataset's text (needs --tokenizer)",
+          "args": [
+            {}
+          ]
+        },
+        "--ignore-eos": {
+          "about": "With --preset openai: send ignore_eos, so every answer runs to --max-tokens"
+        },
+        "--gpus": {
+          "about": "GPUs serving the model, to give the HTML report's throughput per GPU (the config's capacity.gpus)",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Help for run"
+        }
+      }
     },
-    "--version": {
-      "about": "Prints version, git commit, built date (utc)"
-    },
-    "--debug": {
-      "about": "Iterates the scenario once and prints curl-like verbose result"
-    },
-    "--help": {
-      "about": "Prints CLI flags"
+    "version": {
+      "about": "Print the version, commit, build date and Go version",
+      "options": {
+        "--help, -h": {
+          "about": "Help for version"
+        },
+        "--json": {
+          "about": "Print as JSON"
+        }
+      }
     }
   }
 }

@@ -1,240 +1,1085 @@
 {
   "name": "src",
+  "checked": "8.3.0",
   "about": "Interact with Sourcegraph from the command line",
-  "wholeFlags": true,
+  "options": {
+    "-endpoint": {
+      "args": [
+        {}
+      ]
+    },
+    "-v": {
+      "about": "Print verbose output"
+    }
+  },
   "commands": {
-    "search": {
-      "about": "Run a code search",
+    "abc": {
+      "about": "Manages agentic batch changes",
       "options": {
-        "-display": {
-          "about": "Limit the number of results that are displayed. Only supported together with stream flag. Statistics continue to report all results"
-        },
-        "-dump-requests": {
-          "about": "Log GraphQL requests and responses to stdout"
-        },
-        "-explain-json": {
-          "about": "Explain the JSON output schema and exit"
-        },
-        "-get-curl": {
-          "about": "Print the curl command for executing this query and exit. (WARNING: Includes printing your access token!)"
-        },
-        "-insecure-skip-verify": {
-          "about": "Skip validation of TLD certificates against trusted chains"
-        },
-        "-json": {
-          "about": "Whether or not to output results as JSON"
-        },
-        "-less": {
-          "about": "Pipe output to `less -R` (only if stdout is terminal, and not json flag)"
-        },
-        "-stream": {
-          "about": "Consume results as stream. Streaming search only supports a subset of flags and parameters: trace, insecure-skip-verify, display, json"
-        },
-        "-trace": {
-          "about": "Log the trace ID for requests"
-        },
-        "-user-agent-telemetry": {
-          "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "commands": {
+        "variables": {
+          "about": "Manage workflow instance variables",
+          "options": {
+            "--help, -h": {
+              "about": "Show help",
+              "inherited": true
+            }
+          },
+          "commands": {
+            "set": {
+              "about": "Set variables on a workflow instance",
+              "args": [
+                {
+                  "name": "workflow-instance-id"
+                },
+                {
+                  "name": "name=value",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--var": {
+                  "about": "String [ --var string ] Variable assignment in <name>=<value> form"
+                },
+                "--dump-requests": {
+                  "about": "Log GraphQL requests and responses to stdout"
+                },
+                "--get-curl": {
+                  "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+                },
+                "--trace": {
+                  "about": "Log the trace ID for requests"
+                },
+                "--insecure-skip-verify": {
+                  "about": "Skip validation of TLS certificates against trusted chains"
+                },
+                "--user-agent-telemetry": {
+                  "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete variables on a workflow instance",
+              "args": [
+                {
+                  "name": "workflow-instance-id"
+                },
+                {
+                  "name": "name",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--var": {
+                  "about": "String [ --var string ] Variable name to delete"
+                },
+                "--dump-requests": {
+                  "about": "Log GraphQL requests and responses to stdout"
+                },
+                "--get-curl": {
+                  "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+                },
+                "--trace": {
+                  "about": "Log the trace ID for requests"
+                },
+                "--insecure-skip-verify": {
+                  "about": "Skip validation of TLS certificates against trusted chains"
+                },
+                "--user-agent-telemetry": {
+                  "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+                }
+              }
+            }
+          }
         }
       }
     },
     "api": {
-      "about": "Sourcegraph API Access",
+      "about": "Interacts with the Sourcegraph GraphQL API",
+      "args": [
+        {
+          "name": "variable=value",
+          "optional": true,
+          "many": true
+        }
+      ],
       "options": {
-        "-get-curl": {
-          "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+        "--query": {
+          "about": "GraphQL query to execute, e.g. 'query { currentUser { username } }' (stdin otherwise)",
+          "args": [
+            {}
+          ]
         },
-        "-dump-requests": {
+        "--vars": {
+          "about": "GraphQL query variables to include as JSON string, e.g. '{\"var\": \"val\", \"var2\": \"val2\"}'",
+          "args": [
+            {}
+          ]
+        },
+        "--dump-requests": {
           "about": "Log GraphQL requests and responses to stdout"
         },
-        "-insecure-skip-verify": {
-          "about": "Skip validation of TLS certificates against trusted chains"
+        "--get-curl": {
+          "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
         },
-        "-query": {
-          "about": "GraphQL query to execute, e.g. ‘query { currentUser { username } }’ (stdin otherwise)"
-        },
-        "-trace": {
+        "--trace": {
           "about": "Log the trace ID for requests"
         },
-        "-user-agent-telemetry": {
+        "--insecure-skip-verify": {
+          "about": "Skip validation of TLS certificates against trusted chains"
+        },
+        "--user-agent-telemetry": {
           "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
         },
-        "-vars": {
-          "about": "GraphQL query variables to include as JSON string, e.g. ‘{“var”: “val”, “var2”: “val2”}’"
+        "--help, -h": {
+          "about": "Show help"
         }
       }
     },
-    "login": {
-      "about": "'src login' helps you authenticate 'src' to access a Sourcegraph instance with your user credentials",
+    "auth": {
+      "about": "Authentication helper commands",
       "options": {
-        "-dump-requests": {
-          "about": "Log GraphQL requests and responses to stdout"
-        },
-        "-get-curl": {
-          "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
-        },
-        "-insecure-skip-verify": {
-          "about": "Skip validation of TLS certificates against trusted chains"
-        },
-        "-trace": {
-          "about": "Log the trace ID for requests"
-        },
-        "-user-agent-telemetry": {
-          "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+        "--help, -h": {
+          "about": "Show help"
+        }
+      },
+      "commands": {
+        "token": {
+          "about": "Prints the current authentication token or Authorization header",
+          "options": {
+            "--header": {
+              "about": "Print the token as an Authorization header"
+            },
+            "--help, -h": {
+              "about": "Show help"
+            }
+          }
         }
       }
     },
     "batch": {
-      "about": "'Batch gives you a declarative structure for finding and modifying code across all of your repositories",
+      "about": "Manages batch changes (alias: batchchange, batch-change, batchchanges, batch-changes, batches)",
       "commands": {
         "apply": {
-          "about": "Apply batch"
-        },
-        "exec": {
-          "about": "Execute batch"
+          "about": "Applies a batch spec to create or update a batch change",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ],
+          "options": {
+            "-f": {
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            }
+          }
         },
         "new": {
-          "about": "New batch"
+          "about": "Creates a new batch spec YAML file",
+          "options": {
+            "-f": {
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            }
+          }
         },
         "preview": {
-          "about": "Preview batch"
+          "about": "Creates a batch spec to be previewed or applied",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ],
+          "options": {
+            "-f": {
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            }
+          }
         },
-        "repositories": {
-          "about": "Repositories to batch"
+        "remote": {
+          "about": "Creates server side batch changes",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ],
+          "options": {
+            "-f": {
+              "args": [
+                {
+                  "name": "FILE"
+                }
+              ]
+            }
+          }
+        },
+        "repos, repositories": {
+          "about": "Queries the exact repositories that a batch spec will apply to"
         },
         "validate": {
-          "about": "Validate batch"
+          "about": "Validates a batch spec",
+          "args": [
+            {
+              "name": "FILE"
+            }
+          ],
+          "options": {
+            "-f": {}
+          }
+        }
+      }
+    },
+    "code-intel": {
+      "about": "Manages code intelligence data",
+      "commands": {
+        "upload": {
+          "about": "Uploads a SCIP index"
+        }
+      }
+    },
+    "codeowners": {
+      "about": "Manages ingested code ownership data (alias: codeowner)",
+      "options": {
+        "--help, -h": {
+          "about": "Show help",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "get": {
+          "about": "Returns the codeowners file for a repository, if it exists",
+          "options": {
+            "--repo": {
+              "about": "The repository to attach the data to",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
+        },
+        "create": {
+          "about": "Create a codeowners file",
+          "options": {
+            "--repo": {
+              "about": "The repository to attach the data to",
+              "args": [
+                {}
+              ]
+            },
+            "--file, -f": {
+              "about": "File path to read ownership information from (- for stdin)",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
+        },
+        "update": {
+          "about": "Update a codeowners file",
+          "options": {
+            "--repo": {
+              "about": "The repository to attach the data to",
+              "args": [
+                {}
+              ]
+            },
+            "--file, -f": {
+              "about": "File path to read ownership information from (- for stdin)",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
+        },
+        "delete": {
+          "about": "Delete a codeowners file",
+          "options": {
+            "--repo": {
+              "about": "The repository to delete the data for",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         }
       }
     },
     "config": {
-      "about": "'src config' helps you configure 'src'",
+      "about": "Manages global, org, and user settings",
       "commands": {
-        "edit": {
-          "about": "Edit config"
-        },
         "get": {
-          "about": "Get configs"
+          "about": "Gets the effective (merged) settings"
+        },
+        "edit": {
+          "about": "Updates settings"
         },
         "list": {
-          "about": "List configs"
+          "about": "Lists the partial settings (that, when merged, yield the effective settings)"
+        }
+      }
+    },
+    "debug": {
+      "about": "Gathers and bundles debug data from a Sourcegraph deployment for troubleshooting",
+      "commands": {
+        "kube": {
+          "about": "Dumps context from k8s deployments",
+          "options": {
+            "-o": {
+              "about": "Specify the name of the output zip archive"
+            },
+            "-n": {
+              "about": "Specify the namespace passed to kubectl commands"
+            },
+            "--no-config": {
+              "about": "Don't include Sourcegraph configuration json"
+            }
+          }
+        },
+        "compose": {
+          "about": "Dumps context from docker-compose deployments",
+          "options": {
+            "-o": {
+              "about": "Specify the name of the output zip archive"
+            },
+            "--no-configs": {
+              "about": "Don't include Sourcegraph configuration json"
+            }
+          }
         }
       }
     },
     "extsvc": {
-      "about": "Edit or view external service configuration on the Sourcegraph instance",
+      "about": "Manages external services (alias: external-service)",
       "commands": {
-        "edit": {
-          "about": "Edit external service configuration"
-        },
         "list": {
-          "about": "List external service configurations"
+          "about": "Lists the external services on the Sourcegraph instance"
+        },
+        "edit": {
+          "about": "Edits external services on the Sourcegraph instance"
+        },
+        "add": {
+          "about": "Add an external service on the Sourcegraph instance"
         }
       }
     },
-    "lsif": {
-      "about": "Upload an LSIF dumps",
-      "commands": {
-        "upload": {
-          "about": "Upload LSIF dump"
+    "login": {
+      "about": "Authenticate to a Sourcegraph instance with your user credentials",
+      "args": [
+        {
+          "name": "SOURCEGRAPH_URL",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--dump-requests": {
+          "about": "Log GraphQL requests and responses to stdout"
+        },
+        "--get-curl": {
+          "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+        },
+        "--trace": {
+          "about": "Log the trace ID for requests"
+        },
+        "--insecure-skip-verify": {
+          "about": "Skip validation of TLS certificates against trusted chains"
+        },
+        "--user-agent-telemetry": {
+          "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+        },
+        "--help, -h": {
+          "about": "Show help"
         }
       }
+    },
+    "lsp": {
+      "about": "Runs a Language Server Protocol server that proxies requests to Sourcegraph code intelligence"
     },
     "orgs": {
-      "about": "Create, edit, view, or delete organizations and members",
+      "about": "Manages organizations (alias: org)",
+      "options": {
+        "--help, -h": {
+          "about": "Show help",
+          "inherited": true
+        }
+      },
       "commands": {
-        "create": {
-          "about": "Create an organization"
-        },
-        "delete": {
-          "about": "Delete an organization"
+        "list": {
+          "about": "Lists organizations",
+          "options": {
+            "--first": {
+              "about": "Returns the first n organizations from the list",
+              "args": [
+                {}
+              ]
+            },
+            "--query": {
+              "about": "Returns organizations whose names match the query",
+              "args": [
+                {}
+              ]
+            },
+            "-f": {
+              "about": "Format for the output, using the syntax of Go package text/template",
+              "args": [
+                {
+                  "choices": [
+                    ".",
+                    "json"
+                  ]
+                }
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         },
         "get": {
-          "about": "Get an organization"
+          "about": "Gets an organization",
+          "options": {
+            "--name": {
+              "about": "Look up organization by name",
+              "args": [
+                {}
+              ]
+            },
+            "-f": {
+              "about": "Format for the output, using the syntax of Go package text/template",
+              "args": [
+                {
+                  "choices": [
+                    ".",
+                    "json"
+                  ]
+                }
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         },
-        "list": {
-          "about": "List organizations"
+        "create": {
+          "about": "Creates an organization",
+          "options": {
+            "--name": {
+              "about": "The new organization's name",
+              "args": [
+                {}
+              ]
+            },
+            "--display-name": {
+              "about": "The new organization's display name",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         },
-        "members": {
-          "about": "List organization members"
+        "delete": {
+          "about": "Deletes an organization",
+          "options": {
+            "--id": {
+              "about": "The ID of the organization to delete",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
+        },
+        "members, member": {
+          "about": "Manages organization members",
+          "commands": {
+            "add": {
+              "about": "Adds a user as a member to an organization",
+              "options": {
+                "--org-id": {
+                  "about": "ID of organization to which to add member",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--username": {
+                  "about": "Username of user to add as member",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--dump-requests": {
+                  "about": "Log GraphQL requests and responses to stdout"
+                },
+                "--get-curl": {
+                  "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+                },
+                "--trace": {
+                  "about": "Log the trace ID for requests"
+                },
+                "--insecure-skip-verify": {
+                  "about": "Skip validation of TLS certificates against trusted chains"
+                },
+                "--user-agent-telemetry": {
+                  "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+                }
+              }
+            },
+            "remove": {
+              "about": "Removes a user as a member from an organization",
+              "options": {
+                "--org-id": {
+                  "about": "ID of organization from which to remove member",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--user-id": {
+                  "about": "ID of user to remove as member",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--dump-requests": {
+                  "about": "Log GraphQL requests and responses to stdout"
+                },
+                "--get-curl": {
+                  "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+                },
+                "--trace": {
+                  "about": "Log the trace ID for requests"
+                },
+                "--insecure-skip-verify": {
+                  "about": "Skip validation of TLS certificates against trusted chains"
+                },
+                "--user-agent-telemetry": {
+                  "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+                }
+              }
+            }
+          }
         }
       }
     },
     "repos": {
-      "about": "View or delete repositories",
+      "about": "Manages repositories (alias: repo)",
       "commands": {
-        "delete": {
-          "about": "Delete repository"
-        },
         "get": {
-          "about": "Get repository"
+          "about": "Gets a repository"
         },
         "list": {
-          "about": "List repositories"
+          "about": "Lists repositories"
+        },
+        "delete": {
+          "about": "Deletes repositories"
+        },
+        "add-metadata": {
+          "about": "Adds a key-value pair metadata to a repository"
+        },
+        "update-metadata": {
+          "about": "Updates a key-value pair metadata on a repository"
+        }
+      }
+    },
+    "search": {
+      "about": "Search for results on Sourcegraph"
+    },
+    "search-jobs": {
+      "about": "Manages search jobs (alias: search-job)",
+      "options": {
+        "-c": {
+          "about": "Select columns to display (e.g., -c id,query,state,username)"
+        },
+        "-json": {
+          "about": "Output results in JSON format"
+        }
+      },
+      "commands": {
+        "cancel": {
+          "about": "Cancels a search job by ID"
+        },
+        "create": {
+          "about": "Creates a search job"
+        },
+        "delete": {
+          "about": "Deletes a search job by ID"
+        },
+        "get": {
+          "about": "Gets a search job by ID"
+        },
+        "list": {
+          "about": "Lists search jobs"
+        },
+        "logs": {
+          "about": "Fetches logs for a search job by ID"
+        },
+        "restart": {
+          "about": "Restarts a search job by ID"
+        },
+        "results": {
+          "about": "Fetches results for a search job by ID"
         }
       }
     },
     "serve-git": {
-      "about": "By default 'src serve-git' will recursively serve your current directory on the address ':3434'",
+      "about": "Serves your local git repositories over HTTP for Sourcegraph to pull (alias: servegit)",
+      "args": [
+        {
+          "name": "path/to/dir",
+          "optional": true
+        }
+      ],
       "options": {
-        "-addr": {
-          "about": "Address on which to server (end with : for unused port)"
+        "-v": {
+          "about": "Print verbose output"
         },
         "-list": {
           "about": "List found repository names"
+        },
+        "-addr": {
+          "about": "Address on which to server (end with : for unused port)"
+        }
+      }
+    },
+    "snapshot": {
+      "about": "Manages snapshots of Sourcegraph instance databases (EXPERIMENTAL)",
+      "commands": {
+        "restore": {
+          "about": "Restore databases from an export",
+          "args": [
+            {
+              "name": "pg_dump|docker|kubectl"
+            }
+          ],
+          "options": {
+            "-v": {},
+            "--run": {}
+          }
+        },
+        "upload": {
+          "about": "Upload exported databases and summary file when migrating to Sourcegraph Cloud",
+          "options": {
+            "-bucket": {
+              "about": "Name of the Google Cloud Storage bucket provided by Sourcegraph Required Type: string"
+            },
+            "-credentials": {
+              "about": "File path to the credentials file provided by Sourcegraph Required Type: file path, as string"
+            },
+            "-file": {
+              "about": "Specify which files from the ./src-snapshot directory to upload Optional Type: comma-delimited list of file names, with file-type…"
+            }
+          }
+        },
+        "summary": {
+          "about": "Export summary data about an instance for acceptance testing of a restored Sourcegraph instance",
+          "options": {
+            "-v": {}
+          }
+        },
+        "test": {
+          "about": "Use exported summary data and instance health indicators to validate a restored and upgraded instance",
+          "options": {
+            "-v": {},
+            "-summary-path": {
+              "args": [
+                {
+                  "name": "\"./src-snapshot-summary.json\""
+                }
+              ]
+            }
+          }
         }
       }
     },
     "users": {
-      "about": "Create, edit, view, tag, or delete users",
+      "about": "Manages users (alias: user)",
+      "options": {
+        "--help, -h": {
+          "about": "Show help",
+          "inherited": true
+        }
+      },
       "commands": {
-        "create": {
-          "about": "Create user"
-        },
-        "delete": {
-          "about": "Delete user"
+        "list": {
+          "about": "Lists users",
+          "options": {
+            "--first": {
+              "about": "Returns the first n users from the list",
+              "args": [
+                {}
+              ]
+            },
+            "--query": {
+              "about": "Returns users whose names match the query",
+              "args": [
+                {}
+              ]
+            },
+            "--tag": {
+              "about": "Returns users with the given tag",
+              "args": [
+                {}
+              ]
+            },
+            "-f": {
+              "about": "Format for the output, using the syntax of Go package text/template",
+              "args": [
+                {
+                  "choices": [
+                    ".",
+                    "json"
+                  ]
+                }
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         },
         "get": {
-          "about": "Get user"
+          "about": "Gets a user",
+          "options": {
+            "--username": {
+              "about": "Look up user by username",
+              "args": [
+                {}
+              ]
+            },
+            "--email": {
+              "about": "Look up user by email",
+              "args": [
+                {}
+              ]
+            },
+            "-f": {
+              "about": "Format for the output, using the syntax of Go package text/template",
+              "args": [
+                {
+                  "choices": [
+                    ".",
+                    "json"
+                  ]
+                }
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         },
-        "list": {
-          "about": "List users"
+        "create": {
+          "about": "Creates a user account",
+          "options": {
+            "--username": {
+              "about": "The new user's username",
+              "args": [
+                {}
+              ]
+            },
+            "--email": {
+              "about": "The new user's email address",
+              "args": [
+                {}
+              ]
+            },
+            "--reset-password-url": {
+              "about": "Print the reset password URL to manually send to the new user"
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
+        },
+        "delete": {
+          "about": "Deletes a user account",
+          "options": {
+            "--id": {
+              "about": "The ID of the user to delete",
+              "args": [
+                {}
+              ]
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
+        },
+        "prune": {
+          "about": "Deletes inactive users",
+          "options": {
+            "--days": {
+              "about": "Days threshold on which to remove users, must be 60 days or greater and defaults to this value (default: 60)",
+              "args": [
+                {}
+              ]
+            },
+            "--remove-admin": {
+              "about": "Prune admin accounts"
+            },
+            "--remove-null-users": {
+              "about": "Removes users with no last active value"
+            },
+            "--force": {
+              "about": "Skips user confirmation step allowing programmatic use"
+            },
+            "--display-users": {
+              "about": "Display table of users to be deleted by prune"
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         },
         "tag": {
-          "about": "Tag user"
+          "about": "Add/remove a tag on a user",
+          "options": {
+            "--user-id": {
+              "about": "The ID of the user to tag",
+              "args": [
+                {}
+              ]
+            },
+            "--tag": {
+              "about": "The tag to set on the user",
+              "args": [
+                {}
+              ]
+            },
+            "--remove": {
+              "about": "Remove the tag"
+            },
+            "--dump-requests": {
+              "about": "Log GraphQL requests and responses to stdout"
+            },
+            "--get-curl": {
+              "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
+            },
+            "--trace": {
+              "about": "Log the trace ID for requests"
+            },
+            "--insecure-skip-verify": {
+              "about": "Skip validation of TLS certificates against trusted chains"
+            },
+            "--user-agent-telemetry": {
+              "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+            }
+          }
         }
       }
     },
-    "validate": {
-      "about": "EXPERIMENTAL: Instance validation provides a quick way to check that a Sourcegraph instance functions properly after a fresh install or an update",
+    "version": {
+      "about": "Display and compare the src-cli version against the recommended version for your instance",
       "options": {
-        "-context": {
-          "about": "Comma-separated list of key=value pairs to add to the script execution context"
+        "--client-only": {
+          "about": "If true, only the client version will be printed"
         },
-        "-dump-requests": {
+        "--dump-requests": {
           "about": "Log GraphQL requests and responses to stdout"
         },
-        "-get-curl": {
+        "--get-curl": {
           "about": "Print the curl command for executing this query and exit (WARNING: includes printing your access token!)"
         },
-        "-insecure-skip-verify": {
-          "about": "Skip validation of TLS certificates against trusted chains"
-        },
-        "-secrets": {
-          "about": "Path to a file containing key=value lines. The key value pairs will be added to the script context"
-        },
-        "-trace": {
+        "--trace": {
           "about": "Log the trace ID for requests"
         },
-        "-user-agent-telemetry": {
+        "--insecure-skip-verify": {
+          "about": "Skip validation of TLS certificates against trusted chains"
+        },
+        "--user-agent-telemetry": {
           "about": "Include the operating system and architecture in the User-Agent sent with requests to Sourcegraph"
+        },
+        "--help, -h": {
+          "about": "Show help"
         }
       }
-    }
-  },
-  "options": {
-    "--help, -h": {
-      "about": "Show help for src"
     }
   }
 }

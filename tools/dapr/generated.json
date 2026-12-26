@@ -1,12 +1,34 @@
 {
   "name": "dapr",
-  "about": "Dapr CLI",
-  "commands": {
-    "annotate": {
-      "about": "Add dapr annotations to a Kubernetes configuration. Supported platforms: Kubernetes",
+  "checked": "1.19.1",
+  "about": "Distributed Application Runtime",
+  "options": {
+    "--help, -h": {
+      "about": "Help for dapr"
+    },
+    "--log-as-json": {
+      "about": "Log output in JSON format",
+      "inherited": true
+    },
+    "--runtime-path": {
+      "about": "The path to the dapr runtime installation directory",
       "args": [
         {
-          "name": "config"
+          "name": "runtime-path"
+        }
+      ],
+      "inherited": true
+    },
+    "--version, -v": {
+      "about": "Version for dapr"
+    }
+  },
+  "commands": {
+    "annotate": {
+      "about": "Add dapr annotations to a Kubernetes configuration",
+      "args": [
+        {
+          "name": "CONFIG-FILE"
         }
       ],
       "options": {
@@ -28,7 +50,7 @@
           ]
         },
         "--app-max-concurrency": {
-          "about": "The maximum number of concurrent requests to allow",
+          "about": "The maximum number of concurrent requests to allow (default -1)",
           "args": [
             {
               "name": "app-max-concurrency",
@@ -37,7 +59,7 @@
           ]
         },
         "--app-port, -p": {
-          "about": "The port to expose the app on",
+          "about": "The port to expose the app on (default -1)",
           "args": [
             {
               "name": "app-port",
@@ -46,23 +68,20 @@
           ]
         },
         "--app-protocol": {
-          "about": "The protocol to use for the app. Allowed values http, https, h2c, grpc, grpcs",
+          "about": "The protocol to use for the app",
           "args": [
             {
               "name": "app-protocol",
+              "values": [],
               "choices": [
                 "http",
                 "https",
                 "h2c",
                 "grpc",
                 "grpcs"
-              ],
-              "values": []
+              ]
             }
           ]
-        },
-        "--app-ssl": {
-          "about": "Enable SSL for the app"
         },
         "--app-token-secret": {
           "about": "The secret to use for the app token",
@@ -133,7 +152,7 @@
           ]
         },
         "--graceful-shutdown-seconds": {
-          "about": "The number of seconds to wait for the app to shutdown",
+          "about": "The number of seconds to wait for the app to shutdown (default -1)",
           "args": [
             {
               "name": "graceful-shutdown-seconds",
@@ -141,14 +160,8 @@
             }
           ]
         },
-        "--http-read-buffer-size": {
-          "about": "The maximum size of HTTP header read buffer in kilobytes",
-          "args": [
-            {
-              "name": "http-read-buffer-size",
-              "values": []
-            }
-          ]
+        "--help, -h": {
+          "about": "Help for annotate"
         },
         "--http-stream-request-body": {
           "about": "Enable streaming request body for HTTP"
@@ -166,7 +179,7 @@
           ]
         },
         "--liveness-probe-delay": {
-          "about": "The delay to use for the liveness probe",
+          "about": "The delay to use for the liveness probe (default -1)",
           "args": [
             {
               "name": "liveness-probe-delay",
@@ -175,7 +188,7 @@
           ]
         },
         "--liveness-probe-period": {
-          "about": "The period to use for the liveness probe",
+          "about": "The period to use for the liveness probe (default -1)",
           "args": [
             {
               "name": "liveness-probe-period",
@@ -184,7 +197,7 @@
           ]
         },
         "--liveness-probe-threshold": {
-          "about": "The threshold to use for the liveness probe",
+          "about": "The threshold to use for the liveness probe (default -1)",
           "args": [
             {
               "name": "liveness-probe-threshold",
@@ -193,7 +206,7 @@
           ]
         },
         "--liveness-probe-timeout": {
-          "about": "The timeout to use for the liveness probe",
+          "about": "The timeout to use for the liveness probe (default -1)",
           "args": [
             {
               "name": "liveness-probe-timeout",
@@ -213,13 +226,10 @@
             }
           ]
         },
-        "--max-request-body-size": {
-          "about": "The maximum request body size to use",
+        "--max-body-size": {
+          "about": "The maximum request body size to use (default \"4Mi\")",
           "args": [
-            {
-              "name": "max-request-body-size",
-              "values": []
-            }
+            {}
           ]
         },
         "--memory-limit": {
@@ -241,7 +251,7 @@
           ]
         },
         "--metrics-port": {
-          "about": "The port to expose the metrics on",
+          "about": "The port to expose the metrics on (default -1)",
           "args": [
             {
               "name": "metrics-port",
@@ -267,8 +277,14 @@
             }
           ]
         },
+        "--read-buffer-size": {
+          "about": "The maximum size of HTTP header read buffer in kilobytes (default \"4Ki\")",
+          "args": [
+            {}
+          ]
+        },
         "--readiness-probe-delay": {
-          "about": "The delay to use for the readiness probe",
+          "about": "The delay to use for the readiness probe (default -1)",
           "args": [
             {
               "name": "readiness-probe-delay",
@@ -277,7 +293,7 @@
           ]
         },
         "--readiness-probe-period": {
-          "about": "The period to use for the readiness probe",
+          "about": "The period to use for the readiness probe (default -1)",
           "args": [
             {
               "name": "readiness-probe-period",
@@ -286,7 +302,7 @@
           ]
         },
         "--readiness-probe-threshold": {
-          "about": "The threshold to use for the readiness probe",
+          "about": "The threshold to use for the readiness probe (default -1)",
           "args": [
             {
               "name": "readiness-probe-threshold",
@@ -295,7 +311,7 @@
           ]
         },
         "--readiness-probe-timeout": {
-          "about": "The timeout to use for the readiness probe",
+          "about": "The timeout to use for the readiness probe (default -1)",
           "args": [
             {
               "name": "readiness-probe-timeout",
@@ -351,48 +367,29 @@
     },
     "completion": {
       "about": "Generates shell completion scripts",
-      "commands": {
-        "bash": {
-          "about": "Generates bash completion scripts",
-          "options": {
-            "--help, -h": {
-              "about": "Print this help message"
-            }
-          }
-        },
-        "fish": {
-          "about": "Generates fish completion scripts",
-          "options": {
-            "--help, -h": {
-              "about": "Print this help message"
-            }
-          }
-        },
-        "powershell": {
-          "about": "Generates powershell completion scripts",
-          "options": {
-            "--help, -h": {
-              "about": "Print this help message"
-            }
-          }
-        },
-        "zsh": {
-          "about": "Generates zsh completion scripts",
-          "options": {
-            "--help, -h": {
-              "about": "Print this help message"
-            }
-          }
-        }
-      },
       "options": {
         "--help, -h": {
-          "about": "Print this help message"
+          "about": "Print this help message",
+          "inherited": true
+        }
+      },
+      "commands": {
+        "bash": {
+          "about": "Generates bash completion scripts"
+        },
+        "fish": {
+          "about": "Generates fish completion scripts"
+        },
+        "powershell": {
+          "about": "Generates powershell completion scripts"
+        },
+        "zsh": {
+          "about": "Generates zsh completion scripts"
         }
       }
     },
     "components": {
-      "about": "List all Dapr components. Supported platforms: Kubernetes",
+      "about": "List all Dapr components",
       "options": {
         "--all-namespaces, -A": {
           "about": "If true, list all Dapr components in all namespaces"
@@ -422,23 +419,23 @@
           ]
         },
         "--output, -o": {
-          "about": "Output format (options: json or yaml or list)",
+          "about": "Output format (options: json or yaml or list) (default \"list\")",
           "args": [
             {
               "name": "output",
+              "values": [],
               "choices": [
                 "json",
                 "yaml",
                 "list"
-              ],
-              "values": []
+              ]
             }
           ]
         }
       }
     },
     "configurations": {
-      "about": "List all Dapr configurations. Supported platforms: Kubernetes",
+      "about": "List all Dapr configurations",
       "options": {
         "--all-namespaces, -A": {
           "about": "If true, list all Dapr configurations in all namespaces"
@@ -468,937 +465,16 @@
           ]
         },
         "--output, -o": {
-          "about": "Output format (options: json or yaml or list)",
+          "about": "Output format (options: json or yaml or list) (default \"list\")",
           "args": [
             {
               "name": "output",
+              "values": [],
               "choices": [
                 "json",
                 "yaml",
                 "list"
-              ],
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "dashboard": {
-      "about": "Start Dapr dashboard. Supported platforms: Kubernetes and self-hosted",
-      "options": {
-        "--address, -a": {
-          "about": "Address to listen on. Only accepts IP address or localhost as a value",
-          "args": [
-            {
-              "name": "address",
-              "values": []
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Opens Dapr dashboard in local browser via local proxy to Kubernetes cluster"
-        },
-        "--namespace, -n": {
-          "about": "The namespace where Dapr dashboard is running",
-          "args": [
-            {
-              "name": "namespace",
-              "values": []
-            }
-          ]
-        },
-        "--port, -p": {
-          "about": "The local port on which to serve Dapr dashboard",
-          "args": [
-            {
-              "name": "port",
-              "values": []
-            }
-          ]
-        },
-        "--version, -v": {
-          "about": "Print the version for Dapr dashboard"
-        }
-      }
-    },
-    "init": {
-      "about": "Install Dapr on supported hosting platforms. Supported platforms: Kubernetes and self-hosted",
-      "options": {
-        "--ca-root-certificate": {
-          "about": "The root certificate file",
-          "args": [
-            {
-              "name": "ca-root-certificate",
-              "values": []
-            }
-          ]
-        },
-        "--container-runtime": {
-          "about": "The container runtime to use. Supported values are docker (default) and podman",
-          "args": [
-            {
-              "name": "container-runtime",
-              "choices": [
-                "docker",
-                "podman"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--dashboard-version": {
-          "about": "The version of the Dapr dashboard to install, for example: 0.13.0",
-          "args": [
-            {
-              "name": "dashboard-version",
-              "values": []
-            }
-          ]
-        },
-        "--dev": {
-          "about": "Use Dev mode. Deploy Redis, Zipkin also in the Kubernetes cluster"
-        },
-        "--enable-ha": {
-          "about": "Enable high availability (HA) mode"
-        },
-        "--enable-mtls": {
-          "about": "Enable mTLS in your cluster"
-        },
-        "--from-dir": {
-          "about": "Use Dapr artifacts from local directory for self-hosted installation",
-          "args": [
-            {
-              "name": "from-dir",
-              "values": []
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--image-registry": {
-          "about": "Custom/private docker image repository URL",
-          "args": [
-            {
-              "name": "image-registry",
-              "values": []
-            }
-          ]
-        },
-        "--image-variant": {
-          "about": "The image variant to use for the Dapr runtime, for example: mariner",
-          "args": [
-            {
-              "name": "image-variant",
-              "values": []
-            }
-          ]
-        },
-        "--issuer-private-key": {
-          "about": "The issuer certificate private key",
-          "args": [
-            {
-              "name": "issuer-private-key",
-              "values": []
-            }
-          ]
-        },
-        "--issuer-public-certificate": {
-          "about": "The issuer certificate",
-          "args": [
-            {
-              "name": "issuer-public-certificate",
-              "values": []
-            }
-          ]
-        },
-        "--kubernetes, -k": {
-          "about": "Deploy Dapr to a Kubernetes cluster"
-        },
-        "--namespace, -n": {
-          "about": "The Kubernetes namespace to install Dapr in",
-          "args": [
-            {
-              "name": "namespace",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "The Docker network on which to deploy the Dapr runtime",
-          "args": [
-            {
-              "name": "network",
-              "values": []
-            }
-          ]
-        },
-        "--runtime-version": {
-          "about": "The version of the Dapr runtime to install, for example: 1.0.0",
-          "args": [
-            {
-              "name": "runtime-version"
-            }
-          ]
-        },
-        "--set": {
-          "about": "Set values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)",
-          "args": [
-            {
-              "name": "set",
-              "values": []
-            }
-          ],
-          "repeat": true
-        },
-        "--slim, -s": {
-          "about": "Exclude placement service, Redis and Zipkin containers from self-hosted installation"
-        },
-        "--timeout": {
-          "about": "The wait timeout for the Kubernetes installation",
-          "args": [
-            {
-              "name": "timeout",
-              "values": []
-            }
-          ]
-        },
-        "--wait": {
-          "about": "Wait for Kubernetes initialization to complete"
-        }
-      }
-    },
-    "invoke": {
-      "about": "Invoke a method on a given Dapr application. Supported platforms: Self-hosted",
-      "options": {
-        "--app-id, -a": {
-          "about": "The application id to invoke",
-          "args": [
-            {
-              "name": "app-id"
-            }
-          ]
-        },
-        "--data, -d": {
-          "about": "The JSON serialized data string (optional)",
-          "args": [
-            {
-              "name": "data",
-              "values": []
-            }
-          ]
-        },
-        "--data-file, -f": {
-          "about": "A file containing the JSON serialized data (optional)",
-          "args": [
-            {
-              "name": "data-file"
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--method, -m": {
-          "about": "The method to invoke",
-          "args": [
-            {
-              "name": "method",
-              "values": []
-            }
-          ]
-        },
-        "--unix-domain-socket, -u": {
-          "about": "Path to a unix domain socket dir. If specified, Dapr API servers will use Unix Domain Sockets",
-          "args": [
-            {
-              "name": "unix-domain-socket",
-              "values": []
-            }
-          ]
-        },
-        "--verb, -v": {
-          "about": "The HTTP verb to use",
-          "args": [
-            {
-              "name": "verb",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "list": {
-      "about": "List all Dapr instances. Supported platforms: Kubernetes and self-hosted",
-      "options": {
-        "--all-namespaces, -A": {
-          "about": "If true, list all Dapr pods in all namespaces"
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "List all Dapr pods in a Kubernetes cluster"
-        },
-        "--namespace": {
-          "about": "List define namespace pod in a Kubernetes cluster",
-          "args": [
-            {
-              "name": "namespace",
-              "values": []
-            }
-          ]
-        },
-        "--output, -o": {
-          "about": "The output format of the list. Valid values are: json, yaml, or table (default)",
-          "args": [
-            {
-              "name": "output",
-              "choices": [
-                "json",
-                "yaml",
-                "table"
-              ],
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "logs": {
-      "about": "Get Dapr sidecar logs for an application. Supported platforms: Kubernetes",
-      "options": {
-        "--app-id, -a": {
-          "about": "The application id for which logs are needed",
-          "args": [
-            {
-              "name": "app-id"
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Get logs from a Kubernetes cluster"
-        },
-        "--namespace, -n": {
-          "about": "The Kubernetes namespace in which your application is deployed",
-          "args": [
-            {
-              "name": "namespace",
-              "values": []
-            }
-          ]
-        },
-        "--pod-name, -p": {
-          "about": "The name of the pod in Kubernetes, in case your application has multiple pods (optional)",
-          "args": [
-            {
-              "name": "pod-name",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "mtls": {
-      "about": "Check if mTLS is enabled. Supported platforms: Kubernetes",
-      "commands": {
-        "expiry": {
-          "about": "Checks the expiry of the root certificate"
-        },
-        "export": {
-          "about": "Export the root CA, issuer cert and key from Kubernetes to local files",
-          "options": {
-            "--help, -h": {
-              "about": "Print this help message"
-            },
-            "--out, -o": {
-              "about": "The output directory path to save the certs",
-              "args": [
-                {
-                  "name": "out",
-                  "values": []
-                }
               ]
-            }
-          }
-        },
-        "renew-certificate, renew-cert, rnc": {
-          "about": "Rotates the Dapr root certificate on your Kubernetes cluster",
-          "options": {
-            "--ca-root-certificate": {
-              "about": "The root certificate file",
-              "args": [
-                {
-                  "name": "ca-root-certificate",
-                  "values": []
-                }
-              ]
-            },
-            "--image-variant": {
-              "about": "The image variant to use for the Dapr runtime, for example: mariner",
-              "args": [
-                {
-                  "name": "image-variant",
-                  "values": []
-                }
-              ]
-            },
-            "--issuer-private-key": {
-              "about": "The issuer certificate private key",
-              "args": [
-                {
-                  "name": "issuer-private-key",
-                  "values": []
-                }
-              ]
-            },
-            "--issuer-public-certificate": {
-              "about": "The issuer certificate",
-              "args": [
-                {
-                  "name": "issuer-public-certificate",
-                  "values": []
-                }
-              ]
-            },
-            "--kubernetes, -k": {
-              "about": "Renews root and issuer certificates of Dapr in a Kubernetes cluster"
-            },
-            "--private-key": {
-              "about": "The root.key file which is used to generate root certificate",
-              "args": [
-                {
-                  "name": "private-key",
-                  "values": []
-                }
-              ]
-            },
-            "--restart": {
-              "about": "Restart Dapr control plane services"
-            },
-            "--timeout": {
-              "about": "The timeout for the certificate renewal",
-              "args": [
-                {
-                  "name": "timeout",
-                  "values": []
-                }
-              ]
-            },
-            "--valid-until": {
-              "about": "Max days before certificate expires",
-              "args": [
-                {
-                  "name": "valid-until",
-                  "values": []
-                }
-              ]
-            }
-          }
-        }
-      },
-      "options": {
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Check if mTLS is enabled in a Kubernetes cluster"
-        }
-      }
-    },
-    "publish": {
-      "about": "Publish a pub-sub event. Supported platforms: Self-hosted",
-      "options": {
-        "--data, -d": {
-          "about": "The JSON serialized data string (optional)",
-          "args": [
-            {
-              "name": "data",
-              "values": []
-            }
-          ]
-        },
-        "--data-file, -f": {
-          "about": "A file containing the JSON serialized data (optional)",
-          "args": [
-            {
-              "name": "data-file",
-              "values": []
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--metadata, -m": {
-          "about": "The JSON serialized publish metadata (optional)",
-          "args": [
-            {
-              "name": "metadata",
-              "values": []
-            }
-          ]
-        },
-        "--publish-app-id, -i": {
-          "about": "The ID of the publishing app",
-          "args": [
-            {
-              "name": "publish-app-id",
-              "values": []
-            }
-          ]
-        },
-        "--pubsub, -p": {
-          "about": "The name of the pub/sub component",
-          "args": [
-            {
-              "name": "pubsub",
-              "values": []
-            }
-          ]
-        },
-        "--topic, -t": {
-          "about": "The topic to be published to",
-          "args": [
-            {
-              "name": "topic",
-              "values": []
-            }
-          ]
-        },
-        "--unix-domain-socket, -u": {
-          "about": "Path to a unix domain socket dir. If specified, Dapr API servers will use Unix Domain Sockets",
-          "args": [
-            {
-              "name": "unix-domain-socket",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "run": {
-      "about": "Run Dapr and (optionally) your application side by side. Supported platforms: Self-hosted",
-      "options": {
-        "--app-channel-address": {
-          "about": "The network address the application listens on",
-          "args": [
-            {
-              "name": "app-channel-address",
-              "values": []
-            }
-          ]
-        },
-        "--app-health-check-path": {
-          "about": "Path used for health checks; HTTP only",
-          "args": [
-            {
-              "name": "app-health-check-path",
-              "values": []
-            }
-          ]
-        },
-        "--app-health-probe-interval": {
-          "about": "Interval to probe for the health of the app in seconds",
-          "args": [
-            {
-              "name": "app-health-probe-interval",
-              "values": []
-            }
-          ]
-        },
-        "--app-health-probe-timeout": {
-          "about": "Timeout for app health probes in milliseconds",
-          "args": [
-            {
-              "name": "app-health-probe-timeout",
-              "values": []
-            }
-          ]
-        },
-        "--app-health-threshold": {
-          "about": "Number of consecutive failures for the app to be considered unhealthy",
-          "args": [
-            {
-              "name": "app-health-threshold",
-              "values": []
-            }
-          ]
-        },
-        "--app-id, -a": {
-          "about": "The id for your application, used for service discovery",
-          "args": [
-            {
-              "name": "app-id",
-              "values": []
-            }
-          ]
-        },
-        "--app-max-concurrency": {
-          "about": "The concurrency level of the application, otherwise is unlimited",
-          "args": [
-            {
-              "name": "app-max-concurrency",
-              "values": []
-            }
-          ]
-        },
-        "--app-port, -p": {
-          "about": "The port your application is listening on",
-          "args": [
-            {
-              "name": "app-port",
-              "values": []
-            }
-          ]
-        },
-        "--app-protocol, -P": {
-          "about": "The protocol (grpc, grpcs, http, https, h2c) Dapr uses to talk to the application",
-          "args": [
-            {
-              "name": "app-protocol",
-              "choices": [
-                "http",
-                "https",
-                "h2c",
-                "grpc",
-                "grpcs"
-              ],
-              "values": []
-            }
-          ]
-        },
-        "--app-ssl": {
-          "about": "Enable https when Dapr invokes the application"
-        },
-        "--components-path, -d": {
-          "about": "The path for components directory. Default is $HOME/.dapr/components or %USERPROFILE%.daprcomponents",
-          "args": [
-            {
-              "name": "components-path"
-            }
-          ]
-        },
-        "--config, -c": {
-          "about": "Dapr configuration file",
-          "args": [
-            {
-              "name": "config"
-            }
-          ]
-        },
-        "--dapr-grpc-port, -G": {
-          "about": "The gRPC port for Dapr to listen on",
-          "args": [
-            {
-              "name": "dapr-grpc-port",
-              "values": []
-            }
-          ]
-        },
-        "--dapr-http-max-request-size": {
-          "about": "Max size of request body in MB",
-          "args": [
-            {
-              "name": "dapr-http-max-request-size",
-              "values": []
-            }
-          ]
-        },
-        "--dapr-http-port, -H": {
-          "about": "The HTTP port for Dapr to listen on",
-          "args": [
-            {
-              "name": "dapr-http-port",
-              "values": []
-            }
-          ]
-        },
-        "--dapr-http-read-buffer-size": {
-          "about": "HTTP header read buffer in KB",
-          "args": [
-            {
-              "name": "dapr-http-read-buffer-size",
-              "values": []
-            }
-          ]
-        },
-        "--dapr-internal-grpc-port, -I": {
-          "about": "The gRPC port for the Dapr internal API to listen on",
-          "args": [
-            {
-              "name": "dapr-internal-grpc-port",
-              "values": []
-            }
-          ]
-        },
-        "--dapr-listen-addresses": {
-          "about": "Comma separated list of IP addresses that sidecar will listen to",
-          "args": [
-            {
-              "name": "dapr-listen-addresses",
-              "values": []
-            }
-          ]
-        },
-        "--enable-api-logging": {
-          "about": "Log API calls at INFO verbosity. Valid values are: true or false"
-        },
-        "--enable-app-health-check": {
-          "about": "Enable health checks for the application using the protocol defined with app-protocol"
-        },
-        "--enable-profiling": {
-          "about": "Enable pprof profiling via an HTTP endpoint"
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Run the multi-app run template against Kubernetes environment"
-        },
-        "--log-level": {
-          "about": "The log verbosity. Valid values are: debug, info, warn, error, fatal, or panic",
-          "args": [
-            {
-              "name": "log-level",
-              "values": []
-            }
-          ]
-        },
-        "--metrics-port, -M": {
-          "about": "The port of metrics on dapr",
-          "args": [
-            {
-              "name": "metrics-port",
-              "values": []
-            }
-          ]
-        },
-        "--placement-host-address": {
-          "about": "The address of the placement service. Format is either <hostname> for default port or <hostname>:<port> for custom port",
-          "args": [
-            {
-              "name": "placement-host-address",
-              "values": []
-            }
-          ]
-        },
-        "--profile-port": {
-          "about": "The port for the profile server to listen on",
-          "args": [
-            {
-              "name": "profile-port",
-              "values": []
-            }
-          ]
-        },
-        "--resources-path": {
-          "about": "The path for resources directory",
-          "args": [
-            {
-              "name": "resources-path"
-            }
-          ],
-          "repeat": true
-        },
-        "--run-file, -f": {
-          "about": "Path to the run template file for the list of apps to run",
-          "args": [
-            {
-              "name": "run-file"
-            }
-          ]
-        },
-        "--unix-domain-socket, -u": {
-          "about": "Path to a unix domain socket dir. If specified, Dapr API servers will use Unix Domain Sockets",
-          "args": [
-            {
-              "name": "unix-domain-socket",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "status": {
-      "about": "Show the health status of Dapr services. Supported platforms: Kubernetes",
-      "options": {
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Show the health status of Dapr services on Kubernetes cluster"
-        }
-      }
-    },
-    "stop": {
-      "about": "Stop Dapr instances and their associated apps. Supported platforms: Self-hosted",
-      "options": {
-        "--app-id, -a": {
-          "about": "The application id to be stopped",
-          "args": [
-            {
-              "name": "app-id",
-              "many": true
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Stop deployments in Kunernetes based on multi-app run file"
-        },
-        "--run-file, -f": {
-          "about": "Path to the run template file for the list of apps to stop",
-          "args": [
-            {
-              "name": "run-file"
-            }
-          ]
-        }
-      }
-    },
-    "uninstall": {
-      "about": "Uninstall Dapr runtime. Supported platforms: Kubernetes and self-hosted",
-      "options": {
-        "--all": {
-          "about": "Remove .dapr directory, Redis, Placement and Zipkin containers on local machine, and CRDs on a Kubernetes cluster"
-        },
-        "--container-runtime": {
-          "about": "The container runtime to use. Supported values are docker (default) and podman",
-          "args": [
-            {
-              "name": "container-runtime",
-              "values": []
-            }
-          ]
-        },
-        "--dev": {
-          "about": "Uninstall Dapr Redis and Zipking installations from Kubernetes cluster"
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--kubernetes, -k": {
-          "about": "Uninstall Dapr from a Kubernetes cluster"
-        },
-        "--namespace, -n": {
-          "about": "The Kubernetes namespace to uninstall Dapr from",
-          "args": [
-            {
-              "name": "namespace",
-              "values": []
-            }
-          ]
-        },
-        "--network": {
-          "about": "The Docker network from which to remove the Dapr runtime",
-          "args": [
-            {
-              "name": "network",
-              "values": []
-            }
-          ]
-        },
-        "--timeout": {
-          "about": "The timeout for the Kubernetes uninstall",
-          "args": [
-            {
-              "name": "timeout",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "upgrade": {
-      "about": "Upgrades or downgrades a Dapr control plane installation in a cluster. Supported platforms: Kubernetes",
-      "options": {
-        "--dashboard-version": {
-          "about": "The version of the Dapr dashboard to upgrade or downgrade to, for example: 0.13.0",
-          "args": [
-            {
-              "name": "dashboard-version",
-              "values": []
-            }
-          ]
-        },
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--image-registry": {
-          "about": "Custom/Private docker image repository URL",
-          "args": [
-            {
-              "name": "image-registry",
-              "values": []
-            }
-          ]
-        },
-        "--image-variant": {
-          "about": "The image variant to use for the Dapr runtime, for example: mariner",
-          "args": [
-            {
-              "name": "image-variant",
-              "values": []
-            }
-          ]
-        },
-        "--kubernetes, -k": {
-          "about": "Upgrade or downgrade Dapr in a Kubernetes cluster"
-        },
-        "--runtime-version": {
-          "about": "The version of the Dapr runtime to upgrade or downgrade to, for example: 1.0.0",
-          "args": [
-            {
-              "name": "runtime-version",
-              "values": []
-            }
-          ]
-        },
-        "--set": {
-          "about": "Set values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)",
-          "args": [
-            {
-              "name": "set",
-              "values": []
-            }
-          ],
-          "repeat": true
-        },
-        "--timeout": {
-          "about": "The timeout for the Kubernetes upgrade",
-          "args": [
-            {
-              "name": "timeout",
-              "values": []
-            }
-          ]
-        }
-      }
-    },
-    "version": {
-      "about": "Print the Dapr runtime and CLI version",
-      "options": {
-        "--help, -h": {
-          "about": "Print this help message"
-        },
-        "--output, -o": {
-          "about": "The output format of the version command. Valid values are: json",
-          "args": [
-            {
-              "name": "output",
-              "choices": [
-                "json"
-              ],
-              "values": []
             }
           ]
         }
@@ -1487,28 +563,1282 @@
           "about": "Print the Dapr runtime and CLI version"
         }
       }
-    }
-  },
-  "options": {
-    "--version, -v": {
-      "about": "Version for dapr"
     },
-    "--log-as-json": {
-      "about": "Log output in JSON format",
-      "inherited": true
-    },
-    "--runtime-path": {
-      "about": "The path to the dapr runtime installation directory",
-      "args": [
-        {
-          "name": "runtime-path"
+    "init": {
+      "about": "Install Dapr on supported hosting platforms",
+      "options": {
+        "--ca-root-certificate": {
+          "about": "The root certificate file",
+          "args": [
+            {
+              "name": "ca-root-certificate",
+              "values": []
+            }
+          ]
+        },
+        "--container-runtime": {
+          "about": "The container runtime to use",
+          "args": [
+            {
+              "name": "container-runtime",
+              "values": [],
+              "choices": [
+                "docker",
+                "podman"
+              ]
+            }
+          ]
+        },
+        "--dev": {
+          "about": "Use Dev mode"
+        },
+        "--enable-ha": {
+          "about": "Enable high availability (HA) mode"
+        },
+        "--enable-mtls": {
+          "about": "Enable mTLS in your cluster (default true)"
+        },
+        "--from-dir": {
+          "about": "Use Dapr artifacts from local directory for self-hosted installation",
+          "args": [
+            {
+              "name": "from-dir",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--image-registry": {
+          "about": "Custom/private docker image repository URL",
+          "args": [
+            {
+              "name": "image-registry",
+              "values": []
+            }
+          ]
+        },
+        "--image-variant": {
+          "about": "The image variant to use for the Dapr runtime, for example: mariner",
+          "args": [
+            {
+              "name": "image-variant",
+              "values": []
+            }
+          ]
+        },
+        "--issuer-private-key": {
+          "about": "The issuer certificate private key",
+          "args": [
+            {
+              "name": "issuer-private-key",
+              "values": []
+            }
+          ]
+        },
+        "--issuer-public-certificate": {
+          "about": "The issuer certificate",
+          "args": [
+            {
+              "name": "issuer-public-certificate",
+              "values": []
+            }
+          ]
+        },
+        "--kubernetes, -k": {
+          "about": "Deploy Dapr to a Kubernetes cluster"
+        },
+        "--namespace, -n": {
+          "about": "The Kubernetes namespace to install Dapr in (default \"dapr-system\")",
+          "args": [
+            {
+              "name": "namespace",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "The Docker network on which to deploy the Dapr runtime",
+          "args": [
+            {
+              "name": "network",
+              "values": []
+            }
+          ]
+        },
+        "--redis-stack": {
+          "about": "Self-hosted only"
+        },
+        "--runtime-version": {
+          "about": "The version of the Dapr runtime to install, for example: 1.0.0 (default \"latest\")",
+          "args": [
+            {
+              "name": "runtime-version"
+            }
+          ]
+        },
+        "--scheduler-override-broadcast-host-port": {
+          "about": "Self-hosted only",
+          "args": [
+            {}
+          ]
+        },
+        "--scheduler-placement": {
+          "about": "Self-hosted only"
+        },
+        "--scheduler-volume": {
+          "about": "Self-hosted only",
+          "args": [
+            {}
+          ]
+        },
+        "--set": {
+          "about": "Set values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)",
+          "args": [
+            {
+              "name": "set",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--slim, -s": {
+          "about": "Exclude placement service, scheduler service, Redis and Zipkin containers from self-hosted installation"
+        },
+        "--timeout": {
+          "about": "The wait timeout for the Kubernetes installation (default 300)",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        },
+        "--wait": {
+          "about": "Wait for Kubernetes initialization to complete"
         }
-      ],
-      "inherited": true
+      }
     },
-    "--help, -h": {
-      "about": "Display help",
-      "inherited": true
+    "invoke": {
+      "about": "Invoke a method on a given Dapr application",
+      "options": {
+        "--app-id, -a": {
+          "about": "The application id to invoke",
+          "args": [
+            {
+              "name": "app-id"
+            }
+          ]
+        },
+        "--data, -d": {
+          "about": "The JSON serialized data string (optional)",
+          "args": [
+            {
+              "name": "data",
+              "values": []
+            }
+          ]
+        },
+        "--data-file, -f": {
+          "about": "A file containing the JSON serialized data (optional)",
+          "args": [
+            {
+              "name": "data-file"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--method, -m": {
+          "about": "The method to invoke",
+          "args": [
+            {
+              "name": "method",
+              "values": []
+            }
+          ]
+        },
+        "--unix-domain-socket, -u": {
+          "about": "Path to a unix domain socket dir",
+          "args": [
+            {
+              "name": "unix-domain-socket",
+              "values": []
+            }
+          ]
+        },
+        "--verb, -v": {
+          "about": "The HTTP verb to use (default \"POST\")",
+          "args": [
+            {
+              "name": "verb",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "list": {
+      "about": "List all Dapr instances",
+      "options": {
+        "--all-namespaces, -A": {
+          "about": "If true, list all Dapr pods in all namespaces"
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "List all Dapr pods in a Kubernetes cluster"
+        },
+        "--namespace": {
+          "about": "List define namespace pod in a Kubernetes cluster",
+          "args": [
+            {
+              "name": "namespace",
+              "values": []
+            }
+          ]
+        },
+        "--output, -o": {
+          "about": "The output format of the list",
+          "args": [
+            {
+              "name": "output",
+              "values": [],
+              "choices": [
+                "json",
+                "yaml",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "logs": {
+      "about": "Get Dapr sidecar logs for an application",
+      "options": {
+        "--app-id, -a": {
+          "about": "The application id for which logs are needed",
+          "args": [
+            {
+              "name": "app-id"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "Get logs from a Kubernetes cluster (default true)"
+        },
+        "--namespace, -n": {
+          "about": "The Kubernetes namespace in which your application is deployed (default \"default\")",
+          "args": [
+            {
+              "name": "namespace",
+              "values": []
+            }
+          ]
+        },
+        "--pod-name, -p": {
+          "about": "The name of the pod in Kubernetes, in case your application has multiple pods (optional)",
+          "args": [
+            {
+              "name": "pod-name",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "mcpservers": {
+      "about": "List all Dapr MCPServer resources",
+      "options": {
+        "--all-namespaces, -A": {
+          "about": "If true, list all Dapr MCPServer resources in all namespaces (Kubernetes mode only)"
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "List Dapr MCPServer resources from a Kubernetes cluster"
+        },
+        "--name, -n": {
+          "about": "The MCPServer name to be printed (optional)",
+          "args": [
+            {}
+          ]
+        },
+        "--namespace": {
+          "about": "List MCPServer resources in a specific Kubernetes namespace",
+          "args": [
+            {}
+          ]
+        },
+        "--output, -o": {
+          "about": "Output format (options: json or yaml or list) (default \"list\")",
+          "args": [
+            {}
+          ]
+        },
+        "--resources-path": {
+          "about": "Self-hosted only: directory to scan for MCPServer YAML resources (defaults to $HOME/.dapr/components)",
+          "args": [
+            {}
+          ]
+        }
+      }
+    },
+    "mtls": {
+      "about": "Check if mTLS is enabled",
+      "options": {
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "Check if mTLS is enabled in a Kubernetes cluster"
+        }
+      },
+      "commands": {
+        "expiry": {
+          "about": "Checks the expiry of the root certificate",
+          "options": {
+            "--help, -h": {
+              "about": "Help for expiry"
+            }
+          }
+        },
+        "export": {
+          "about": "Export the root CA, issuer cert and key from Kubernetes to local files",
+          "options": {
+            "--help, -h": {
+              "about": "Print this help message"
+            },
+            "--out, -o": {
+              "about": "The output directory path to save the certs (default \".\")",
+              "args": [
+                {
+                  "name": "out",
+                  "values": []
+                }
+              ]
+            }
+          }
+        },
+        "renew-certificate, renew-cert, rnc": {
+          "about": "Rotates the Dapr root certificate on your Kubernetes cluster",
+          "options": {
+            "--ca-root-certificate": {
+              "about": "The root certificate file",
+              "args": [
+                {
+                  "name": "ca-root-certificate",
+                  "values": []
+                }
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for renew-certificate"
+            },
+            "--image-variant": {
+              "about": "The image variant to use for the Dapr runtime, for example: mariner",
+              "args": [
+                {
+                  "name": "image-variant",
+                  "values": []
+                }
+              ]
+            },
+            "--issuer-private-key": {
+              "about": "The issuer certificate private key",
+              "args": [
+                {
+                  "name": "issuer-private-key",
+                  "values": []
+                }
+              ]
+            },
+            "--issuer-public-certificate": {
+              "about": "The issuer certificate",
+              "args": [
+                {
+                  "name": "issuer-public-certificate",
+                  "values": []
+                }
+              ]
+            },
+            "--kubernetes, -k": {
+              "about": "Renews root and issuer certificates of Dapr in a Kubernetes cluster"
+            },
+            "--private-key": {
+              "about": "The root.key file which is used to generate root certificate",
+              "args": [
+                {
+                  "name": "private-key",
+                  "values": []
+                }
+              ]
+            },
+            "--restart": {
+              "about": "Restart Dapr control plane services"
+            },
+            "--timeout": {
+              "about": "The timeout for the certificate renewal (default 300)",
+              "args": [
+                {
+                  "name": "timeout",
+                  "values": []
+                }
+              ]
+            },
+            "--valid-until": {
+              "about": "Max days before certificate expires (default 365)",
+              "args": [
+                {
+                  "name": "valid-until",
+                  "values": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "publish": {
+      "about": "Publish a pub-sub event",
+      "options": {
+        "--data, -d": {
+          "about": "The JSON serialized data string (optional)",
+          "args": [
+            {
+              "name": "data",
+              "values": []
+            }
+          ]
+        },
+        "--data-file, -f": {
+          "about": "A file containing the JSON serialized data (optional)",
+          "args": [
+            {
+              "name": "data-file",
+              "values": []
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--metadata, -m": {
+          "about": "The JSON serialized publish metadata (optional)",
+          "args": [
+            {
+              "name": "metadata",
+              "values": []
+            }
+          ]
+        },
+        "--publish-app-id, -i": {
+          "about": "The ID of the publishing app",
+          "args": [
+            {
+              "name": "publish-app-id",
+              "values": []
+            }
+          ]
+        },
+        "--pubsub, -p": {
+          "about": "The name of the pub/sub component",
+          "args": [
+            {
+              "name": "pubsub",
+              "values": []
+            }
+          ]
+        },
+        "--topic, -t": {
+          "about": "The topic to be published to",
+          "args": [
+            {
+              "name": "topic",
+              "values": []
+            }
+          ]
+        },
+        "--unix-domain-socket, -u": {
+          "about": "Path to a unix domain socket dir",
+          "args": [
+            {
+              "name": "unix-domain-socket",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "run": {
+      "about": "Run Dapr and (optionally) your application side by side",
+      "options": {
+        "--app-channel-address": {
+          "about": "The network address the application listens on (default \"127.0.0.1\")",
+          "args": [
+            {
+              "name": "app-channel-address",
+              "values": []
+            }
+          ]
+        },
+        "--app-health-check-path": {
+          "about": "Path used for health checks; HTTP only",
+          "args": [
+            {
+              "name": "app-health-check-path",
+              "values": []
+            }
+          ]
+        },
+        "--app-health-probe-interval": {
+          "about": "Interval to probe for the health of the app in seconds",
+          "args": [
+            {
+              "name": "app-health-probe-interval",
+              "values": []
+            }
+          ]
+        },
+        "--app-health-probe-timeout": {
+          "about": "Timeout for app health probes in milliseconds",
+          "args": [
+            {
+              "name": "app-health-probe-timeout",
+              "values": []
+            }
+          ]
+        },
+        "--app-health-threshold": {
+          "about": "Number of consecutive failures for the app to be considered unhealthy",
+          "args": [
+            {
+              "name": "app-health-threshold",
+              "values": []
+            }
+          ]
+        },
+        "--app-id, -a": {
+          "about": "The id for your application, used for service discovery",
+          "args": [
+            {
+              "name": "app-id",
+              "values": []
+            }
+          ]
+        },
+        "--app-max-concurrency": {
+          "about": "The concurrency level of the application, otherwise is unlimited (default -1)",
+          "args": [
+            {
+              "name": "app-max-concurrency",
+              "values": []
+            }
+          ]
+        },
+        "--app-port, -p": {
+          "about": "The port your application is listening on (default -1)",
+          "args": [
+            {
+              "name": "app-port",
+              "values": []
+            }
+          ]
+        },
+        "--app-protocol, -P": {
+          "about": "The protocol (grpc, grpcs, http, https, h2c) Dapr uses to talk to the application (default \"http\")",
+          "args": [
+            {
+              "name": "app-protocol",
+              "values": [],
+              "choices": [
+                "http",
+                "https",
+                "h2c",
+                "grpc",
+                "grpcs"
+              ]
+            }
+          ]
+        },
+        "--config, -c": {
+          "about": "Dapr configuration file",
+          "args": [
+            {
+              "name": "config"
+            }
+          ]
+        },
+        "--dapr-grpc-port, -G": {
+          "about": "The gRPC port for Dapr to listen on (default -1)",
+          "args": [
+            {
+              "name": "dapr-grpc-port",
+              "values": []
+            }
+          ]
+        },
+        "--dapr-http-port, -H": {
+          "about": "The HTTP port for Dapr to listen on (default -1)",
+          "args": [
+            {
+              "name": "dapr-http-port",
+              "values": []
+            }
+          ]
+        },
+        "--dapr-internal-grpc-port, -I": {
+          "about": "The gRPC port for the Dapr internal API to listen on (default -1)",
+          "args": [
+            {
+              "name": "dapr-internal-grpc-port",
+              "values": []
+            }
+          ]
+        },
+        "--dapr-listen-addresses": {
+          "about": "Comma separated list of IP addresses that sidecar will listen to",
+          "args": [
+            {
+              "name": "dapr-listen-addresses",
+              "values": []
+            }
+          ]
+        },
+        "--enable-api-logging": {
+          "about": "Log API calls at INFO verbosity"
+        },
+        "--enable-app-health-check": {
+          "about": "Enable health checks for the application using the protocol defined with app-protocol"
+        },
+        "--enable-profiling": {
+          "about": "Enable pprof profiling via an HTTP endpoint"
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "Run the multi-app run template against Kubernetes environment"
+        },
+        "--log-level": {
+          "about": "The log verbosity",
+          "args": [
+            {
+              "name": "log-level",
+              "values": [],
+              "choices": [
+                "debug",
+                "info",
+                "warn",
+                "error",
+                "fatal",
+                "panic"
+              ]
+            }
+          ]
+        },
+        "--max-body-size": {
+          "about": "Max size of request body in MB (default \"4Mi\")",
+          "args": [
+            {}
+          ]
+        },
+        "--metrics-port, -M": {
+          "about": "The port of metrics on dapr (default -1)",
+          "args": [
+            {
+              "name": "metrics-port",
+              "values": []
+            }
+          ]
+        },
+        "--placement-host-address": {
+          "about": "The address of the placement service",
+          "args": [
+            {
+              "name": "placement-host-address",
+              "values": []
+            }
+          ]
+        },
+        "--profile-port": {
+          "about": "The port for the profile server to listen on (default -1)",
+          "args": [
+            {
+              "name": "profile-port",
+              "values": []
+            }
+          ]
+        },
+        "--read-buffer-size": {
+          "about": "HTTP header read buffer in KB (default \"4Ki\")",
+          "args": [
+            {}
+          ]
+        },
+        "--resources-path": {
+          "about": "The path for resources directory",
+          "args": [
+            {
+              "name": "resources-path"
+            }
+          ],
+          "repeat": true
+        },
+        "--run-file, -f": {
+          "about": "Path to the run template file for the list of apps to run",
+          "args": [
+            {
+              "name": "run-file"
+            }
+          ]
+        },
+        "--scheduler-host-address": {
+          "about": "The address of the scheduler service",
+          "args": [
+            {}
+          ]
+        },
+        "--unix-domain-socket, -u": {
+          "about": "Path to a unix domain socket dir",
+          "args": [
+            {
+              "name": "unix-domain-socket",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "scheduler, sched": {
+      "about": "Scheduler management commands",
+      "options": {
+        "--help, -h": {
+          "about": "Help for scheduler"
+        },
+        "--kubernetes, -k": {
+          "about": "Perform scheduler command on a Kubernetes Dapr cluster",
+          "inherited": true
+        },
+        "--namespace, -n": {
+          "about": "Namespace of the Dapr application (default \"default\")",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--scheduler-namespace": {
+          "about": "Kubernetes namespace where the scheduler is deployed, only relevant if --kubernetes is set (default \"dapr-system\")",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "delete, d, del": {
+          "about": "Delete one or more jobs from scheduler",
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete"
+            }
+          }
+        },
+        "delete-all, da, delall": {
+          "about": "Delete all scheduled jobs in the specified namespace of a particular filter",
+          "options": {
+            "--help, -h": {
+              "about": "Help for delete-all"
+            }
+          }
+        },
+        "export": {
+          "about": "Export all jobs and actor reminders to a binary file, including the tracked count",
+          "options": {
+            "--help, -h": {
+              "about": "Help for export"
+            },
+            "--output-file, -o": {
+              "about": "Output binary file to export jobs and actor reminders to",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "get, g, ge": {
+          "about": "Get scheduled app job or actor reminder in Scheduler",
+          "options": {
+            "--help, -h": {
+              "about": "Help for get"
+            },
+            "--output, -o": {
+              "about": "Output format",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "import": {
+          "about": "Import all jobs and actor reminders from a binary file generated by 'dapr scheduler export'",
+          "options": {
+            "--help, -h": {
+              "about": "Help for import"
+            },
+            "--input-file, -f": {
+              "about": "Input file to import jobs and actor reminders from",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "list": {
+          "about": "List scheduled jobs in Scheduler",
+          "options": {
+            "--filter": {
+              "about": "Filter jobs by type",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--output, -o": {
+              "about": "Output format",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "about": "Show the health status of Dapr services",
+      "options": {
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "Show the health status of Dapr services on Kubernetes cluster"
+        }
+      }
+    },
+    "stop": {
+      "about": "Stop Dapr instances and their associated apps",
+      "options": {
+        "--app-id, -a": {
+          "about": "The application id to be stopped",
+          "args": [
+            {
+              "name": "app-id"
+            }
+          ]
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "Stop deployments in Kubernetes based on multi-app run file"
+        },
+        "--run-file, -f": {
+          "about": "Path to the run template file for the list of apps to stop",
+          "args": [
+            {
+              "name": "run-file"
+            }
+          ]
+        }
+      }
+    },
+    "uninstall": {
+      "about": "Uninstall Dapr runtime",
+      "options": {
+        "--all": {
+          "about": "Remove .dapr directory, Redis, Placement, Scheduler (and default volume in self-hosted mode), and Zipkin containers on local machine, and…"
+        },
+        "--container-runtime": {
+          "about": "The container runtime to use",
+          "args": [
+            {
+              "name": "container-runtime",
+              "values": []
+            }
+          ]
+        },
+        "--dev": {
+          "about": "Uninstall Dapr Redis and Zipkin installations from Kubernetes cluster"
+        },
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--kubernetes, -k": {
+          "about": "Uninstall Dapr from a Kubernetes cluster"
+        },
+        "--namespace, -n": {
+          "about": "The Kubernetes namespace to uninstall Dapr from (default \"dapr-system\")",
+          "args": [
+            {
+              "name": "namespace",
+              "values": []
+            }
+          ]
+        },
+        "--network": {
+          "about": "The Docker network from which to remove the Dapr runtime",
+          "args": [
+            {
+              "name": "network",
+              "values": []
+            }
+          ]
+        },
+        "--timeout": {
+          "about": "The timeout for the Kubernetes uninstall (default 300)",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "upgrade": {
+      "about": "Upgrades or downgrades a Dapr control plane installation in a cluster",
+      "options": {
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--image-registry": {
+          "about": "Custom/Private docker image repository URL",
+          "args": [
+            {
+              "name": "image-registry",
+              "values": []
+            }
+          ]
+        },
+        "--image-variant": {
+          "about": "The image variant to use for the Dapr runtime, for example: mariner",
+          "args": [
+            {
+              "name": "image-variant",
+              "values": []
+            }
+          ]
+        },
+        "--kubernetes, -k": {
+          "about": "Upgrade or downgrade Dapr in a Kubernetes cluster"
+        },
+        "--runtime-version": {
+          "about": "The version of the Dapr runtime to upgrade or downgrade to, for example: 1.0.0",
+          "args": [
+            {
+              "name": "runtime-version",
+              "values": []
+            }
+          ]
+        },
+        "--set": {
+          "about": "Set values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)",
+          "args": [
+            {
+              "name": "set",
+              "values": []
+            }
+          ],
+          "repeat": true
+        },
+        "--timeout": {
+          "about": "The timeout for the Kubernetes upgrade (default 300)",
+          "args": [
+            {
+              "name": "timeout",
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "version": {
+      "about": "Print the Dapr runtime and CLI version",
+      "options": {
+        "--help, -h": {
+          "about": "Print this help message"
+        },
+        "--output, -o": {
+          "about": "The output format of the version command",
+          "args": [
+            {
+              "name": "output",
+              "values": [],
+              "choices": [
+                "json"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "workflow, wf": {
+      "about": "Workflow management commands",
+      "options": {
+        "--app-id, -a": {
+          "about": "The app ID owner of the workflow instance",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        },
+        "--help, -h": {
+          "about": "Help for workflow"
+        },
+        "--kubernetes, -k": {
+          "about": "Target a Kubernetes dapr installation",
+          "inherited": true
+        },
+        "--namespace, -n": {
+          "about": "Namespace to perform workflow operation on (default \"default\")",
+          "args": [
+            {}
+          ],
+          "inherited": true
+        }
+      },
+      "commands": {
+        "history": {
+          "about": "Get the history of a workflow instance",
+          "options": {
+            "--help, -h": {
+              "about": "Help for history"
+            },
+            "--output, -o": {
+              "about": "Output format",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "list, ls": {
+          "about": "List workflows for the given app ID",
+          "options": {
+            "--connection-string, -c": {
+              "about": "Only used for Dapr runtime versions 1.16",
+              "args": [
+                {}
+              ]
+            },
+            "--filter-max-age, -m": {
+              "about": "Filter only the workflows started within the given duration or timestamp",
+              "args": [
+                {}
+              ]
+            },
+            "--filter-name, -w": {
+              "about": "Filter only the workflows with the given name",
+              "args": [
+                {}
+              ]
+            },
+            "--filter-status, -s": {
+              "about": "Filter only the workflows with the given runtime status",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for list"
+            },
+            "--output, -o": {
+              "about": "Output format",
+              "args": [
+                {}
+              ]
+            },
+            "--table-name, -t": {
+              "about": "The name of the table or collection which is used as the actor state store",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "purge": {
+          "about": "Purge workflow instances with a terminal state",
+          "options": {
+            "--all": {
+              "about": "Purge all workflow instances in a terminal state"
+            },
+            "--all-filter-status": {
+              "about": "Filter purge to only workflow instances with the given runtime status",
+              "args": [
+                {}
+              ]
+            },
+            "--all-older-than": {
+              "about": "Purge workflow instances older than the specified Go duration or timestamp, e.g., '24h' or '2023-01-02T15:04:05Z'",
+              "args": [
+                {}
+              ]
+            },
+            "--connection-string, -c": {
+              "about": "Only used for Dapr runtime versions 1.16",
+              "args": [
+                {}
+              ]
+            },
+            "--force": {
+              "about": "Force will force a purge of a workflow, regardless of its current runtime state, or whether an active worker can process it, the backend…"
+            },
+            "--help, -h": {
+              "about": "Help for purge"
+            },
+            "--scheduler-namespace": {
+              "about": "Kubernetes namespace where the scheduler is deployed, only relevant if --kubernetes is set (default \"dapr-system\")",
+              "args": [
+                {}
+              ]
+            },
+            "--table-name, -t": {
+              "about": "The name of the table or collection which is used as the actor state store",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "raise-event": {
+          "about": "Raise an event for a workflow waiting for an external event",
+          "options": {
+            "--help, -h": {
+              "about": "Help for raise-event"
+            },
+            "--input, -x": {
+              "about": "Optional input data for the new workflow instance",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "rerun": {
+          "about": "Re-run a workflow instance",
+          "args": [
+            {
+              "name": "instance",
+              "optional": true
+            },
+            {
+              "name": "ID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--event-id, -e": {
+              "about": "The event ID from which to re-run the workflow",
+              "args": [
+                {}
+              ]
+            },
+            "--help, -h": {
+              "about": "Help for rerun"
+            },
+            "--input, -x": {
+              "about": "Optional input data for the new workflow instance",
+              "args": [
+                {}
+              ]
+            },
+            "--new-instance-id": {
+              "about": "Optional new ID for the re-run workflow instance",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "resume": {
+          "about": "Resume a workflow that is suspended",
+          "options": {
+            "--help, -h": {
+              "about": "Help for resume"
+            },
+            "--reason, -r": {
+              "about": "Reason for resuming the workflow",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "run": {
+          "about": "Run a workflow instance",
+          "options": {
+            "--help, -h": {
+              "about": "Help for run"
+            },
+            "--input, -x": {
+              "about": "Optional input data for the new workflow instance",
+              "args": [
+                {}
+              ]
+            },
+            "--instance-id, -i": {
+              "about": "The target workflow instance ID",
+              "args": [
+                {}
+              ]
+            },
+            "--start-time, -s": {
+              "about": "Optional start time for the workflow in RFC3339 or Go duration string format",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "suspend": {
+          "about": "Suspend a workflow in progress",
+          "options": {
+            "--help, -h": {
+              "about": "Help for suspend"
+            },
+            "--reason, -r": {
+              "about": "Reason for resuming the workflow",
+              "args": [
+                {}
+              ]
+            }
+          }
+        },
+        "terminate": {
+          "about": "Terminate a workflow in progress",
+          "options": {
+            "--help, -h": {
+              "about": "Help for terminate"
+            },
+            "--output, -o": {
+              "about": "Optional output data for the workflow in JSON string format",
+              "args": [
+                {}
+              ]
+            }
+          }
+        }
+      }
     }
   }
 }
