@@ -5,7 +5,7 @@ export const ROOT = join(import.meta.dir, "..");
 export const TOOLS = process.env.SPECS_TOOLS ?? join(ROOT, "tools");
 
 export interface Source {
-  version: { brew?: string; npm?: string; pypi?: string; crate?: string; github?: string };
+  version: { brew?: string; npm?: string; pypi?: string; crate?: string; gem?: string; apt?: string; github?: string };
   read: "cobra" | "clap" | "help" | "man" | "manual";
 }
 
