@@ -1,7 +1,7 @@
 {
-  "about": "From development to production, a robust and easy-to-use developer tool",
   "name": "kool",
-  "checked": "3.12.0",
+  "checked": "3.13.0",
+  "about": "From development to production, a robust and easy-to-use developer tool",
   "options": {
     "--output": {
       "about": "Output format: json (machine-readable)",
@@ -201,14 +201,6 @@
     },
     "restart": {
       "about": "Restart running service containers",
-      "options": {
-        "--purge": {
-          "about": "Remove all persistent data from volume mounts on containers"
-        },
-        "--rebuild": {
-          "about": "Updates and builds service's images"
-        }
-      },
       "args": [
         {
           "name": "service",
@@ -216,7 +208,15 @@
           "optional": true,
           "many": true
         }
-      ]
+      ],
+      "options": {
+        "--purge": {
+          "about": "Remove all persistent data from volume mounts on containers"
+        },
+        "--rebuild": {
+          "about": "Updates and builds service's images"
+        }
+      }
     },
     "status": {
       "about": "Show the status of all service containers"
@@ -546,7 +546,7 @@
           }
         },
         "logs": {
-          "about": "After deploying an application to Kool.dev Cloud using 'kool cloud deploy'",
+          "about": "Shows the logs of the SERVICE container that 'kool cloud deploy' deployed to",
           "args": [
             {
               "name": "SERVICE"
@@ -571,7 +571,7 @@
           }
         },
         "exec": {
-          "about": "After deploying an application to Kool.dev Cloud using 'kool cloud deploy'",
+          "about": "Runs COMMAND (bash when none is given) in the SERVICE container that 'kool",
           "args": [
             {
               "name": "SERVICE"
@@ -658,6 +658,215 @@
               }
             }
           }
+        },
+        "secret": {
+          "about": "Commands for the secrets of an environment on Kool.dev Cloud: environment",
+          "commands": {
+            "list": {
+              "about": "List the names of an environment's secrets"
+            },
+            "set": {
+              "about": "Set or replace a secret",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ]
+            },
+            "rm": {
+              "about": "Remove a secret",
+              "args": [
+                {
+                  "name": "NAME"
+                }
+              ],
+              "options": {
+                "--yes, -y": {
+                  "about": "Remove it without asking"
+                }
+              }
+            }
+          },
+          "since": "3.13.0"
+        },
+        "watch": {
+          "about": "Commands for Kool Watch, which checks your sites from several locations",
+          "commands": {
+            "status": {
+              "about": "Show the Watch plan and how the watched sites do",
+              "options": {
+                "--all": {
+                  "about": "Every site of the team, even with an environment set"
+                }
+              }
+            },
+            "enable": {
+              "about": "Start watching an environment or a URL",
+              "args": [
+                {
+                  "name": "URL",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--alert-delay": {
+                  "about": "Minutes a site stays down before an alert (0 to 60)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--contains": {
+                  "about": "Text the response must contain",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--dns": {
+                  "about": "DNS record types to follow for changes: A, AAAA, CNAME, MX, NS, TXT, CAA",
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true
+                },
+                "--expect": {
+                  "about": "The HTTP status codes that mean up, such as 200 or 200,301 (default: any 2xx or 3xx)",
+                  "args": [
+                    {
+                      "name": "ints"
+                    }
+                  ]
+                },
+                "--not-contains": {
+                  "about": "Text the response must not contain",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--path": {
+                  "about": "The path to check, such as /health (default /)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--slow-ms": {
+                  "about": "A response slower than this many milliseconds is slow (100 to 30000)",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "disable": {
+              "about": "Pause watching a site",
+              "args": [
+                {
+                  "name": "SITE",
+                  "optional": true
+                }
+              ]
+            },
+            "config": {
+              "about": "Change the checks of a watched site",
+              "args": [
+                {
+                  "name": "SITE"
+                }
+              ],
+              "options": {
+                "--alert-delay": {
+                  "about": "Minutes a site stays down before an alert (0 to 60)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--contains": {
+                  "about": "Text the response must contain",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--dns": {
+                  "about": "DNS record types to follow for changes: A, AAAA, CNAME, MX, NS, TXT, CAA",
+                  "args": [
+                    {}
+                  ],
+                  "repeat": true
+                },
+                "--expect": {
+                  "about": "The HTTP status codes that mean up, such as 200 or 200,301 (default: any 2xx or 3xx)",
+                  "args": [
+                    {
+                      "name": "ints"
+                    }
+                  ]
+                },
+                "--name": {
+                  "about": "The name the site is shown with",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--not-contains": {
+                  "about": "Text the response must not contain",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--path": {
+                  "about": "The path to check, such as /health (default /)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--slow-ms": {
+                  "about": "A response slower than this many milliseconds is slow (100 to 30000)",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "incidents": {
+              "about": "List the incidents of the watched sites",
+              "options": {
+                "--all": {
+                  "about": "Every site's incidents, even with an environment set"
+                },
+                "--limit": {
+                  "about": "How many incidents to list (default 20)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--open": {
+                  "about": "Only the incidents still going on"
+                },
+                "--site": {
+                  "about": "Only the incidents of this site (its id, name or URL)",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "incident": {
+              "about": "Show one incident",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            "ack": {
+              "about": "Acknowledge an incident",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            }
+          },
+          "since": "3.13.0"
         },
         "login": {
           "about": "Log in as yourself, across all your teams",
