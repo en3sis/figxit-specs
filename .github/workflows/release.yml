@@ -1,9 +1,8 @@
 name: Release
 
 on:
-  push:
-    branches: [main]
-    paths: ["tools/**"]
+  schedule:
+    - cron: "23 2 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -22,12 +21,28 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh release view --json tagName --jq .tagName)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && git diff --quiet "$latest" HEAD -- tools; then
+            echo "No tool changed since $latest"
+          else
+            echo "release=true" >>"$GITHUB_OUTPUT"
+          fi
       - uses: oven-sh/setup-bun@v2
+        if: steps.changes.outputs.release
       - uses: ./.github/actions/figxit
+        if: steps.changes.outputs.release
       - run: figxit specs test
+        if: steps.changes.outputs.release
       - run: figxit specs build figxit-specs
+        if: steps.changes.outputs.release
         env:
           FIGXIT_SPECS_SIGNING_KEY: ${{ secrets.FIGXIT_SPECS_SIGNING_KEY }}
-      - run: gh release create "specs-$(date -u +%Y%m%d%H%M%S)" figxit-specs figxit-specs-* --latest --title "Specs of $(date -u +%F)" --notes ""
+      - if: steps.changes.outputs.release
+        run: gh release create "specs-$(date -u +%Y%m%d%H%M%S)" figxit-specs figxit-specs-* --target "$GITHUB_SHA" --latest --title "Specs of $(date -u +%F)" --notes ""
         env:
           GH_TOKEN: ${{ github.token }}

@@ -56,6 +56,10 @@ figxit specs update gh
 
 A command under `values` runs on the user's machine while they type. It must only read, and it can start only the tool itself, `cargo`, `docker`, `git`, `npm`, `rustc` or `rustup`.
 
+## Releases
+
+Merging to `main` doesn't release. Every night, one release goes out with the changes since the last one, if a tool changed. To release sooner, run the Release workflow by hand.
+
 ## License
 
 MIT. `NOTICE.md` says where the texts come from.
