@@ -1,6 +1,6 @@
 {
   "name": "rsync",
-  "checked": "3.5.2",
+  "checked": "3.5.3",
   "about": "Copyright (C) 1996-2026 by Andrew Tridgell, Wayne Davison, and others",
   "args": [
     {
@@ -103,6 +103,10 @@
     "--update, -u": {
       "about": "Skip files that are newer on the receiver"
     },
+    "--update-links": {
+      "about": "Skip newer destination symlinks",
+      "since": "3.5.3"
+    },
     "--inplace": {
       "about": "Update destination files in-place"
     },
@@ -133,10 +137,10 @@
       "about": "Copy symlinks as symlinks"
     },
     "--copy-links, -L": {
-      "about": "Transform symlink into referent file/directory"
+      "about": "Copy the referents of symlinks"
     },
     "--copy-unsafe-links": {
-      "about": "Only \"unsafe\" symlinks are transformed"
+      "about": "Copy the referents of unsafe symlinks"
     },
     "--safe-links": {
       "about": "Ignore symlinks that point outside the tree"
@@ -156,7 +160,7 @@
       "about": "Munge symlinks to make them safe & unusable"
     },
     "--copy-dirlinks, -k": {
-      "about": "Transform symlink to directory into referent directory"
+      "about": "Copy symlinks to directories as directories"
     },
     "--keep-dirlinks, -K": {
       "about": "Treat symlinked directory on receiver as directory"
@@ -179,11 +183,24 @@
         }
       ]
     },
+    "--chmod-dest": {
+      "about": "Set backup permissions with --fake-super",
+      "args": [
+        {
+          "name": "CHMOD"
+        }
+      ],
+      "since": "3.5.3"
+    },
     "--acls, -A": {
       "about": "Preserve ACLs (implies --perms)"
     },
     "--xattrs, -X": {
       "about": "Preserve extended attributes"
+    },
+    "--preserve-nodump": {
+      "about": "Preserve the FreeBSD nodump flag in local transfers",
+      "since": "3.5.3"
     },
     "--owner, -o": {
       "about": "Preserve owner (super-user only)"
@@ -199,6 +216,19 @@
     },
     "--write-devices": {
       "about": "Write to devices as files (implies --inplace)"
+    },
+    "--stream-source": {
+      "about": "Copy a local FIFO as a regular file on Linux",
+      "since": "3.5.3"
+    },
+    "--stream-size": {
+      "about": "Exact byte count expected from the FIFO",
+      "args": [
+        {
+          "name": "SIZE"
+        }
+      ],
+      "since": "3.5.3"
     },
     "--specials": {
       "about": "Preserve special files"
@@ -305,6 +335,10 @@
     "--ignore-non-existing": {
       "about": "Skip creating new files on receiver"
     },
+    "--ignore-non-existing-directory": {
+      "about": "Skip new destination directories",
+      "since": "3.5.3"
+    },
     "--ignore-existing": {
       "about": "Skip updating files that exist on receiver"
     },
@@ -361,6 +395,15 @@
           "values": []
         }
       ]
+    },
+    "--file-transfer-budget": {
+      "about": "Limit total admitted regular-file length",
+      "args": [
+        {
+          "name": "SIZE"
+        }
+      ],
+      "since": "3.5.3"
     },
     "--min-size": {
       "about": "Don't transfer any file smaller than SIZE",
@@ -453,6 +496,10 @@
     "--size-only": {
       "about": "Skip files that match in size"
     },
+    "--time-only": {
+      "about": "Skip existing regular files that match in mod-time",
+      "since": "3.5.3"
+    },
     "--modify-window, -@": {
       "about": "Set the accuracy for mod-time comparisons",
       "args": [
@@ -472,6 +519,10 @@
     },
     "--fuzzy, -y": {
       "about": "Find similar file for basis if no dest file"
+    },
+    "--fuzzy-tree": {
+      "about": "Look elsewhere in the destination for a delta basis",
+      "since": "3.5.3"
     },
     "--compare-dest": {
       "about": "Also compare destination files relative to DIR",
@@ -496,6 +547,24 @@
           "name": "DIR"
         }
       ]
+    },
+    "--compare-dest-per-dir": {
+      "about": "Compare missing files against a per-directory basis",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "since": "3.5.3"
+    },
+    "--copy-dest-per-dir": {
+      "about": "... and include independent copies of unchanged files",
+      "args": [
+        {
+          "name": "DIR"
+        }
+      ],
+      "since": "3.5.3"
     },
     "--compress, -z": {
       "about": "Compress file data during the transfer"
@@ -545,6 +614,15 @@
           "values": []
         }
       ]
+    },
+    "--skip-dir-with": {
+      "about": "Skip source directories containing a marker file",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "since": "3.5.3"
     },
     "--cvs-exclude, -C": {
       "about": "Auto-ignore files in the same way CVS does"
@@ -725,6 +803,15 @@
           "values": []
         }
       ]
+    },
+    "--placement-log": {
+      "about": "Record verified files reaching their final names",
+      "args": [
+        {
+          "name": "FILE"
+        }
+      ],
+      "since": "3.5.3"
     },
     "--password-file": {
       "about": "Read daemon-access password from FILE",
