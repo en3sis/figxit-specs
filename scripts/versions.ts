@@ -15,6 +15,7 @@ const LOOKUPS: Record<keyof Source["version"], Lookup> = {
     formulae ??= get("https://formulae.brew.sh/api/formula.json").then((all) => new Map(all.map((formula: any) => [formula.name, formula.versions.stable])));
     return (await formulae).get(name);
   },
+  cask: async (name) => (await get(`https://formulae.brew.sh/api/cask/${name}.json`)).version.split(",")[0],
   npm: async (name) => (await get(`https://registry.npmjs.org/${name}/latest`)).version,
   pypi: async (name) => (await get(`https://pypi.org/pypi/${name}/json`)).info.version,
   crate: async (name) => (await get(`https://crates.io/api/v1/crates/${name}`)).crate.max_stable_version,

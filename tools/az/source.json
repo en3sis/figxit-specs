@@ -1,5 +1,15 @@
 {
-  "version": {},
-  "read": "manual",
-  "separate": true
+  "version": {
+    "pypi": "azure-cli"
+  },
+  "read": "az",
+  "fetch": [
+    "uv tool install \"azure-cli==$VERSION\" --with setuptools",
+    "mkdir -p \"$PREFIX/extensions\" && cd \"$PREFIX/extensions\"",
+    "curl -fsSL --retry 3 https://codeload.github.com/Azure/azure-cli-extensions/tar.gz/HEAD | tar -xz --no-same-owner --strip-components=2 --wildcards --exclude='*/tests' --exclude='*/test' '*/src/*'",
+    "mkdir -p devops && curl -fsSL --retry 3 https://codeload.github.com/Azure/azure-devops-cli-extension/tar.gz/HEAD | tar -xz --no-same-owner --strip-components=2 -C devops --wildcards '*/azure-devops/*'",
+    "mkdir -p iot && curl -fsSL --retry 3 https://codeload.github.com/Azure/azure-iot-cli-extension/tar.gz/HEAD | tar -xz --no-same-owner --strip-components=1 -C iot --exclude='*/tests'",
+    "for folder in */; do name=${folder%/}; [ -f \"$name/setup.py\" ] || continue; (cd \"$name\" && \"$PREFIX/uv/azure-cli/bin/python\" -W ignore setup.py -q egg_info) || { mkdir -p \"$name/$name.egg-info\"; printf 'Metadata-Version: 2.1\\nName: %s\\nVersion: 0\\n' \"$name\" >\"$name/$name.egg-info/PKG-INFO\"; }; done"
+  ],
+  "split": true
 }

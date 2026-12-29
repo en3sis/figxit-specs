@@ -1,5 +1,15 @@
 {
-  "version": {},
-  "read": "manual",
-  "separate": true
+  "version": {
+    "cask": "gcloud-cli"
+  },
+  "read": "gcloud",
+  "packages": [
+    "python3"
+  ],
+  "fetch": [
+    "case $ARCH in arm64) machine=arm ;; *) machine=x86_64 ;; esac",
+    "curl -fsSL --retry 3 \"https://storage.googleapis.com/cloud-sdk-release/google-cloud-cli-$VERSION-linux-$machine.tar.gz\" | tar -xz --no-same-owner -C \"$PREFIX\"",
+    "ln -s \"$PREFIX/google-cloud-sdk/bin/gcloud\" \"$PREFIX/bin/gcloud\""
+  ],
+  "split": true
 }
