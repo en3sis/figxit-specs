@@ -1,6 +1,6 @@
 {
   "name": "expressots",
-  "checked": "4.6.4",
+  "checked": "5.1.0",
   "about": "Project",
   "options": {
     "--help, -h": {
@@ -12,7 +12,7 @@
   },
   "commands": {
     "new": {
-      "about": "Create a new application or micro project",
+      "about": "Create a v5 application, or a v4 one with --compat",
       "args": [
         {
           "name": "name",
@@ -21,31 +21,6 @@
         }
       ],
       "options": {
-        "--template, -t": {
-          "about": "Project template",
-          "args": [
-            {
-              "choices": [
-                "application",
-                "micro"
-              ],
-              "name": "template",
-              "about": "Choose a template"
-            }
-          ],
-          "inherited": true
-        },
-        "--target": {
-          "about": "Deployment target",
-          "args": [
-            {
-              "choices": [
-                "cloudflare"
-              ]
-            }
-          ],
-          "inherited": true
-        },
         "--package-manager, -p": {
           "about": "Package manager",
           "args": [
@@ -62,8 +37,37 @@
           ],
           "inherited": true
         },
+        "--directory, -d": {
+          "about": "Parent folder of the project",
+          "args": [
+            {
+              "name": "directory",
+              "about": "Select a directory"
+            }
+          ],
+          "inherited": true
+        },
+        "--compat": {
+          "about": "Write a v4 project, on @expressots/compat",
+          "inherited": true,
+          "since": "5.1.0"
+        },
+        "--template, -t": {
+          "about": "Only with --compat: template",
+          "args": [
+            {
+              "choices": [
+                "application",
+                "micro"
+              ],
+              "name": "template",
+              "about": "Choose a template"
+            }
+          ],
+          "inherited": true
+        },
         "--preset, -s": {
-          "about": "Middleware preset (application template only)",
+          "about": "Only with --compat: middleware of the application template",
           "args": [
             {
               "choices": [
@@ -78,20 +82,16 @@
           "inherited": true
         },
         "--events, -e": {
-          "about": "Scaffold application-with-events (boolean flag; do not pass a value)",
+          "about": "Only with --compat: add the event example to the application template",
           "inherited": true
         },
-        "--preview": {
-          "about": "Scaffold the v5 preview: the v5 API from @expressots/core/next (boolean flag)",
-          "inherited": true,
-          "since": "4.6.1"
-        },
-        "--directory, -d": {
-          "about": "Parent directory for the new project",
+        "--target": {
+          "about": "Only with --compat: deployment target of the micro template",
           "args": [
             {
-              "name": "directory",
-              "about": "Select a directory"
+              "choices": [
+                "cloudflare"
+              ]
             }
           ],
           "inherited": true
@@ -103,32 +103,43 @@
         "--version, -V": {
           "about": "Show version number",
           "inherited": true
+        },
+        "--preview": {
+          "about": "Scaffold the v5 preview: the v5 API from @expressots/core/next (boolean flag)",
+          "inherited": true,
+          "since": "4.6.1",
+          "until": "5.1.0"
         }
       },
       "commands": {
         "project-name": {
-          "about": "The name of the project"
+          "about": "Name of the project and its folder"
         },
-        "application": {
-          "about": "Full REST/GraphQL API (DI, controllers, lifecycle, presets)"
-        },
-        "micro": {
-          "about": "Single-file HTTP service via micro(), no DI container"
+        "expressots": {
+          "since": "5.1.0"
         },
         "api": {
-          "about": "REST API: security, compression, rate limit (default)"
+          "about": "Security, compression, rate limit"
         },
         "web": {
-          "about": "Api + cookies and session"
+          "about": "Api, cookies, session"
         },
         "graphql": {
-          "about": "GraphQL stack + Apollo scaffold"
+          "about": "Api, Apollo"
         },
         "microservice": {
-          "about": "Minimal parsing + compression"
+          "about": "Parsing, compression"
         },
         "minimal": {
-          "about": "Parse() only; wire the rest yourself"
+          "about": "Parsing"
+        },
+        "application": {
+          "about": "Full REST/GraphQL API (DI, controllers, lifecycle, presets)",
+          "until": "5.1.0"
+        },
+        "micro": {
+          "about": "Single-file HTTP service via micro(), no DI container",
+          "until": "5.1.0"
         }
       }
     },
@@ -203,7 +214,7 @@
           ]
         },
         "--app": {
-          "about": "V5 preview projects: the file that exports the application (default: <sourceRoot>/app.ts)",
+          "about": "V5 projects: the file that exports the application (default: <sourceRoot>/app.ts)",
           "args": [
             {}
           ],
@@ -229,19 +240,19 @@
       }
     },
     "inspect": {
-      "about": "Print routes, providers and dependencies, read from source",
+      "about": "Print routes, providers and dependencies (v5: loads the app; v4: reads its source)",
       "options": {
         "--json": {
           "about": "Print the whole report as one JSON object [default: false]"
         },
         "--src": {
-          "about": "Source directory to scan [default: \"./src\"]",
+          "about": "V4 projects: source directory to scan [default: \"./src\"]",
           "args": [
             {}
           ]
         },
         "--app": {
-          "about": "V5 preview projects: the file that exports the application (default: <sourceRoot>/app.ts)",
+          "about": "V5 projects: the file that exports the application (default: <sourceRoot>/app.ts)",
           "args": [
             {}
           ],
@@ -256,7 +267,7 @@
       }
     },
     "upgrade": {
-      "about": "Report what stands between a v4 project and the v5 API",
+      "about": "Show what a v4 project becomes on the v5 API; --write changes the files",
       "args": [
         {
           "name": "modules..",
@@ -264,6 +275,10 @@
         }
       ],
       "options": {
+        "--write": {
+          "about": "Change the files of the modules that are ready",
+          "since": "5.1.0"
+        },
         "--without": {
           "about": "Accept losing application-wide middleware v5 does not have (e.g. rate-limit,session)"
         },
@@ -322,7 +337,7 @@
           ]
         },
         "--priority": {
-          "about": "Priority for interceptors/handlers (lower = earlier execution) [default: 10]",
+          "about": "Priority of an event handler, and of a v4 interceptor (lower runs first)",
           "args": [
             {}
           ]
@@ -390,7 +405,7 @@
       ],
       "options": {
         "--preset": {
-          "about": "Container preset, for production and staging (minimal, secure, fast-startup, dev, multi-arch, standard · default: standard)"
+          "about": "Container preset, for production and staging (minimal, secure, fast-startup, multi-arch, standard · default: standard)"
         },
         "--analyze": {
           "about": "Analyze project before generating (default: true)"
@@ -693,7 +708,7 @@
           "inherited": true
         },
         "--service, -s": {
-          "about": "Service type (ecs, eks, lambda, cloudrun, gke, aci, aks, web-service)",
+          "about": "Accepted, but has no effect: one service per provider (ecs, eks, lambda, cloudrun, gke, aci, aks, web-service)",
           "inherited": true
         },
         "--instances, -i": {
@@ -717,7 +732,7 @@
           "inherited": true
         },
         "--region, -r": {
-          "about": "Cloud region (default: us-east-1)",
+          "about": "Accepted, but has no effect: the prices have no regions",
           "inherited": true
         },
         "--hours": {
@@ -725,17 +740,17 @@
           "inherited": true
         },
         "--format": {
-          "about": "Output format (text, json, markdown · default: text)",
+          "about": "Output format of estimate and compare (text, json, markdown · default: text)",
           "inherited": true
         },
         "--output, -o": {
-          "about": "Write output to a file",
+          "about": "Write the report of estimate and compare to a file",
           "inherited": true
         }
       },
       "commands": {
         "estimate, cost": {
-          "about": "Estimate cost for a provider/service",
+          "about": "Estimate the cost for a provider, or for all",
           "since": "4.6.4"
         },
         "compare": {
@@ -751,7 +766,7 @@
           "since": "4.6.4"
         },
         "update": {
-          "about": "Refresh pricing data from remote",
+          "about": "Check your own price list",
           "since": "4.6.4"
         },
         "info": {
@@ -759,6 +774,106 @@
           "since": "4.6.4"
         }
       }
+    },
+    "studio": {
+      "about": "Launch ExpressoTS Studio",
+      "options": {
+        "--port, -p": {
+          "about": "UI port [default: 3333]",
+          "args": [
+            {}
+          ]
+        },
+        "--agent-port, -a": {
+          "about": "Agent WebSocket port [default: 3334]",
+          "args": [
+            {}
+          ]
+        },
+        "--no-browser": {
+          "about": "Do not open browser automatically [default: false]"
+        },
+        "--src": {
+          "about": "No effect: Studio takes the routes from the running application",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Show command help"
+        },
+        "--version, -V": {
+          "about": "Show version number"
+        }
+      }
+    },
+    "openapi": {
+      "about": "Generate an OpenAPI 3.1 spec from your project",
+      "options": {
+        "--out, -o": {
+          "about": "Output file path [default: \"openapi.json\"]",
+          "args": [
+            {}
+          ]
+        },
+        "--src": {
+          "about": "V4 projects: source directory to scan [default: \"./src\"]",
+          "args": [
+            {}
+          ]
+        },
+        "--app": {
+          "about": "V5 projects: the file that exports the application (default: <sourceRoot>/app.ts)",
+          "args": [
+            {}
+          ],
+          "since": "4.6.1"
+        },
+        "--api-version": {
+          "about": "V4 projects: restrict output to a single API version (e.g. 2)",
+          "args": [
+            {}
+          ]
+        },
+        "--global-prefix": {
+          "about": "V4 projects: global route prefix (e.g. /api)",
+          "args": [
+            {}
+          ]
+        },
+        "--fail-on-drift": {
+          "about": "Diff against a committed spec and exit non-zero on drift (CI gate)",
+          "args": [
+            {}
+          ]
+        },
+        "--title": {
+          "about": "API title for info.title",
+          "args": [
+            {}
+          ]
+        },
+        "--help, -h": {
+          "about": "Show command help"
+        },
+        "--version, -V": {
+          "about": "Show version number"
+        }
+      }
+    },
+    "resources": {
+      "about": "(r) Show full command & schematics reference",
+      "options": {
+        "--help, -h": {
+          "about": "Show command help"
+        },
+        "--version, -V": {
+          "about": "Show version number"
+        }
+      }
+    },
+    "completion": {
+      "about": "Generate a shell completion script"
     },
     "templates, tpl": {
       "about": "(tpl) Manage CI/CD, Docker, and Kubernetes templates",
@@ -807,107 +922,8 @@
           "about": "Show template system status",
           "since": "4.6.4"
         }
-      }
-    },
-    "studio": {
-      "about": "Launch ExpressoTS Studio",
-      "options": {
-        "--port, -p": {
-          "about": "UI port [default: 3333]",
-          "args": [
-            {}
-          ]
-        },
-        "--agent-port, -a": {
-          "about": "Agent WebSocket port [default: 3334]",
-          "args": [
-            {}
-          ]
-        },
-        "--no-browser": {
-          "about": "Do not open browser automatically [default: false]"
-        },
-        "--src": {
-          "about": "Source directory to scan [default: \"./src\"]",
-          "args": [
-            {}
-          ]
-        },
-        "--help, -h": {
-          "about": "Show command help"
-        },
-        "--version, -V": {
-          "about": "Show version number"
-        }
-      }
-    },
-    "openapi": {
-      "about": "Generate an OpenAPI 3.1 spec from your project",
-      "options": {
-        "--out, -o": {
-          "about": "Output file path [default: \"openapi.json\"]",
-          "args": [
-            {}
-          ]
-        },
-        "--src": {
-          "about": "Source directory to scan [default: \"./src\"]",
-          "args": [
-            {}
-          ]
-        },
-        "--app": {
-          "about": "V5 preview projects: the file that exports the application (default: <sourceRoot>/app.ts)",
-          "args": [
-            {}
-          ],
-          "since": "4.6.1"
-        },
-        "--api-version": {
-          "about": "Restrict output to a single API version (e.g. 2)",
-          "args": [
-            {}
-          ]
-        },
-        "--global-prefix": {
-          "about": "Global route prefix (e.g. /api)",
-          "args": [
-            {}
-          ]
-        },
-        "--fail-on-drift": {
-          "about": "Diff against a committed spec and exit non-zero on drift (CI gate)",
-          "args": [
-            {}
-          ]
-        },
-        "--title": {
-          "about": "API title for info.title",
-          "args": [
-            {}
-          ]
-        },
-        "--help, -h": {
-          "about": "Show command help"
-        },
-        "--version, -V": {
-          "about": "Show version number"
-        }
-      }
-    },
-    "resources": {
-      "about": "(r) Show full command & schematics reference",
-      "options": {
-        "--help, -h": {
-          "about": "Show command help"
-        },
-        "--version, -V": {
-          "about": "Show version number"
-        }
-      }
-    },
-    "completion": {
-      "about": "Generate a shell completion script"
+      },
+      "until": "5.1.0"
     }
   }
 }
