@@ -1,6 +1,6 @@
 {
   "name": "sanity",
-  "checked": "8.43.1",
+  "checked": "8.46.1",
   "about": "Sanity CLI tool for managing Sanity projects and organizations",
   "commands": {
     "api": {
@@ -96,13 +96,629 @@
       }
     },
     "assets": {
-      "about": "Upload one image or file to a Sanity dataset, from a local path or a URL, and print the asset document as JSON"
+      "about": "Upload one image or file to a Sanity dataset, from a local path or a URL, and print the asset document as JSON",
+      "commands": {
+        "upload": {
+          "about": "Upload one image or file to a Sanity dataset, from a local path or a URL, and print the asset document as JSON",
+          "options": {
+            "--content-type": {
+              "about": "MIME type of the asset, such as image/png or application/pdf",
+              "args": [
+                {
+                  "name": "mime-type"
+                }
+              ]
+            },
+            "--file": {
+              "about": "Path to the local file to upload",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "--filename": {
+              "about": "Original filename stored on the asset document",
+              "args": [
+                {
+                  "name": "filename"
+                }
+              ]
+            },
+            "--from-url": {
+              "about": "Https URL for Sanity to fetch the asset from, instead of uploading a local file",
+              "args": [
+                {
+                  "name": "url"
+                }
+              ]
+            },
+            "--type": {
+              "about": "[default: image] Asset type to create <options: image|file>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to upload the asset to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to upload the asset to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "backups": {
-      "about": "Manage dataset backups"
+      "about": "Manage dataset backups",
+      "commands": {
+        "disable": {
+          "about": "Disable backup for a dataset",
+          "args": [
+            {
+              "name": "DATASET",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to disable backups for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "download": {
+          "about": "Download a dataset backup to a local file",
+          "args": [
+            {
+              "name": "DATASET",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--backup-id": {
+              "about": "(required) The backup ID to download",
+              "args": [
+                {}
+              ]
+            },
+            "--concurrency": {
+              "about": "[default: 10] Concurrent number of backup item downloads (max: 24)",
+              "args": [
+                {}
+              ]
+            },
+            "--out": {
+              "about": "The file or directory path the backup should download to",
+              "args": [
+                {}
+              ]
+            },
+            "--overwrite": {
+              "about": "Allows overwriting of existing backup file"
+            },
+            "--project, -p": {
+              "about": "Project ID to download backup from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "enable": {
+          "about": "Enable backup for a dataset",
+          "args": [
+            {
+              "name": "DATASET",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to enable backups for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List available backups for a dataset",
+          "args": [
+            {
+              "name": "DATASET",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--limit, -l": {
+              "about": "[default: 30] Maximum number of backups returned",
+              "args": [
+                {}
+              ]
+            },
+            "--after": {
+              "about": "Only return backups after this date (inclusive, YYYY-MM-DD format)",
+              "args": [
+                {}
+              ]
+            },
+            "--before": {
+              "about": "Only return backups before this date (exclusive, YYYY-MM-DD format)",
+              "args": [
+                {}
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to list backups for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "blueprints": {
-      "about": "Local Blueprint and remote Stack management commands"
+      "about": "Local Blueprint and remote Stack management commands",
+      "commands": {
+        "add": {
+          "about": "Use \"functions add\" instead",
+          "options": {
+            "--install, -i": {
+              "about": "Shortcut for --fn-installer npm"
+            },
+            "--name, -n": {
+              "about": "Name of the resource to add",
+              "args": [
+                {}
+              ]
+            },
+            "--example": {
+              "about": "Example to use for the function resource",
+              "args": [
+                {}
+              ]
+            },
+            "--fn-helpers": {
+              "about": "Add helpers to the new function"
+            },
+            "--no-fn-helpers": {},
+            "--fn-installer": {
+              "about": "Which package manager to use when installing the @sanity/functions helpers <options: skip|npm|pnpm|yarn>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--fn-type": {
+              "about": "Document change event(s) that should trigger the function; you can specify multiple events by specifying this flag multiple times",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--javascript": {
+              "about": "Use JavaScript instead of TypeScript"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--language": {
+              "about": "[default: ts] Language of the new function <options: ts|js>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "config": {
+          "about": "View or edit the local Blueprint configuration",
+          "options": {
+            "--edit, -e": {
+              "about": "Modify the configuration interactively, or directly when combined with ID flags"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID to set in the configuration",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "deploy": {
+          "about": "Deploy the local Blueprint to the remote Stack",
+          "options": {
+            "--message, -m": {
+              "about": "Message describing the deployment (e.g. reason for change)",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--new-stack-name": {
+              "about": "Set a new name for the Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--no-wait": {
+              "about": "Do not wait for Stack deployment to complete"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID to use instead of the locally configured Stack",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "destroy": {
+          "about": "Destroy a remote Stack deployment and its resources",
+          "options": {
+            "--force, -f": {
+              "about": "Force Stack destruction (skip confirmation)"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--no-wait": {
+              "about": "Do not wait for Stack destruction to complete"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID to destroy (defaults to the locally configured Stack)",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "doctor": {
+          "about": "Diagnose potential issues with local Blueprint and remote Stack configuration",
+          "options": {
+            "--path, -p": {
+              "about": "[env: SANITY_BLUEPRINT_PATH] Path to a Blueprint file or directory containing one",
+              "args": [
+                {}
+              ]
+            },
+            "--fix": {
+              "about": "Interactively fix configuration issues"
+            },
+            "--json": {
+              "about": "Format output as json"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "info": {
+          "about": "Display the status and resources of the remote Stack deployment",
+          "options": {
+            "--verbose, -v": {
+              "about": "Show resource and external IDs"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "init": {
+          "about": "Initialize a Blueprint and create a remote Stack",
+          "args": [
+            {
+              "name": "DIR",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--blueprint-type": {
+              "about": "Blueprint manifest type to use for the local Blueprint <options: json|js|ts>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--dir": {
+              "about": "Directory to create the local Blueprint in",
+              "args": [
+                {}
+              ]
+            },
+            "--example": {
+              "about": "Example to use for the local Blueprint",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack-id": {
+              "about": "Existing Stack ID used to scope local Blueprint",
+              "args": [
+                {}
+              ]
+            },
+            "--stack-name": {
+              "about": "Name to use for a new Stack provisioned during initialization",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "logs": {
+          "about": "Display logs for the current Blueprint's Stack deployment",
+          "options": {
+            "--limit, -l": {
+              "about": "Maximum number of log entries to retrieve (1-500)",
+              "args": [
+                {}
+              ]
+            },
+            "--watch, -w": {
+              "about": "Watch for new Stack logs"
+            },
+            "--before": {
+              "about": "Only show logs before this ISO 8601 timestamp",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--since": {
+              "about": "Only show logs after this ISO 8601 timestamp",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID to use instead of the locally configured Stack",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "mint-deploy-token": {
+          "about": "Create a robot API token for deploying Blueprints from CI/CD",
+          "options": {
+            "--print, -P": {
+              "about": "Print only the raw token to stdout (suitable for shell substitution)"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--label": {
+              "about": "Human-readable label for the robot",
+              "args": [
+                {}
+              ]
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "plan": {
+          "about": "Preview changes that will be applied to the remote Stack",
+          "options": {
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID to use instead of the locally configured Stack",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "promote": {
+          "about": "Promote a Stack from project scope to organization scope",
+          "options": {
+            "--force": {
+              "about": "Skip confirmation prompt"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--new-stack-name": {
+              "about": "Set a new name for the Stack while promoting",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--stack": {
+              "about": "Stack name or ID to promote",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "stacks": {
+          "about": "List remote Stack deployments for your project or organization",
+          "options": {
+            "--all": {
+              "about": "List Stacks from every organization and project you have access to"
+            },
+            "--include-projects": {
+              "about": "Include Stacks from all projects within the organization"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "codemod": {
       "about": "Updates Sanity Studio codebase with a code modification script",
@@ -137,7 +753,901 @@
       }
     },
     "context": {
-      "about": "Manage Context knowledge bases and MCP endpoints"
+      "about": "Manage Context knowledge bases and MCP endpoints",
+      "commands": {
+        "documents": {
+          "about": "Get a document's markdown",
+          "commands": {
+            "content": {
+              "about": "Get a document's markdown",
+              "options": {
+                "--output, -o": {
+                  "about": "Write the content to this file instead of stdout",
+                  "args": [
+                    {
+                      "name": "file"
+                    }
+                  ]
+                },
+                "--chunk": {
+                  "about": "Return only this chunk's lines",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--format": {
+                  "about": "Response format",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--line-numbers": {
+                  "about": "Number each line as citations number them"
+                },
+                "--lines": {
+                  "about": "Return only these lines, from 1 and inclusive: `10-20`, or `10` for line 10 to the end",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a document",
+              "options": {
+                "--yes, -y": {
+                  "about": "Skip confirmation prompt (unattended mode)"
+                }
+              }
+            },
+            "edit": {
+              "about": "Keep a missing document",
+              "options": {
+                "--state": {
+                  "about": "(required) Set to `active` to keep a `missing` page in the knowledge base",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                }
+              }
+            },
+            "get": {
+              "about": "Get a document"
+            },
+            "list": {
+              "about": "List documents",
+              "options": {
+                "--ids": {
+                  "about": "Comma-separated IDs of the documents to return, up to 200, in any state",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--limit": {
+                  "about": "The maximum number of items to return",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--source": {
+                  "about": "Return only the documents of this source",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--state": {
+                  "about": "Return only documents in this state",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "entries": {
+          "about": "Get an entry and its content",
+          "commands": {
+            "get": {
+              "about": "Get an entry and its content"
+            },
+            "list": {
+              "about": "List the entries a knowledge base build produced"
+            },
+            "rebuild": {
+              "about": "Rebuild an entry from its sources",
+              "options": {
+                "--watch": {
+                  "about": "Wait for the job to finish, exiting non-zero if it fails"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "instructions": {
+          "about": "Create an instruction",
+          "commands": {
+            "create": {
+              "about": "Create an instruction",
+              "options": {
+                "--rebuild-paths": {
+                  "about": "Paths of entries to rebuild under the new instruction right away",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--scope-document-ids": {
+                  "about": "(required) IDs of the documents the instruction applies to",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--statement": {
+                  "about": "(required) The instruction in plain language",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--verified": {
+                  "about": "Whether you already checked the instruction for entries that contradict it"
+                },
+                "--no-verified": {}
+              }
+            },
+            "delete": {
+              "about": "Delete an instruction",
+              "options": {
+                "--yes, -y": {
+                  "about": "Skip confirmation prompt (unattended mode)"
+                },
+                "--rebuild": {
+                  "about": "Set to `true` to rebuild every entry built from the instruction's documents once it is deleted, so pages written under the instruction…"
+                },
+                "--no-rebuild": {}
+              }
+            },
+            "edit": {
+              "about": "Update an instruction",
+              "options": {
+                "--scope-document-ids": {
+                  "about": "IDs of the documents the instruction applies to",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--statement": {
+                  "about": "The new instruction text",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "issues": {
+          "about": "Accept and apply issues",
+          "commands": {
+            "apply": {
+              "about": "Accept and apply issues",
+              "options": {
+                "--watch": {
+                  "about": "Wait for the job to finish, exiting non-zero if it fails"
+                }
+              }
+            },
+            "dismiss": {
+              "about": "Dismiss an issue"
+            },
+            "get": {
+              "about": "Get details of an issue"
+            },
+            "list": {
+              "about": "List issues found by knowledge base builds",
+              "options": {
+                "--kind": {
+                  "about": "Only list issues of this kind <options: conflict|update_required>",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--scope": {
+                  "about": "Only list issues about this entry path or anything under it (`*` for knowledge-base-wide issues)",
+                  "args": [
+                    {
+                      "name": "path"
+                    }
+                  ]
+                },
+                "--severity": {
+                  "about": "Only list issues of this severity <options: critical|suggestion>",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--status": {
+                  "about": "Only list issues with this status (rejected = dismissed, accepted = resolved or applied) <options: open|accepted|rejected>",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                }
+              }
+            },
+            "reopen": {
+              "about": "Reopen an accepted conflict"
+            },
+            "resolve": {
+              "about": "Resolve a conflict issue",
+              "options": {
+                "--side": {
+                  "about": "(required) Index of the correct side, as listed by `sanity context issues get`",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--watch": {
+                  "about": "Wait for the job to finish, exiting non-zero if it fails"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "jobs": {
+          "about": "Get a job",
+          "commands": {
+            "get": {
+              "about": "Get a job",
+              "options": {
+                "--watch": {
+                  "about": "Wait for the job to finish, exiting non-zero if it fails"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "mcp": {
+          "about": "Create a Context MCP endpoint that serves knowledge bases and a dataset to agents",
+          "commands": {
+            "create": {
+              "about": "Create a Context MCP endpoint that serves knowledge bases and a dataset to agents",
+              "options": {
+                "--dataset, -d": {
+                  "about": "Dataset the endpoint serves",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--groq-filter": {
+                  "about": "GROQ filter that limits which dataset documents the endpoint serves",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--instructions": {
+                  "about": "Instructions the endpoint serves to connecting agents",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--knowledge-base": {
+                  "about": "Knowledge base the endpoint serves; repeat the flag to serve several",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--perspective": {
+                  "about": "Perspective agents query the dataset with <options: published|drafts|raw>",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--semantic-search": {
+                  "about": "Let agents use semantic search on the dataset (--no-semantic-search to turn it off)"
+                },
+                "--no-semantic-search": {},
+                "--title": {
+                  "about": "(required) MCP endpoint title",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--workspace": {
+                  "about": "Studio workspace whose schema agents use, instead of the first workspace",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--project, -p": {
+                  "about": "Project the dataset belongs to (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--organization": {
+                  "about": "Organization to create the MCP endpoint in (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a Context MCP endpoint, which disconnects any agents using it",
+              "options": {
+                "--yes, -y": {
+                  "about": "Skip confirmation prompt (unattended mode)"
+                },
+                "--organization": {
+                  "about": "Organization the MCP endpoint belongs to (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "get": {
+              "about": "Get details of a Context MCP endpoint, including its URL",
+              "options": {
+                "--organization": {
+                  "about": "Organization the MCP endpoint belongs to (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "initial-context": {
+              "about": "Get an MCP endpoint's initial context",
+              "options": {
+                "--heading_offset": {
+                  "about": "How many levels to shift markdown headings down, from `0` to `6`",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--link-resolver": {
+                  "about": "A JSON array that adds `_url` fields to query results",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--organization": {
+                  "about": "Organization ID (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "list": {
+              "about": "List Context MCP endpoints in an organization",
+              "options": {
+                "--organization": {
+                  "about": "Organization to list MCP endpoints for (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "status": {
+              "about": "Check whether an agent connecting with your credentials can use a Context MCP endpoint",
+              "options": {
+                "--organization": {
+                  "about": "Organization the MCP endpoint belongs to (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "update": {
+              "about": "Update a Context MCP endpoint",
+              "options": {
+                "--dataset, -d": {
+                  "about": "Dataset the endpoint serves, replacing its current dataset",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--add-knowledge-base": {
+                  "about": "Knowledge base to add to the endpoint; repeat the flag to add several",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--groq-filter": {
+                  "about": "GROQ filter that limits which dataset documents the endpoint serves (\"\" removes it)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--instructions": {
+                  "about": "Instructions the endpoint serves to connecting agents (\"\" removes them)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--no-dataset": {
+                  "about": "Stop serving the dataset, which also removes the GROQ filter"
+                },
+                "--perspective": {
+                  "about": "Perspective agents query the dataset with <options: published|drafts|raw>",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--remove-knowledge-base": {
+                  "about": "Knowledge base to remove from the endpoint; repeat the flag to remove several",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--semantic-search": {
+                  "about": "Let agents use semantic search on the dataset (--no-semantic-search to turn it off)"
+                },
+                "--no-semantic-search": {},
+                "--title": {
+                  "about": "New MCP endpoint title",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--workspace": {
+                  "about": "Studio workspace whose schema agents use (\"\" goes back to the first workspace)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--project, -p": {
+                  "about": "Project the dataset belongs to (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--organization": {
+                  "about": "Organization the MCP endpoint belongs to (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "sources": {
+          "about": "Add a source",
+          "commands": {
+            "syncs": {
+              "about": "Confirm a held sync's deletions",
+              "commands": {
+                "confirm": {
+                  "about": "Confirm a held sync's deletions"
+                },
+                "discard": {
+                  "about": "Discard a held sync's deletions"
+                },
+                "get": {
+                  "about": "Get a sync"
+                },
+                "list": {
+                  "about": "List a source's syncs",
+                  "options": {
+                    "--limit": {
+                      "about": "The maximum number of items to return",
+                      "args": [
+                        {}
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "create": {
+              "about": "Add a source",
+              "options": {
+                "--content-type": {
+                  "about": "The format of `content`: `text/markdown` (the default) or `text/plain`",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--dry-run": {
+                  "about": "Set to `true` to estimate what a crawl would fetch without adding the source"
+                },
+                "--no-dry-run": {},
+                "--exclude-paths": {
+                  "about": "Regular expressions for URL paths to skip",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--file": {
+                  "about": "Local file to upload as a files source: a document, or a zip, tar or gzip archive of them",
+                  "args": [
+                    {
+                      "name": "path"
+                    }
+                  ]
+                },
+                "--ignore-query-parameters": {
+                  "about": "Whether to treat URLs that differ only by query string as one page"
+                },
+                "--no-ignore-query-parameters": {},
+                "--include-paths": {
+                  "about": "Regular expressions for URL paths to crawl",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--max-depth": {
+                  "about": "How many levels deep the crawl goes from the root URL",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--page-limit": {
+                  "about": "The maximum number of pages to crawl",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--query": {
+                  "about": "A GROQ query that selects the documents, with an optional projection",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--sanity-dataset-id": {
+                  "about": "The dataset to read documents from",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--sanity-project-id": {
+                  "about": "The ID of the Sanity project to read documents from",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--sitemap-only": {
+                  "about": "Whether to crawl only the pages listed in the site's sitemap"
+                },
+                "--no-sitemap-only": {},
+                "--text": {
+                  "about": "Text or markdown to hold as a files source, read from a local file or `-` for stdin",
+                  "args": [
+                    {
+                      "choices": [
+                        "path",
+                        "-"
+                      ]
+                    }
+                  ]
+                },
+                "--title": {
+                  "about": "The source's title",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--type": {
+                  "about": "The source type",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--url": {
+                  "about": "The URL to start crawling from",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--watch": {
+                  "about": "Wait for the sync to settle, exiting non-zero unless it completes: when it fails, is cancelled or is held for confirmation"
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a source",
+              "options": {
+                "--yes, -y": {
+                  "about": "Skip confirmation prompt (unattended mode)"
+                }
+              }
+            },
+            "edit": {
+              "about": "Update a source",
+              "options": {
+                "--confirm-deletions": {
+                  "about": "Set to `true` to apply new crawl options that delete many documents"
+                },
+                "--no-confirm-deletions": {},
+                "--exclude-paths": {
+                  "about": "Regular expressions for URL paths to skip",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--ignore-query-parameters": {
+                  "about": "Whether to treat URLs that differ only by query string as one page"
+                },
+                "--no-ignore-query-parameters": {},
+                "--include-paths": {
+                  "about": "Regular expressions for URL paths to crawl",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--max-depth": {
+                  "about": "How many levels deep the crawl goes from the root URL",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--page-limit": {
+                  "about": "The maximum number of pages to crawl",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--query": {
+                  "about": "For a `sanity-dataset` source, the GROQ query, replacing the stored one",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--sitemap-only": {
+                  "about": "Whether to crawl only the pages listed in the site's sitemap"
+                },
+                "--no-sitemap-only": {},
+                "--sync-frequency": {
+                  "about": "For a `web` or `sanity-dataset` source, how often it syncs on its own: `weekly` or `monthly`",
+                  "args": [
+                    {
+                      "name": "option"
+                    }
+                  ]
+                },
+                "--title": {
+                  "about": "The source's title",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "get": {
+              "about": "Get a source"
+            },
+            "list": {
+              "about": "List sources",
+              "options": {
+                "--limit": {
+                  "about": "The maximum number of items to return",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "sync": {
+              "about": "Sync a source",
+              "options": {
+                "--watch": {
+                  "about": "Wait for the sync to settle, exiting non-zero unless it completes: when it fails, is cancelled or is held for confirmation"
+                }
+              }
+            },
+            "upload": {
+              "about": "Upload a file to a source",
+              "options": {
+                "--content-type": {
+                  "about": "MIME type of the file, inferred from the file extension when omitted",
+                  "args": [
+                    {
+                      "name": "type"
+                    }
+                  ]
+                },
+                "--file": {
+                  "about": "(required) Local file to upload: a document, or a zip, tar or gzip archive of them",
+                  "args": [
+                    {
+                      "name": "path"
+                    }
+                  ]
+                },
+                "--watch": {
+                  "about": "Wait for the sync to settle, exiting non-zero unless it completes: when it fails, is cancelled or is held for confirmation"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "build": {
+          "about": "Start a knowledge base build",
+          "options": {
+            "--cancel": {
+              "about": "Cancel the running build instead of starting one"
+            },
+            "--watch": {
+              "about": "Wait for the job to finish, exiting non-zero if it fails"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "create": {
+          "about": "Create a knowledge base",
+          "options": {
+            "--description": {
+              "about": "A short description of what the knowledge base covers",
+              "args": [
+                {}
+              ]
+            },
+            "--draft": {
+              "about": "Whether to create the knowledge base as a draft"
+            },
+            "--no-draft": {},
+            "--title": {
+              "about": "The knowledge base's title",
+              "args": [
+                {}
+              ]
+            },
+            "--organization": {
+              "about": "Organization ID (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "delete": {
+          "about": "Delete a knowledge base",
+          "options": {
+            "--yes, -y": {
+              "about": "Skip confirmation prompt (unattended mode)"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "get": {
+          "about": "Get a knowledge base",
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List knowledge bases",
+          "options": {
+            "--include-drafts": {
+              "about": "Set to `true` to also list the organization's drafts, which have `state` set to `draft`"
+            },
+            "--no-include-drafts": {},
+            "--limit": {
+              "about": "The maximum number of items to return",
+              "args": [
+                {}
+              ]
+            },
+            "--organization": {
+              "about": "Organization ID (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "query": {
+          "about": "Query an organization's Context documents with GROQ",
+          "options": {
+            "--params": {
+              "about": "Query parameters as a JSON object",
+              "args": [
+                {
+                  "name": "json"
+                }
+              ]
+            },
+            "--organization": {
+              "about": "Organization to query (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "sync": {
+          "about": "Sync every source",
+          "since": "8.46.1"
+        },
+        "update": {
+          "about": "Update a knowledge base",
+          "options": {
+            "--description": {
+              "about": "The knowledge base's new description",
+              "args": [
+                {}
+              ]
+            },
+            "--draft": {
+              "about": "Set to `false` to finish a draft, so it can be built and is listed with your other knowledge bases"
+            },
+            "--no-draft": {},
+            "--title": {
+              "about": "The knowledge base's new title",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "cors": {
       "about": "Manage CORS origins for your project",
@@ -208,10 +1718,490 @@
       }
     },
     "datasets": {
-      "about": "Manage datasets in your project"
+      "about": "Manage datasets in your project",
+      "commands": {
+        "alias": {
+          "about": "Create a dataset alias for the project",
+          "commands": {
+            "create": {
+              "about": "Create a dataset alias for the project",
+              "args": [
+                {
+                  "name": "ALIASNAME",
+                  "optional": true
+                },
+                {
+                  "name": "TARGETDATASET",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--project, -p": {
+                  "about": "Project ID to create dataset alias in (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "delete": {
+              "about": "Delete a dataset alias from the project",
+              "options": {
+                "--force": {
+                  "about": "(required) Skip confirmation prompt and delete immediately"
+                },
+                "--project, -p": {
+                  "about": "Project ID to delete dataset alias from (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "link": {
+              "about": "Link a dataset alias to a dataset in the project",
+              "args": [
+                {
+                  "name": "ALIASNAME",
+                  "optional": true
+                },
+                {
+                  "name": "TARGETDATASET",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--force": {
+                  "about": "Skip confirmation prompt when relinking existing alias"
+                },
+                "--project, -p": {
+                  "about": "Project ID to link dataset alias in (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "unlink": {
+              "about": "Unlink a dataset alias from its dataset in the project",
+              "args": [
+                {
+                  "name": "ALIASNAME",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--force": {
+                  "about": "(required) Skip confirmation prompt and unlink immediately"
+                },
+                "--project, -p": {
+                  "about": "Project ID to unlink dataset alias in (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "embeddings": {
+          "about": "Disable embeddings for a dataset",
+          "commands": {
+            "disable": {
+              "about": "Disable embeddings for a dataset",
+              "args": [
+                {
+                  "name": "DATASET",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--project, -p": {
+                  "about": "Project ID to disable embeddings for (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "enable": {
+              "about": "Enable embeddings for a dataset",
+              "args": [
+                {
+                  "name": "DATASET",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--projection": {
+                  "about": "GROQ projection defining which fields to embed (e.g. \"{ title, body }\")",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--wait": {
+                  "about": "Wait for embeddings processing to complete before returning"
+                },
+                "--project, -p": {
+                  "about": "Project ID to enable embeddings for (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "status": {
+              "about": "Show embeddings settings and status for a dataset",
+              "args": [
+                {
+                  "name": "DATASET",
+                  "optional": true
+                }
+              ],
+              "options": {
+                "--project, -p": {
+                  "about": "Project ID to check embeddings status for (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "visibility": {
+          "about": "Get the visibility of a dataset",
+          "commands": {
+            "get": {
+              "about": "Get the visibility of a dataset",
+              "options": {
+                "--project, -p": {
+                  "about": "Project ID to get dataset visibility for (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            },
+            "set": {
+              "about": "Set the visibility of a dataset",
+              "options": {
+                "--project, -p": {
+                  "about": "Project ID to set dataset visibility for (overrides CLI configuration)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "copy": {
+          "about": "Copy a dataset or manage copy jobs",
+          "args": [
+            {
+              "name": "SOURCE",
+              "optional": true
+            },
+            {
+              "name": "TARGET",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--attach": {
+              "about": "Attach to the running copy process to show progress",
+              "args": [
+                {}
+              ]
+            },
+            "--detach": {
+              "about": "Start the copy without waiting for it to finish"
+            },
+            "--limit": {
+              "about": "Maximum number of jobs returned (default 10, max 1000)",
+              "args": [
+                {}
+              ]
+            },
+            "--list": {
+              "about": "Lists all dataset copy jobs"
+            },
+            "--offset": {
+              "about": "Start position in the list of jobs",
+              "args": [
+                {}
+              ]
+            },
+            "--skip-content-releases": {
+              "about": "Don't copy content release documents to the target dataset"
+            },
+            "--skip-history": {
+              "about": "Don't preserve document history on copy"
+            },
+            "--project, -p": {
+              "about": "Project ID to copy dataset in (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "create": {
+          "about": "Create a new dataset for the project",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--embeddings": {
+              "about": "Enable embeddings for this dataset"
+            },
+            "--embeddings-projection": {
+              "about": "GROQ projection for embeddings indexing (e.g. \"{ title, body }\")",
+              "args": [
+                {}
+              ]
+            },
+            "--visibility": {
+              "about": "Set visibility for this dataset (custom/private/public) <options: custom|private|public>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to create dataset in (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "delete": {
+          "about": "Delete a dataset from the project",
+          "options": {
+            "--force": {
+              "about": "(required) Do not prompt for delete confirmation - forcefully delete"
+            },
+            "--project, -p": {
+              "about": "Project ID to delete dataset from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "export": {
+          "about": "Export a dataset to a local gzipped tarball",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            },
+            {
+              "name": "DESTINATION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--asset-concurrency": {
+              "about": "[default: 8] Concurrent number of asset downloads",
+              "args": [
+                {}
+              ]
+            },
+            "--mode": {
+              "about": "[default: stream] Export mode ('cursor' is faster for large datasets but may miss concurrent changes) <options: stream|cursor>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--no-assets": {
+              "about": "Export only non-asset documents and remove references to image assets"
+            },
+            "--no-compress": {
+              "about": "Skips compressing tarball entries (still generates a gzip file)"
+            },
+            "--no-drafts": {
+              "about": "Export only published versions of documents"
+            },
+            "--no-strict-asset-verification": {
+              "about": "Do not abort the export when an asset fails hash or content-length verification"
+            },
+            "--overwrite": {
+              "about": "Overwrite any file with the same name"
+            },
+            "--raw": {
+              "about": "Extract only documents, without rewriting asset references"
+            },
+            "--types": {
+              "about": "Defines which document types to export (comma-separated)",
+              "args": [
+                {}
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to export dataset from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "import": {
+          "about": "Import documents to a Sanity dataset",
+          "args": [
+            {
+              "name": "TARGETDATASET",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--dataset, -d": {
+              "about": "Dataset to import to",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--token, -t": {
+              "about": "[env: SANITY_IMPORT_TOKEN] Token to authenticate with",
+              "args": [
+                {}
+              ]
+            },
+            "--allow-assets-in-different-dataset": {
+              "about": "Allow asset documents to reference different project/dataset"
+            },
+            "--allow-failing-assets": {
+              "about": "Skip assets that cannot be fetched/uploaded"
+            },
+            "--allow-local-assets": {
+              "about": "Allow a trusted local import to use assets outside the input directory or archive"
+            },
+            "--allow-private-asset-urls": {
+              "about": "Use the default network transport for trusted import data, including private addresses"
+            },
+            "--allow-replacement-characters": {
+              "about": "Allow unicode replacement characters in imported documents"
+            },
+            "--allow-system-documents": {
+              "about": "Imports system documents"
+            },
+            "--asset-concurrency": {
+              "about": "Number of parallel asset imports",
+              "args": [
+                {}
+              ]
+            },
+            "--missing": {
+              "about": "Skip documents that already exist"
+            },
+            "--replace": {
+              "about": "Replace documents with the same IDs"
+            },
+            "--replace-assets": {
+              "about": "Skip reuse of existing assets"
+            },
+            "--skip-cross-dataset-references": {
+              "about": "Skips references to other datasets"
+            },
+            "--project, -p": {
+              "about": "Project ID to import to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List datasets for the project",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to list datasets for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "docs": {
-      "about": "Browse and search Sanity documentation"
+      "about": "Browse and search Sanity documentation",
+      "commands": {
+        "browse": {
+          "about": "Open Sanity docs in your browser",
+          "since": "8.46.1"
+        },
+        "read": {
+          "about": "Read an article in terminal",
+          "options": {
+            "--web": {
+              "about": "Open in a web browser"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "search": {
+          "about": "Search Sanity docs",
+          "options": {
+            "--limit": {
+              "about": "[default: 10] Maximum number of results to return",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "documents": {
       "about": "Manage documents in a dataset",
@@ -368,11 +2358,369 @@
               ]
             }
           }
+        },
+        "validate": {
+          "about": "Validate documents in a dataset against the studio schema",
+          "options": {
+            "--dataset, -d": {
+              "about": "Override the dataset used",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Override the project ID used",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--yes, -y": {
+              "about": "Skips the first confirmation prompt"
+            },
+            "--file": {
+              "about": "Path to an NDJSON file or tar archive containing an NDJSON file (optionally gzip-compressed)",
+              "args": [
+                {}
+              ]
+            },
+            "--format": {
+              "about": "The output format used to print the found validation markers and report progress <options: json|ndjson|pretty>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--level": {
+              "about": "[default: warning] The minimum level reported",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--max-custom-validation-concurrency": {
+              "about": "[default: 5] Specify how many custom validators can run concurrently",
+              "args": [
+                {}
+              ]
+            },
+            "--max-fetch-concurrency": {
+              "about": "[default: 25] Specify how many `client.fetch` requests are allowed to run concurrently",
+              "args": [
+                {}
+              ]
+            },
+            "--workspace": {
+              "about": "The name of the workspace to use when downloading and validating all documents",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
         }
       }
     },
     "functions": {
-      "about": "Sanity Function development and management commands"
+      "about": "Sanity Function development and management commands",
+      "commands": {
+        "env": {
+          "about": "Add or set an environment variable for a deployed function",
+          "commands": {
+            "add": {
+              "about": "Add or set an environment variable for a deployed function",
+              "options": {
+                "--json": {
+                  "about": "Format output as json"
+                },
+                "--stack": {
+                  "about": "Stack name or ID to use instead of the locally configured Stack",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "list": {
+              "about": "List environment variables for a deployed function",
+              "options": {
+                "--json": {
+                  "about": "Format output as json"
+                },
+                "--stack": {
+                  "about": "Stack name or ID to use instead of the locally configured Stack",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "remove": {
+              "about": "Remove an environment variable from a deployed function",
+              "options": {
+                "--json": {
+                  "about": "Format output as json"
+                },
+                "--stack": {
+                  "about": "Stack name or ID to use instead of the locally configured Stack",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "add": {
+          "about": "Add a Function to your Blueprint",
+          "options": {
+            "--install, -i": {
+              "about": "Shortcut for --installer npm"
+            },
+            "--name, -n": {
+              "about": "Name of the Function to add",
+              "args": [
+                {}
+              ]
+            },
+            "--durable": {
+              "about": "Creates a durable function"
+            },
+            "--example": {
+              "about": "Example to use for the Function",
+              "args": [
+                {}
+              ]
+            },
+            "--helpers": {
+              "about": "Add helpers to the new Function"
+            },
+            "--no-helpers": {},
+            "--installer": {
+              "about": "How to install the @sanity/functions helpers <options: skip|npm|pnpm|yarn>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--javascript": {
+              "about": "Use JavaScript instead of TypeScript"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--language": {
+              "about": "[default: ts] Language of the new Function <options: ts|js>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--trigger": {
+              "about": "Event that can trigger a Function <options: pub-sub|document-create|document-publish| document-update|document-delete|media-library-asset…",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "dev": {
+          "about": "Start the Sanity Function emulator",
+          "options": {
+            "--host, -h": {
+              "about": "The local network interface at which to listen",
+              "args": [
+                {}
+              ]
+            },
+            "--port, -p": {
+              "about": "TCP port to start emulator on",
+              "args": [
+                {}
+              ]
+            },
+            "--timeout, -t": {
+              "about": "Maximum execution time for all functions, in seconds",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Format output as json"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "logs": {
+          "about": "Retrieve or delete logs for a Sanity Function",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--delete, -d": {
+              "about": "Delete all logs for the function"
+            },
+            "--force, -f": {
+              "about": "Skip confirmation for deleting logs"
+            },
+            "--limit, -l": {
+              "about": "[default: 50] Total number of log entries to retrieve",
+              "args": [
+                {}
+              ]
+            },
+            "--utc, -u": {
+              "about": "Show dates in UTC time zone"
+            },
+            "--watch, -w": {
+              "about": "Watch for new logs (streaming mode)"
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--stack": {
+              "about": "Stack name or ID to use instead of the locally configured Stack",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "test": {
+          "about": "Invoke a local Sanity Function",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--api, -a": {
+              "about": "Sanity API Version to use",
+              "args": [
+                {}
+              ]
+            },
+            "--data, -d": {
+              "about": "Data to send to the function",
+              "args": [
+                {}
+              ]
+            },
+            "--event, -e": {
+              "about": "Type of event (create, update, delete) <options: create|update|delete>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--file, -f": {
+              "about": "Read data from file and send to the function",
+              "args": [
+                {}
+              ]
+            },
+            "--timeout, -t": {
+              "about": "Execution timeout value in seconds",
+              "args": [
+                {}
+              ]
+            },
+            "--data-after": {
+              "about": "Current document",
+              "args": [
+                {}
+              ]
+            },
+            "--data-before": {
+              "about": "Original document",
+              "args": [
+                {}
+              ]
+            },
+            "--dataset": {
+              "about": "The Sanity dataset to use",
+              "args": [
+                {}
+              ]
+            },
+            "--document-id": {
+              "about": "Document to fetch and send to function",
+              "args": [
+                {}
+              ]
+            },
+            "--document-id-after": {
+              "about": "Current document",
+              "args": [
+                {}
+              ]
+            },
+            "--document-id-before": {
+              "about": "Original document",
+              "args": [
+                {}
+              ]
+            },
+            "--file-after": {
+              "about": "Current document",
+              "args": [
+                {}
+              ]
+            },
+            "--file-before": {
+              "about": "Original document",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Format output as json"
+            },
+            "--media-library-id": {
+              "about": "Sanity Media Library ID to use",
+              "args": [
+                {}
+              ]
+            },
+            "--no-wait": {
+              "about": "Skip durable wait delays instead of sleeping"
+            },
+            "--organization-id": {
+              "about": "Sanity organization ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--project-id": {
+              "about": "Sanity project ID used to scope Blueprint and Stack",
+              "args": [
+                {}
+              ]
+            },
+            "--with-user-token": {
+              "about": "Prime access token from CLI config"
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "graphql": {
       "about": "Manage GraphQL APIs for your project",
@@ -502,29 +2850,515 @@
       }
     },
     "hooks": {
-      "about": "Manage webhooks for your project"
+      "about": "Manage webhooks for your project",
+      "commands": {
+        "attempt": {
+          "about": "Print details of a given webhook delivery attempt",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to view webhook attempt for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "create": {
+          "about": "Create a new webhook for the project",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to create webhook for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "delete": {
+          "about": "Delete a webhook from the project",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to delete webhook from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List webhooks for the project",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to list webhooks for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "logs": {
+          "about": "Show log entries for project webhooks",
+          "args": [
+            {
+              "name": "NAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--detailed": {
+              "about": "Include detailed payload and attempts"
+            },
+            "--project, -p": {
+              "about": "Project ID to view webhook logs for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "manifest": {
-      "about": "Extract studio configuration as JSON manifests"
+      "about": "Extract studio configuration as JSON manifests",
+      "commands": {
+        "extract": {
+          "about": "Extract studio configuration as JSON manifest files",
+          "options": {
+            "--path": {
+              "about": "[default: dist/static] Optional path to specify destination directory of the manifest files",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "mcp": {
-      "about": "Configure Sanity MCP server for AI agents"
+      "about": "Configure Sanity MCP server for AI agents",
+      "commands": {
+        "configure": {
+          "about": "Configure Sanity MCP server for AI editors (Antigravity, Claude Code, Cline, Codex CLI, Cursor, Gemini CLI, GitHub Copilot CLI, MCPorter,…",
+          "since": "8.46.1"
+        }
+      }
     },
     "media": {
-      "about": "Manage media assets and aspect definitions"
+      "about": "Manage media assets and aspect definitions",
+      "commands": {
+        "create-aspect": {
+          "about": "Create a new aspect definition file",
+          "options": {
+            "--name": {
+              "about": "Aspect name",
+              "args": [
+                {}
+              ]
+            },
+            "--title": {
+              "about": "(required) Aspect title",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "delete-aspect": {
+          "about": "Delete an aspect definition",
+          "options": {
+            "--yes, -y": {
+              "about": "(required) Run without prompts and confirm deletion"
+            },
+            "--media-library-id": {
+              "about": "(required) The id of the target media library",
+              "args": [
+                {}
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to delete media aspect from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "deploy-aspect": {
+          "about": "Deploy an aspect",
+          "args": [
+            {
+              "name": "ASPECTNAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--all": {
+              "about": "Deploy all aspects"
+            },
+            "--media-library-id": {
+              "about": "(required) The id of the target media library",
+              "args": [
+                {}
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to deploy media aspect to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "export": {
+          "about": "Export file and image assets from a media library (excludes video)",
+          "args": [
+            {
+              "name": "DESTINATION",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--asset-concurrency": {
+              "about": "[default: 8] Concurrent number of asset downloads",
+              "args": [
+                {}
+              ]
+            },
+            "--media-library-id": {
+              "about": "(required) The id of the target media library",
+              "args": [
+                {}
+              ]
+            },
+            "--no-compress": {
+              "about": "Skips compressing tarball entries (still generates a gzip file)"
+            },
+            "--overwrite": {
+              "about": "Overwrite any file with the same name"
+            },
+            "--project, -p": {
+              "about": "Project ID to export media from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "import": {
+          "about": "Import a set of assets to the target media library",
+          "options": {
+            "--aspect": {
+              "about": "Aspect value to set on the imported asset, as key=value",
+              "args": [
+                {
+                  "name": "key=value"
+                }
+              ]
+            },
+            "--filename": {
+              "about": "Original filename to store on the asset",
+              "args": [
+                {
+                  "name": "filename"
+                }
+              ]
+            },
+            "--media-library-id": {
+              "about": "(required) The id of the target media library",
+              "args": [
+                {}
+              ]
+            },
+            "--replace-aspects": {
+              "about": "Replace existing aspect data"
+            },
+            "--project, -p": {
+              "about": "Project ID to import media to (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "migrations": {
-      "about": "Run and manage content migrations"
+      "about": "Run and manage content migrations",
+      "commands": {
+        "create": {
+          "about": "Create a new migration within your project",
+          "args": [
+            {
+              "name": "TITLE",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--yes, -y": {
+              "about": "Use the minimal template without prompts or a document-type filter"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List available migrations",
+          "since": "8.46.1"
+        },
+        "run": {
+          "about": "Run a migration against a dataset",
+          "args": [
+            {
+              "name": "ID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--api-version": {
+              "about": "API version to use when migrating",
+              "args": [
+                {}
+              ]
+            },
+            "--concurrency": {
+              "about": "[default: 6] How many mutation requests to run in parallel",
+              "args": [
+                {}
+              ]
+            },
+            "--confirm": {
+              "about": "Prompt for confirmation before running the migration (default: true)"
+            },
+            "--no-confirm": {},
+            "--dataset": {
+              "about": "Dataset to migrate",
+              "args": [
+                {}
+              ]
+            },
+            "--dry-run": {
+              "about": "By default the migration runs in dry mode"
+            },
+            "--no-dry-run": {},
+            "--from-export": {
+              "about": "Use a local dataset export as source for migration instead of calling the Sanity API",
+              "args": [
+                {}
+              ]
+            },
+            "--progress": {
+              "about": "Display progress during migration (default: true)"
+            },
+            "--no-progress": {},
+            "--project, -p": {
+              "about": "Project ID of the dataset to migrate (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "openapi": {
-      "about": "Manage OpenAPI specifications"
+      "about": "Manage OpenAPI specifications",
+      "commands": {
+        "get": {
+          "about": "Get an OpenAPI specification by slug",
+          "options": {
+            "--web, -w": {
+              "about": "Open in web browser"
+            },
+            "--format": {
+              "about": "[default: yaml] Output format: yaml (default), json <options: yaml|json>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List all available OpenAPI specifications",
+          "options": {
+            "--web, -w": {
+              "about": "Open HTTP Reference in web browser"
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "organizations": {
-      "about": "Manage your organizations"
+      "about": "Manage your organizations",
+      "commands": {
+        "create": {
+          "about": "Create a new organization",
+          "options": {
+            "--default-role": {
+              "about": "Default role assigned to new members",
+              "args": [
+                {}
+              ]
+            },
+            "--logo": {
+              "about": "Image file to use as the logo: PNG, JPEG, GIF, WebP, SVG, BMP, TIFF, HEIF or AVIF, at most 5 MB",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "--name": {
+              "about": "(required) Organization name",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "delete": {
+          "about": "Delete an organization",
+          "options": {
+            "--force": {
+              "about": "Do not prompt for delete confirmation - forcefully delete"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "get": {
+          "about": "Get details of an organization",
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List organizations you are a member of",
+          "since": "8.46.1"
+        },
+        "update": {
+          "about": "Update an organization",
+          "options": {
+            "--default-role": {
+              "about": "New default role for new members",
+              "args": [
+                {}
+              ]
+            },
+            "--logo": {
+              "about": "Image file to use as the logo: PNG, JPEG, GIF, WebP, SVG, BMP, TIFF, HEIF or AVIF, at most 5 MB (\"\" removes it)",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "--name": {
+              "about": "New organization name",
+              "args": [
+                {}
+              ]
+            },
+            "--slug": {
+              "about": "New URL slug (requires authSAML feature on the organization)",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "projects": {
       "about": "Manage Sanity projects",
       "commands": {
+        "create": {
+          "about": "Create a new Sanity project",
+          "args": [
+            {
+              "name": "PROJECTNAME",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--yes, -y": {
+              "about": "Skip prompts and use defaults (project: \"My Sanity Project\", dataset: production, visibility: public)"
+            },
+            "--dataset": {
+              "about": "Create a dataset",
+              "args": [
+                {}
+              ]
+            },
+            "--dataset-visibility": {
+              "about": "Dataset visibility: public or private <options: private|public>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--logo": {
+              "about": "Image file to use as the logo: PNG, JPEG, GIF, WebP, SVG, BMP, TIFF, HEIF or AVIF, at most 5 MB",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "--organization": {
+              "about": "Organization to create the project in",
+              "args": [
+                {
+                  "choices": [
+                    "slug",
+                    "id"
+                  ]
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
         "list": {
           "about": "List your projects",
           "options": {
@@ -551,26 +3385,383 @@
               ]
             }
           }
+        },
+        "unclaimed": {
+          "about": "Recover details for unclaimed projects created on this machine",
+          "options": {
+            "--project, -p": {
+              "about": "Project ID to recover",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
         }
       }
     },
     "schemas": {
-      "about": "Manage and validate schemas"
+      "about": "Manage and validate schemas",
+      "commands": {
+        "delete": {
+          "about": "Delete schema documents by id",
+          "options": {
+            "--dataset, -d": {
+              "about": "Delete schemas from a specific dataset",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--yes, -y": {
+              "about": "(required) Delete schemas without prompting for confirmation"
+            },
+            "--ids": {
+              "about": "(required) Comma-separated list of schema ids to delete",
+              "args": [
+                {}
+              ]
+            },
+            "--verbose": {
+              "about": "Enable verbose logging"
+            },
+            "--project, -p": {
+              "about": "Project ID to delete schema from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "deploy": {
+          "about": "Deploy schema documents into workspace datasets",
+          "options": {
+            "--extract-manifest": {
+              "about": "Regenerate manifest before deploying (use --no-extract-manifest to skip)"
+            },
+            "--no-extract-manifest": {},
+            "--manifest-dir": {
+              "about": "[default: ./dist/static] Directory containing manifest file",
+              "args": [
+                {
+                  "name": "directory"
+                }
+              ]
+            },
+            "--tag": {
+              "about": "Add a tag suffix to the schema id",
+              "args": [
+                {
+                  "name": "tag"
+                }
+              ]
+            },
+            "--verbose": {
+              "about": "Print detailed information during deployment"
+            },
+            "--workspace": {
+              "about": "The name of the workspace to deploy a schema for",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "extract": {
+          "about": "Extract a JSON representation of a Sanity schema within a Studio context",
+          "options": {
+            "--config-path": {
+              "about": "Path to the Sanity Studio config file",
+              "args": [
+                {
+                  "name": "path"
+                }
+              ]
+            },
+            "--enforce-required-fields": {
+              "about": "Makes the schema generated treat fields marked as required as non-optional"
+            },
+            "--force": {
+              "about": "Overwrite an existing schema file"
+            },
+            "--format": {
+              "about": "[default: groq-type-nodes] Output format (currently only groq-type-nodes)",
+              "args": [
+                {
+                  "name": "format"
+                }
+              ]
+            },
+            "--path": {
+              "about": "Optional path to specify destination of the schema file",
+              "args": [
+                {}
+              ]
+            },
+            "--watch": {
+              "about": "Enable watch mode to re-extract schema on file changes"
+            },
+            "--watch-patterns": {
+              "about": "Additional glob pattern(s) to watch (can be specified multiple times)",
+              "args": [
+                {
+                  "name": "glob"
+                }
+              ]
+            },
+            "--workspace": {
+              "about": "The name of the workspace to generate a schema for",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List stored schemas in the Studio workspaces or in the dataset selected in Blueprints mode",
+          "options": {
+            "--id": {
+              "about": "Fetch a single schema by id",
+              "args": [
+                {
+                  "name": "schema_id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "validate": {
+          "about": "Validates all schema types specified in a workspace",
+          "options": {
+            "--format": {
+              "about": "[default: pretty] The output format used to print schema errors and warnings <options: pretty|ndjson|json>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--level": {
+              "about": "[default: warning] The minimum level reported out <options: error|warning>",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--workspace": {
+              "about": "The name of the workspace to use when validating all schema types",
+              "args": [
+                {}
+              ]
+            },
+            "--debug-metafile-path": {
+              "about": "Optional path where a metafile will be written for build analysis",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "skills": {
-      "about": "Install Sanity agent skills for AI agents"
+      "about": "Install Sanity agent skills for AI agents",
+      "commands": {
+        "install": {
+          "about": "Install Sanity agent skills for detected AI editors (Antigravity, Claude Code, Cline, Codex CLI, Cursor, Gemini CLI, GitHub Copilot CLI,…",
+          "since": "8.46.1"
+        }
+      }
     },
     "telemetry": {
-      "about": "Manage telemetry consent"
+      "about": "Manage telemetry consent",
+      "commands": {
+        "disable": {
+          "about": "Disable telemetry for your account",
+          "since": "8.46.1"
+        },
+        "enable": {
+          "about": "Enable telemetry for your account",
+          "since": "8.46.1"
+        },
+        "status": {
+          "about": "Check telemetry status for your account",
+          "since": "8.46.1"
+        }
+      }
     },
     "tokens": {
       "about": "Manage API tokens for your project",
       "commands": {
-        "projects": {}
+        "create": {
+          "about": "Create a new API token with access to an organization and its projects",
+          "args": [
+            {
+              "name": "LABEL",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--yes, -y": {
+              "about": "Skip prompts and use defaults (unattended mode)"
+            },
+            "--description": {
+              "about": "Description of what the token is for (max 500 characters)",
+              "args": [
+                {
+                  "name": "text"
+                }
+              ]
+            },
+            "--expires-at": {
+              "about": "Date or timestamp the token expires (ISO 8601; tokens never expire by default)",
+              "args": [
+                {
+                  "name": "2027-01-01"
+                }
+              ]
+            },
+            "--grant": {
+              "about": "Access to grant, as <permission>[=<role>] or project:<projectId>=<role>[,<role>]",
+              "args": [
+                {
+                  "name": "context=editor"
+                }
+              ]
+            },
+            "--role": {
+              "about": "Role to assign on the project",
+              "args": [
+                {
+                  "name": "viewer-published"
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to create token in (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--organization": {
+              "about": "Organization to create an organization token in (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "delete": {
+          "about": "Delete an API token from a project or organization",
+          "args": [
+            {
+              "name": "TOKENID",
+              "optional": true
+            }
+          ],
+          "options": {
+            "--yes, -y": {
+              "about": "(required) Skip confirmation prompt (unattended mode)"
+            },
+            "--organization": {
+              "about": "Delete a token managed by this organization",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to delete token from (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List API tokens for a project or organization",
+          "options": {
+            "--organization": {
+              "about": "List tokens managed by this organization",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--project, -p": {
+              "about": "Project ID to list tokens for (overrides CLI configuration)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "rotate": {
+          "about": "Rotate an API token, replacing its secret with a new one",
+          "options": {
+            "--token, -t": {
+              "about": "Token to rotate (prefer standard input to keep it out of shell history)",
+              "args": [
+                {
+                  "name": "token"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "projects": {
+          "until": "8.46.1"
+        }
       }
     },
     "typegen": {
-      "about": "Generate TypeScript types for schema and GROQ"
+      "about": "Generate TypeScript types for schema and GROQ",
+      "commands": {
+        "generate": {
+          "about": "Sanity TypeGen",
+          "options": {
+            "--config-path": {
+              "about": "[Default: sanity-typegen.json] Specifies the path to the typegen configuration file",
+              "args": [
+                {}
+              ]
+            },
+            "--watch": {
+              "about": "[Default: false] Run the typegen in watch mode"
+            }
+          },
+          "since": "8.46.1"
+        }
+      }
     },
     "users": {
       "about": "Manage project users and invitations",
@@ -665,6 +3856,945 @@
         "--project-id": {
           "about": "With --dataset) names"
         }
+      },
+      "commands": {
+        "blueprints": {
+          "about": "Generate and verify the Sanity Blueprints runtime the definitions require",
+          "commands": {
+            "generate": {
+              "about": "Generate the Sanity Blueprints runtime the definitions require, next to sanity.workflow.ts",
+              "options": {
+                "--check": {
+                  "about": "Verify the tree on disk still matches the definitions; write nothing and exit non-zero on any difference"
+                },
+                "--path": {
+                  "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+                  "args": [
+                    {
+                      "choices": [
+                        "file",
+                        "dir"
+                      ]
+                    }
+                  ]
+                },
+                "--verbose": {
+                  "about": "Print the full runtime-needs report, every file written, and the heartbeat stack instructions even when its files are unchanged, in place of…"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "codemod": {
+          "about": "Rewrite a project for a Workflows package change",
+          "commands": {
+            "packages": {
+              "about": "Move imports and package.json dependencies from the retired Workflows packages to @sanity/workflows, @sanity/workflows-ui,…",
+              "args": [
+                {
+                  "name": "PATH",
+                  "optional": true,
+                  "many": true
+                }
+              ],
+              "options": {
+                "--dry-run": {
+                  "about": "Print what would change and write nothing"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "definitions": {
+          "about": "Read and manage workflow definitions",
+          "commands": {
+            "delete": {
+              "about": "Delete a deployed workflow definition (every version, or one via --version)",
+              "options": {
+                "--cascade": {
+                  "about": "Abort every non-terminal instance pinned to the targeted versions, then delete"
+                },
+                "--deployment": {
+                  "about": "Deployment name — the unique identity of one deployment in the config",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--partition": {
+                  "about": "Workflow environment partition (e.g. prod, test) — selects the deployment to act on while the partition names exactly one; pass --deployment…",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--path": {
+                  "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+                  "args": [
+                    {
+                      "choices": [
+                        "file",
+                        "dir"
+                      ]
+                    }
+                  ]
+                },
+                "--reason": {
+                  "about": "Free-text reason — recorded on each cascade-abort history entry",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--version": {
+                  "about": "Delete only this deployed version (default: every version)",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "diff": {
+              "about": "Diff an in-code definition against the deployed version (latest by default)",
+              "options": {
+                "--deployment": {
+                  "about": "Deployment name — the unique identity of one deployment in the config",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--partition": {
+                  "about": "Workflow environment partition (e.g. prod, test) — selects the deployment to act on while the partition names exactly one; pass --deployment…",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--path": {
+                  "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+                  "args": [
+                    {
+                      "choices": [
+                        "file",
+                        "dir"
+                      ]
+                    }
+                  ]
+                },
+                "--version": {
+                  "about": "Deployed version to diff against (default: latest)",
+                  "args": [
+                    {}
+                  ]
+                }
+              }
+            },
+            "list": {
+              "about": "List deployed workflow definitions",
+              "options": {
+                "--deployment": {
+                  "about": "Deployment name — read only the resource and partition that deployment targets",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--json": {
+                  "about": "Emit structured JSON instead of rendered output"
+                },
+                "--limit": {
+                  "about": "[default: 100] The maximum number of definitions to return",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--name": {
+                  "about": "Filter to a single workflow definition name (e.g. product-launch)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--partition": {
+                  "about": "Workflow environment partition (e.g. prod, test) — an optional query filter that also narrows which resources are searched; omit to span…",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--path": {
+                  "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+                  "args": [
+                    {
+                      "choices": [
+                        "file",
+                        "dir"
+                      ]
+                    }
+                  ]
+                },
+                "--dataset, -d": {
+                  "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--project-id, -p": {
+                  "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--workflow-resource": {
+                  "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+                  "args": [
+                    {
+                      "name": "type:id"
+                    }
+                  ]
+                }
+              }
+            },
+            "show": {
+              "about": "Show a deployed workflow definition",
+              "options": {
+                "--deployment": {
+                  "about": "Deployment name — read only the resource and partition that deployment targets",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--json": {
+                  "about": "Emit structured JSON instead of rendered output"
+                },
+                "--partition": {
+                  "about": "Workflow environment partition (e.g. prod, test) — an optional query filter that also narrows which resources are searched; omit to span…",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--path": {
+                  "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+                  "args": [
+                    {
+                      "choices": [
+                        "file",
+                        "dir"
+                      ]
+                    }
+                  ]
+                },
+                "--version": {
+                  "about": "Specific version (default: latest)",
+                  "args": [
+                    {}
+                  ]
+                },
+                "--dataset, -d": {
+                  "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+                  "args": [
+                    {
+                      "name": "name"
+                    }
+                  ]
+                },
+                "--project-id, -p": {
+                  "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+                  "args": [
+                    {
+                      "name": "id"
+                    }
+                  ]
+                },
+                "--workflow-resource": {
+                  "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+                  "args": [
+                    {
+                      "name": "type:id"
+                    }
+                  ]
+                }
+              }
+            },
+            "validate": {
+              "about": "Validate workflow definitions in JSON files without a config, login, or network access",
+              "options": {
+                "--json": {
+                  "about": "Emit structured JSON instead of rendered output"
+                }
+              }
+            }
+          },
+          "since": "8.46.1"
+        },
+        "abort": {
+          "about": "Abort an in-flight workflow instance — a hard stop: pending effects are cancelled, stage guards removed, and the instance is marked terminal…",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — narrow the instance search to the resource that deployment targets; the partition still comes from the loaded instance",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — narrows which resources are searched for the instance; the instance's stored partition is…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--reason": {
+              "about": "Reason for aborting (recorded in history)",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "deploy": {
+          "about": "Validate workflow definitions, check any generated runtime beside the config against them, then diff and deploy to the resource bound by the…",
+          "options": {
+            "--all-partitions": {
+              "about": "Deploy every deployment in the config, not just a selection"
+            },
+            "--check": {
+              "about": "Validate definitions and check any generated runtime against them; do not contact the workflow resource"
+            },
+            "--deployment": {
+              "about": "Deployment name — the unique identity of one deployment in the config",
+              "args": [
+                {}
+              ]
+            },
+            "--dry-run": {
+              "about": "Validate definitions, check any generated runtime against them, and diff against the deployed version; do not write"
+            },
+            "--only": {
+              "about": "Limit deploy/check/diff to a single workflow definition by name (deployments are selected with --deployment)",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "Workflow partition (e.g. prod, test) — deploys every deployment using that partition across configured resources",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--share-defs": {
+              "about": "Share the definition documents newly created by this deploy with Sanity — the full document, verbatim (structure, names, filters, effect…"
+            },
+            "--no-share-defs": {},
+            "--verbose": {
+              "about": "When no generated runtime is here, print the full report of the Sanity Functions the selected deployments need, in place of the summary"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "diagnose": {
+          "about": "Explain why a workflow instance is or isn't progressing, and what would unstick it",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — narrow the instance search to the resource that deployment targets; the partition still comes from the loaded instance",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — narrows which resources are searched for the instance; the instance's stored partition is…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project-id, -p": {
+              "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--workflow-resource": {
+              "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+              "args": [
+                {
+                  "name": "type:id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "fire-action": {
+          "about": "Fire an action on an instance to unstick a waiting activity — the write acts as the configured token",
+          "options": {
+            "--action": {
+              "about": "Action to fire",
+              "args": [
+                {}
+              ]
+            },
+            "--activity": {
+              "about": "Activity the action belongs to",
+              "args": [
+                {}
+              ]
+            },
+            "--deployment": {
+              "about": "Deployment name — narrow the instance search to the resource that deployment targets; the partition still comes from the loaded instance",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--param": {
+              "about": "[default: ] Action param as key=value (repeatable)",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — narrows which resources are searched for the instance; the instance's stored partition is…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "list": {
+          "about": "List workflow instances (in-flight by default) across the resources sanity.workflow.ts declares, or in the one resource --workflow-resource…",
+          "options": {
+            "--assignment-role": {
+              "about": "A project role held by --assignment-user",
+              "args": [
+                {}
+              ]
+            },
+            "--assignment-state": {
+              "about": "Assignment state to include: unrouted, routed (offered through a supplied role), or held",
+              "args": [
+                {
+                  "choices": [
+                    "unrouted",
+                    "routed"
+                  ]
+                }
+              ]
+            },
+            "--assignment-user": {
+              "about": "Account-global user id used for viewer-scoped assignment filtering and counts",
+              "args": [
+                {}
+              ]
+            },
+            "--definition": {
+              "about": "Only instances of this workflow definition (its `name`; the instance's `definition` field)",
+              "args": [
+                {}
+              ]
+            },
+            "--deployment": {
+              "about": "Deployment name — read only the resource and partition that deployment targets",
+              "args": [
+                {}
+              ]
+            },
+            "--document": {
+              "about": "Only instances that reference this document (resource-qualified GDR URI, e.g. \"dataset:proj:ds:article-1\")",
+              "args": [
+                {}
+              ]
+            },
+            "--failed": {
+              "about": "Only instances with at least one failed activity"
+            },
+            "--include-completed": {
+              "about": "Include completed/aborted instances (default: in-flight only)"
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--limit": {
+              "about": "[default: 50] Maximum rows to return",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — an optional query filter that also narrows which resources are searched; omit to span…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project-id, -p": {
+              "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--workflow-resource": {
+              "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+              "args": [
+                {
+                  "name": "type:id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "nuke": {
+          "about": "Delete engine-owned documents — a whole deployment partition, or a single instance",
+          "options": {
+            "--deployment": {
+              "about": "The deployment name to reset",
+              "args": [
+                {}
+              ]
+            },
+            "--force": {
+              "about": "Skip the confirmation prompt (for scripts/CI)"
+            },
+            "--instance": {
+              "about": "Delete a single terminal instance by id, plus its guard docs, instead of a partition",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "The deployment partition to reset (while it names exactly one deployment)",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "reset-activity": {
+          "about": "Reset a failed activity on an in-flight instance — back to active to re-run it, or --skip to bypass it (mark it skipped) so a gated exit…",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — narrow the instance search to the resource that deployment targets; the partition still comes from the loaded instance",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — narrows which resources are searched for the instance; the instance's stored partition is…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--skip": {
+              "about": "Bypass the activity (mark it skipped) instead of re-running it (back to active)"
+            }
+          },
+          "since": "8.46.1"
+        },
+        "roles": {
+          "about": "Print the custom roles that make the Content Lake enforce workflow permissions per document type",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — read only the resource and partition that deployment targets",
+              "args": [
+                {}
+              ]
+            },
+            "--file": {
+              "about": "JSON file holding one definition or an array of them",
+              "args": [
+                {}
+              ]
+            },
+            "--force": {
+              "about": "With --out, overwrite the file when it exists"
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--out": {
+              "about": "Write the roles as a TypeScript module of Blueprints resources to this file, for you to add to your blueprint, trim and deploy",
+              "args": [
+                {
+                  "name": "file.ts"
+                }
+              ]
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — an optional query filter that also narrows which resources are searched; omit to span…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project-id, -p": {
+              "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--workflow-resource": {
+              "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+              "args": [
+                {
+                  "name": "type:id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "show": {
+          "about": "Show the state, activities, and effects of a workflow instance",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — narrow the instance search to the resource that deployment targets; the partition still comes from the loaded instance",
+              "args": [
+                {}
+              ]
+            },
+            "--include": {
+              "about": "[default: ] Optional sections to include in rendered output (--json always carries the full document)",
+              "args": [
+                {
+                  "name": "option"
+                }
+              ]
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — narrows which resources are searched for the instance; the instance's stored partition is…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project-id, -p": {
+              "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--workflow-resource": {
+              "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+              "args": [
+                {
+                  "name": "type:id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "start": {
+          "about": "Start a workflow instance from a deployed definition",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — the unique identity of one deployment in the config",
+              "args": [
+                {}
+              ]
+            },
+            "--field": {
+              "about": "[default: ] Initial value for a declared input-sourced field, as name=value (repeatable)",
+              "args": [
+                {}
+              ]
+            },
+            "--instance-id": {
+              "about": "Start under this instance id — for retries",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — selects the deployment to act on while the partition names exactly one; pass --deployment…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--release-resource": {
+              "about": "Resource alias (from the deployment's `resourceAliases`) that bare release names in --field point at",
+              "args": [
+                {
+                  "name": "alias"
+                }
+              ]
+            },
+            "--version": {
+              "about": "Definition version to start from (default: highest deployed)",
+              "args": [
+                {}
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "tail": {
+          "about": "Stream new history entries on a workflow instance as they land in its workflow resource",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — narrow the instance search to the resource that deployment targets; the partition still comes from the loaded instance",
+              "args": [
+                {}
+              ]
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — narrows which resources are searched for the instance; the instance's stored partition is…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project-id, -p": {
+              "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--workflow-resource": {
+              "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+              "args": [
+                {
+                  "name": "type:id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        },
+        "whoami": {
+          "about": "Show the user ID Workflows records for your login",
+          "options": {
+            "--deployment": {
+              "about": "Deployment name — read only the resource and partition that deployment targets",
+              "args": [
+                {}
+              ]
+            },
+            "--json": {
+              "about": "Emit structured JSON instead of rendered output"
+            },
+            "--partition": {
+              "about": "Workflow environment partition (e.g. prod, test) — an optional query filter that also narrows which resources are searched; omit to span…",
+              "args": [
+                {}
+              ]
+            },
+            "--path": {
+              "about": "Path to a sanity.workflow file, or a directory to search from upward through its parents",
+              "args": [
+                {
+                  "choices": [
+                    "file",
+                    "dir"
+                  ]
+                }
+              ]
+            },
+            "--dataset, -d": {
+              "about": "Dataset to read, with --project-id (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            "--project-id, -p": {
+              "about": "Project ID of the dataset to read, with --dataset (overrides sanity.workflow.ts)",
+              "args": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            "--workflow-resource": {
+              "about": "Resource to read, as <type>:<id>: dataset:<projectId>.<dataset>, media-library:<id>, canvas:<id>, dashboard:<id> or…",
+              "args": [
+                {
+                  "name": "type:id"
+                }
+              ]
+            }
+          },
+          "since": "8.46.1"
+        }
       }
     },
     "build": {
@@ -695,6 +4825,15 @@
         "--no-source-maps": {},
         "--stats": {
           "about": "Show stats about the built bundles"
+        },
+        "--studio": {
+          "about": "Select a Studio by its Blueprint resource name",
+          "args": [
+            {
+              "name": "resource-name"
+            }
+          ],
+          "since": "8.46.1"
         }
       }
     },
@@ -702,7 +4841,7 @@
       "about": "Print diagnostic info for troubleshooting",
       "options": {
         "--secrets": {
-          "about": "Include API keys in output"
+          "about": "Show the auth token in an interactive terminal"
         },
         "--verbose": {
           "about": "Show full error details including stack traces"
@@ -797,6 +4936,15 @@
           "args": [
             {}
           ]
+        },
+        "--studio": {
+          "about": "Select a Studio by its Blueprint resource name",
+          "args": [
+            {
+              "name": "resource-name"
+            }
+          ],
+          "since": "8.46.1"
         }
       }
     },
@@ -1143,6 +5291,15 @@
           "args": [
             {}
           ]
+        },
+        "--studio": {
+          "about": "Select a Studio by its Blueprint resource name",
+          "args": [
+            {
+              "name": "resource-name"
+            }
+          ],
+          "since": "8.46.1"
         }
       }
     },
@@ -1201,6 +5358,15 @@
               "values": []
             }
           ]
+        },
+        "--studio": {
+          "about": "Select a Studio by its Blueprint resource name",
+          "args": [
+            {
+              "name": "resource-name"
+            }
+          ],
+          "since": "8.46.1"
         }
       }
     }
