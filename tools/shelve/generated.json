@@ -1,11 +1,13 @@
 {
-  "about": "Shelve CLI — manage team secrets from the terminal",
   "name": "shelve",
-  "checked": "5.3.1",
+  "checked": "5.4.0",
+  "about": "Shelve CLI — manage team secrets from the terminal",
   "args": [
     {
       "choices": [
         "run",
+        "request",
+        "import",
         "push",
         "pull",
         "diff",
@@ -65,6 +67,82 @@
           "about": "In --watch mode, kill the child and respawn instead of sending SIGHUP"
         }
       }
+    },
+    "request": {
+      "about": "Ask a person to add missing secrets with a link",
+      "options": {
+        "--debug": {
+          "about": "Enable verbose debug logging (or set SHELVE_DEBUG=1) (Default: false) --json Output machine-readable JSON on stdout; errors on stderr as…"
+        },
+        "--quiet, -q": {
+          "about": "Suppress intro/outro/spinners; minimal text output (Default: false) -y, --yes Skip confirmation prompts (Default: false)"
+        },
+        "--non-interactive": {
+          "about": "Fail instead of prompting when required input is missing (Default: false)"
+        },
+        "--env": {
+          "about": "Environment that needs the secrets",
+          "args": [
+            {
+              "name": "env"
+            }
+          ]
+        }
+      },
+      "since": "5.4.0"
+    },
+    "import": {
+      "about": "Find the .env files in a folder and add what Shelve lacks",
+      "args": [
+        {
+          "name": "DIR",
+          "optional": true
+        }
+      ],
+      "options": {
+        "--debug": {
+          "about": "Enable verbose debug logging (or set SHELVE_DEBUG=1) (Default: false) --json Output machine-readable JSON on stdout; errors on stderr as…"
+        },
+        "--quiet, -q": {
+          "about": "Suppress intro/outro/spinners; minimal text output (Default: false) -y, --yes Skip confirmation prompts (Default: false)"
+        },
+        "--non-interactive": {
+          "about": "Fail instead of prompting when required input is missing (Default: false)"
+        },
+        "--slug": {
+          "about": "Team that gets the secrets",
+          "args": [
+            {
+              "name": "slug"
+            }
+          ]
+        },
+        "--env": {
+          "about": "Environment for .env and .env.local files (default: defaultEnv, or development)",
+          "args": [
+            {
+              "name": "env"
+            }
+          ]
+        },
+        "--into": {
+          "about": "Existing projects to add to without asking, separated by commas",
+          "args": [
+            {
+              "name": "into"
+            }
+          ]
+        },
+        "--share": {
+          "about": "Names to share with the team instead of copying into each project, separated by commas --dry-run show what would be added, and change…",
+          "args": [
+            {
+              "name": "share"
+            }
+          ]
+        }
+      },
+      "since": "5.4.0"
     },
     "push, ps": {
       "about": "Push variables for specified environment to Shelve",
@@ -172,8 +250,13 @@
         "--withToken": {
           "about": "Paste an API key instead of browser device login (Default: false)"
         },
+        "--no-browser": {
+          "about": "Do not open a browser; show the authorization URL and code only",
+          "since": "5.4.0"
+        },
         "--noBrowser": {
-          "about": "Do not open a browser; show the authorization URL and code only (Default: false)"
+          "about": "Do not open a browser; show the authorization URL and code only (Default: false)",
+          "until": "5.4.0"
         }
       }
     },
