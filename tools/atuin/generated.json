@@ -1,7 +1,7 @@
 {
-  "about": "Magical shell history",
   "name": "atuin",
-  "checked": "18.29.0",
+  "checked": "18.30.1",
+  "about": "Magical shell history",
   "options": {
     "--help, -h": {
       "about": "Print help",
@@ -102,8 +102,23 @@
           "about": "Allow overriding filter mode over config",
           "args": [
             {
+              "choices": [
+                "global",
+                "host",
+                "session",
+                "directory",
+                "workspace",
+                "session-preload"
+              ],
               "name": "FILTER_MODE",
-              "values": [],
+              "values": []
+            }
+          ]
+        },
+        "--filter-modes": {
+          "about": "Ordered list of filter modes to search",
+          "args": [
+            {
               "choices": [
                 "global",
                 "host",
@@ -113,20 +128,21 @@
                 "session-preload"
               ]
             }
-          ]
+          ],
+          "since": "18.30.1"
         },
         "--search-mode": {
           "about": "Allow overriding search mode over config",
           "args": [
             {
-              "name": "SEARCH_MODE",
-              "values": [],
               "choices": [
                 "prefix",
                 "fulltext",
                 "fuzzy",
                 "daemon-fuzzy"
-              ]
+              ],
+              "name": "SEARCH_MODE",
+              "values": []
             }
           ]
         },
@@ -330,6 +346,13 @@
       "commands": {
         "start": {
           "about": "Begins a new command in the history",
+          "args": [
+            {
+              "name": "COMMAND",
+              "many": true,
+              "values": []
+            }
+          ],
           "options": {
             "--author": {
               "about": "Author of this command, eg ellie, claude, or copilot",
@@ -361,14 +384,7 @@
             "--help, -h": {
               "about": "Print help (see more with '--help')"
             }
-          },
-          "args": [
-            {
-              "name": "COMMAND",
-              "many": true,
-              "values": []
-            }
-          ]
+          }
         },
         "end": {
           "about": "Finishes a new command in the history (adds time, exit code)",
@@ -689,6 +705,77 @@
             }
           }
         },
+        "delete": {
+          "about": "Delete personal threads or one message",
+          "args": [
+            {
+              "name": "ID|latest",
+              "optional": true,
+              "many": true
+            }
+          ],
+          "options": {
+            "--message": {
+              "about": "Delete just this message from one thread",
+              "args": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            "--workspace": {
+              "about": "Select threads whose working directory is at or under this directory",
+              "args": [
+                {
+                  "name": "DIR"
+                }
+              ]
+            },
+            "--harness": {
+              "about": "Select threads from this agent",
+              "args": [
+                {
+                  "choices": [
+                    "claude-code",
+                    "codex",
+                    "copilot",
+                    "grok",
+                    "hermes",
+                    "kiro",
+                    "opencode",
+                    "pi",
+                    "omp",
+                    "amp",
+                    "vibe",
+                    "antigravity",
+                    "kimi"
+                  ]
+                }
+              ]
+            },
+            "--before": {
+              "about": "Select threads last active before this RFC 3339 timestamp",
+              "args": [
+                {
+                  "name": "TIME"
+                }
+              ]
+            },
+            "--all": {
+              "about": "Select every thread currently in the listing"
+            },
+            "--dry-run": {
+              "about": "Show what would be deleted and exit without making changes"
+            },
+            "--yes, -y": {
+              "about": "Skip confirmation"
+            },
+            "--help, -h": {
+              "about": "Print help (see more with '--help')"
+            }
+          },
+          "since": "18.30.1"
+        },
         "status": {
           "about": "Show whether a thread is captured, and who can open it on Atuin Hub",
           "args": [
@@ -741,7 +828,8 @@
                     "omp",
                     "amp",
                     "vibe",
-                    "antigravity"
+                    "antigravity",
+                    "kimi"
                   ]
                 }
               ]
@@ -814,7 +902,8 @@
                     "omp",
                     "amp",
                     "vibe",
-                    "antigravity"
+                    "antigravity",
+                    "kimi"
                   ]
                 }
               ]
@@ -865,7 +954,8 @@
                     "omp",
                     "amp",
                     "vibe",
-                    "antigravity"
+                    "antigravity",
+                    "kimi"
                   ]
                 }
               ]
@@ -1205,6 +1295,15 @@
             }
           ]
         },
+        "--token": {
+          "about": "An Atuin Hub API token to log in with instead of a username and password, or - to read it from stdin [env: ATUIN_API_TOKEN]",
+          "args": [
+            {
+              "name": "TOKEN"
+            }
+          ],
+          "since": "18.30.1"
+        },
         "--reset-store": {
           "about": "Delete all of your synced data and start over with this machine's key"
         }
@@ -1285,6 +1384,15 @@
                   "name": "TOTP_CODE"
                 }
               ]
+            },
+            "--token": {
+              "about": "An Atuin Hub API token to log in with instead of a username and password, or - to read it from stdin [env: ATUIN_API_TOKEN]",
+              "args": [
+                {
+                  "name": "TOKEN"
+                }
+              ],
+              "since": "18.30.1"
             },
             "--reset-store": {
               "about": "Delete all of your synced data and start over with this machine's key"
@@ -1876,11 +1984,10 @@
       }
     },
     "init": {
-      "about": "Output shell setup",
+      "about": "Print Atuin's shell init script",
       "args": [
         {
           "name": "SHELL",
-          "values": [],
           "choices": [
             "zsh",
             "bash",
@@ -1888,7 +1995,8 @@
             "nu",
             "xonsh",
             "powershell"
-          ]
+          ],
+          "values": []
         }
       ],
       "options": {
@@ -1912,8 +2020,6 @@
           "about": "Set the shell for generating completions",
           "args": [
             {
-              "name": "SHELL",
-              "values": [],
               "choices": [
                 "bash",
                 "elvish",
@@ -1921,7 +2027,9 @@
                 "nushell",
                 "powershell",
                 "zsh"
-              ]
+              ],
+              "name": "SHELL",
+              "values": []
             }
           ]
         },
