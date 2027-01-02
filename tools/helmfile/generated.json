@@ -1,7 +1,7 @@
 {
-  "about": "Declaratively deploy your Kubernetes manifests, Kustomize configs, and Charts as Helm releases in one shot",
   "name": "helmfile",
-  "checked": "1.9.0",
+  "checked": "1.10.0",
+  "about": "Declaratively deploy your Kubernetes manifests, Kustomize configs, and Charts as Helm releases in one shot",
   "options": {
     "--allow-failed-releases": {
       "about": "Continue preparing charts for other releases when chart preparation fails for a release; failed releases are skipped and all failures are…",
@@ -903,6 +903,20 @@
               ]
             }
           ]
+        },
+        "--skip-charts": {
+          "about": "Don't prepare charts when building the state",
+          "equals": true,
+          "args": [
+            {
+              "optional": true,
+              "choices": [
+                "true",
+                "false"
+              ]
+            }
+          ],
+          "since": "1.10.0"
         }
       }
     },
@@ -1076,13 +1090,13 @@
           ]
         },
         "--deleteTimeout": {
-          "about": "Time in seconds to wait for helm uninstall, default: 300 (default 300)",
+          "about": "Time in seconds to wait for helm uninstall --wait, overriding helmDefaults.deleteTimeout and releases[].deleteTimeout",
           "args": [
             {}
           ]
         },
         "--deleteWait": {
-          "about": "Override helmDefaults.wait setting \"helm uninstall --wait\"",
+          "about": "Set \"helm uninstall --wait\" for every release, overriding helmDefaults.deleteWait and releases[].deleteWait",
           "equals": true,
           "args": [
             {

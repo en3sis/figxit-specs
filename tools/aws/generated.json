@@ -1,6 +1,6 @@
 {
   "name": "aws",
-  "checked": "2.44.9",
+  "checked": "2.44.11",
   "about": "Manage AWS services",
   "options": {
     "--debug": {
@@ -135176,6 +135176,15 @@
                 }
               ]
             },
+            "--completion-code": {
+              "about": "The single-use code issued for this authorization session. AgentCore Identity appends this code to the authorization redirect as the completion_code query parameter",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ],
+              "since": "2.44.11"
+            },
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
               "args": [
@@ -144637,7 +144646,7 @@
           }
         },
         "get-agent-insight-store": {
-          "about": "Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access",
+          "about": "Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create it yourself",
           "options": {
             "--agent-insight-store-id": {
               "about": "Specifies the unique identifier of the Agent Insight Store to retrieve",
@@ -146209,7 +146218,7 @@
           }
         },
         "list-agent-insight-stores": {
-          "about": "Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access",
+          "about": "Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one store",
           "options": {
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
@@ -292175,6 +292184,25 @@
                 }
               ]
             },
+            "--related-event-sources": {
+              "about": "The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric",
+              "args": [
+                {
+                  "name": "list",
+                  "many": true
+                }
+              ],
+              "since": "2.44.11"
+            },
+            "--primary-event-source": {
+              "about": "The event source whose rows the metric computes values for. Valid values: contact_record, contact_evaluation_record, and contact_flow_events",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ],
+              "since": "2.44.11"
+            },
             "--client-token": {
               "about": "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field",
               "args": [
@@ -293379,6 +293407,15 @@
                   "name": "string"
                 }
               ]
+            },
+            "--tags": {
+              "about": "The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }",
+              "args": [
+                {
+                  "name": "map"
+                }
+              ],
+              "since": "2.44.11"
             },
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
@@ -297881,7 +297918,7 @@
               ]
             },
             "--metric-id": {
-              "about": "The identifier of the metric to describe. Adding the $SAVED qualifier will describe the saved version of the metric. Adding $LATEST or omitting a qualifier will describe the published version",
+              "about": "The identifier of the metric to describe. Add the $SAVED qualifier to describe the saved version of the metric. Add the $LATEST qualifier or omit a qualifier to describe the published version",
               "args": [
                 {
                   "name": "string"
@@ -300796,8 +300833,18 @@
                 }
               ]
             },
+            "--snapshot-times": {
+              "about": "A list of timestamps, in UNIX Epoch time format, at which to return the value of each metric. Specify SnapshotTimes instead of StartTime, EndTime, and Interval",
+              "args": [
+                {
+                  "name": "list",
+                  "many": true
+                }
+              ],
+              "since": "2.44.11"
+            },
             "--interval": {
-              "about": "The interval period and timezone to apply to returned metrics",
+              "about": "The interval period and timezone to apply to returned metrics. You cannot specify Interval with SnapshotTimes",
               "args": [
                 {
                   "name": "structure"
@@ -310048,6 +310095,89 @@
             }
           }
         },
+        "search-task-templates": {
+          "about": "Searches task templates in an Connect Customer instance, with optional filtering",
+          "options": {
+            "--instance-id": {
+              "about": "The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "--search-filter": {
+              "about": "Filters to be applied to search results",
+              "args": [
+                {
+                  "name": "structure"
+                }
+              ]
+            },
+            "--search-criteria": {
+              "about": "The search criteria to be used to return task templates. Supports STARTS_WITH, CONTAINS, EXACT, and RELEVANCE comparison types",
+              "args": [
+                {
+                  "name": "structure"
+                }
+              ]
+            },
+            "--cli-input-json": {
+              "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "--cli-input-yaml": {
+              "about": "Reads arguments from the YAML string provided. The YAML string follows the format provided by --generate-cli-skeleton yaml-input",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "--starting-token": {
+              "about": "A token to specify where to start paginating. This is the NextToken from a previously truncated response",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "--page-size": {
+              "about": "The size of each page to get in the AWS service call. This does not affect the number of items returned in the command's output",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            },
+            "--max-items": {
+              "about": "The total number of items to return in the command's output. If the total number of items available is more than the value specified, a NextToken is provided in the command's output",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ]
+            },
+            "--generate-cli-skeleton": {
+              "about": "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value input, prints a sample input JSON that can be used as an argument for --cli-input-json",
+              "args": [
+                {
+                  "name": "string",
+                  "choices": [
+                    "input",
+                    "output",
+                    "yaml-input"
+                  ]
+                }
+              ]
+            }
+          },
+          "since": "2.44.11"
+        },
         "search-test-cases": {
           "about": "Searches for test cases in the specified Amazon Connect instance, with optional filtering",
           "options": {
@@ -316023,7 +316153,7 @@
               ]
             },
             "--metric-id": {
-              "about": "The identifier of the metric to update. Adding the $SAVED qualifier will update the saved version of the metric. Adding $LATEST or omitting a qualifier will update the published version",
+              "about": "The identifier of the metric to update. Add the $SAVED qualifier to update the saved version of the metric. Add the $LATEST qualifier or omit a qualifier to update the published version",
               "args": [
                 {
                   "name": "string"
@@ -316064,6 +316194,25 @@
                   ]
                 }
               ]
+            },
+            "--related-event-sources": {
+              "about": "The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its Alias",
+              "args": [
+                {
+                  "name": "list",
+                  "many": true
+                }
+              ],
+              "since": "2.44.11"
+            },
+            "--primary-event-source": {
+              "about": "The event source whose rows the metric computes values for, for example contact_record. You must provide it if RelatedEventSources in the request is non-empty, and you can't provide it otherwise",
+              "args": [
+                {
+                  "name": "string"
+                }
+              ],
+              "since": "2.44.11"
             },
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
@@ -316108,7 +316257,7 @@
               ]
             },
             "--metric-id": {
-              "about": "The identifier of the metric to update. Adding the $SAVED qualifier will update the saved version of the metric. Adding $LATEST or omitting a qualifier will update the published version",
+              "about": "The identifier of the metric to update. Add the $SAVED qualifier to update the saved version of the metric. Add the $LATEST qualifier or omit a qualifier to update the published version",
               "args": [
                 {
                   "name": "string"
@@ -430059,7 +430208,7 @@
           }
         },
         "update-cluster": {
-          "about": "The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. Use the multiRegionProperties parameter to set the peer clusters of a multi-Region cluster",
+          "about": "With the UpdateCluster API, you can modify both single-Region and multi-Region cluster configurations. Use the multiRegionProperties parameter to set the peer clusters of a multi-Region cluster",
           "options": {
             "--identifier": {
               "about": "The ID of the cluster you want to update",
@@ -430115,6 +430264,16 @@
                   "many": true
                 }
               ]
+            },
+            "--versions": {
+              "about": "The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit this parameter, the versions don't change",
+              "args": [
+                {
+                  "name": "list",
+                  "many": true
+                }
+              ],
+              "since": "2.44.11"
             },
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
@@ -895460,6 +895619,15 @@
             "--no-deletion-protection": {
               "about": "A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled"
             },
+            "--replica-count": {
+              "about": "The number of replicas to run for the graph in other Availability Zones. For example, set this to 2 to run two replicas alongside the primary",
+              "args": [
+                {
+                  "name": "integer"
+                }
+              ],
+              "since": "2.44.11"
+            },
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
               "args": [
@@ -1149352,6 +1149520,15 @@
                 }
               ]
             },
+            "--security-config": {
+              "about": "The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content",
+              "args": [
+                {
+                  "name": "structure"
+                }
+              ],
+              "since": "2.44.11"
+            },
             "--tags": {
               "about": "Any tags to associate with the hub",
               "args": [
@@ -1159407,6 +1159584,19 @@
                   "name": "string"
                 }
               ]
+            },
+            "--included-data": {
+              "about": "The hub content data to include in the response. Use this parameter to call DescribeHubContent without kms:Decrypt permission on the hub's customer managed key in KMS",
+              "args": [
+                {
+                  "name": "string",
+                  "choices": [
+                    "AllData",
+                    "MetadataOnly"
+                  ]
+                }
+              ],
+              "since": "2.44.11"
             },
             "--cli-input-json": {
               "about": "Reads arguments from the JSON string provided. The JSON string follows the format provided by --generate-cli-skeleton",
